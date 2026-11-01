@@ -161,7 +161,7 @@ In Ch 01 the Vigilant Knights are children – mechanically Citizens at level 1 
 
 | Name | Element | MP Cost | Effect | Character | Fight | From the prose |
 | ---- | ------- | ------- | ------ | --------- | ----- | -------------- |
-| Leg Sweep | – | [2](../mechanics/Combat-Arts.md#prologue-values) | An attack at the target's legs. On hit, the target is off balance: until the end of this Player Phase, the next attack against it by another unit cannot miss. | Dardan | 2 | "Mit einem schnellen Schlag an die Beine brachte Dardan ihn aus dem Gleichgewicht – Hasan nutzte die Chance und traf ihn direkt an der Schulter." (line 87) |
-| Sand in the Eyes | – | [2](../mechanics/Combat-Arts.md#prologue-values) | An attack. On hit, the target's Hit is lowered until the end of its next turn ([value](../mechanics/Combat-Arts.md#prologue-values)). | Maksimo | 3 | "Maksimo warf Sand in die Augen des Soldaten." (line 220) |
+| Leg Sweep | – | [2](../mechanics/Combat-Arts.md#prologue-values) | An attack at the target's legs. On hit, the target is off balance: until the end of this Player Phase, the next attack against it by another unit cannot miss. | Dardan | 2 | "Mit einem schnellen Schlag an die Beine brachte Dardan ihn aus dem Gleichgewicht – Hasan nutzte die Chance und traf ihn direkt an der Schulter." (line 88) |
+| Sand in the Eyes | – | [2](../mechanics/Combat-Arts.md#prologue-values) | An attack. On hit, the target's Hit is lowered until the end of its next turn ([value](../mechanics/Combat-Arts.md#prologue-values)). | Maksimo | 3 | "Maksimo warf Sand in die Augen des Soldaten." (line 224) |
 
 Both are learned when the fight that shows them begins and are kept for the rest of the chapter, so both are available in fight 3 and inside its [Chain Attack](../mechanics/Chain-Attack.md#introduction). Both count as the *certain combat arts* that wear down a shield (proposal, so that the Ch 01 shield is breakable before magic exists).

@@ -10,10 +10,11 @@ Dardan hielt ein Stück Holz wie ein Schwert in der Hand und funkelte Hasan an, 
 
 Leona und Maksimo standen fest an Dardans Seite, während Lina und Ivan Hasan ihre Unterstützung zuriefen. Trotz des neckischen Wettstreits lag eine echte Spannung in der Luft – heute sollte entschieden werden, wer der stärkere Anführer war.
 
-> **Teil 01 des Tutorials wird gestartet.**
+> **Tutorial – Teil 01 beginnt:** Dardan gegen Hasan
 >
-> Folgende Spielmechaniken werden erklärt:
+> **Siegbedingung:** Hasans HP fallen auf 0.
 >
+> **Folgende Spielmechaniken werden erklärt:**
 > - Bewegung
 > - Attackieren
 > - Gegenstände
@@ -70,14 +71,14 @@ Hasan spannte seine Muskeln an. „Dann bringen wir euch bei, dass man uns nicht
 
 Die Waisenkinder rückten zusammen. Jeder von ihnen griff nach improvisierten Waffen – Stöcke, Holzstücke, alte Pfannen. Ihre Gesichter waren entschlossen. Sie würden nicht einfach untergehen.
 
-> **Teil 02 des Tutorials wird gestartet.**
+> **Tutorial – Teil 02 beginnt:** Die feindlichen Kinder
 >
-> Die feindlichen Kinder müssen bekämpft werden. Siegbedingung: Besiege den Anführer!
+> **Siegbedingung:** Besiege den Anführer!
 >
-> Folgende Spielmechaniken werden erklärt:
->
+> **Folgende Spielmechaniken werden erklärt:**
 > - Waffenvorteile
 > - Umgebungsvorteile
+> - Fähigkeiten
 > - Kampfkünste
 
 Der Kampf begann.
@@ -210,10 +211,13 @@ Dardan wusste, sie hatten keine Wahl.
 
 „Verteidigen wir uns!“, rief er und zog einen rostigen Dolch aus seiner Tasche – sein einziger Schutz.
 
-> **[TUTORIAL: Bosskampf beginnt.]**
+> **Tutorial – Teil 03 beginnt:** Bosskampf gegen den roten Soldaten
 >
-> - **Mechanik:** Boss-Einheiten besitzen besondere Angriffe und sind deutlich stärker als normale Gegner.
-> - **Hinweis:** Nutze Kombo-Angriffe mit anderen Charakteren, um effektiv zu kämpfen!
+> **Ziel:** Brecht seinen Schild mit einem Kettenangriff!
+>
+> **Folgende Spielmechaniken werden erklärt:**
+> - Boss-Einheiten und Schilde
+> - Kettenangriff
 
 ## Kampf ums Überleben – Hoffnung im Chaos
 

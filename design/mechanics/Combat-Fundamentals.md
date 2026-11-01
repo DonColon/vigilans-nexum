@@ -314,7 +314,7 @@ Everything below is written into the rules above in its **cautious form**. Each 
 6. **Other percentage rolls.** Only the hit roll is 2RN, and the critical roll is single. Ability triggers ([Abilities → Trigger types](Abilities.md#3--trigger-types)) and any other chance are not stated. Conservative: a single roll, as the critical. The alternative puts every chance on 2RN.
 7. **Does the game tell the player about 2RN?** The forecast shows only the displayed Hit (decided). Whether a help text, a manual page or an in-world source says that high numbers are safer than they look is not decided. Conservative: nothing beyond the forecast; this document states the rule. The alternative is a single line of help text, which would close most of the Pillar 5 gap without changing the forecast.
 8. *Closed on 2026-10-14 and moved to the decided list above* – the number is kept so that the items after it keep theirs.
-9. **The Ch 01 introduction has no level document yet.** [Level 01](../levels/Level-01-Every-End.md) is an empty stub and Dardan's and Hasan's stat blocks are empty, so nothing yet makes fight 1 show "stronger against cleverer" in the forecast. That is `levelcraft`'s and `statcraft`'s work.
+9. **The Ch 01 introduction still lacks its numbers.** [Level 01](../levels/Level-01-Every-End.md) designs fight 1 (2026-10-22), but Dardan's and Hasan's stat blocks are empty, so nothing yet makes the forecast show "stronger against cleverer". That is `statcraft`'s work.
 
 ---
 

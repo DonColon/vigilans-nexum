@@ -302,8 +302,8 @@ In Ch 01 the Vigilant Knights are children – mechanically Citizens at level 1 
 
 | Name | Capacity | Trigger | Effect | Character | Fight | From the prose |
 | ---- | -------- | ------- | ------ | --------- | ----- | -------------- |
-| Cover Each Other | – | Situational | While adjacent to another orphan, attacks against this unit lose Hit ([value](../mechanics/Abilities.md#prologue-values)). | Every orphan in fight 2 – the prose gives it to the group, not to one child | 2 | "Sie deckten einander, halfen sich auf, lockten die feindlichen Kinder in die Enge zwischen den Ständen." (line 85) |
-| Distract | – | Active (action) | Instead of attacking, this unit draws an enemy's attention: on its next turn, the enemy attacks this unit if it can reach it. | Ivan | 3 | "Ivan versuchte ihn abzulenken." (line 220) – and the soldier then strikes Ivan down (line 224) |
-| Call Orders | – | Active (action) | Instead of attacking, this unit calls orders: every other orphan within range gains Hit until the start of this unit's next turn ([values](../mechanics/Abilities.md#prologue-values)). | Hasan | 3 | "Hasan rief Befehle, während er selbst versuchte, die anderen zu schützen." (line 220) |
+| Cover Each Other | – | Situational | While adjacent to another orphan, attacks against this unit lose Hit ([value](../mechanics/Abilities.md#prologue-values)). | Every orphan in fight 2 – the prose gives it to the group, not to one child | 2 | "Sie deckten einander, halfen sich auf, lockten die feindlichen Kinder in die Enge zwischen den Ständen." (line 86) |
+| Distract | – | Active (action) | Instead of attacking, this unit draws an enemy's attention: on its next turn, the enemy attacks this unit if it can reach it. | Ivan | 3 | "Ivan versuchte ihn abzulenken." (line 224) – and the soldier then strikes Ivan down (line 228) |
+| Call Orders | – | Active (action) | Instead of attacking, this unit calls orders: every other orphan within range gains Hit until the start of this unit's next turn ([values](../mechanics/Abilities.md#prologue-values)). | Hasan | 3 | "Hasan rief Befehle, während er selbst versuchte, die anderen zu schützen." (line 224) |
 
 Each is held from the start of the fight that shows it until the end of the chapter, so *Cover Each Other* is also held in fight 3.

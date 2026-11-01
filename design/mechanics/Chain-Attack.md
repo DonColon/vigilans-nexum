@@ -26,7 +26,7 @@ The purpose in one sentence: **the player decides how to break a boss's shield a
 | Condition | Rule |
 | --------- | ---- |
 | Enemy type | Only against Special enemies (bosses, elite units). Which enemies are Special is set per level |
-| Shield | The enemy's current shield phase must be broken (*Core Rules → 1*) |
+| Shield | The enemy's current shield phase must be broken (*Core Rules → 1*). One exception, in Ch 01 only: against the red soldier the chain itself breaks the shield (*Introduction → Prologue exception*) |
 | Units | Exactly **three** player units in position |
 | Formation | A triangle around the enemy (*Core Rules → 3*) |
 | Units that cannot take part | Summoned beasts ([Beast Summon](Beast-Summon.md#interaction-with-other-mechanics)) |
@@ -147,7 +147,7 @@ The chain attack rewards preparation on several levels:
 | **Bonds** | Does it strengthen the connections between units? | **Yes.** It is the one attack that three units make together, and every executed chain is an affinity source for all three pairs among them – the richest per pair, and the rarest ([Affinity → Points per source](Affinity.md#points-per-source)). It reads no rank, so any three can chain, and chaining is how three become a bond |
 | **Depth** | Easy to learn, hard to master? | **Yes.** "Break the shield, then three strike together" is seconds. Mastery is the order of three elements, the MP to afford it, and a boss that changes after every break |
 | **Weight** | Do the decisions have long-term consequences? | **Partly.** A chain is a battle's decision, and its MP and positions are spent for that battle. The long-term weight is carried by the affinity it feeds and by who survives the boss's next phase |
-| **Integration** | Does the mechanic tell a story? | **Yes.** It is introduced when the orphans, with sticks and a rusty dagger, face the red soldier together – the tutorial box already asks for "Kombo-Angriffe mit anderen Charakteren". Bosses that weaken visibly phase by phase carry the story moment at the end of the fight |
+| **Integration** | Does the mechanic tell a story? | **Yes.** It is introduced when the orphans, with sticks and a rusty dagger, face the red soldier together – the tutorial box names it: *"Brecht seinen Schild mit einem Kettenangriff!"*. Bosses that weaken visibly phase by phase carry the story moment at the end of the fight |
 | **Fairness** | Is the challenge respectful of the player's time? | **Yes, with two conditions.** The shield bar, what each attack takes off it and the three strikes must all be previewed. And a **scripted** end, as in Ch 01, must read as story and not as a failure the player could have prevented – the chain there opens the fight's end, it does not decide it (*Open Decisions → 6*) |
 
 **Anti-pillar check:** **No grinding:** nothing is earned outside the fight. **No power without a price:** the chain costs the shield break, three units' actions and their MP, and it leaves three units standing in the boss's reach. **Nothing that works only with over-trained units:** ordinary attacks always wear the shield, so a chain is reachable with weak units, as Ch 01 requires. **Nothing generic:** the shield-break into a party chain is borrowed from Xenoblade; what is this game's own is that it runs on the grid, needs a formation, and is where elements build up into three-element reactions.
@@ -156,16 +156,24 @@ The chain attack rewards preparation on several levels:
 
 ## Introduction
 
-**First chapter:** **Ch 01**, *Every End…*, in **fight 3** – the fight against the red soldier. Decided by Dardan (2026-09-29). The chapter's tutorial box for it announces a boss fight and gives the hint *"Nutze Kombo-Angriffe mit anderen Charakteren, um effektiv zu kämpfen!"* ([Ch 01](../../story/chapters/Part-01-Path-Of-Liberation/Chapter-01-Every-End.md)).
+**First chapter:** **Ch 01**, *Every End…*, in **fight 3** – the fight against the red soldier. Decided by Dardan (2026-09-29). The chapter's tutorial box for it reads *"Bosskampf gegen den roten Soldaten"*, sets the objective *"Brecht seinen Schild mit einem Kettenangriff!"* and lists *Boss-Einheiten und Schilde* and *Kettenangriff* ([Ch 01](../../story/chapters/Part-01-Path-Of-Liberation/Chapter-01-Every-End.md)). The map is [Level 01](../levels/Level-01-Every-End.md), fight 3.
 
 **How it is introduced:** the soldier is far stronger than the children, and nothing a single child does to him matters – the situation the chain exists for. Two things constrain it, and both are written here in their cautious form (*Open Decisions → 2, 6*):
 
 - **No elements yet.** Reactions exist only from Ch 05 ([Magic System](Magic-System.md#introduction)). The soldier's shield must break without them: critical hits, combat arts and ordinary attacks. Ordinary attacks therefore always wear the shield down (*Core Rules → 1*). The arts the children have are the prologue arts from the prose – Dardan's *Leg Sweep* from fight 2 and Maksimo's *Sand in the Eyes* ([catalog](../catalog/Combat-Arts.md#prologue-combat-arts-ch-01-only)) – proposed to count as shield-wearing arts, and usable inside the chain. Ivan's *Distract* and Hasan's *Call Orders* ([catalog](../catalog/Abilities.md#prologue-abilities-ch-01-only)) help bring three children into formation around a soldier who would otherwise strike whoever he likes.
-- **The fight is scripted.** In the chapter, the red soldier wounds Dardan and the silver knight kills the soldier. The chain has to fit that. **Conservative form:** the soldier has **one** shield phase; the player breaks it and executes **one** chain attack; the chain does not kill him; then the scripted end follows. What the chain *does* to him – damage that the scene then outweighs – and how the map hands over to the script are Level 01's (`levelcraft`).
+- **The fight is scripted.** In the chapter, the red soldier wounds Dardan and the silver knight kills the soldier. The chain has to fit that. **Conservative form:** the soldier has **one** shield phase; **one** chain attack breaks it (*Prologue exception* below); the chain does not kill him; then the scripted end follows. What the chain does to him and how the map hands over to the script are in [Level 01](../levels/Level-01-Every-End.md) (`levelcraft`).
+
+**Prologue exception – the chain breaks the shield (Ch 01, fight 3 only).** Decided by Dardan (2026-10-22): in Ch 01 the chain attack is the blow that breaks the red soldier's shield, not the reward for having broken it. That reverses the order of *Core Rules → 4* for one enemy. It is written as an **exception for this one fight, not as a change to the rule**, in the form that leaves the most of the rule standing (*Open Decisions → 7*):
+
+1. Outside a chain, attacks wear his shield bar down by the ordinary rules of *Core Rules → 1*, but the bar **cannot fall below its last point**. The forecast shows that the attack would bring it there and no further.
+2. While the bar stands at its last point, the chain attack is **offered as if the shield were broken**: three units in the formation of *Core Rules → 3*, the cost of *Cost*.
+3. The chain's **first strike breaks the shield**; the second and third follow as in *Core Rules → 4*.
+
+Everywhere else – every other Special enemy, every chapter from Ch 02 on – the rule stands as written: break the shield first, then chain. **Why this form:** it keeps shield wear working in the very fight that introduces it, so the turns spent wearing the bar still count and *Open Decisions → 2, 3* still decide how fast that goes; it moves only the moment of the break, and only for this enemy.
 
 **What the player must already know:** movement, attacking and items (fight 1), weapon advantage, terrain, combat arts and abilities (fight 2 of the same chapter).
 
-**Level index.** Ch 01 carries *Chain Attack* in the *New Mechanics* column of the [level index](../levels/README.md#part-01-path-of-liberation) and in the [Progression System](../Progression-System.md#part-01-path-of-liberation-chapters-1-8). The box names it *Kombo-Angriffe*; whether it should name it *Kettenangriff* is a later Lorekeeper job, not this document's.
+**Level index.** Ch 01 carries *Chain Attack* in the *New Mechanics* column of the [level index](../levels/README.md#part-01-path-of-liberation) and in the [Progression System](../Progression-System.md#part-01-path-of-liberation-chapters-1-8). The chapter's box names it *Kettenangriff*, the German name of the mechanic.
 
 ---
 
@@ -229,11 +237,12 @@ Everything below is written into the rules above in its **cautious form**. Each 
 3. **Which combat arts wear the shield down.** "Certain combat arts" are not marked in the catalog. Conservative for the regular arts: none until the catalog marks them. **Proposed for the prologue:** the two Ch 01 arts, *Leg Sweep* and *Sand in the Eyes*, count – so the Ch 01 shield breaks through arts and ordinary attacks, not ordinary attacks and rare crits alone. Dardan's to confirm.
 4. **Counters inside the chain.** Not written. Conservative reading: the enemy counters each strike as it would any attack. The alternative – no counters during a chain – is a common genre choice and makes the chain safer.
 5. **Enemies do not chain.** Player-only, because the shield exists only on Special enemies. Whether a boss's elite guard could ever chain a player unit is Dardan's.
-6. **The Ch 01 scripted end.** Conservative form: one shield phase, one chain, the chain does not kill the red soldier, then the script (the soldier wounds Dardan, the silver knight kills him). How the map hands over to the script so that it does not read as a failure is Level 01's.
+6. **The Ch 01 scripted end.** Conservative form: one shield phase, one chain that breaks it (*→ 7*), the chain does not kill the red soldier, then the script (the soldier wounds Dardan, the silver knight kills him). The handover from map to script is designed in [Level 01 → fight 3](../levels/Level-01-Every-End.md); the level is Dardan's to confirm with the rest of that document.
+7. **The form of the Ch 01 prologue exception.** *That* the chain breaks the red soldier's shield is Dardan's decision (2026-10-22); the **form** is Rulewright's proposal and Dardan's to confirm. Written as: outside a chain the bar stops at its last point, the chain is offered there, and its first strike breaks it – Ch 01 only, the rule untouched elsewhere (*Introduction → Prologue exception*). Two alternatives: **(a)** make it the general rule – every chain may open on a shield worn to its last point and break it – which moves the gate for the whole game and makes the break and the chain one decision instead of two; **(b)** lift the gate in Ch 01 entirely – the chain is offered from the first turn – which makes shield wear meaningless in the fight that introduces it.
 
 ---
 
-**Version:** 2.0
+**Version:** 2.1
 **Created:** 2026-06-09
-**Last updated:** 2026-09-29 – converted to English on the mechanic template and renamed *Chain Attack*. Cost, Design Pillars (proposal), Introduction (Ch 01, fight 3 – decided by Dardan), Balancing (values not yet set) and Open Decisions added; ordinary attacks now always wear the shield down.
+**Last updated:** 2026-10-22 – Ch 01 prologue exception (Dardan's decision: the chain breaks the red soldier's shield; its form is a proposal, *Open Decisions → 7*); the tutorial box's new wording (*Kettenangriff*) quoted; Level 01 linked. Earlier, 2026-09-29 – converted to English on the mechanic template and renamed *Chain Attack*. Cost, Design Pillars (proposal), Introduction (Ch 01, fight 3 – decided by Dardan), Balancing (values not yet set) and Open Decisions added; ordinary attacks now always wear the shield down.
 **Cross-references:** [Magic System](Magic-System.md) · [Combat Arts](Combat-Arts.md) · [Affinity](Affinity.md) · [The Nexus](Nexus.md) · [Biorhythm](Biorythm.md) · [Beast Summon](Beast-Summon.md) · [Levels](../levels/README.md)
