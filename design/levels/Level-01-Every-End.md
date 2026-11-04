@@ -1,6 +1,6 @@
 # Level 01: Every End…
 
-Das Level-Design zu Kapitel 01: drei Kämpfe auf zwei Karten – das Duell auf dem Marktplatz, die Schlägerei mit den älteren Kindern und der Kampf gegen den roten Soldaten vor dem brennenden Waisenhaus. Es ist das vollständige Kampf-Tutorial und ein in sich geschlossener Prolog.
+Das Level-Design zu Kapitel 01: drei Kämpfe auf zwei Karten – das Duell auf dem Marktplatz, die Schlägerei mit den älteren Kindern und der Kampf gegen den roten Soldaten im Hof des brennenden Waisenhauses. Es ist das vollständige Kampf-Tutorial und ein in sich geschlossener Prolog.
 
 > **Verwandte Dateien:** [Kapitel 01](../../story/chapters/Part-01-Path-Of-Liberation/Chapter-01-Every-End.md) · [Bellum](../../story/locations/cities/Bellum.md) · [Progression System → Part 01](../Progression-System.md#part-01-path-of-liberation-chapters-1-8) · [Chain Attack](../mechanics/Chain-Attack.md#introduction)
 
@@ -44,26 +44,48 @@ Auf dem Rückweg schwören sie, stärker zu werden. Explosionen, Rauch, das Wais
 
 ## Karte
 
-Zwei Karten. Kampf 1 und 2 spielen auf dem Marktplatz, Kampf 3 vor dem brennenden Waisenhaus (Entscheidung Dardans).
+Zwei Karten. Kampf 1 und 2 spielen auf dem Marktplatz, Kampf 3 im Hof des brennenden Waisenhauses (Entscheidung Dardans).
+
+**Beide Karten liegen mitten in der Stadt.** Der Rahmen ist größer als das Gefecht: Ein Rand aus Häusern, Dächern, Gassenmündungen und – jenseits davon – der Stadt als Kulisse umschließt die Spielfläche. Der Rand ist unpassierbar; er zeigt, wo man ist, nicht wohin man ziehen kann. Die begehbare Fläche wächst nur so weit, wie das Tempo der Kämpfe es erlaubt (Entscheidung Dardans, 2026-11-01): Abstände zwischen den Startzonen, Anmarschzüge und die Uhr in Kampf 3 sind dieselben wie in der vorigen Fassung.
 
 ### Karte A – Der Marktplatz von Bellum (Kampf 1 und 2)
 
-- **Schauplatz:** Der Marktplatz, „Herz der Stadt“ ([Bellum](../../story/locations/cities/Bellum.md)) – Kopfsteinpflaster, Marktstände, Karren, im Zentrum ein kleiner Park mit einem Baum und Büschen ringsum. Mittag, goldenes Licht.
-- **Größe:** Klein – 15 × 12 Felder. Abgeleitet aus dem Deployment-Limit 4–6 für Ch 01–04 ([Deployment Limits](../Progression-System.md#deployment-limits-by-chapter)): zwölf Einheiten in Kampf 2 brauchen zwei Züge Anmarsch (Bewegung 5, Citizen) zwischen den Startzonen, damit der Spieler vor dem ersten Kontakt die Waffen der Gegner lesen kann.
+- **Schauplatz:** Der Marktplatz, „Herz der Stadt“ ([Bellum](../../story/locations/cities/Bellum.md)) – Kopfsteinpflaster, Marktstände, Karren, im Zentrum ein kleiner Park mit einem Baum und Büschen ringsum. Ringsum Häuserfronten mit Türen, Fenstern und Wandlaternen; an der Nordseite das **Rathaus**, das größte Gebäude am Platz. Fässer, Kisten, Säcke und Warenauslagen zwischen den Ständen. Mittag, goldenes Licht.
+- **Größe:** 24 × 18 Felder, davon **rund 175 begehbar** (vorher 147 von 15 × 12). Die Spielfläche selbst ist D4–T15 (17 × 12); dazu kommen fünf Gassenmündungen. Der Gewinn liegt im Rand: drei Reihen Häuser und Rathaus im Norden, drei Spalten Häuser im Westen, vier im Osten, drei Reihen im Süden. Der Osten ist eine Spalte breiter als der Westen, weil der alte Platz (15 Spalten) mit je einer neuen Gasse an den Hausfronten (Spalten D und T) 17 Spalten füllt und das Rathaus mittig über dem Park (Spalte L) stehen soll – die übrige Spalte geht an den Ostrand.
+- **Warum diese Spielfläche:** Abgeleitet aus dem Deployment-Limit 4–6 für Ch 01–04 ([Deployment Limits](../Progression-System.md#deployment-limits-by-chapter)): zwölf Einheiten in Kampf 2 brauchen zwei Züge Anmarsch (Bewegung 5, Citizen) zwischen den Startzonen, damit der Spieler vor dem ersten Kontakt die Waffen der Gegner lesen kann. **Geprüft:** Die Startzonen liegen in den Reihen 4–5 und 14–15 – neun bis zehn Reihen auseinander, exakt wie vorher (Reihen 1–2 und 11–12). Der alte Platz liegt unverändert, nur verschoben (alte Spalte + 4, alte Reihe + 3); zwischen den Startzonen ist kein neues Hindernis und keine neue Deckung dazugekommen. Die neuen Gegenstände stehen an den Hausfronten (Spalten D, E, S, T), außerhalb der direkten Anmarschwege.
 - **Besonderheiten:**
-  - **Der Park** (G5–J7): ein Baum (unpassierbar) und zehn Buschfelder ringsum – Deckung in der Mitte, die beide Seiten zuerst erreichen wollen.
-  - **Die Enge zwischen den Ständen** (B5–D7 und L5–N7): zwei Taschen an den Flanken, nördlich und südlich von Standreihen eingefasst, offen zur Mitte (Spalte E bzw. K) und zum Kartenrand (Spalte A bzw. O). Wer einen Gegner hier hineinlockt, nimmt ihn einzeln und aus zwei Richtungen – die Stelle aus dem Kapiteltext.
-  - **Die alte Obstkiste** (E10): ein Deckungsfeld im Süden, Dardans Deckung in Kampf 1.
-  - **Karren** (D3, L3, D9, L9): unpassierbar, brechen die Sichtlinie der Steinwerferin nicht, aber ihre Wege.
+  - **Der Park** (K8–M10, Baum L9): ein Baum (unpassierbar) und zehn Buschfelder ringsum – Deckung in der Mitte, die beide Seiten zuerst erreichen wollen.
+  - **Die Enge zwischen den Ständen** (F8–H10 und P8–R10): zwei Taschen an den Flanken, nördlich und südlich von Standreihen eingefasst (Reihen 7 und 11), offen zur Mitte (Spalte I bzw. O) und nach außen zur Hausfront (Spalte E bzw. S). Wer einen Gegner hier hineinlockt, nimmt ihn einzeln und aus zwei Richtungen – die Stelle aus dem Kapiteltext. Vor jeder Tasche öffnet sich eine Gasse (A9–C9 bzw. U9–X9).
+  - **Die alte Obstkiste** (I13): ein Deckungsfeld im Süden, Dardans Deckung in Kampf 1.
+  - **Karren** (H6, P6, H12, P12): unpassierbar, brechen die Sichtlinie der Steinwerferin nicht, aber ihre Wege.
+  - **Das Rathaus** (H1–P3, Tor L3): unpassierbar, das dominante Gebäude des Platzes – höher als die Häuser (drei Reihen statt zwei), mit Bannern auf dem Dach und Laternen am Tor. Der Vorplatz davor (H4–P4) ist Pflaster. **Der blonde Anführer steht auf L4, direkt vor dem Rathaustor** – die besser gekleideten Kinder am Haus der Stadt, die Waisen am anderen Ende des Platzes.
+  - **Die Gassen:** Zwei Gassen im Norden (G1–G3 und Q1–Q3), links und rechts des Rathauses – hierher kommen die älteren Kinder, und hierhin fliehen sie. Je eine Gasse im Westen (A9–C9) und Osten (U9–X9) – durch sie hallen die Rufe der Erwachsenen. Eine Gasse im Süden (L16–L18) hinter der Startzone der Waisen – ihr Weg zurück zum Waisenhaus. Alle Gassen sind begehbar und enden am Kartenrand; sie sind Sackgassen, kein Ausgang.
+  - **Säcke** (D10, T8): Deckung an den beiden Seitengassen, außerhalb der Anmarschwege. Ein zweiter Deckungstyp neben der Obstkiste; die Obstkiste bleibt die einzige Deckung im Gebiet von Kampf 1.
+  - **Fässer, Kistenstapel, Warenauslagen** (D4, T4, D15, T15 · E12, S12, D14, T14 · D5, T5, E6, S6): unpassierbar, an den Hausfronten und neben den Ständen.
 
-### Karte B – Vor dem brennenden Waisenhaus (Kampf 3)
+### Karte B – Im Hof des brennenden Waisenhauses (Kampf 3)
 
-- **Schauplatz:** Die Straße, an deren Ende das Waisenhaus liegt. Das Dach eingestürzt, Fenster geborsten, Rauch. Zu beiden Seiten Hauswände, auf der Straße brennende Trümmer und ein brennender Karren.
-- **Größe:** Sehr klein – 11 × 9 Felder. Ein Gegner, sechs Kinder: Die Karte muss nur Platz für die Dreiecksformation um den Soldaten und für das Ausweichen vor seiner Reichweite lassen, nicht für einen Anmarsch.
+- **Schauplatz:** Der Hof vor dem Waisenhaus, am Ende der Straße, die die Kinder heraufkommen. Das Waisenhaus an der Nordseite: Dach eingestürzt, Fenster geborsten, Rauch und Flammen. Den Hof umschließt eine Mauer mit einem einzigen Tor im Süden; im Hof ein Brunnen. Links und rechts der Mauer Nachbarhäuser mit Dächern, Türen und Fenstern – einige brennen, die Stadt wird angegriffen. Zwischen ihnen zweigen Gassen ab, verschüttet von eingestürzten Häusern, Schutt und brennenden Karren. Hinter dem Tor sieht man die Straße weiterlaufen, selbst voller Trümmer. *„Im Hof aber die Kinder stehen vor dem brennenden Waisenhaus und der rote Soldat steht bei der Mauer, deswegen können die Kinder nicht fliehen.“* (Dardan)
+- **Größe:** 20 × 16 Felder, davon **68 begehbar** (vorher 65 von 11 × 9): der Hof F5–O11 (10 × 7) ohne drei Hindernisse, plus der Torweg J12. Ein Gegner, sechs Kinder: Die Karte muss nur Platz für die Dreiecksformation um den Soldaten und für das Ausweichen vor seiner Reichweite lassen, nicht für einen Anmarsch. Der ganze Zuwachs liegt im Rand.
+- **Geprüft – Formation und Uhr:** Die Geometrie ist die der vorigen Fassung, gespiegelt: Der Soldat startet fünf Reihen vor der vorderen Reihe der Kinder (J11 → J6; vorher F2 → F7), und er hat auf seinem Startfeld vier begehbare Nachbarfelder (I11, K11, J10, J12; vorher drei). Damit können drei Kinder mit Bewegung 5 schon in Runde 1 neben ihm stehen (Hasan I6 → I11, Dardan J6 → J10, Leona K6 → K11), wie im beabsichtigten Lösungsweg. Der Hof ist mit 10 × 7 so breit wie die alte Straße plus eine Spalte und so tief wie vorher plus eine Reihe – genug, um seiner Reichweite auszuweichen, nicht genug, um ihr auf Dauer zu entkommen. Die Uhr bleibt ein Kind pro Gegnerphase, der Kettenangriff bleibt bis Runde 4 möglich.
 - **Besonderheiten:**
-  - **Das Waisenhaus** (Reihe 1, Reihe 2 außer der Tür): unpassierbar, brennend. Der Soldat tritt aus der Tür (F2).
-  - **Hauswände** (Spalten A und K, Reihen 3–8): unpassierbar – die Wand, gegen die Hasan im Text geworfen wird.
-  - **Brennende Trümmer** (D3, I3) und **brennender Karren** (C5): unpassierbar. Sie verengen die Straße so, dass der Soldat aus der Tür nur über die Mitte kommt.
+  - **Das Waisenhaus** (E2–P4, Tür J4): unpassierbar, brennend. Die Kinder stehen direkt davor.
+  - **Die Hofmauer** (Spalten E und P, Reihen 5–11; Reihe 12 außer dem Tor): unpassierbar – die Wand, gegen die Hasan im Text geworfen wird.
+  - **Das Tor** (J12): der einzige Weg hinaus, begehbar. **Der rote Soldat startet auf J11, direkt davor, mit dem Rücken zum Tor** – wer hinauswill, muss an ihm vorbei, und hinter dem Tor ist die Straße verschüttet (siehe unten). Warum J11 und nicht im Tor selbst: Im Torweg hätte er nur ein freies Nachbarfeld, und vor seiner ersten Bewegung könnte kein Kind die Formation bilden; auf J11 hat er vier.
+  - **Der Brunnen** (M9): unpassierbar, ein Hindernis mitten im Hof. Wer neben ihm steht, hat ein Nachbarfeld weniger, über das man ihn erreichen kann – das gilt für den Soldaten wie für die Kinder.
+  - **Brennende Trümmer** (G5, N5): vom eingestürzten Dach in den Hof gefallen, unpassierbar.
+  - **Die verschüttete Bresche** (E8) und **die verkeilte Seitentür** (P9): zwei Stellen, an denen es aus dem Hof hinausginge – die Mauer ist im Westen eingebrochen, aber das eingestürzte Nachbarhaus liegt in der Lücke; die Seitentür im Osten klemmt, und dahinter brennt ein Karren in der Gasse. Beide unpassierbar. Sie zeigen, dass die Stadt weitergeht, und dass dieser Weg zu ist.
+  - **Die Nachbarhäuser** (A2–D12 und Q2–T12, außer den Gassen): unpassierbar, mit Dächern, Türen und Fenstern; einige brennen (B3, S2, R6, C10, S11).
+  - **Die verschütteten Seitengassen** (A8–D8 im Westen, Q9–T9 im Osten): Schutt, Feuer und je ein brennender Karren – *„eingestürzte Gebäude, brennende Karren … versperrten ihnen den Weg“*. Unpassierbar.
+  - **Die Straße jenseits des Tors** (I13–K16): sichtbar, aber Kulisse und unpassierbar, mit einem brennenden Karren (J14) und Schutt (I15, K16). Zu beiden Seiten Häuser (A13–H14, L13–T14).
+
+### Neu und noch nicht im Wiki
+
+Diese Ortsdetails stehen bisher nur hier. Lorekeeper trägt sie in [Bellum](../../story/locations/cities/Bellum.md) nach; bis dahin gilt das Wiki, und bei Widerspruch gewinnt es.
+
+- **Das Rathaus liegt am Marktplatz**, an dessen Nordseite, als dominantes Gebäude (Entscheidung Dardans). Das Rathaus selbst steht in Bellum.md; seine Lage nicht.
+- **Das Waisenhaus hat einen Hof** mit einer Mauer, einem einzigen Tor zur Straße und einem **Brunnen** (Entscheidung Dardans).
+- Nur für diese Karte gesetzt, nicht ausdrücklich von Dardan: die **eingebrochene Bresche** in der Westmauer und die **Seitentür** in der Ostmauer, die Nachbarhäuser links und rechts des Hofs, die fünf Gassen am Marktplatz.
 
 ### Geländeeffekte
 
@@ -71,52 +93,141 @@ Zwei Karten. Kampf 1 und 2 spielen auf dem Marktplatz, Kampf 3 vor dem brennende
 
 | Geländetyp | Verteidigungs-Bonus | Ausweich-Bonus | Bewegungskosten | Sondereffekt |
 | ---------- | ------------------- | -------------- | --------------- | ------------ |
-| Pflaster (Ebene) | *offen* | *offen* | *offen* | – |
+| Pflaster (Ebene) – auch Gassen, Rathausvorplatz, Hof, Torweg | *offen* | *offen* | *offen* | – |
 | Busch (Park) | *offen* | *offen* | *offen* | Deckung; soll Ausweichen geben und mehr Bewegung kosten als Pflaster |
 | Obstkiste | *offen* | *offen* | *offen* | Deckung; soll Verteidigung geben – Dardans Deckung in Kampf 1 |
-| Baum, Marktstand, Karren | – | – | unpassierbar | – |
-| Waisenhaus, Hauswand, brennende Trümmer, brennender Karren | – | – | unpassierbar | – |
+| Säcke (Karte A) | *offen* | *offen* | *offen* | Deckung; soll wie die Obstkiste Verteidigung geben |
+| Baum, Marktstand, Karren, Fass, Kistenstapel, Warenauslage | – | – | unpassierbar | – |
+| Häuser, Rathaus, Stadtkulisse (Kartenrand A) | – | – | unpassierbar | – |
+| Waisenhaus, Nachbarhäuser, Hofmauer, Bresche, Seitentür, brennende Trümmer, Schutt, brennender Karren, Straße jenseits des Tors | – | – | unpassierbar | – |
+| Brunnen (Karte B) | – | – | unpassierbar | Hindernis mitten im Hof |
+
+Feuer richtet keinen Schaden an; brennende Felder sind unpassierbare Dekoration (*Umgebungsgefahren*).
 
 ### Kartenskizze
 
-**Karte A – Marktplatz.** Legende: `.` Pflaster · `S` Marktstand · `K` Karren · `O` Obstkiste · `B` Busch · `T` Baum · `L` Anführer · `M` Mädchen mit den Steinen · `E` ältere Kinder · `P` Waisen (Kampf 2).
+Die Legenden ordnen jedem Symbol eine Bedeutung, die Kachel(n) aus dem Tileset des Spiels und die Gelände-Id der Engine zu. Tileset: Kenney 1-Bit Pack (CC0), `kenney-1bit`, 16 × 16 Pixel, 49 Spalten, `Index = Reihe × 49 + Spalte`, ab 0. Die Engine kennt heute `plain`, `forest`, `mountain`, `water`, `wall`, `fort`. **Die Zuordnung zur Engine-Id ist nur die Abbildung für die Tilemap – die Geländewerte bleiben *offen* (siehe oben).**
+
+Zwei Dinge, die beim Bau der Tilemaps zählen:
+
+- **Die Gelände-Id hängt an der Kachel-Id, nicht am Feld** (`tileTerrain` je Tilemap-Datei). Eine Kachel, die auf einer Karte begehbar und unpassierbar zugleich sein soll, braucht darum zwei verschiedene Kacheln. Deshalb nutzt Karte B für die Straße jenseits des Tors die Pflasterkacheln 16/17 (dort `wall`), für den Hof nur 0–4 (`plain`).
+- **Die Tür 447 wechselt die Id.** In der vorigen Fassung von Karte B war 447 die Tür, aus der der Soldat trat, und `plain`. Jetzt ist jede Tür Dekor in einer Hauswand – auf beiden Karten `wall`.
+
+**Rand und Spielfläche.** In beiden Skizzen ist alles Rand, was eines der Rand-Symbole trägt (Karte A: `%` `^` `#` `+` `=` `!` `@` `n`; Karte B: `%` `^` `#` `+` `W` `|` `d` `:` sowie `x`, `X`, `K` außerhalb des Hofs). Begehbar sind nur Pflaster, Gassen, Busch, Obstkiste, Säcke und der Torweg.
+
+#### Karte A – Marktplatz (24 × 18)
 
 ```
-    A B C D E F G H I J K L M N O
- 1  S S . . E . . L . . E . . S S
- 2  S S . . . E . M . E . . . S S
- 3  . . . K . . . . . . . K . . .
- 4  . S S S . . . . . . . S S S .
- 5  . . . . . . B B B . . . . . .
- 6  . . . . . B B T B B . . . . .
- 7  . . . . . . B B B . . . . . .
- 8  . S S S . . . . . . . S S S .
- 9  . . . K . . . . . . . K . . .
-10  . . . . O . . . . . . . . . .
-11  S S . . . P P . P P . . . S S
-12  S S . . . . P . P . . . . S S
+    A B C D E F G H I J K L M N O P Q R S T U V W X
+ 1  % % % % % % , = = ! = ! = ! = = , % % % % % % %
+ 2  ^ ^ ^ ^ ^ ^ , = = = = = = = = = , ^ ^ ^ ^ ^ ^ ^
+ 3  # # # # + # , @ @ @ @ n @ @ @ @ , # + # # + # #
+ 4  ^ ^ ^ f S S . . E . . L . . E . . S S f ^ ^ ^ ^
+ 5  # # + w S S . . . E . M . E . . . S S w + # # #
+ 6  ^ ^ ^ . w . . K . . . . . . . K . . w . ^ ^ ^ ^
+ 7  ^ ^ ^ . . S S S . . . . . . . S S S . . ^ ^ ^ ^
+ 8  # + # . . . . . . . B B B . . . . . . s # # + #
+ 9  , , , . . . . . . B B T B B . . . . . . , , , ,
+10  ^ ^ ^ s . . . . . . B B B . . . . . . . ^ ^ ^ ^
+11  # # + . . S S S . . . . . . . S S S . . + # # #
+12  ^ ^ ^ . z . . K . . . . . . . K . . z . ^ ^ ^ ^
+13  # # + . . . . . O . . . . . . . . . . . + # # #
+14  ^ ^ ^ z S S . . . P P . P P . . . S S z ^ ^ ^ ^
+15  # # + f S S . . . . P . P . . . . S S f + # # #
+16  ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ , ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^
+17  # # # # + # # # # # # , # # # + # # # # # + # #
+18  % % % % % % % % % % % , % % % % % % % % % % % %
 ```
 
-**Kampf 1** nutzt nur den Süden (Reihen 9–12, Spalten D–L). Dardan startet auf F11, Hasan auf J11. Die vier Freunde stehen als Zuschauer am Rand des Kreises – Leona (E12) und Maksimo (F12) auf Dardans Seite, Lina (J12) und Ivan (K12) auf Hasans – als unbewegliche, nicht kämpfende Einheiten, die Felder belegen.
+Die Skizze zeigt die Aufstellung von **Kampf 2**. Die Spielfläche ist D4–T15; Spalten A–C, U–X und die Reihen 1–3 und 16–18 sind Rand, bis auf die Gassen.
 
-**Kampf 2** – Startfelder der Waisen: Maksimo F11, Dardan G11, Hasan I11, Leona J11, Ivan G12, Lina I12.
+| Symbol | Bedeutung | Kachel(n) | Engine |
+| ------ | --------- | --------- | ------ |
+| `.` | Pflaster | 0–4 gemischt; Rathausvorplatz H4–P4 als Ziegelpflaster 16; Park-Untergrund (J8–N10) Gras 5–7 | `plain` |
+| `,` | Gasse (begehbar, Sackgasse bis zum Kartenrand) | 17 (Kopfsteinmuster), damit sich die Gassen vom Platz abheben | `plain` |
+| `B` | Busch | 53 auf Gras 5–7 | `forest` |
+| `T` | Baum | 102 auf Gras | `wall` |
+| `O` | Obstkiste | 261 | `fort` |
+| `s` | Säcke (Deckung) | 541 | `fort` |
+| `S` | Marktstand | Zweireihig (Reihen 4–5, 14–15): Markise 544 545…546 über Tisch 345 345. Einreihig (Reihen 7, 11): 345 546 345 wie bisher | `wall` |
+| `K` | Karren | 652 | `wall` |
+| `f` | Fass | 251 | `wall` |
+| `z` | Kistenstapel | 748 oder 799 | `wall` |
+| `w` | Warenauslage (Körbe, Gemüse) | 307–311 gemischt, Korb 402 | `wall` |
+| `^` | Dach eines Hauses | Rote Häuser: Traufreihe 593 594…594 595; einzelne Häuser mit Holzdach 745 746…746 747, damit die Häuserzeile nicht wie ein Block wirkt | `wall` |
+| `#` | Hauswand | Unter rotem Dach: 642 (Rundfenster) / 643 / 644 (Viereckfenster) / 693 gemischt. Steinhäuser: 843 / 844 / 845, Fenster 890. Als Einzelfelder in der Wandreihe: Wandlaterne 738, Ladenschild 344 neben Türen | `wall` |
+| `+` | Haustür | 447 (rote Häuser), 839 oder 888 (Steinhäuser) | `wall` |
+| `=` | Rathausdach | Holzdach 745 746…746 747, zwei Reihen hoch (Reihen 1–2) | `wall` |
+| `!` | Banner auf dem Rathaus | 360, 409, 458 | `wall` |
+| `@` | Rathausfassade | Stein 843 mit Fenstern 844 / 845; Wandlaternen 738 auf K3 und M3 links und rechts des Tors | `wall` |
+| `n` | Rathaustor | 838 (Rundbogentor) | `wall` |
+| `%` | Stadt jenseits des Rands (Kulisse) | Gebäude-Symbole 931, 980 (rote Häuser), 982–988 und 1029–1036 (weiße/braune Häuser, Läden) gemischt | `wall` |
+| `L` `M` `E` | Anführer · Mädchen mit den Steinen · ältere Kinder | – | – |
+| `P` | Waisen | – | – |
 
-**Karte B – Vor dem Waisenhaus.** Legende: `W` Waisenhaus (brennend) · `H` Hauswand · `X` brennende Trümmer · `K` brennender Karren · `R` roter Soldat · `P` Waisen.
+**Muster der Häuser.** Ein Haus ist eine Dachreihe über einer Wandreihe; Dach und Wand sind gleich breit. Im Norden (Reihen 2–3) und Süden (Reihen 16–17) stehen die Häuser nebeneinander, an Westen und Osten übereinander (je zwei Reihen, das Haus über der Gasse drei). Die Tür liegt im Westen und Osten in der Spalte, die an den Platz grenzt (C bzw. U), über den Gassen in der Wand, die zur Gasse zeigt (B8, W8). Das Rathaus: zwei Dachreihen mit Bannern (H1–P2) über einer Steinfassade mit Rundbogentor (H3–P3, Tor L3).
+
+**Kampf 1** nutzt nur den Süden (Reihen 12–15, Spalten H–P). Dardan startet auf J14, Hasan auf N14. Die vier Freunde stehen als Zuschauer am Rand des Kreises – Leona (I15) und Maksimo (J15) auf Dardans Seite, Lina (N15) und Ivan (O15) auf Hasans – als unbewegliche, nicht kämpfende Einheiten, die Felder belegen.
 
 ```
-    A B C D E F G H I J K
- 1  W W W W W W W W W W W
- 2  W W W W . R . W W W W
- 3  H . . X . . . . X . H
- 4  H . . . . . . . . . H
- 5  H . K . . . . . . . H
- 6  H . . . . . . . . . H
- 7  H . . . P P P . . . H
- 8  H . . . P P P . . . H
- 9  . . . . . . . . . . .
+    A B C D E F G H I J K L M N O P Q R S T U V W X
+12  ^ ^ ^ . z . . K . . . . . . . K . . z . ^ ^ ^ ^
+13  # # + . . . . . O . . . . . . . . . . . + # # #
+14  ^ ^ ^ z S S . . . 1 . . . 2 . . . S S z ^ ^ ^ ^
+15  # # + f S S . . Z Z . . . Z Z . . S S f + # # #
+16  ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ , ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^
 ```
 
-Startfelder der Waisen in Kampf 3: Hasan E7, Dardan F7, Leona G7, Maksimo E8, Ivan F8, Lina G8.
+`1` Dardan · `2` Hasan · `Z` Zuschauer (Leona, Maksimo, Lina, Ivan).
+
+**Kampf 2** – Startfelder der Waisen: Maksimo J14, Dardan K14, Hasan M14, Leona N14, Ivan K15, Lina M15. Startfelder der älteren Kinder: siehe *Feindkomposition*.
+
+#### Karte B – Hof des Waisenhauses (20 × 16)
+
+```
+    A B C D E F G H I J K L M N O P Q R S T
+ 1  % % % % % % % % % % % % % % % % % % % %
+ 2  ^ ^ ^ ^ W X W x X X W x X W X W ^ ^ X ^
+ 3  ^ X ^ ^ W W X W W W X W W X W W ^ ^ ^ ^
+ 4  # + # # W W W W W + W W W W W W # # + #
+ 5  ^ ^ ^ ^ | . X . P P P . . X . | ^ ^ ^ ^
+ 6  ^ ^ ^ ^ | . . . P P P . . . . | ^ X ^ ^
+ 7  # # + # | . . . . . . . . . . | ^ ^ ^ ^
+ 8  x K x X x . . . . . . . . . . | # + # #
+ 9  ^ ^ ^ ^ | . . . . . . . o . . d K x x X
+10  ^ ^ X ^ | . . . . . . . . . . | ^ ^ ^ ^
+11  ^ ^ ^ ^ | . . . . R . . . . . | ^ ^ X ^
+12  # + # # | | | | | n | | | | | | # # + #
+13  ^ ^ ^ ^ ^ ^ ^ ^ : : : ^ ^ ^ ^ ^ ^ ^ ^ ^
+14  # # + # # # + # : K : # + # # # + # # #
+15  % % % % % % % % x : : % % % % % % % % %
+16  % % % % % % % % : : x % % % % % % % % %
+```
+
+Die Spielfläche ist der Hof F5–O11 und der Torweg J12. Alles andere ist Rand.
+
+| Symbol | Bedeutung | Kachel(n) | Engine |
+| ------ | --------- | --------- | ------ |
+| `.` | Pflaster (Hof) | 0–4 gemischt | `plain` |
+| `n` | Tor (Torweg, offen, begehbar) | 838 (Rundbogentor in der Mauer) | `plain` |
+| `o` | Brunnen | **259** (runde blaue Wasserfläche) – gewählt, weil er von oben als Wasser in einer Einfassung liest; Alternative 645 (T-förmige Winde). Beide unbestätigt, im Render prüfen | `water` |
+| `X` | Feuer / brennende Trümmer | Im Hof (G5, N5): Schutt 214 mit Feuer 505 darüber. Auf Dächern und in Gassen: Feuer 505 / 504 über der jeweiligen Dach- oder Schuttkachel (Ebene `fire`) | `wall` |
+| `x` | Schutt (eingestürzte Häuser, verschüttete Bresche E8) | 214, 540, 263 gemischt | `wall` |
+| `K` | brennender Karren | 652 mit Feuer 505 darüber | `wall` |
+| `W` | Waisenhaus, brennend | Dachreihen 2–3: 593 594…594 595, mit eingebrochenen Stellen als Schutt 214/540 und Feuer 505/504 darüber. Wandreihe 4: 642 / 643 / 644, die Fenster mit Feuer 504 darüber (geborsten) | `wall` |
+| `+` | Tür | Waisenhaus J4: 447 mit Feuer 505 darüber. Nachbarhäuser: 447, 839 oder 888 | `wall` |
+| `\|` | Hofmauer | Stein 843; als Abwechslung 892 / 893 | `wall` |
+| `d` | verkeilte Seitentür (Ostmauer P9) | 150 (Holztür) | `wall` |
+| `^` | Dach eines Nachbarhauses | Rot 593 594…594 595 oder Holz 745 746…746 747 | `wall` |
+| `#` | Wand eines Nachbarhauses | Rot 642 / 643 / 644 / 693 oder Stein 843 / 844 / 845, Fenster 890; Wandfackel 738 vereinzelt | `wall` |
+| `:` | Straße jenseits des Tors (Kulisse) | Pflaster 16 / 17 – auf dieser Karte nur hier verwendet und darum `wall` | `wall` |
+| `%` | Rauch und Stadt dahinter (Kulisse) | 931, 980, 982–988 gemischt; über einzelnen Feldern Feuer 504 | `wall` |
+| `P` | Waisen | – | – |
+| `R` | roter Soldat | – | – |
+
+**Muster der Nachbarhäuser.** Dachreihe(n) über einer Wandreihe mit Tür und Fenstern: im Westen A2–D4, A5–D7, A9–D12 (drei Dachreihen); im Osten Q2–T4, Q5–T8 (drei Dachreihen), Q10–T12; jenseits der Straße A13–H14 und L13–T14. Brennend: B3, S2, R6, C10, S11.
+
+**Kampf 3** – Startfelder der Waisen, direkt vor dem brennenden Haus: vordere Reihe Hasan I6, Dardan J6, Leona K6; dahinter Maksimo I5, Ivan J5, Lina K5. Der rote Soldat startet auf J11, vor dem Tor.
 
 ---
 
@@ -209,7 +320,7 @@ Der rostige Dolch ist ein Messer – ein Typ, den Citizens im eigentlichen Spiel
 
 | Einheit | Waffe | Position | KI |
 | ------- | ----- | -------- | -- |
-| Hasan (Citizen, Lv 1, Werte vom Bogen) | Holzschwert (Bronze Sword); der „Schild“ aus einem alten Deckel ist kosmetisch – der Katalog [Accessoires → Shields](../catalog/Accessoires.md) ist leer | J11 | Aggressiv – greift Dardan an, sobald er ihn erreicht |
+| Hasan (Citizen, Lv 1, Werte vom Bogen) | Holzschwert (Bronze Sword); der „Schild“ aus einem alten Deckel ist kosmetisch – der Katalog [Accessoires → Shields](../catalog/Accessoires.md) ist leer | N14 | Aggressiv – greift Dardan an, sobald er ihn erreicht |
 
 **Kampf 2 – die älteren Kinder.** Namenlos, keine Bögen, alle Werte hier. Citizens – die Klasse ohne Rang über F, also die einzige, die Bronze-Waffen führt ([Unit Classes → Special Classes](../catalog/Unit-Classes.md#special-classes)).
 
@@ -217,10 +328,10 @@ Der rostige Dolch ist ein Messer – ein Typ, den Citizens im eigentlichen Spiel
 
 | Klasse | Level | HP | MP | Str | Mag | Dex | Spd | Lck | Def | Res | Waffe | Anzahl | Position | KI |
 | ------ | ----- | -- | -- | --- | --- | --- | --- | --- | --- | --- | ----- | ------ | -------- | -- |
-| Citizen – ältere Kinder mit Holzlatten | 1 | 18 | 10 | 5 | 3 | 5 | 5 | 4 | 4 | 2 | Holzlatte (Bronze Sword) | 2 | E1, K1 | Aggressiv |
-| Citizen – ältere Kinder mit Stöcken | 1 | 18 | 10 | 5 | 3 | 5 | 5 | 4 | 4 | 2 | Stock (Bronze Lance) | 2 | F2, J2 | Aggressiv |
-| Citizen – das Mädchen mit den Steinen | 1 | 18 | 10 | 5 | 3 | 5 | 5 | 4 | 4 | 2 | Steine (Bronze Bow) | 1 | H2 | Aggressiv auf Distanz – wirft aus 2–3 Feldern und weicht Nahkämpfern aus, wenn sie kann |
-| Citizen – der blonde Anführer | 2 | 20 | 10 | 6 | 3 | 5 | 6 | 5 | 5 | 2 | Brett (Bronze Axe) | 1 | H1 | Bewacht seine Position bis Runde 2 und greift nur an, wen er von dort erreicht; ab Runde 3 aggressiv |
+| Citizen – ältere Kinder mit Holzlatten | 1 | 18 | 10 | 5 | 3 | 5 | 5 | 4 | 4 | 2 | Holzlatte (Bronze Sword) | 2 | I4, O4 | Aggressiv |
+| Citizen – ältere Kinder mit Stöcken | 1 | 18 | 10 | 5 | 3 | 5 | 5 | 4 | 4 | 2 | Stock (Bronze Lance) | 2 | J5, N5 | Aggressiv |
+| Citizen – das Mädchen mit den Steinen | 1 | 18 | 10 | 5 | 3 | 5 | 5 | 4 | 4 | 2 | Steine (Bronze Bow) | 1 | L5 | Aggressiv auf Distanz – wirft aus 2–3 Feldern und weicht Nahkämpfern aus, wenn sie kann |
+| Citizen – der blonde Anführer | 2 | 20 | 10 | 6 | 3 | 5 | 6 | 5 | 5 | 2 | Brett (Bronze Axe) | 1 | L4 (vor dem Rathaustor) | Bewacht seine Position bis Runde 2 und greift nur an, wen er von dort erreicht; ab Runde 3 aggressiv |
 
 **Gesamte Feindanzahl:** 1 (Kampf 1) · 6 (Kampf 2) · 1 (Kampf 3)
 
@@ -238,7 +349,7 @@ Der rostige Dolch ist ein Messer – ein Typ, den Citizens im eigentlichen Spiel
 
 | Klasse | Level | HP | MP | Str | Mag | Dex | Spd | Lck | Def | Res | Waffe | Anzahl | Position | KI |
 | ------ | ----- | -- | -- | --- | --- | --- | --- | --- | --- | --- | ----- | ------ | -------- | -- |
-| Swordsman – der rote Soldat | 13 | 27 | 18 | 11 | 6 | 10 | 11 | 8 | 9 | 6 | Iron Sword | 1 | F2 | siehe *KI-Muster* |
+| Swordsman – der rote Soldat | 13 | 27 | 18 | 11 | 6 | 10 | 11 | 8 | 9 | 6 | Iron Sword | 1 | J11 (vor dem Hoftor) | siehe *KI-Muster* |
 
 **Ableitung:** die [erwarteten Werte](../Progression-System.md#expected-stats-at-key-milestones-balanced-unit-350-growth-budget) zwischen Lv 1 und Lv 15 linear auf Lv 13 gelegt und gerundet, plus der [Base-Klassenbonus](../Balancing-Guide.md#class-tier-stat-modifiers) auf HP, MP, Str, Spd, Def und Res. *Speed +2* kommt aus der Klassenfähigkeit hinzu (Spd 13 im Kampf). Der Boss-Faktor 1,5 der [Balancing-Checkliste](../Balancing-Guide.md#-balancing-checklist) ist **bewusst nicht angewandt**: Mit ihm schlüge er ein Kind mit einem einzigen Hieb nieder, und der Kampf wäre vorbei, bevor drei Kinder sich formieren können. Sein Boss-Sein liegt im Schild und in der HP-Untergrenze.
 
@@ -251,6 +362,8 @@ Was die Zahlen ergeben, gegen ein Kind mit der Durchschnittszeile (Def 4, HP 18)
 - **Schild (Spezial-Gegner, eine Schildphase):** der Schildbalken aus [Chain Attack](../mechanics/Chain-Attack.md#1--breaking-the-shield). Angriffe zermürben ihn nach den normalen Regeln; die beiden Prolog-Kampfkünste zählen als schildzehrende Künste (Vorschlag, [Chain Attack → Open Decisions → 3](../mechanics/Chain-Attack.md#open-decisions)). **Prolog-Ausnahme:** Außerhalb eines Kettenangriffs fällt der Balken nicht unter seinen letzten Punkt; steht er dort, wird der Kettenangriff angeboten, und dessen erster Schlag bricht den Schild ([Chain Attack → Introduction](../mechanics/Chain-Attack.md#introduction)). Das ist die Fähigkeit, die diesen Kampf verändert: Sie macht aus „wir können ihm nichts tun“ „wir können ihm nur gemeinsam etwas tun“.
 - **Unbezwingbar (nur dieser Kampf):** Seine HP fallen nicht unter 1. Im Einheitenfenster als Markierung an seinem HP-Balken sichtbar, damit niemand Züge darauf verschwendet, ihn zu töten (Pillar 5). Die Sicherung, dass „die Kinder ihn nicht besiegen können“, auch dann hält, wenn die Bögen der Waisen hohe Stärkewerte bekommen.
 - *Speed +2* (Klassenfähigkeit Swordsman).
+
+**Startposition:** J11, direkt vor dem einzigen Tor des Hofs, mit dem Rücken zum Tor. Er tritt am Tor aus dem Rauch in den Hof, während die Kinder vor dem brennenden Haus stehen, und steht damit zwischen ihnen und dem einzigen Weg hinaus – darum können sie nicht fliehen (Entscheidung Dardans). Er tritt nicht mehr aus der Tür des Waisenhauses; nur sein Startfeld hat sich geändert, nicht sein Verhalten.
 
 **KI-Muster:** Aggressiv. Jede Gegnerphase geht er auf das Kind zu, das er erreichen kann, und greift das mit den niedrigsten aktuellen HP an; bei Gleichstand das nächstgelegene. *Distract* hat Vorrang: Hat Ivan ihn abgelenkt, greift er Ivan an, wenn er ihn erreicht. Er greift ein Ziel pro Phase an – die Uhr des Kampfes ist damit lesbar: ein Kind pro Gegnerphase.
 
@@ -267,7 +380,7 @@ Was die Zahlen ergeben, gegen ein Kind mit der Durchschnittszeile (Def 4, HP 18)
 ### Bedingte Ereignisse
 
 - **Wenn Hasans HP in Kampf 1 auf 0 fallen:** Der Kampf endet. Ivan protestiert, Maksimo jubelt, Hasan gibt sich geschlagen – die Szene aus dem Kapitel.
-- **Wenn der Anführer in Kampf 2 fällt:** Die übrigen Kinder werfen ihre Waffen weg und fliehen über den Nordrand. Kampf gewonnen; Übergang zur Szene mit den Erwachsenen.
+- **Wenn der Anführer in Kampf 2 fällt:** Die übrigen Kinder werfen ihre Waffen weg und fliehen durch die beiden Gassen im Norden (G1–G3 und Q1–Q3), links und rechts am Rathaus vorbei. Die Rufe der Erwachsenen kommen aus den Seitengassen (A9–C9, U9–X9). Kampf gewonnen; Übergang zur Szene mit den Erwachsenen.
 - **Wenn der Schild des Soldaten in Kampf 3 auf seinem letzten Punkt steht:** Der Kettenangriff wird angeboten, sobald drei Kinder in Formation stehen ([Chain Attack → Core Rules → 3](../mechanics/Chain-Attack.md#3--positioning)). Der Kasten hat das Ziel bereits genannt; die Vorschau zeigt die drei Schläge und dass der erste den Schild bricht.
 - **Wenn der Kettenangriff ausgeführt ist:** Der erste Schlag bricht den Schild, der zweite und dritte treffen. Der Soldat überlebt (*Unbezwingbar*). **Die Karte übergibt sofort an die Zwischensequenz** – keine weitere Phase, kein Gegnerzug.
 
@@ -281,7 +394,7 @@ Sie ist gescriptet und inszeniert die Szene unabhängig vom Kartenstand: Der Sol
 
 ### Umgebungsgefahren
 
-Keine. Das brennende Waisenhaus, die Trümmer und der Karren sind unpassierbar, schaden aber nicht – ein Feuerschaden-Feld bräuchte einen Wert, den es nicht gibt, und würde die einzige Lektion dieses Kampfes verwässern.
+Keine. Das brennende Waisenhaus, die brennenden Nachbarhäuser, die Trümmer im Hof und die Karren in den Gassen sind unpassierbar, schaden aber nicht – ein Feuerschaden-Feld bräuchte einen Wert, den es nicht gibt, und würde die einzige Lektion dieses Kampfes verwässern.
 
 ---
 
@@ -356,6 +469,7 @@ Feindwerte skalieren nach der [Modus-Tabelle](../Balancing-Guide.md#-difficulty-
 - In Kampf 2 Dardan oder Hasan auf ein Kind mit Stock schicken: Nachteil, und beide sind Niederlagebedingung.
 - In Kampf 3 versuchen, den Soldaten zu töten. Die HP-Untergrenze ist sichtbar, damit dieser Fehler nicht mehr als einen Zug kostet.
 - In Kampf 3 die Kinder einzeln heranführen, sodass das niedergeschlagene Kind eines aus der späteren Formation ist.
+- In Kampf 3 in eine Hofecke oder an den Brunnen ausweichen. Er folgt dorthin – und in den Ecken hat er zu wenige freie Nachbarfelder für drei Nahkämpfer: in F11 und O11 zwei, in F5 und O5 neben den Trümmern nur eines. Neben dem Brunnen oder an der Mauer bleiben drei – genau genug, solange keines davon besetzt ist. Wer den Kettenangriff will, stellt ihn auf offenem Pflaster.
 
 ### Offen – Niederlage in Kampf 1 (Vorschlag)
 
@@ -370,9 +484,9 @@ Der Kampf ist nur fair, wenn sechs Kinder den Schild des Soldaten **in zwei Spie
 | Pillar | Antwort |
 | ------ | ------- |
 | **Bonds** | Ja. *Cover Each Other* belohnt Kinder, die zusammenstehen; in Kampf 3 kann nur ein Angriff dreier Kinder überhaupt etwas ausrichten; *Distract* lässt eines die anderen schützen. Die Stelle, an der der Nexus die Antwort ist, gibt es – aber sie gehört der Geschichte, nicht dem Spieler |
-| **Depth** | Ja. Kampf 1: Kiste, Steine oder Nahkampf. Kampf 2: Park, Enge oder offener Platz, und welches Kind auf welches Ziel. Kampf 3: wen Ivan opfert, wer in die Formation geht |
+| **Depth** | Ja. Kampf 1: Kiste, Steine oder Nahkampf. Kampf 2: Park, Enge oder offener Platz, und welches Kind auf welches Ziel. Kampf 3: wen Ivan opfert, wer in die Formation geht, und wo man ihn stellt – Mauer, Ecken und Brunnen nehmen ihm Nachbarfelder und damit Plätze für die Formation |
 | **Weight** | Teilweise. Der Prolog trägt nichts weiter, also verliert der Spieler nichts für immer. Innerhalb von Kampf 3 kostet jede verzögerte Runde ein Kind – und das Waisenhaus brennt ohnehin |
-| **Integration** | Ja. Jede Mechanik ist eine Zeile aus dem Text: die Obstkiste, der Stein, die Enge zwischen den Ständen, der Schlag an die Beine, der Sand, die Befehle, das Ablenken. Der Platztausch bleibt ungezeigt als Mechanik und gezeigt als Geschichte |
+| **Integration** | Ja. Jede Mechanik ist eine Zeile aus dem Text: die Obstkiste, der Stein, die Enge zwischen den Ständen, der Schlag an die Beine, der Sand, die Befehle, das Ablenken. Beide Karten liegen sichtbar in der Stadt: Häuserfronten, Gassen, das Rathaus am Markt; im Hof ein Tor, vor dem der Soldat steht, und Gassen, die verschüttet sind – die Kinder können nicht fliehen, und die Karte zeigt warum. Der Platztausch bleibt ungezeigt als Mechanik und gezeigt als Geschichte |
 | **Fairness** | Ja, unter einer Bedingung: Die Geländewerte und die Schildbalken-Größe müssen gesetzt werden. Alles andere – Siegziel, Uhr, HP-Untergrenze, Schild – ist sichtbar, bevor der Spieler handelt |
 
 ---
@@ -388,7 +502,7 @@ Der Kampf ist nur fair, wenn sechs Kinder den Schild des Soldaten **in zwei Spie
 
 ---
 
-**Version:** 1.0
+**Version:** 1.1
 **Erstellt:** 2026-10-22
-**Zuletzt aktualisiert:** 2026-10-22 – nach `_TEMPLATE.md` neu angelegt; ersetzt den Stub (Layout / Objectives / Units allowed / Items / Walktrough)
+**Zuletzt aktualisiert:** 2026-11-01 – beide Karten vergrößert und als Stadtkarten neu gezeichnet (Häuserrand, Gassen, Rathaus am Markt; Kampf 3 im Hof mit Mauer, Tor und Brunnen, der Soldat startet am Tor), mit Kachellegende zum Tileset des Spiels; Gefechtsfläche und Tempo unverändert
 **Designer:** Rulewright
