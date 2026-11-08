@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+**The red soldier is an Armored Knight, and his shield has a size** (decided by Dardan, 2026-11-07)
+- **Armored Knight at level 13, with an Iron Lance and Spd 6.** The goal of fight 3 is only to break his shield, and the children were being doubled and felled before they could form up. At Spd 6 he doubles nobody, so a healthy child survives one blow. The level is a deliberate exception to the Advanced gate at level 30.
+- **He carries a lance, not a sword.** The class has no sword, so the prose follows: Chapter 01, the Chapter 12 flashback and Level 01 now say lance. Dardan's wound comes from a lance.
+- **Shield bar 9, one point per strike that lands**, whether it hurts or not, a counter included. Measured against the level's requirement of two player phases and checked in ten automated runs: careful play won 5 of 5 in round 3 or 4, attacking with everyone regardless lost 4 of 5 when Dardan fell to a counter.
+- **Bows join a chain by their own reach, and a unit that only walked and waited may still join.** Only an attack that turn rules a unit out. Movement 4 for the Armored move type is a proposal.
+
 ### Added
 
 **Level 01 designed – the prologue as three fights on two maps**

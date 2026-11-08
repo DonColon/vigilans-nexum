@@ -203,7 +203,7 @@ Dardan trat einen Schritt zurück. Instinktiv stellte er sich vor die anderen.
 
 Der Soldat sagte nichts.
 
-Stattdessen hob er sein Schwert – eine massive Klinge, schmutzig von alten und neuen Schlachten – und ging auf sie zu.
+Stattdessen hob er seine Lanze – eine massive Waffe, schmutzig von alten und neuen Schlachten – und ging auf sie zu.
 
 „Er greift uns an!“, schrie Ivan entsetzt.
 
@@ -250,17 +250,17 @@ Ein Schrei gellte über den Platz.
 
 Wo eben noch Leona gestanden hatte, stand nun Dardan.
 
-Das Schwert des Soldaten drang tief in seine Seite.
+Die Lanze des Soldaten drang tief in seine Seite.
 
 Die Kinder schrien entsetzt auf.
 
 Dardan taumelte, spürte, wie sein Blut die Erde tränkte – doch er lächelte. Leona war sicher. Das war alles, was zählte.
 
-Der Soldat zog sein Schwert heraus, bereit, sein nächstes Opfer zu suchen.
+Der Soldat zog seine Lanze heraus, bereit, sein nächstes Opfer zu suchen.
 
 Doch diesmal kam er nicht weit.
 
-Mit einem gleißenden Aufblitzen tauchte eine zweite Gestalt auf: Ein Ritter in silberner Rüstung, das Wappen einer unbekannten Ordnung auf der Brust. Mit einem einzigen, mächtigen Hieb schlug er das Schwert des Soldaten zur Seite und streckte ihn mit einem gezielten Schlag nieder.
+Mit einem gleißenden Aufblitzen tauchte eine zweite Gestalt auf: Ein Ritter in silberner Rüstung, das Wappen einer unbekannten Ordnung auf der Brust. Mit einem einzigen, mächtigen Hieb schlug er die Lanze des Soldaten zur Seite und streckte ihn mit einem gezielten Schlag nieder.
 
 Für einen Moment herrschte absolute Stille.
 

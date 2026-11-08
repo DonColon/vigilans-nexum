@@ -32,7 +32,7 @@ Ein sonniger Tag auf dem Marktplatz von Bellum. Die Waisenkinder spielen Helden;
 
 Dann kommen die älteren Kinder: besser gekleidet, zwei Jahre älter, ein blonder Anführer und ein Mädchen mit kaltem Lächeln. Sie nennen die Waisen Ballast und Dreck. Die Waisen greifen zu Stöcken, Holzstücken und alten Pfannen und schlagen zurück – gemeinsam. Der Sieg kostet sie den Marktplatz: Die Erwachsenen jagen sie fort.
 
-Auf dem Rückweg schwören sie, stärker zu werden. Explosionen, Rauch, das Waisenhaus in Flammen. Aus dem Rauch tritt ein Soldat in blutroter Rüstung und hebt sein Schwert gegen Kinder. Sie haben keine Wahl.
+Auf dem Rückweg schwören sie, stärker zu werden. Explosionen, Rauch, das Waisenhaus in Flammen. Aus dem Rauch tritt ein Soldat in blutroter Rüstung und hebt seine Lanze gegen Kinder. Sie haben keine Wahl.
 
 ### Narrative Ziele
 
@@ -343,29 +343,30 @@ Der rostige Dolch ist ein Messer – ein Typ, den Citizens im eigentlichen Spiel
 
 **Warum die Werte hier stehen:** Der rote Soldat hat keinen Namen und darum keinen Charakterbogen, auf dem seine Werte stehen könnten – er existiert nur in diesem Kampf und wird hier vollständig beschrieben wie jeder generische Gegner (Entscheidung Dardans).
 
-**Klasse:** Swordsman ([Base](../catalog/Unit-Classes.md#base-classes); Infantry, Sword) – der Text gibt ihm „eine massive Klinge“. Keine Klasse im Katalog verbindet schwere Rüstung mit dem Schwert; die blutrote Rüstung ist Darstellung, nicht Bewegungstyp.
+**Klasse:** Armored Knight ([Advanced](../catalog/Unit-Classes.md#advanced-classes); Armored, Lance und Axe) – entschieden von Dardan (2026-11-07). Der Text beschreibt ihn als langsam und in schwerer Rüstung. Die Klasse führt kein Schwert, darum trägt er eine Lanze, auch im Kapiteltext.
 
-**Level:** 13 – die Obergrenze des Part-01-Feindbands ([Progression System → Part 01](../Progression-System.md#part-01-path-of-liberation-chapters-1-8)). Die Szene verlangt einen Gegner, den Kinder nicht besiegen können; die Obergrenze des Bandes ist die Stärke, die die Waisen erst am Ende von Part 01 erreichen – als Vigilant Knights in Kapitel 08.
+**Level:** 13 – die Obergrenze des Part-01-Feindbands ([Progression System → Part 01](../Progression-System.md#part-01-path-of-liberation-chapters-1-8)). Die Szene verlangt einen Gegner, den Kinder nicht besiegen können; die Obergrenze des Bandes ist die Stärke, die die Waisen erst am Ende von Part 01 erreichen – als Vigilant Knights in Kapitel 08. **Bewusste Ausnahme:** Advanced-Klassen beginnen sonst [bei Level 30](../Progression-System.md#part-04-the-name-you-were-given-chapters-25-32); dieser eine Gegner steht trotzdem auf Level 13 (Entscheidung Dardans).
 
 | Klasse | Level | HP | MP | Str | Mag | Dex | Spd | Lck | Def | Res | Waffe | Anzahl | Position | KI |
 | ------ | ----- | -- | -- | --- | --- | --- | --- | --- | --- | --- | ----- | ------ | -------- | -- |
-| Swordsman – der rote Soldat | 13 | 27 | 18 | 11 | 6 | 10 | 11 | 8 | 9 | 6 | Iron Sword | 1 | J11 (vor dem Hoftor) | siehe *KI-Muster* |
+| Armored Knight – der rote Soldat | 13 | 27 | 18 | 11 | 6 | 10 | 6 | 8 | 9 | 6 | Iron Lance | 1 | J11 (vor dem Hoftor) | siehe *KI-Muster* |
 
-**Ableitung:** die [erwarteten Werte](../Progression-System.md#expected-stats-at-key-milestones-balanced-unit-350-growth-budget) zwischen Lv 1 und Lv 15 linear auf Lv 13 gelegt und gerundet, plus der [Base-Klassenbonus](../Balancing-Guide.md#class-tier-stat-modifiers) auf HP, MP, Str, Spd, Def und Res. *Speed +2* kommt aus der Klassenfähigkeit hinzu (Spd 13 im Kampf). Der Boss-Faktor 1,5 der [Balancing-Checkliste](../Balancing-Guide.md#-balancing-checklist) ist **bewusst nicht angewandt**: Mit ihm schlüge er ein Kind mit einem einzigen Hieb nieder, und der Kampf wäre vorbei, bevor drei Kinder sich formieren können. Sein Boss-Sein liegt im Schild und in der HP-Untergrenze.
+**Ableitung:** die [erwarteten Werte](../Progression-System.md#expected-stats-at-key-milestones-balanced-unit-350-growth-budget) zwischen Lv 1 und Lv 15 linear auf Lv 13 gelegt und gerundet, plus der [Base-Klassenbonus](../Balancing-Guide.md#class-tier-stat-modifiers) auf HP, MP, Str, Def und Res; der Advanced-Bonus wird wegen der Level-Ausnahme nicht angewandt. **Spd 6 ist gesetzt, nicht abgeleitet** (Entscheidung Dardans, 2026-11-07): Es ist der höchste Wert, mit dem er kein Kind doppelt trifft, auch nicht Leona, die der schwere Stock auf Tempo 3 drückt. Der Boss-Faktor 1,5 der [Balancing-Checkliste](../Balancing-Guide.md#-balancing-checklist) ist **bewusst nicht angewandt**: Mit ihm schlüge er ein Kind mit einem einzigen Hieb nieder, und der Kampf wäre vorbei, bevor drei Kinder sich formieren können. Sein Boss-Sein liegt im Schild und in der HP-Untergrenze.
 
-Was die Zahlen ergeben, gegen ein Kind mit der Durchschnittszeile (Def 4, HP 18): Er trifft mit 16 Angriff für 12 Schaden und schlägt mit Tempo 13 gegen ihr Tempo um 5 zweimal zu – **ein Kind pro Gegnerphase kampfunfähig**, wie im Text („Er schlug Ivan zu Boden, warf Hasan gegen eine Wand“). Gegen seine Verteidigung 9 richtet der stärkste Bronze-Hieb eines Kindes 0 bis 4 Schaden an – „nichts, was ein einzelnes Kind tut, zählt“.
+Was die Zahlen ergeben, gegen ein Kind mit der Durchschnittszeile (Def 4, HP 18): Er trifft mit 18 Angriff für 14 Schaden und schlägt nur einmal zu. **Zwei Treffer legen ein Kind nieder.** Ein unverletztes Kind übersteht also seinen Angriff, aber wer ihn im Nahkampf angreift, kassiert den Konter und ist in der nächsten Gegnerphase sein Ziel – das bleibt die Uhr des Kampfes. Wer mit Steinen aus zwei Feldern wirft, wird nicht gekontert. Gegen seine Verteidigung 9 richten die Kinder höchstens wenige Punkte Schaden an, und der Schwertvorteil seiner Lanze nimmt Hasan zusätzlich einen – „nichts, was ein einzelnes Kind tut, zählt“.
 
 **Ausrüstung:**
-- Iron Sword (Might 5, Hit 90, Krit 0 – [Weapons](../catalog/Weapons.md#swords))
+- Iron Lance ([Weapons](../catalog/Weapons.md#lances))
 
 **Fähigkeiten/Fertigkeiten:**
-- **Schild (Spezial-Gegner, eine Schildphase):** der Schildbalken aus [Chain Attack](../mechanics/Chain-Attack.md#1--breaking-the-shield). Angriffe zermürben ihn nach den normalen Regeln; die beiden Prolog-Kampfkünste zählen als schildzehrende Künste (Vorschlag, [Chain Attack → Open Decisions → 3](../mechanics/Chain-Attack.md#open-decisions)). **Prolog-Ausnahme:** Außerhalb eines Kettenangriffs fällt der Balken nicht unter seinen letzten Punkt; steht er dort, wird der Kettenangriff angeboten, und dessen erster Schlag bricht den Schild ([Chain Attack → Introduction](../mechanics/Chain-Attack.md#introduction)). Das ist die Fähigkeit, die diesen Kampf verändert: Sie macht aus „wir können ihm nichts tun“ „wir können ihm nur gemeinsam etwas tun“.
+- **Schild (Spezial-Gegner, eine Schildphase):** der Schildbalken aus [Chain Attack](../mechanics/Chain-Attack.md#1--breaking-the-shield), Größe und Abzug stehen dort unter [Balancing](../mechanics/Chain-Attack.md#balancing). Angriffe zermürben ihn nach den normalen Regeln; die beiden Prolog-Kampfkünste zählen als schildzehrende Künste (Vorschlag, [Chain Attack → Open Decisions → 3](../mechanics/Chain-Attack.md#open-decisions)). **Prolog-Ausnahme:** Außerhalb eines Kettenangriffs fällt der Balken nicht unter seinen letzten Punkt; steht er dort, wird der Kettenangriff angeboten, und dessen erster Schlag bricht den Schild ([Chain Attack → Introduction](../mechanics/Chain-Attack.md#introduction)). Das ist die Fähigkeit, die diesen Kampf verändert: Sie macht aus „wir können ihm nichts tun“ „wir können ihm nur gemeinsam etwas tun“.
 - **Unbezwingbar (nur dieser Kampf):** Seine HP fallen nicht unter 1. Im Einheitenfenster als Markierung an seinem HP-Balken sichtbar, damit niemand Züge darauf verschwendet, ihn zu töten (Pillar 5). Die Sicherung, dass „die Kinder ihn nicht besiegen können“, auch dann hält, wenn die Bögen der Waisen hohe Stärkewerte bekommen.
-- *Speed +2* (Klassenfähigkeit Swordsman).
+- *Ironhide* (Klassenfähigkeit Armored Knight, [Abilities](../catalog/Abilities.md)).
+- **Bewegung 4** – *Vorschlag.* Der Bewegungstyp Armored hat noch keinen Wert, die Movement-Regeln stehen im Backlog.
 
 **Startposition:** J11, direkt vor dem einzigen Tor des Hofs, mit dem Rücken zum Tor. Er tritt am Tor aus dem Rauch in den Hof, während die Kinder vor dem brennenden Haus stehen, und steht damit zwischen ihnen und dem einzigen Weg hinaus – darum können sie nicht fliehen (Entscheidung Dardans). Er tritt nicht mehr aus der Tür des Waisenhauses; nur sein Startfeld hat sich geändert, nicht sein Verhalten.
 
-**KI-Muster:** Aggressiv. Jede Gegnerphase geht er auf das Kind zu, das er erreichen kann, und greift das mit den niedrigsten aktuellen HP an; bei Gleichstand das nächstgelegene. *Distract* hat Vorrang: Hat Ivan ihn abgelenkt, greift er Ivan an, wenn er ihn erreicht. Er greift ein Ziel pro Phase an – die Uhr des Kampfes ist damit lesbar: ein Kind pro Gegnerphase.
+**KI-Muster:** Aggressiv. Jede Gegnerphase geht er auf das Kind zu, das er erreichen kann, und greift das mit den niedrigsten aktuellen HP an; bei Gleichstand das nächstgelegene. *Distract* hat Vorrang: Hat Ivan ihn abgelenkt, greift er Ivan an, wenn er ihn erreicht. Er greift ein Ziel pro Phase an – die Uhr des Kampfes ist damit lesbar: In jeder Gegnerphase geht er auf das schwächste Kind, und wer schon verwundet ist, fällt.
 
 **Dialoge:** Keine. *„Der Soldat sagte nichts.“* Sein Schweigen ist seine Figur; ein Satz im Kampf würde ihn kleiner machen. Kein Vor-Kampf-, kein Niederlage-Dialog – er wird nicht besiegt, er wird in der Zwischensequenz niedergestreckt.
 
@@ -386,7 +387,7 @@ Was die Zahlen ergeben, gegen ein Kind mit der Durchschnittszeile (Def 4, HP 18)
 
 ### Die Zwischensequenz nach dem Kettenangriff
 
-Sie ist gescriptet und inszeniert die Szene unabhängig vom Kartenstand: Der Soldat, schildlos und wütend, schlägt Ivan zu Boden, wirft Hasan gegen die Wand und geht auf Leona los. Dardan rennt los. Ein Licht – und Dardan steht dort, wo Leona stand. Das Schwert trifft ihn in die Seite. Der silberne Ritter erscheint und streckt den Soldaten nieder.
+Sie ist gescriptet und inszeniert die Szene unabhängig vom Kartenstand: Der Soldat, schildlos und wütend, schlägt Ivan zu Boden, wirft Hasan gegen die Wand und geht auf Leona los. Dardan rennt los. Ein Licht – und Dardan steht dort, wo Leona stand. Die Lanze trifft ihn in die Seite. Der silberne Ritter erscheint und streckt den Soldaten nieder.
 
 **Der Platztausch ist kein Spielelement.** Er wird vom Spieler nicht ausgelöst und bleibt ein Rätsel: **kein Tutorial, kein Name, keine Erklärung, kein UI-Hinweis** – kein Fähigkeitsname auf dem Bildschirm, kein Symbol, kein Eintrag in irgendeinem Menü (Entscheidung Dardans). Der Spieler sieht es einmal und weiß nicht, was er gesehen hat.
 
@@ -475,9 +476,9 @@ Feindwerte skalieren nach der [Modus-Tabelle](../Balancing-Guide.md#-difficulty-
 
 Dardan hat für die Niederlage in Kampf 1 nur „Dardan fällt“ festgelegt. **Vorschlag:** kein Game-Over-Bildschirm. Ein Spielkampf unter Freunden endet nicht mit dem Tod. Fallen Dardans HP auf 0, gewinnt Hasan das Duell: eine kurze Zeile („Heute bin ich König der Helden!“ – oder was Lorekeeper ihm gibt), ein Angebot zur Revanche, und Kampf 1 beginnt von vorn. Das Kapitel geht erst weiter, wenn Dardan gewinnt, weil der Text es so erzählt. **Offen für Dardan**; die Zeile wäre Lorekeepers.
 
-### Offen – was die Schildbalken-Größe leisten muss
+### Was die Schildbalken-Größe leisten muss
 
-Der Kampf ist nur fair, wenn sechs Kinder den Schild des Soldaten **in zwei Spielerphasen** mit gewöhnlichen Angriffen und den beiden Prolog-Künsten auf seinen letzten Punkt bringen können. Dann bleiben zwei Gegnerphasen Puffer, bevor weniger als drei Kinder stehen. Die Balkengröße und die Abzüge pro Quelle sind in [Chain Attack → Balancing](../mechanics/Chain-Attack.md#balancing) **noch nicht gesetzt**; diese Anforderung ist der Maßstab für sie.
+Der Kampf ist nur fair, wenn sechs Kinder den Schild des Soldaten **in zwei Spielerphasen** mit gewöhnlichen Angriffen und den beiden Prolog-Künsten auf seinen letzten Punkt bringen können. Dann bleiben zwei Gegnerphasen Puffer, bevor weniger als drei Kinder stehen. Daran ist die Balkengröße in [Chain Attack → Balancing](../mechanics/Chain-Attack.md#balancing) gemessen (Entscheidung Dardans, 2026-11-07). Geprüft am 2026-11-07 in zehn automatisch gespielten Durchläufen, also keine menschlichen Testrunden: Nach zwei Spielerphasen stand der Balken meist auf 1 oder 2. Wer verwundete Kinder aus dem Nahkampf nimmt, gewann 5 von 5 Durchläufen in Runde 3 oder 4. Wer immer mit allen angreift, verlor 4 von 5, weil Dardan im Konter fiel.
 
 ### Pillars
 
@@ -487,7 +488,7 @@ Der Kampf ist nur fair, wenn sechs Kinder den Schild des Soldaten **in zwei Spie
 | **Depth** | Ja. Kampf 1: Kiste, Steine oder Nahkampf. Kampf 2: Park, Enge oder offener Platz, und welches Kind auf welches Ziel. Kampf 3: wen Ivan opfert, wer in die Formation geht, und wo man ihn stellt – Mauer, Ecken und Brunnen nehmen ihm Nachbarfelder und damit Plätze für die Formation |
 | **Weight** | Teilweise. Der Prolog trägt nichts weiter, also verliert der Spieler nichts für immer. Innerhalb von Kampf 3 kostet jede verzögerte Runde ein Kind – und das Waisenhaus brennt ohnehin |
 | **Integration** | Ja. Jede Mechanik ist eine Zeile aus dem Text: die Obstkiste, der Stein, die Enge zwischen den Ständen, der Schlag an die Beine, der Sand, die Befehle, das Ablenken. Beide Karten liegen sichtbar in der Stadt: Häuserfronten, Gassen, das Rathaus am Markt; im Hof ein Tor, vor dem der Soldat steht, und Gassen, die verschüttet sind – die Kinder können nicht fliehen, und die Karte zeigt warum. Der Platztausch bleibt ungezeigt als Mechanik und gezeigt als Geschichte |
-| **Fairness** | Ja, unter einer Bedingung: Die Geländewerte und die Schildbalken-Größe müssen gesetzt werden. Alles andere – Siegziel, Uhr, HP-Untergrenze, Schild – ist sichtbar, bevor der Spieler handelt |
+| **Fairness** | Ja, unter einer Bedingung: Die Geländewerte müssen gesetzt werden. Alles andere – Siegziel, Uhr, HP-Untergrenze, Schild – ist sichtbar, bevor der Spieler handelt |
 
 ---
 
@@ -502,7 +503,7 @@ Der Kampf ist nur fair, wenn sechs Kinder den Schild des Soldaten **in zwei Spie
 
 ---
 
-**Version:** 1.1
+**Version:** 1.2
 **Erstellt:** 2026-10-22
-**Zuletzt aktualisiert:** 2026-11-01 – beide Karten vergrößert und als Stadtkarten neu gezeichnet (Häuserrand, Gassen, Rathaus am Markt; Kampf 3 im Hof mit Mauer, Tor und Brunnen, der Soldat startet am Tor), mit Kachellegende zum Tileset des Spiels; Gefechtsfläche und Tempo unverändert
+**Zuletzt aktualisiert:** 2026-11-07 – der rote Soldat ist ein Armored Knight (Level 13 als Ausnahme, Iron Lance, Spd 6, kein Doppelangriff, Entscheidung Dardans); Schildbalken-Größe gesetzt. Davor 2026-11-01 – beide Karten vergrößert und als Stadtkarten neu gezeichnet (Häuserrand, Gassen, Rathaus am Markt; Kampf 3 im Hof mit Mauer, Tor und Brunnen, der Soldat startet am Tor), mit Kachellegende zum Tileset des Spiels; Gefechtsfläche und Tempo unverändert
 **Designer:** Rulewright

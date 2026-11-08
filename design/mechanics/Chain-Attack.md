@@ -39,7 +39,7 @@ The purpose in one sentence: **the player decides how to break a boss's shield a
 | What | Value |
 | ---- | ----- |
 | Resource | The **MP** of every tome attack and art used inside the chain. What a unit spends there is gone for the rest of the map |
-| Action | Written in its conservative form: **all three units spend their action** on the chain, and none may have acted before it this turn (*Open Decisions → 1*) |
+| Action | Written in its conservative form: **all three units spend their action** on the chain, and none may have attacked before it this turn. A unit that walked into position and chose *Wait* may still join (decided by Dardan, 2026-11-07), otherwise a formation could not be built and used in one turn (*Open Decisions → 1*) |
 | Further cost | **The turns spent breaking the shield**, and **the formation**: three units drawn around one enemy are three units not holding anything else, and they stand where the boss's next phase will strike |
 | Visible before use | The shield bar and its current phase are shown on the enemy; the forecast shows how much each attack will take off it and whether it will break. Before the chain starts, the three strikes are previewed in order with the elements and reactions they will produce |
 
@@ -84,7 +84,7 @@ The range of the three units decides the formation:
 | ------------------ | ---------------- |
 | Range 1 | All three must stand directly adjacent to the enemy |
 | Range 2+ | The units may form the triangle at a distance |
-| Mixed range | The lowest range among the three applies |
+| Mixed range | The lowest range among the three applies, but each unit only has to reach the enemy with its own weapon, because a bow cannot strike an adjacent enemy (decided by Dardan, 2026-11-07) |
 
 ### 4 – Sequence
 
@@ -185,11 +185,11 @@ This section holds the chain attack's values. Created on 2026-09-29; **almost ev
 | --------- | ----- |
 | Units in a chain | 3 – a rule, not a tuning value (it is in *Core Rules*) |
 | Shield phases per boss | 2–3; the number for each boss is set in its level document. The Ch 01 red soldier is written with 1 (*Introduction*) |
-| Shield bar size per phase | *not yet set* |
+| Shield bar size per phase | **9** for the Ch 01 red soldier (decided by Dardan, 2026-11-07; checked in automated runs, see [Level 01](../levels/Level-01-Every-End.md)); *not yet set* for every other boss |
 | Reduction per elemental reaction | *not yet set* – must be the highest |
 | Reduction per critical hit | *not yet set* – medium |
 | Reduction per qualifying combat art | *not yet set* – medium |
-| Reduction per ordinary attack | *not yet set* – low, never zero |
+| Reduction per ordinary attack | **1 per strike that lands**, whether it hurts or not, a counter included (Ch 01; decided by Dardan, 2026-11-07); a miss takes nothing off. Low, never zero |
 | How much harder each phase is than the one before | *not yet set* |
 
 ### What each value tunes
@@ -242,7 +242,7 @@ Everything below is written into the rules above in its **cautious form**. Each 
 
 ---
 
-**Version:** 2.1
+**Version:** 2.2
 **Created:** 2026-06-09
-**Last updated:** 2026-10-22 – Ch 01 prologue exception (Dardan's decision: the chain breaks the red soldier's shield; its form is a proposal, *Open Decisions → 7*); the tutorial box's new wording (*Kettenangriff*) quoted; Level 01 linked. Earlier, 2026-09-29 – converted to English on the mechanic template and renamed *Chain Attack*. Cost, Design Pillars (proposal), Introduction (Ch 01, fight 3 – decided by Dardan), Balancing (values not yet set) and Open Decisions added; ordinary attacks now always wear the shield down.
+**Last updated:** 2026-11-07 – Ch 01 bar size and ordinary reduction set; bows join a formation by their own reach, and a unit that only walked and waited may still chain (all Dardan's decisions). Earlier, 2026-10-22 – Ch 01 prologue exception (Dardan's decision: the chain breaks the red soldier's shield; its form is a proposal, *Open Decisions → 7*); the tutorial box's new wording (*Kettenangriff*) quoted; Level 01 linked. Earlier, 2026-09-29 – converted to English on the mechanic template and renamed *Chain Attack*. Cost, Design Pillars (proposal), Introduction (Ch 01, fight 3 – decided by Dardan), Balancing (values not yet set) and Open Decisions added; ordinary attacks now always wear the shield down.
 **Cross-references:** [Magic System](Magic-System.md) · [Combat Arts](Combat-Arts.md) · [Affinity](Affinity.md) · [The Nexus](Nexus.md) · [Biorhythm](Biorythm.md) · [Beast Summon](Beast-Summon.md) · [Levels](../levels/README.md)
