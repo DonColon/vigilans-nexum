@@ -60,7 +60,7 @@ jobs:
       # The version from package.json lets Sonar's "previous version" new-code
       # period on main start at each release instead of at the first analysis.
       - name: Check Sonarcloud Rules
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         with:
           args: -Dsonar.projectVersion=${{ steps.app_version.outputs.version }}
         env:
