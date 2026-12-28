@@ -1,6 +1,6 @@
 """Additions: Thysia floors, jetties, ships, boarding planks. Placed behind everything else in the atlas, so that older indices stay valid."""
 from build import *
-ADDITIONS=['thysia_ground','auto_jetty','auto_jetty_lengthwise','auto_ship','jetty_parts','ship_tips']
+ADDITIONS=['thysia_ground','auto_jetty','auto_jetty_lengthwise','auto_ship','jetty_parts','ship_tips','single_tile']
 g='thysia_ground'
 R['sandstone']=ramp('6f4f45 93705a b48f6d c9a67f d9bb94 e8d1ad')
 def flag(key,moss=0):
@@ -112,3 +112,20 @@ for rows in(3,4,5):
     for nm,l in(('left',True),('right',False)):
         im,tm=steps(l,rows); reg(f'ship_tip_{nm}_{rows}',im,'water',g); REG[NAMES[f'ship_tip_{nm}_{rows}']]['tm']=tm
         if rows==4: r=REG[NAMES['prow_'+nm]]; r['img']=im; r['tm']=tm
+# --- objects of one tile, for battle maps where every cell has to say on its own whether it can be entered
+g='single_tile'
+def small_tree(key):
+    a=new(); q=rng('small_tree',key); w=R['wood']; shadow(a,12,21,8,2)
+    fill(a,10,15,13,21,w[2]); fill(a,10,15,10,21,w[3]); fill(a,13,15,13,21,w[1])
+    bl=[(12,8,7.5),(7,10,5),(17,10,5),(9.5,5.5,5),(14.5,5.5,5),(12,13,5)]
+    foliage(a,[(x+q.uniform(-.8,.8),y+q.uniform(-.6,.6),z) for x,y,z in bl],R['leaf'],('small_tree',key)); return a
+for i in range(3): reg(f'tree_small{i}',small_tree(i),'tree',g)
+def small_well():
+    a=new(); s=R['stone']; shadow(a,12,20,11,3)
+    for y in range(3,22):
+        for x in range(1,23):
+            top=((x-11.5)/10.5)**2+((y-9)/6)**2; side=((x-11.5)/10.5)**2+((y-15)/6)**2
+            if top<=1: px(a,x,y,s[4 if y<9 else 3] if top>.55 else R['water'][1 if y<8 else 2])
+            elif y>=9 and side<=1: px(a,x,y,s[1] if y%4==0 or (x+(y//4)*3)%6==0 else s[3 if x<12 else 2])
+    outline(a,s[0]); return a
+reg('well_small',small_well(),'water',g)

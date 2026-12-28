@@ -3,8 +3,8 @@ import { AssetStorage } from "@/core/assets/AssetStorage";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
 import { attackSpeed, computeStrike, doublesAt } from "@/game/combat/rules/CombatMath";
 import { chapterNumber, parseCampaign } from "@/game/campaign/content/Campaigns";
-import { GridComponent } from "@/game/map/components/GridComponent";
-import { isPassable, Terrain } from "@/game/map/content/Terrain";
+import { GridComponent, GridData } from "@/game/map/components/GridComponent";
+import { isPassable, Terrain, TerrainType } from "@/game/map/content/Terrain";
 import { parseTileMapDocument, TileMapDocument } from "@/game/map/content/TileMapFormat";
 import { attackableTiles, reachableTiles, tileKey } from "@/game/movement/rules/Pathfinding";
 import { behaviourOnTurn, EnemyBehaviour } from "@/game/ai/content/Behaviours";
@@ -46,14 +46,44 @@ suite("Level 01 Test Suite", () => {
 		});
 	});
 
+	/** A stretch of a map as text, one letter per tile - what a fight is balanced on. */
+	const sketch = (field: GridData, column: number, row: number, columns: number, rows: number) => {
+		const letters: Record<TerrainType, string> = { plain: ".", bush: "b", tree: "T", wall: "#", fort: "F", water: "w", fire: "f", forest: "o", mountain: "m" };
+
+		return Array.from({ length: rows }, (_, y) => Array.from({ length: columns }, (_, x) => letters[GridComponent.terrainAt(field, column + x, row + y) ?? Terrain.WALL]).join(""));
+	};
+
 	suite("The market square", () => {
-		test("Is the Tiled map at its full size, with the park, the crate and the town hall where they were drawn", () => {
+		test("The field of the brawl is laid out tile by tile as it was balanced", () => {
+			// prettier-ignore
+			expect(sketch(grid, 7, 7, 17, 17)).toStrictEqual([
+				".................",
+				".###.##...##.###.",
+				".###.##....F.###.",
+				".................",
+				".................",
+				".##....bTb....##.",
+				".##...T...T...##.",
+				".....b.....b.....",
+				".....T.....T.....",
+				".....b.....b.....",
+				".##...T...T...##.",
+				".##....bTb....##.",
+				".................",
+				".................",
+				".###.##.....####.",
+				".###.##....#####.",
+				"................."
+			]);
+		});
+
+		test("Is the map at its full size, with the park, the crate and the town hall where they were drawn", () => {
 			expect(map).toMatchObject({ columns: 31, rows: 31 });
 			expect(terrain(15, 12)).toBe(Terrain.TREE); // a tree of the park
 			expect(terrain(14, 12)).toBe(Terrain.BUSH); // a bush
 			expect(terrain(15, 15)).toBe(Terrain.PLAIN); // the park's grass
-			expect(terrain(13, 11)).toBe(Terrain.PLAIN); // the plaza ring, drawn as empty cells
-			expect(terrain(15, 1)).toBe(Terrain.WALL); // an empty cell inside the town hall's roof
+			expect(terrain(13, 11)).toBe(Terrain.PLAIN); // the plaza around the park
+			expect(terrain(15, 1)).toBe(Terrain.WALL); // the town hall's roof
 			expect(terrain(15, 5)).toBe(Terrain.WALL); // the town hall
 			expect(terrain(9, 24)).toBe(Terrain.FORT); // the fruit crate
 		});
@@ -234,6 +264,23 @@ suite("Level 01 Test Suite", () => {
 		const yard = GridComponent.confinedTo(GridComponent.fromTileMap(orphanage, 32), sheet("bellum-soldier").area ?? []);
 		const inside = (column: number, row: number) => GridComponent.inPlay(yard, column, row);
 		const { units } = sheet("bellum-soldier");
+
+		test("The yard is laid out tile by tile as it was balanced", () => {
+			// prettier-ignore
+			expect(sketch(yard, 8, 2, 15, 11)).toStrictEqual([
+				"..f#f#f#f#f#f..",
+				"f............##",
+				"f..###f#f#.....",
+				".f#f###f####f.f",
+				".f#########f#..",
+				"f.#f###f#####..",
+				"f.......bf....f",
+				".fff.f....fffff",
+				".fffwff.f.bfff.",
+				"f.ffff.........",
+				".f...f...f....."
+			]);
+		});
 
 		test("The yard and its gate are in play, and the burning map around them is not", () => {
 			expect(orphanage).toMatchObject({ columns: 31, rows: 17 });

@@ -5,6 +5,7 @@ import json,os,shutil,sys
 OVERWRITE='--overwrite-maps' in sys.argv[1:]
 HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 from demos import *
+from chapters import CHAPTERS
 from xml.sax.saxutils import quoteattr as Q
 ASSETS=os.path.join(HERE,'..','..','..','src','assets'); TILED=os.path.join(HERE,'tiled')
 PREVIEW=os.path.join(HERE,'output'); shutil.rmtree(PREVIEW,ignore_errors=True)
@@ -42,13 +43,13 @@ for n,(name,mm) in enumerate(AUTO.items()):
     x.append('  </wangset>')
 x+=[' </wangsets>','</tileset>']; write(f'{TILED}/vigilans-24.tsx','\n'.join(x))
 stats=[]; ims=[]
-for fn in ALL:
+for fn in ALL+CHAPTERS:
     m=fn(); fg=1; o=['<?xml version="1.0" encoding="UTF-8"?>',f'<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="{m.w}" height="{m.h}" tilewidth="{T}" tileheight="{T}" infinite="0" nextlayerid="{len(LAY)+1}" nextobjectid="1">',' <tileset firstgid="1" source="../vigilans-24.tsx"/>']
     ls=[l for l in LAY if any(i>=0 for i in m.L[l])]
     for q,l in enumerate(ls): o.append(f' <layer id="{q+1}" name="{l}" width="{m.w}" height="{m.h}"><data encoding="csv">\n'+',\n'.join(','.join(str(i+1) for i in m.L[l][r*m.w:(r+1)*m.w]) for r in range(m.h))+'\n</data></layer>')
     o.append('</map>'); mid=m.name.replace('_','-'); write_map(f'{TILED}/maps/{mid}.tmx','\n'.join(o))
     fr={i for l in ls for i in m.L[l] if i in TERR}
-    write_map(f'{ASSETS}/data/maps/{mid}.tilemap.json',json.dumps(dict(format='vigilans-tilemap',version=1,columns=m.w,rows=m.h,tileWidth=T,tileHeight=T,tileset='vigilans-24',background='#241b28',layers=[dict(name=l,tiles=m.L[l]) for l in ls],tileTerrain={str(i):TERR[i] for i in sorted(fr)},defaultTerrain='wall')))
+    write_map(f'{ASSETS}/data/maps/{mid}.tilemap.json',json.dumps(dict(format='vigilans-tilemap',version=1,**({'wiki':m.wiki} if m.wiki else {}),columns=m.w,rows=m.h,tileWidth=T,tileHeight=T,tileset='vigilans-24',background='#241b28',layers=[dict(name=l,tiles=m.L[l]) for l in ls],tileTerrain={str(i):TERR[i] for i in sorted(fr)},defaultTerrain='wall')))
     lm=m.lightmap(); save(np.clip(lm*255/1.35,0,255).astype(np.uint8),f'{ASSETS}/lighting/{mid}.png')
     im=m.lit(0); scale(im,2).convert('RGB').save(f'{PREVIEW}/{mid}.png'); ims.append((m,im)); stats.append(m.name)
 write(f'{ASSETS}/lighting/lighting.json',json.dumps({'note':'Multiply value/255*1.35 with the finished map (a layer above map and units)','maximum':1.35},ensure_ascii=False))

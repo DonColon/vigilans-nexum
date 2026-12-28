@@ -49,7 +49,7 @@ export class TileMapRenderSystem extends MapRenderSystem {
 
 		const graphics = this.display.getLayer("background");
 
-		// The 1-bit art is drawn scaled up, so smoothing has to be off or every
+		// The pixel art is drawn scaled up, so smoothing has to be off or every
 		// tile edge turns into a grey smear.
 		graphics.imageSmoothing();
 

@@ -10,6 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+**The maps of Level 01 are drawn with the game's own tileset** (decided by Dardan, 2026-12-28)
+- **`vigilans-24` replaces the Kenney 1-Bit Pack on both maps.** Only the look changes: size, obstacles, cover and starting tiles of all three fights stay as they were. The tile numbers in the level's legends belong to the sketches there, which keep the old tileset.
+
 **The wiki moved into the game's repository** (decided by Dardan, 2026-12-28)
 - **One repository, `wiki/` beside `src/`, with the full history.** A rule, its numbers, the code and the tests now change in one pull request, which is what keeps the game from drifting away from the design. The separation of duties stays, carried by folders, agents and rules rather than by a repository boundary.
 - **The game references the wiki, never the reverse.** Pages are renamed far less often than code files, and the design should not have to know its implementation. A test fails on a reference to a page that does not exist.
