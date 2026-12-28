@@ -132,6 +132,10 @@ export class AssetStorage {
 		return json as T;
 	}
 
+	public hasJson(id: string): boolean {
+		return this.jsons.has(id);
+	}
+
 	public setJson<T extends object>(id: string, json: T) {
 		this.jsons.set(id, json);
 	}

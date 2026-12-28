@@ -2,6 +2,7 @@ import { expect, suite, test } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { assetManifest } from "../../src/asset.manifest";
+import { parseTileAnimations, tileAnimationsAsset } from "../../src/game/map/content/TileAnimations";
 import { parseTileMapDocument } from "../../src/game/map/content/TileMapFormat";
 import { WeaponType } from "../../src/game/units/content/UnitCatalog";
 import { isFigure, SpriteAssets } from "../../src/game/units/content/SpriteLayers";
@@ -45,6 +46,18 @@ suite("Generated Assets Test Suite", () => {
 
 		expect(entries.filter(({ body, mount, weapon }) => !(body in bodies) || !weapons.includes(weapon) || (mount !== null && !(mount in mounts)))).toEqual([]);
 		expect((Object.values(uniques) as Record<string, string>[]).flatMap(Object.values).filter((body) => !(body in bodies))).toEqual([]);
+	});
+
+	test("the tileset's animations are shipped, stay inside the atlas, and move the fire and the water", () => {
+		const animations = parseTileAnimations(read("src/assets/data/tilesets/vigilans-24.animations.json"));
+		const index = read("tools/art-generator/tileset/tiled/vigilans-24.index.json");
+		const png = readFileSync("src/assets/tilesets/vigilans-24.png");
+		const tiles = (png.readUInt32BE(16) / 24) * (png.readUInt32BE(20) / 24);
+
+		expect(Object.values(assetManifest.bundles).flat()).toContainEqual({ id: tileAnimationsAsset("vigilans-24"), type: "json", url: "/data/tilesets/vigilans-24.animations.json" });
+		expect([...animations.values()].flatMap(({ frames }) => frames).filter((frame) => frame >= tiles)).toEqual([]);
+		expect(animations.get(index.blaze.index)).toMatchObject({ scatter: true });
+		expect(animations.get(index.water_255.index)).toMatchObject({ scatter: false });
 	});
 
 	test("the manifest cuts the atlas the way it was packed, and the seize flag is its flag", () => {

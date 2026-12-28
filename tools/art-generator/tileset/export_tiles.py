@@ -10,7 +10,7 @@ from chapters import CHAPTERS
 from xml.sax.saxutils import quoteattr as Q
 ASSETS=os.path.join(HERE,'..','..','..','src','assets'); TILED=os.path.join(HERE,'tiled')
 PREVIEW=os.path.join(HERE,'output'); shutil.rmtree(PREVIEW,ignore_errors=True)
-for d in(f'{ASSETS}/tilesets',f'{ASSETS}/data/maps',f'{TILED}/maps',PREVIEW): os.makedirs(d,exist_ok=True)
+for d in(f'{ASSETS}/tilesets',f'{ASSETS}/data/maps',f'{ASSETS}/data/tilesets',f'{TILED}/maps',PREVIEW): os.makedirs(d,exist_ok=True)
 def save(a,p): Image.fromarray(a).save(p)
 def write(p,s):
     with open(p,'w',encoding='utf-8',newline='\n') as f: f.write(s)
@@ -28,6 +28,9 @@ save(ATLAS,f'{ASSETS}/tilesets/vigilans-24.png')
 # names -> index
 names={r['name']:dict(index=idx(r['name']),width=POS[r['name']][2],height=POS[r['name']][3],terrain=r['terrain'],group=r['group']) for r in REG if '~' not in r['name']}
 write(f'{TILED}/vigilans-24.index.json',json.dumps(names,ensure_ascii=False,indent=1))
+# animations: one list of frames per tile, grouped by pace; a lone fire starts at a frame of its own in the game
+SCATTER=('blaze','campfire','torch')
+def pace(r): return 260 if any(w in r['group'] for w in('water','sea','wharf','canal')) else 160
 # TSX
 used={}
 for r in REG:
@@ -41,8 +44,12 @@ for k in sorted(used):
         pr=[f'<property name="name" value={Q(r["name"])}/>']
         if k in TERR: pr.append(f'<property name="terrain" value="{TERR[k]}"/>')
         b.append('<properties>'+''.join(pr)+'</properties>')
-        if k in ANI: b.append('<animation>'+''.join(f'<frame tileid="{v}" duration="{260 if "water" in r["group"] or "sea" in r["group"] or "wharf" in r["group"] or "canal" in r["group"] else 160}"/>' for v in ANI[k])+'</animation>')
+        if k in ANI: b.append('<animation>'+''.join(f'<frame tileid="{v}" duration="{pace(r)}"/>' for v in ANI[k])+'</animation>')
         x.append(f' <tile id="{k}">'+''.join(b)+'</tile>')
+moving={}
+for k in sorted(ANI):
+    r=used[k]; moving.setdefault((pace(r),r['name'] in SCATTER),[]).append([int(v) for v in ANI[k]])
+write(f'{ASSETS}/data/tilesets/vigilans-24.animations.json','{\n\t"format": "vigilans-tile-animations",\n\t"version": 1,\n\t"groups": [\n'+',\n'.join(f'\t\t{{ "duration": {d}, "scatter": {json.dumps(s)}, "tiles": {json.dumps(t)} }}' for (d,s),t in sorted(moving.items()))+'\n\t]\n}\n')
 x.append(' <wangsets>')
 for n,(name,mm) in enumerate(AUTO.items()):
     x.append(f'  <wangset name={Q(name)} type="mixed" tile="{idx(mm[255])}"><wangcolor name={Q(name)} color="{COL[n%len(COL)]}" tile="{idx(mm[255])}" probability="1"/>')

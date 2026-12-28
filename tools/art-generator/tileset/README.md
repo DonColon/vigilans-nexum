@@ -11,6 +11,7 @@ python tools/art-generator/tileset/export_tiles.py
 |---|---|
 | `src/assets/tilesets/vigilans-24.png` | the atlas: 24 × 24 pixels per tile, 48 columns, `index = row × 48 + column` from 0 |
 | `src/assets/data/maps/*.tilemap.json` | the maps in the engine's format, their light in the field `lighting` |
+| `src/assets/data/tilesets/vigilans-24.animations.json` | which tiles move: their frames, their pace, and whether each starts at a frame of its own (`SCATTER` in `export_tiles.py`, for fires) |
 | `tools/art-generator/tileset/tiled/` | the tileset for Tiled with autotiles, animations and terrain ids, the list of names with their indices, the same maps as `.tmx` |
 | `tools/art-generator/tileset/output/` | previews and the entry for the asset manifest. Not versioned, recreated by every run |
 
@@ -26,7 +27,9 @@ The tileset is registered as `vigilans-24` in `src/asset.manifest.ts`; when the 
 
 The maps the chapters are fought on are in `chapters.py`, the samples in `demos.py`. The samples are not in the manifest. **The terrain of a chapter's map is game design**: `test/game/campaign/Level01.spec.ts` holds it tile by tile.
 
-`tint` and `light(...)` of a map become its field `lighting`; the game computes the light from it (`src/game/lighting`). `lightmap()` in `maps.py` draws the same light for the previews, so a change to the steps or the dither belongs in both. Animated tiles do not exist in the engine yet.
+`tint` and `light(...)` of a map become its field `lighting`; the game computes the light from it (`src/game/lighting`). `lightmap()` in `maps.py` draws the same light for the previews, so a change to the steps or the dither belongs in both.
+
+A map names the first frame of an animated tile; the game does the rest (`src/game/map/content/TileAnimations.ts`).
 
 ## Rules
 
