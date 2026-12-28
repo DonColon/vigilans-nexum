@@ -3,15 +3,15 @@
 Python scripts that draw every unit sprite of the game.
 
 ```bash
-pip install -r tools/requirements.txt
-python tools/sprites/export_sprites.py
+pip install -r tools/art-generator/requirements.txt
+python tools/art-generator/sprites/export_sprites.py
 ```
 
 | Output | Content |
 |---|---|
 | `src/assets/sprites/<group>/` | finished figures, one PNG each, listed in `sprites.json` |
 | `src/assets/sprites/modular/` | body, head, weapon and mount as layers of their own, described in `modular.json` |
-| `tools/sprites/output/` | overview of all sprites, animated mounts. Not versioned, recreated by every run |
+| `tools/art-generator/sprites/output/` | overview of all sprites, animated mounts. Not versioned, recreated by every run |
 
 An export overwrites the files it writes and deletes nothing in `src/assets`: when a sprite is renamed or dropped, remove its old PNG by hand. `test/tools/GeneratedAssets.spec.ts` finds leftovers.
 
@@ -28,7 +28,7 @@ The game does not use these sprites yet.
 
 ## Modular units
 
-Mount, body, head and weapon as separate layers (paper doll), all 48 × 48. The [unit builder](../unit-builder/README.md) shows them assembled.
+Mount, body, head and weapon as separate layers (paper doll), all 48 × 48. The [unit builder](../../unit-builder/README.md) shows them assembled.
 
 - The **body** and the **mount** come from the class, the **head** and skin tone from the figure, the **weapon** from the equipment.
 - There are: citizen, 18 base classes, 29 master classes, plus Martial Monk, Martial Saint and Valkyrie. 28 heads of figures, 8 heads for enemies, 20 weapons, 5 mounts.

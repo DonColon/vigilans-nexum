@@ -3,8 +3,8 @@
 Python scripts that draw the tileset and lay out twelve sample maps.
 
 ```bash
-pip install -r tools/requirements.txt
-python tools/tileset/export_tiles.py
+pip install -r tools/art-generator/requirements.txt
+python tools/art-generator/tileset/export_tiles.py
 ```
 
 | Output | Content |
@@ -12,8 +12,8 @@ python tools/tileset/export_tiles.py
 | `src/assets/tilesets/vigilans-24.png` | the atlas: 24 × 24 pixels per tile, 48 columns, `index = row × 48 + column` from 0 |
 | `src/assets/data/maps/*.tilemap.json` | the sample maps in the engine's format |
 | `src/assets/lighting/` | one light layer per map, its use described in `lighting.json` |
-| `tools/tileset/tiled/` | the tileset for Tiled with autotiles, animations and terrain ids, the list of names with their indices, the same maps as `.tmx` |
-| `tools/tileset/output/` | previews and the entry for the asset manifest. Not versioned, recreated by every run |
+| `tools/art-generator/tileset/tiled/` | the tileset for Tiled with autotiles, animations and terrain ids, the list of names with their indices, the same maps as `.tmx` |
+| `tools/art-generator/tileset/output/` | previews and the entry for the asset manifest. Not versioned, recreated by every run |
 
 **Existing maps are kept**, in `src/assets/data/maps` as well as in `tiled/maps`, so an export never destroys work done by hand. `--overwrite-maps` generates all twelve anew.
 

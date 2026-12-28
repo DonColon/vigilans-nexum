@@ -14,7 +14,7 @@ fi
 
 files=$(git -c core.quotePath=false diff --name-only --no-renames "$1" HEAD) || { echo true; exit 0; }
 
-if printf '%s\n' "$files" | grep -v '^$' | grep -qvE '^(wiki/|\.claude/|tools/(sprites|tileset|unit-builder)/|tools/requirements\.txt$|CLAUDE\.md$|README\.md$)'; then
+if printf '%s\n' "$files" | grep -v '^$' | grep -qvE '^(wiki/|\.claude/|tools/(art-generator|unit-builder)/|CLAUDE\.md$|README\.md$)'; then
 	echo true
 else
 	echo false

@@ -1,12 +1,12 @@
 """Writes the atlas, the maps and their light layers to src/assets, the Tiled files to tiled/ and a preview to output/.
 Maps that exist already are kept, since they may have been edited by hand; --overwrite-maps generates them anew.
-Run: python tools/tileset/export_tiles.py [--overwrite-maps]  (needs numpy and Pillow, see README.md)."""
+Run: python tools/art-generator/tileset/export_tiles.py [--overwrite-maps]  (needs numpy and Pillow, see README.md)."""
 import json,os,shutil,sys
 OVERWRITE='--overwrite-maps' in sys.argv[1:]
 HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 from demos import *
 from xml.sax.saxutils import quoteattr as Q
-ASSETS=os.path.join(HERE,'..','..','src','assets'); TILED=os.path.join(HERE,'tiled')
+ASSETS=os.path.join(HERE,'..','..','..','src','assets'); TILED=os.path.join(HERE,'tiled')
 PREVIEW=os.path.join(HERE,'output'); shutil.rmtree(PREVIEW,ignore_errors=True)
 for d in(f'{ASSETS}/tilesets',f'{ASSETS}/data/maps',f'{ASSETS}/lighting',f'{TILED}/maps',PREVIEW): os.makedirs(d,exist_ok=True)
 def save(a,p): Image.fromarray(a).save(p)
@@ -26,7 +26,7 @@ for r in REG:
     for j in range(POS[r['name']][3]):
         for i in range(POS[r['name']][2]): used[idx(r['name'],i,j)]=r
 COL=['#7fa653','#b39570','#c09d6d','#4b7d8e','#888b8c','#8d3236','#354d80','#47306e','#587d4b','#dfcb9b']
-x=['<?xml version="1.0" encoding="UTF-8"?>',f'<tileset version="1.10" tiledversion="1.10.2" name="vigilans-24" tilewidth="{T}" tileheight="{T}" tilecount="{COLS*ROWS}" columns="{COLS}">',f' <image source="../../../src/assets/tilesets/vigilans-24.png" width="{COLS*T}" height="{ROWS*T}"/>']
+x=['<?xml version="1.0" encoding="UTF-8"?>',f'<tileset version="1.10" tiledversion="1.10.2" name="vigilans-24" tilewidth="{T}" tileheight="{T}" tilecount="{COLS*ROWS}" columns="{COLS}">',f' <image source="../../../../src/assets/tilesets/vigilans-24.png" width="{COLS*T}" height="{ROWS*T}"/>']
 for k in sorted(used):
     r=used[k]; b=[]
     if '~' not in r['name']:
