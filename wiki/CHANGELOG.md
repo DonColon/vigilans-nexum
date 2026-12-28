@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+**The wiki moved into the game's repository** (decided by Dardan, 2026-12-28)
+- **One repository, `wiki/` beside `src/`, with the full history.** A rule, its numbers, the code and the tests now change in one pull request, which is what keeps the game from drifting away from the design. The separation of duties stays, carried by folders, agents and rules rather than by a repository boundary.
+- **The game references the wiki, never the reverse.** Pages are renamed far less often than code files, and the design should not have to know its implementation. A test fails on a reference to a page that does not exist.
+- **Agents, skills and the commit check live in the root's `.claude/`.** `core.hooksPath` is no longer used, because it would switch off the other git hooks. To run the check on commits made outside Claude Code, create `.git/hooks/pre-commit` with `exec bash "$(git rev-parse --show-toplevel)/.claude/hooks/wiki-checks.sh"` after a fresh clone.
+
 **The red soldier is an Armored Knight, and his shield has a size** (decided by Dardan, 2026-11-07)
 - **Armored Knight at level 13, with an Iron Lance and Spd 6.** The goal of fight 3 is only to break his shield, and the children were being doubled and felled before they could form up. At Spd 6 he doubles nobody, so a healthy child survives one blow. The level is a deliberate exception to the Advanced gate at level 30.
 - **He carries a lance, not a sword.** The class has no sword, so the prose follows: Chapter 01, the Chapter 12 flashback and Level 01 now say lance. Dardan's wound comes from a lance.

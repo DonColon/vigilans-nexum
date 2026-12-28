@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Vigilans Nexum – Prüfungen vor dem Commit.
+# Vigilans Nexum – Prüfungen des Wikis (wiki/) vor dem Commit.
 #
 # Arbeitet ausschließlich auf dem Index (git diff --cached), nie auf dem
-# Arbeitsverzeichnis. Prüft drei Invarianten aus CLAUDE.md:
+# Arbeitsverzeichnis. Prüft drei Invarianten aus wiki/CLAUDE.md:
 #   1. Kein {{PLATZHALTER}} aus einem Template  -> blockiert den Commit
 #   2. Neue Datei ohne Indexeintrag             -> warnt
 #   3. design/ oder story/ ohne CHANGELOG       -> warnt
@@ -10,7 +10,7 @@
 # ZWEI MODI, dieselben Prüfungen:
 #   --json   für den Claude-Code-Hook: gibt JSON auf stdout, Exit immer 0.
 #            Blockiert über permissionDecision "deny".
-#   (ohne)   für den Git-Hook .githooks/pre-commit: gibt Text auf stderr,
+#   (ohne)   für den Git-Hook .git/hooks/pre-commit: gibt Text auf stderr,
 #            Exit 1 blockiert den Commit. Das ist der Standard, damit ein
 #            versehentlicher Direktaufruf nicht stumm JSON ausgibt.
 #
@@ -19,7 +19,7 @@
 # Die einzigen eingesetzten Werte sind Git-Pfade (Vorwärts-Slashes, unter
 # Windows dürfen sie kein " enthalten) und Platzhalternamen aus [A-Za-z0-9_-].
 #
-# Manuell testen:  bash .claude/hooks/pre-commit-checks.sh
+# Manuell testen:  bash .claude/hooks/wiki-checks.sh
 set -uo pipefail
 
 mode="text"
@@ -62,7 +62,7 @@ add_warning() {
 #   *_TEMPLATE.md  – Templates SOLLEN Platzhalter enthalten, das ist ihr Zweck
 #   `...`          – Text in Backticks redet ÜBER Platzhalter, statt einen zu
 #                    benutzen. Skills und CHANGELOG tun das ständig.
-SCOPE=(-- '*.md' ':(exclude)*_TEMPLATE.md')
+SCOPE=(-- 'wiki/*.md' ':(exclude)*_TEMPLATE.md')
 strip_code() { sed 's/`[^`]*`//g'; }
 
 placeholders=$(git diff --cached -U0 --diff-filter=ACM "${SCOPE[@]}" 2>/dev/null \
@@ -84,7 +84,7 @@ while read -r f; do
   [ -z "$f" ] && continue
   case "$f" in
     */README.md|*/_TEMPLATE.md) continue ;;
-    story/characters/*|story/locations/*|design/levels/*|design/mechanics/*|design/catalog/*) ;;
+    wiki/story/characters/*|wiki/story/locations/*|wiki/design/levels/*|wiki/design/mechanics/*|wiki/design/catalog/*) ;;
     *) continue ;;
   esac
   base=$(basename "$f" .md)
@@ -99,8 +99,8 @@ done <<< "$(git diff --cached --name-only --diff-filter=A -- '*.md' 2>/dev/null)
 [ -n "$missing" ] && add_warning "Ohne Indexeintrag: ${missing}-- eine neue Datei, die in keiner README.md verlinkt ist, existiert fuer die naechste Sitzung nicht."
 
 # ── 3. CHANGELOG nicht angefasst ─────────────────────────────────────────────
-if echo "$staged" | grep -qE '^(design|story)/' && ! echo "$staged" | grep -qx 'CHANGELOG.md'; then
-  add_warning "design/ oder story/ geaendert, CHANGELOG.md nicht. War es eine Entscheidung, gehoert sie unter [Unreleased]; Tippfehler und Formulierungen brauchen keinen Eintrag."
+if echo "$staged" | grep -qE '^wiki/(design|story)/' && ! echo "$staged" | grep -qx 'wiki/CHANGELOG.md'; then
+  add_warning "wiki/design/ oder wiki/story/ geaendert, wiki/CHANGELOG.md nicht. War es eine Entscheidung, gehoert sie unter [Unreleased]; Tippfehler und Formulierungen brauchen keinen Eintrag."
 fi
 
 # ── Ausgabe ──────────────────────────────────────────────────────────────────

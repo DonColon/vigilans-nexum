@@ -2,6 +2,16 @@
 
 Game Design Document und Storybibel für ein taktisches Fire-Emblem-artiges RPG. Dardan ist Autor, Designer und Entscheider – ich baue nicht eigenmächtig, ich frage und liefere in bestätigbaren Schritten.
 
+## Wo das Wiki liegt
+
+Das Wiki ist der Ordner `wiki/` im Repository des Spiels. Alle Pfade in dieser Datei gelten relativ dazu: `design/` meint `wiki/design/`. Agents, Skills und die Commit-Prüfung liegen mit denen des Spiels in `.claude/` im Wurzelverzeichnis.
+
+- Änderungen kommen über einen Branch und einen Pull Request nach `dev`, nie direkt. Reine Wiki-Änderungen brauchen keine neue Version und lösen kein Release aus.
+- **Das Spiel verweist auf das Wiki, nie umgekehrt.** Wer eine Seite umbenennt oder verschiebt, sucht vorher in `src/` nach ihrem Dateinamen und zieht die Verweise nach; ein Test schlägt sonst fehl.
+- Die Regeln hier gelten für Design und Story, nicht für den Code.
+
+---
+
 ## Die drei Ordner
 
 | Ordner | Inhalt | Charakter |

@@ -3,6 +3,8 @@ name: 'statcraft'
 description: "Binding rules for the gameplay half of a Vigilans Nexum character sheet — joining level and tier, base stats, growth rates, max stats, abilities, combat arts, weapon proficiencies and the validation of the canon class path. Load before filling or revising any stat block in story/characters/, before inventing a class, ability or combat art for a unit, and before answering questions about how strong a unit is. Covers the derivation order, the budget and cap discipline, the reachability check, element-locked magic proficiencies, and the known drift in existing sheets. The narrative half belongs to `charactercraft`."
 ---
 
+> **Paths:** the design document lives in `wiki/`. Every `design/`, `story/`, `notes/`, `CHANGELOG.md` and `CLAUDE.md` below means the one under `wiki/`, e.g. `wiki/story/characters/`. Read `wiki/CLAUDE.md` before you start.
+
 Dieser Skill trägt die **Gameplay-Hälfte** eines Charakterbogens. Persönliche Daten, Aussehen, Persönlichkeit und Story-Rolle gehören zu `charactercraft`.
 
 Eine Einheit ist eine Behauptung über das Spiel: Sie ist irgendwo stark, irgendwo schwach, und der Spieler entscheidet, ob sie ins Team kommt. Ein Bogen mit ausgewogenen Zahlen in allen neun Spalten beschreibt keine Einheit, sondern eine leere Stelle im Roster.

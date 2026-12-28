@@ -3,6 +3,8 @@ name: 'mechanicraft'
 description: "Binding rules for specifying game mechanics in Vigilans Nexum — the documents in design/mechanics/. Load before writing or revising any mechanic specification, before proposing a new system, before moving an item off the mechanics backlog, and before answering how a rule works. Covers the derivation order from purpose to in-world introduction, the design pillar run, the rule-versus-tuning-value boundary and where each number lives (the mechanic's own Balancing section, or the Balancing Guide for cross-system values), the interaction and trap-option checks, and the known drift in the existing mechanic files. Catalog entries belong to the catalog, unit numbers to `statcraft`, battles to `levelcraft`."
 ---
 
+> **Paths:** the design document lives in `wiki/`. Every `design/`, `story/`, `notes/`, `CHANGELOG.md` and `CLAUDE.md` below means the one under `wiki/`, e.g. `wiki/story/characters/`. Read `wiki/CLAUDE.md` before you start.
+
 Dieser Skill trägt die **Systemspezifikation** von Vigilans Nexum: die Dokumente in `design/mechanics/`, aus denen ein Programmierer ein Spiel bauen könnte.
 
 Eine Mechanik ist kein Feature, das man hinzufügt, weil andere Spiele es haben. Sie ist eine Behauptung darüber, welche Entscheidung der Spieler treffen soll und was ihn diese Entscheidung kostet. Ein System ohne Kosten ist eine Belohnung mit Regeln drumherum.

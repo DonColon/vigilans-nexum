@@ -16,4 +16,9 @@ A tactical RPG in TypeScript on a framework of its own. Architecture, convention
 
 ## Design
 
-The wiki (`vigilans-nexum-wiki`) leads for design, story and numbers. Where the game disagrees, the game has drifted: report it, do not invent values.
+The design document is in `wiki/` and leads for design, story and numbers. Where the game disagrees, the game has drifted: report it, do not invent values.
+
+- **Before design or story work, read [wiki/CLAUDE.md](wiki/CLAUDE.md)**: there the rule is to ask first and write after. It does not apply to code.
+- The agents Lorekeeper (story), Rulewright (design) and Arbiter (review) work in `wiki/`.
+- The game references the wiki, never the reverse: `@see wiki/...` on a feature class, a `wiki` field in a JSON document. To find what implements a page, search `src` for its file name.
+- A rule and its implementation change in the same pull request.

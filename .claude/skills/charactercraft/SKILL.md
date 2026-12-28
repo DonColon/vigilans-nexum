@@ -3,6 +3,8 @@ name: 'charactercraft'
 description: "Binding rules for the narrative half of a Vigilans Nexum character sheet — personal data, appearance, personality, backstory, recruitment framing, elemental affinity, Heart-to-Hearts, story role. Load before creating or revising any file in story/characters/, and before answering questions about who a character is. Covers section order and form, the wound/lie/test-moment method, idiolect, the wiki-first verification pass, and the known drift in existing sheets. The gameplay half (stats, growth rates, classes, abilities) belongs to `statcraft`."
 ---
 
+> **Paths:** the design document lives in `wiki/`. Every `design/`, `story/`, `notes/`, `CHANGELOG.md` and `CLAUDE.md` below means the one under `wiki/`, e.g. `wiki/story/characters/`. Read `wiki/CLAUDE.md` before you start.
+
 Dieser Skill trägt die **Story-Hälfte** eines Charakterbogens: wer die Figur ist, wie sie aussieht, woher sie kommt, was sie in der Geschichte tut. Für Basiswerte, Wachstumsraten, Klassenpfad und Fähigkeiten gilt `statcraft`. Für den Ton von Kapitelprosa gilt `storycraft` – ein Bogen ist kein Kapitel, aber er wird in derselben Stimme geschrieben.
 
 Ein Charakterbogen ist kein Steckbrief zum Abhaken. Er ist die Quelle, aus der später jede Szene mit dieser Figur gespeist wird. Was hier ungenau steht, wird in zwanzig Kapiteln ungenau nachgeschlagen.

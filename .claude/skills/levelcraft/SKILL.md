@@ -3,6 +3,8 @@ name: 'levelcraft'
 description: "Binding rules for Vigilans Nexum level design — the design documents in design/levels/, their derivation from the chapter, map and objective design, enemy composition, boss units, reinforcements, rewards and difficulty variants. Load before creating or revising any file in design/levels/, before designing a map or enemy roster for a chapter, and before answering questions about how a battle plays. Covers the derivation order, objective variety across a part, the deployment and enemy-level bands, the mandatory agreement between the chapter's level box and the design document, and the known drift in the existing levels. The level box inside the chapter text belongs to Lorekeeper."
 ---
 
+> **Paths:** the design document lives in `wiki/`. Every `design/`, `story/`, `notes/`, `CHANGELOG.md` and `CLAUDE.md` below means the one under `wiki/`, e.g. `wiki/story/characters/`. Read `wiki/CLAUDE.md` before you start.
+
 Dieser Skill trägt das **Level-Design** von Vigilans Nexum: die Dokumente in `design/levels/`, aus denen ein Kapitel eine spielbare Karte wird.
 
 Ein Level ist die Stelle, an der Story und Systeme dasselbe sagen müssen. Das Kapitel behauptet, dass eine Brücke gehalten wird – das Level entscheidet, ob das eine Entscheidung ist oder eine Formalie. Ein Level, das seine Szene nur bebildert, ist ein verschenktes Kapitel.
