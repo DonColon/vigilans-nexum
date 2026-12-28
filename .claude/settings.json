@@ -24,6 +24,18 @@
 						"statusMessage": "Using the DonColon account for this command..."
 					}
 				]
+			},
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"if": "Bash(git commit:*)",
+						"command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/wiki-checks.sh\" --json",
+						"timeout": 20,
+						"statusMessage": "Prüfe das Wiki gegen die Invarianten"
+					}
+				]
 			}
 		]
 	}

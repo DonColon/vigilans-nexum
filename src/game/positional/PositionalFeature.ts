@@ -10,12 +10,15 @@ import { PositionalRenderSystem } from "@/game/positional/systems/PositionalRend
 /**
  * The Base tier's positional abilities - Swap, Shove, Reposition, Knockback,
  * Draw Back and Mystic Pull - the movement tools a fresh army learns first
- * (`design/catalog/Abilities.md`). A unit that has one on its sheet gets a
+ * (`wiki/design/catalog/Abilities.md`). A unit that has one on its sheet gets a
  * command-menu row for it whenever somebody is in reach; choosing it points
  * the map cursor at who would be moved and shows where they would land, and
  * confirming slides the pieces and spends the unit.
  *
  * The feature is the wiring; [[PositionalFlowSystem]] is the flow.
+ *
+ * @see wiki/design/mechanics/Abilities.md
+ * @see wiki/design/catalog/Abilities.md
  */
 export class PositionalFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {

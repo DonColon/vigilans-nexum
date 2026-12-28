@@ -15,7 +15,7 @@ import { tileOf, unitById, unitsInWorld } from "@/game/units/rules/UnitLookup";
 /**
  * The Base tier's positional abilities - Swap, Shove, Reposition, Knockback,
  * Draw Back and Mystic Pull - the movement tools a fresh army learns first
- * (`design/catalog/Abilities.md`).
+ * (`wiki/design/catalog/Abilities.md`).
  *
  *  - On `map:ready` the battle is marked with a [[PositionalComponent]]; the
  *    [[MovementFeature]] asks the positioning rules which of the unit's

@@ -36,12 +36,12 @@ Then the production build in a real browser, in this order: `npm run build`, `np
 - A visible change that nobody has looked at yet: skill `verify-in-browser` first. Do not call something done that was never seen running.
 - Version: `package.json` must hold a version that is not fully released yet (skill `start-feature`, step 3).
 
-Changes to documentation or `.claude/` alone need none of these (Prettier covers only `src` and `test`); say that they were skipped. A changed hook is tested with sample input instead.
+Changes to `wiki/`, `.claude/`, `README.md` or `CLAUDE.md` alone need only `npx vitest run test/tools/WikiReferences.spec.ts`, which is also all CI runs for them; say that the rest was skipped. They need no new version. A changed hook is tested with sample input as well.
 
 ## 3. Keep the documentation true
 
 - A new feature, command, document shape or convention: update `README.md` and the project skill that describes it (`create-game-feature`, `add-content`, ...).
-- A **design decision or number** belongs in the wiki, which leads over the game. Do not record it only here; name what has to change there.
+- A **design decision or number** belongs in the wiki, which leads over the game. Change `wiki/` in the same pull request, by the rules of `wiki/CLAUDE.md`, its changelog included.
 
 ## 4. Commit
 
@@ -71,7 +71,7 @@ Body:
 - Browser: <what was seen running> | not applicable
 - tsc / lint / format / specs / smoke: <result>
 ## Wiki
-<what has to follow there> | nothing
+<pages changed, gaps found> | nothing
 ```
 
 Then the attribution line from the system reminder.

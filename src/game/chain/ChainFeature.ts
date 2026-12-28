@@ -14,6 +14,8 @@ import { ChainSystem } from "@/game/chain/systems/ChainSystem";
  * strikes breaks the shield.
  *
  * The feature is the wiring; [[ChainFlowSystem]] is the flow.
+ *
+ * @see wiki/design/mechanics/Chain-Attack.md
  */
 export class ChainFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {

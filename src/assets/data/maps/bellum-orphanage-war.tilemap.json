@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-tilemap",
 	"version": 1,
+	"wiki": "design/levels/Level-01-Every-End.md",
 	"columns": 31,
 	"rows": 17,
 	"tileWidth": 16,

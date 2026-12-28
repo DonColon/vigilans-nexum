@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-weapons",
 	"version": 1,
+	"wiki": "design/catalog/Weapons.md",
 	"weapons": {
 		"bronze-sword": {
 			"name": "Bronze Sword",

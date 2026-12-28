@@ -87,3 +87,7 @@ Read the **Features** table in `README.md` (`## Features`): every feature and wh
 - Line endings are CRLF, indentation is tabs, print width 200 (Prettier runs in lint). New files written with LF are fine - Git normalises - but do not mix endings within a file.
 - Never `import` anything from `src/assets` in `src/`; only specs and `vitest.setup.ts` may.
 - Both locale files must carry every key, or `test/core/i18n/LocaleCatalog.spec.ts` fails.
+
+## Reference the wiki
+
+When the mechanic has a page under `wiki/design`, the comment on the feature class ends with `@see wiki/design/<page>.md`, one line per page. The game points at the wiki, never the other way round. No page for a mechanic is a gap: report it to the user instead of inventing the rule. `test/tools/WikiReferences.spec.ts` fails on a page that does not exist.

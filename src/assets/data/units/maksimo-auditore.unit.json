@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "story/characters/playable/Maksimo-Auditore.md",
 	"id": "maksimo-auditore",
 	"name": "Maksimo Auditore",
 	"faction": "player",

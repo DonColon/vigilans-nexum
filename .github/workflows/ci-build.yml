@@ -17,6 +17,46 @@ concurrency:
   cancel-in-progress: ${{ github.ref_name != 'main' }}
 
 jobs:
+  # Did the game change, or only the design document in wiki/, the Claude Code
+  # setup or the root documents? Without the game there is nothing to version,
+  # build or release. The jobs below run unless this one says "false", so a
+  # failure here never lets them be skipped: a skipped job satisfies the ruleset.
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    outputs:
+      game: ${{ steps.detect.outputs.game }}
+
+    steps:
+      - name: Checkout Repository ${{ github.event.repository.name }}
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # A pull request is compared with its base, a feature branch with dev. dev
+      # and main are compared with what they released last, not with the previous
+      # push: its run may have been cancelled or failed, and a wiki change on top
+      # must not swallow that release.
+      - name: Detect Game Changes
+        id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            base="HEAD^1"
+          elif [ "$GITHUB_REF_NAME" = "main" ]; then
+            base="$(gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName,publishedAt --jq 'max_by(.publishedAt).tagName // ""')"
+          elif [ "$GITHUB_REF_NAME" = "dev" ]; then
+            base="$(gh release list --exclude-drafts --limit 100 --json tagName,publishedAt --jq 'max_by(.publishedAt).tagName // ""')"
+          else
+            base="$(git merge-base origin/dev HEAD)"
+          fi
+          game="$(sh .github/scripts/game-changed.sh "$base")"
+          echo "Compared with ${base:-nothing}: game changed = $game"
+          echo "game=$game" >> "$GITHUB_OUTPUT"
+
   # On a pull request: would the version in package.json be releasable after
   # the merge? The release job applies the same rule (version-rules.js), but
   # only once the merge has happened.
@@ -24,7 +64,9 @@ jobs:
     name: Check Version
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    if: github.event_name == 'pull_request'
+
+    needs: [changes]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.changes.outputs.game != 'false' }}
 
     steps:
       - name: Checkout Repository ${{ github.event.repository.name }}
@@ -42,6 +84,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
+    # Always runs: without the game it still checks the references to the wiki.
+    needs: [changes]
+    if: ${{ !cancelled() }}
+
     steps:
       - name: Checkout Repository ${{ github.event.repository.name }}
         uses: actions/checkout@v7
@@ -58,28 +104,38 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      - name: Check Wiki References
+        if: ${{ needs.changes.outputs.game == 'false' }}
+        run: npx vitest run test/tools/WikiReferences.spec.ts
+
       - name: Check Prettier Rules
+        if: ${{ needs.changes.outputs.game != 'false' }}
         run: npm run format:check --if-present
 
       - name: Check ESLint Rules
+        if: ${{ needs.changes.outputs.game != 'false' }}
         run: npm run lint --if-present
 
       - name: Test Application with Coverage Report
+        if: ${{ needs.changes.outputs.game != 'false' }}
         run: npm run test:coverage --if-present
 
       - name: Publish Coverage Report
+        if: ${{ needs.changes.outputs.game != 'false' }}
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage/lcov.info
 
       - name: Application Version
+        if: ${{ needs.changes.outputs.game != 'false' }}
         id: app_version
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
       # The version from package.json lets Sonar's "previous version" new-code
       # period on main start at each release instead of at the first analysis.
       - name: Check Sonarcloud Rules
+        if: ${{ needs.changes.outputs.game != 'false' }}
         uses: SonarSource/sonarqube-scan-action@v8
         with:
           args: -Dsonar.projectVersion=${{ steps.app_version.outputs.version }}
@@ -90,6 +146,9 @@ jobs:
     name: Build Application
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
+    needs: [changes]
+    if: ${{ !cancelled() && needs.changes.outputs.game != 'false' }}
 
     outputs:
       artifact: ${{ steps.app_version.outputs.artifact }}
@@ -135,6 +194,7 @@ jobs:
     timeout-minutes: 15
 
     needs: [build]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
 
     steps:
       - name: Checkout Repository ${{ github.event.repository.name }}

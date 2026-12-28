@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "design/levels/Level-01-Every-End.md",
 	"id": "older-child",
 	"name": "Gefolgsmann",
 	"faction": "enemy",

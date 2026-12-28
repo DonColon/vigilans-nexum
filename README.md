@@ -113,7 +113,9 @@ vigilans-nexum
 │   └── index.ts                  # new Game(), feature installation, start()
 ├── test
 │   ├── core                      # one spec per framework class
-│   └── game                      # one folder per feature
+│   ├── game                      # one folder per feature
+│   └── tools                     # specs that run in Node: build tooling, wiki references
+├── wiki                          # the design document: design, story, notes (see wiki/README.md)
 ├── eslint.config.js              # includes the import-direction rules
 ├── tsconfig.json, vite.config.ts, vitest.config.ts, vitest.setup.ts
 └── sonar-project.properties
@@ -828,6 +830,8 @@ The game's content - every unit, class, weapon, item, map, deployment, house, lo
 { id: "unit-dardan", type: "json", url: "/data/units/dardan.unit.json" },
 ```
 
+A document that follows a page of the design document names it in `wiki`, relative to the `wiki/` folder (`"wiki": "design/catalog/Weapons.md"`), and a feature does so with `@see wiki/...` on its class. `test/tools/WikiReferences.spec.ts` fails when such a page does not exist.
+
 Every document carries a `format` and a `version`, and the feature that owns it has a parser in its `content/` folder that rejects anything else:
 
 | Folder | `format` | Parsed by | Authors |
@@ -861,7 +865,7 @@ Interface strings are separate from content: flat `[locale].json` tables under `
 - **ESLint 10** flat config: `@eslint/js` and `typescript-eslint` recommended rules, Prettier as a rule, `no-console` except `warn` / `error` / `info` / `table`, and the three layering rules above.
 - **Prettier**: tabs, print width 200, no trailing commas; `.editorconfig` fixes CRLF line endings.
 - **Vitest 4** under jsdom with `vitest-canvas-mock`; coverage through Istanbul.
-- **CI** (`.github/workflows/ci-build.yml`), on pushes to `main`, `dev` and `feature**`: format check, lint and a SonarCloud scan; a build on Node 20, 22 and 24; the test suite with coverage uploaded to Codecov; then a GitHub release of the bundle and, on `main` and `dev`, a Netlify deployment.
+- **CI** (`.github/workflows/ci-build.yml`), on pushes to `main`, `dev` and `feature**` and on pull requests: version check, format check, lint, the test suite with coverage (Codecov, SonarCloud), a build and a smoke test of it in a browser; then, on `main` and `dev`, a GitHub release and a Netlify deployment. A change to the wiki, `.claude/`, `README.md` or `CLAUDE.md` alone only has its wiki references checked - it needs no new version and releases nothing.
 
 ## License
 

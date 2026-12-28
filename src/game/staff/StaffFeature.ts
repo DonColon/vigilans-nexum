@@ -32,6 +32,8 @@ import { StaffFlowSystem } from "@/game/staff/systems/StaffFlowSystem";
  * whose might is the flat HP it puts back - see `src/assets/data/catalog`.
  *
  * The feature is the wiring; [[StaffFlowSystem]] is the flow.
+ *
+ * @see wiki/design/catalog/Weapons.md
  */
 export class StaffFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {

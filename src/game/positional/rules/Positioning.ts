@@ -9,7 +9,7 @@ import { alliesBeside, tileOf, unitAt, unitsBeside } from "@/game/units/rules/Un
 
 /*
  * Where the six positional abilities put people - see
- * `design/catalog/Abilities.md`, *Base - positional*. Pure: everything is read
+ * `wiki/design/catalog/Abilities.md`, *Base - positional*. Pure: everything is read
  * off the units the caller hands over and the grid, so the move flow asks
  * before offering a row, the flow asks again before it moves anyone and a spec
  * asks directly.

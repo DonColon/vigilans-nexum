@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-items",
 	"version": 1,
+	"wiki": "design/catalog/Consumables.md",
 	"items": {
 		"vulnerary": {
 			"name": "Vulnerary",

@@ -46,6 +46,8 @@ npm version minor --no-git-tag-version   # new features
 npm version patch --no-git-tag-version   # fixes only
 ```
 
+Work on `wiki/`, `.claude/`, `README.md` or `CLAUDE.md` alone needs no version: CI neither checks nor releases it.
+
 When the user names a version, use that one. The command changes `package.json` and `package-lock.json`; never create the tag yourself, the release job does.
 
 ## 4. Confirm
