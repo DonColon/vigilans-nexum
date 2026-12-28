@@ -136,7 +136,7 @@ jobs:
       # period on main start at each release instead of at the first analysis.
       - name: Check Sonarcloud Rules
         if: ${{ needs.changes.outputs.game != 'false' }}
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         with:
           args: -Dsonar.projectVersion=${{ steps.app_version.outputs.version }}
         env:
