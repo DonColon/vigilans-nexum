@@ -15,7 +15,7 @@ git fetch -q origin --prune
 gh pr list --base dev --state open              # does one of these belong in the release? Ask
 git log --oneline --no-merges origin/main..origin/dev
 git show origin/dev:package.json | grep '"version"'
-gh release list --limit 5
+gh release list --repo DonColon/vigilans-nexum --limit 5
 ```
 
 - Nothing between main and dev: there is nothing to release, say so.

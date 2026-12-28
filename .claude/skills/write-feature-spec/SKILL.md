@@ -10,6 +10,8 @@ Arguments: `$ARGUMENTS` - what to cover: a feature (`staff`), a file (`src/game/
 
 The specs are the spec: read one of the same shape before writing, and make the new one read as if the same person wrote it.
 
+Expected values come from the wiki page the feature names (`@see wiki/...`), not from what the code happens to return: a spec that copies a wrong number protects the drift.
+
 ## Which shape
 
 | What is under test | Shape | File | Read first |

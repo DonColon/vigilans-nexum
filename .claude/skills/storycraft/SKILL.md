@@ -1,5 +1,5 @@
 ---
-name: 'storycraft'
+name: storycraft
 description: "Binding craft rules for all Vigilans Nexum chapter prose (German) — voice, dialogue, structure, and the traps to avoid. Load before writing or revising any chapter, scene, or dialogue for this project, and before editing existing chapter text. Covers sentence rhythm, character idiolect, scene and sequel structure, recurring symbol systems, the thematic question every scene answers, and the known crutch words and padding patterns."
 ---
 

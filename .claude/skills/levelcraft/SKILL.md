@@ -1,5 +1,5 @@
 ---
-name: 'levelcraft'
+name: levelcraft
 description: "Binding rules for Vigilans Nexum level design — the design documents in design/levels/, their derivation from the chapter, map and objective design, enemy composition, boss units, reinforcements, rewards and difficulty variants. Load before creating or revising any file in design/levels/, before designing a map or enemy roster for a chapter, and before answering questions about how a battle plays. Covers the derivation order, objective variety across a part, the deployment and enemy-level bands, the mandatory agreement between the chapter's level box and the design document, and the known drift in the existing levels. The level box inside the chapter text belongs to Lorekeeper."
 ---
 

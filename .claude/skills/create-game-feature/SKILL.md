@@ -18,6 +18,15 @@ Everything in this skill is backed by the code. When in doubt, the sources of tr
 
 Read the **Features** table in `README.md` (`## Features`): every feature and what it owns, in install order. Do not add a feature for something an existing one owns; extend that feature instead, and say so.
 
+## Second check: what does the wiki say?
+
+The wiki leads, the game implements. Read the mechanic's page in `wiki/design/mechanics/` (index: its `README.md`) and take rules and values from there, from its `## Balancing` section and from `wiki/design/Balancing-Guide.md`.
+
+- **No page, or one that leaves the rule open**: a gap. Say so and ask whether to specify it first (agent Rulewright with `mechanicraft`, by the rules of `wiki/CLAUDE.md`) or to build with provisional values. Never invent a rule silently.
+- **The code has to deviate**: report it. When the user agrees, the page changes in the same pull request.
+
+The comment on the feature class ends with `@see wiki/design/<page>.md`, one line per page. The game points at the wiki, never the other way round. `test/tools/WikiReferences.spec.ts` fails on a page that does not exist.
+
 ## The framework in ten statements
 
 1. **A `GameFeature` is wiring only** (`src/core/GameFeature.ts`): it lists components, systems, states and commands. Behaviour lives in systems; a feature class never has handlers or state.
@@ -71,6 +80,7 @@ Read the **Features** table in `README.md` (`## Features`): every feature and wh
 - [ ] Every event declared in `src/game.events.ts` with a doc comment
 - [ ] Every `static type` (components, states) is a stable, unique string
 - [ ] i18n keys in both locales
+- [ ] Rules and values match the wiki page, `@see wiki/...` on the feature class; gaps and provisional values reported
 - [ ] Installed in `src/index.ts` after its dependencies, with a comment; `dependencies` mirrors it
 - [ ] Listed in the README's *Features* table at its install position - and in the priority / content tables where it added to them
 - [ ] Pure spec and flow spec present and green; `tsc`, `lint` and the full suite green against the baseline taken before the change
@@ -87,7 +97,3 @@ Read the **Features** table in `README.md` (`## Features`): every feature and wh
 - Line endings are CRLF, indentation is tabs, print width 200 (Prettier runs in lint). New files written with LF are fine - Git normalises - but do not mix endings within a file.
 - Never `import` anything from `src/assets` in `src/`; only specs and `vitest.setup.ts` may.
 - Both locale files must carry every key, or `test/core/i18n/LocaleCatalog.spec.ts` fails.
-
-## Reference the wiki
-
-When the mechanic has a page under `wiki/design`, the comment on the feature class ends with `@see wiki/design/<page>.md`, one line per page. The game points at the wiki, never the other way round. No page for a mechanic is a gap: report it to the user instead of inventing the rule. `test/tools/WikiReferences.spec.ts` fails on a page that does not exist.

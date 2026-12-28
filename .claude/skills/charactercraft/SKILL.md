@@ -1,5 +1,5 @@
 ---
-name: 'charactercraft'
+name: charactercraft
 description: "Binding rules for the narrative half of a Vigilans Nexum character sheet — personal data, appearance, personality, backstory, recruitment framing, elemental affinity, Heart-to-Hearts, story role. Load before creating or revising any file in story/characters/, and before answering questions about who a character is. Covers section order and form, the wound/lie/test-moment method, idiolect, the wiki-first verification pass, and the known drift in existing sheets. The gameplay half (stats, growth rates, classes, abilities) belongs to `statcraft`."
 ---
 

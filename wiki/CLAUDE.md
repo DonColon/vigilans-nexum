@@ -8,7 +8,8 @@ Das Wiki ist der Ordner `wiki/` im Repository des Spiels. Alle Pfade in dieser D
 
 - Änderungen kommen über einen Branch und einen Pull Request nach `dev`, nie direkt. Reine Wiki-Änderungen brauchen keine neue Version und lösen kein Release aus.
 - **Das Spiel verweist auf das Wiki, nie umgekehrt.** Wer eine Seite umbenennt oder verschiebt, sucht vorher in `src/` nach ihrem Dateinamen und zieht die Verweise nach; ein Test schlägt sonst fehl.
-- Die Regeln hier gelten für Design und Story, nicht für den Code.
+- **Regel und Umsetzung ändern sich im selben Pull Request.** Nach einer Änderung an `design/` oder an einem Charakterbogen suche ich in `src/` nach dem Dateinamen der Seite, nenne Dardan die Stellen, die jetzt abweichen, und ziehe sie nach Absprache nach – Code mit `create-game-feature`, Daten mit `add-content`.
+- Die Regeln hier gelten für Design und Story, nicht für den Code. Branch, Version und Pull Request regelt die `CLAUDE.md` im Wurzelverzeichnis.
 
 ---
 
@@ -166,7 +167,7 @@ Nicht jede Änderung braucht einen Eintrag. Ein Tippfehler, eine korrigierte For
 
 ## Was bewusst nicht hier steht
 
-Diese Datei lädt in **jeder** Sitzung. Deshalb steht hier nichts, was veralten kann:
+Diese Datei lädt in jeder Sitzung, die am Wiki arbeitet. Deshalb steht hier nichts, was veralten kann:
 
 - **Handwerksregeln und Ton** → `storycraft`-Skill, lädt beim Schreiben
 - **Form und Inhalt eines Charakterbogens** → `charactercraft` (Story-Hälfte) und `statcraft` (Werte-Hälfte), laden bei Bedarf

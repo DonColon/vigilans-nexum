@@ -33,6 +33,7 @@ Then the production build in a real browser, in this order: `npm run build`, `np
 
 - SonarCloud wants at least **80 % coverage on new code**. Missing specs: skill `write-feature-spec`.
 - Interface strings touched: skill `i18n-sync`.
+- A generator under `tools/` touched: run it and commit its output with it. `test/tools/GeneratedAssets.spec.ts` compares the lists with the files.
 - A visible change that nobody has looked at yet: skill `verify-in-browser` first. Do not call something done that was never seen running.
 - Version: `package.json` must hold a version that is not fully released yet (skill `start-feature`, step 3).
 
@@ -42,10 +43,11 @@ Changes to `wiki/`, `.claude/`, `README.md` or `CLAUDE.md` alone need only `npx 
 
 - A new feature, command, document shape or convention: update `README.md` and the project skill that describes it (`create-game-feature`, `add-content`, ...).
 - A **design decision or number** belongs in the wiki, which leads over the game. Change `wiki/` in the same pull request, by the rules of `wiki/CLAUDE.md`, its changelog included.
+- **A changed wiki page**: search `src` for its file name. Whatever implements it follows in the same pull request, or the PR body names it as open.
 
 ## 4. Commit
 
-- `git add` with concrete paths only. No `.env*`, `test-results/`, `playwright-report/`, screenshots.
+- `git add` with concrete paths only. New files and folders have English names. No `.env*`, `test-results/`, `playwright-report/`, screenshots.
 - Conventional Commits in English as in the history (`feat: ...`, `fix: ...`, `test: ...`, `ci: ...`, `docs: ...`), ending with the Co-Authored-By line from the system reminder.
 - Several logical parts are several commits.
 

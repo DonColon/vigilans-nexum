@@ -12,6 +12,17 @@ Arguments: `$ARGUMENTS` - the first word is the kind of content, the rest says w
 
 ## Sources of truth
 
+**What** the content is comes from the wiki, **how** it is written down from the loader. Read the page first and name it in the document's `wiki` field:
+
+| Content | Page | When it is missing or silent |
+|---|---|---|
+| Unit sheet | `wiki/story/characters/` (person, stats, class path) | `charactercraft`, then `statcraft` |
+| Class, weapon, item, tome | `wiki/design/catalog/` | agent Rulewright |
+| Deployment, objective, houses, locks, map | `wiki/design/levels/` | `levelcraft` |
+| Conversation | the chapter in `wiki/story/chapters/` | `storycraft` |
+
+A gap is reported, not filled: ask whether to settle it in the wiki first or to go on with provisional values. Shipped numbers that differ from the page have drifted; say so.
+
 Every shape below is checked against a loader that throws a `GameError` with a plain-English message when a document is wrong. Read the loader for the kind you are adding before writing the document, and read [shapes.md](shapes.md) for the field-by-field reference:
 
 | Kind | Document | Loader | Asset id |
@@ -63,6 +74,7 @@ Everything a document refers to by id must exist where the loader looks it up - 
 - [ ] Every id it names resolves (class, weapon type vs class, items, units, rewards, tiles)
 - [ ] New files listed in `src/asset.manifest.ts` **and** seeded in `vitest.setup.ts` under the same id
 - [ ] Localised text carries both `de` and `en`
+- [ ] Names, numbers and text match the wiki page, `wiki` names it; gaps and provisional values reported
 - [ ] Full suite green against the baseline taken before the change
 - [ ] Seen in the running game
 
