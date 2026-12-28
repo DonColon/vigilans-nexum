@@ -31,6 +31,12 @@ const assetManifest: AssetManifest = {
 					rows: 103
 				}
 			},
+			// Which of its tiles move, and how - see src/game/map/content/TileAnimations.ts.
+			{
+				id: "animations-vigilans-24",
+				type: "json",
+				url: "/data/tilesets/vigilans-24.animations.json"
+			},
 			{
 				// Packed 1-bit tilesheet: 49 columns, no gutter, art on transparency.
 				// The turn counter's digits and the unused Level-01 sketches.

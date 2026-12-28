@@ -8,6 +8,7 @@ import { Vector2D } from "@/core/math/geometry/Vector2D";
 import { GameCoreService } from "@/core/service/GameCoreService";
 import { GridComponent, GridData } from "@/game/map/components/GridComponent";
 import { TileMapComponent, TileMapData } from "@/game/map/components/TileMapComponent";
+import { animatedFrame, parseTileAnimations, TileAnimations, tileAnimationsAsset, TileAnimationsDocument } from "@/game/map/content/TileAnimations";
 import { EMPTY_TILE } from "@/game/map/content/TileMapFormat";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
 import { MapTheme } from "@/game/map/view/MapTheme";
@@ -18,7 +19,7 @@ import { MapTheme } from "@/game/map/view/MapTheme";
  * already laid on the background layer (which is why this system does not clear
  * it). Runs after GridRenderSystem and before the cursor. Does nothing until the
  * tileset spritesheet has finished loading, a frame or two after the map state
- * is entered.
+ * is entered. Tiles the tileset animates move, menus open or not.
  */
 export class TileMapRenderSystem extends MapRenderSystem {
 	protected queries!: QueryList;
@@ -26,7 +27,14 @@ export class TileMapRenderSystem extends MapRenderSystem {
 	@GameCoreService(AssetStorage)
 	private assetStorage!: AssetStorage;
 
+	/** Milliseconds the map has been drawn for - the clock of its moving tiles. */
+	private time = 0;
+
+	/** The animations of the tilesets drawn so far. */
+	private readonly animations = new Map<string, TileAnimations>();
+
 	public initialize(): this {
+		this.time = 0;
 		this.queries = {
 			tilemaps: new Query({ allowlist: [TileMapComponent, GridComponent, TransformComponent] })
 		};
@@ -34,7 +42,9 @@ export class TileMapRenderSystem extends MapRenderSystem {
 		return this;
 	}
 
-	public execute(): void {
+	public execute(elapsed: number): void {
+		this.time += elapsed;
+
 		const view = this.mapView(this.queries.tilemaps.getSingleResult());
 
 		if (view === null) {
@@ -84,9 +94,31 @@ export class TileMapRenderSystem extends MapRenderSystem {
 		}
 	}
 
+	/** How the tileset's tiles move; a tileset that has no animations stands still. */
+	private animationsOf(tileset: string): TileAnimations {
+		const known = this.animations.get(tileset);
+
+		if (known !== undefined) {
+			return known;
+		}
+
+		const asset = tileAnimationsAsset(tileset);
+
+		// Not remembered: the document may still be loading.
+		if (!this.assetStorage.hasJson(asset)) {
+			return new Map();
+		}
+
+		const animations = parseTileAnimations(this.assetStorage.getJson<TileAnimationsDocument>(asset));
+		this.animations.set(tileset, animations);
+
+		return animations;
+	}
+
 	private renderLayers(graphics: Graphics, tilemap: TileMapData, origin: Vector2D, cellSize: number) {
 		const { columns, rows, tileWidth, tileset } = tilemap;
 		const scale = cellSize / tileWidth;
+		const animations = this.animationsOf(tileset);
 
 		for (const layer of tilemap.layers) {
 			for (let row = 0; row < rows; row++) {
@@ -98,7 +130,9 @@ export class TileMapRenderSystem extends MapRenderSystem {
 						continue;
 					}
 
-					graphics.drawTile(tileset, frame, origin.x + column * cellSize, origin.y + row * cellSize, scale, layer.flips[cell] ?? 0);
+					const shown = animatedFrame(animations, frame, column, row, this.time);
+
+					graphics.drawTile(tileset, shown, origin.x + column * cellSize, origin.y + row * cellSize, scale, layer.flips[cell] ?? 0);
 				}
 			}
 		}

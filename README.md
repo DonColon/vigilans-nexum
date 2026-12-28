@@ -845,6 +845,7 @@ Every document carries a `format` and a `version`, and the feature that owns it 
 | `units/*.unit.json` | `vigilans-unit` | `units/content/UnitSheets.ts` | a character: faction, class, level, pack, abilities, base stats, growths, caps |
 | `campaign/campaign.json` | `vigilans-campaign` | `campaign/content/Campaigns.ts` | the chapters in order: each a scenario id, a title per locale and the map it is fought on |
 | `deployments/*.deployment.json` | `vigilans-deployment` | `units/content/Deployments.ts` | the units and where they stand (a placement's `id` when one sheet stands there twice, `required` for a unit the preparations keep), each enemy's `behaviour`, the `objective`, the `capacity` and extra deploy `slots` |
+| `tilesets/*.animations.json` | `vigilans-tile-animations` | `map/content/TileAnimations.ts` | which tiles of a tileset move and how; generated |
 | `maps/*.tilemap.json` | `vigilans-tilemap` | `map/content/TileMaps.ts` | tile layers of frame indices into the tileset, and the light the map is seen in |
 | `houses/*.houses.json` | `vigilans-houses` | `visit/content/Houses.ts` | who is in, what they say (per locale), what they hand over |
 | `locks/*.locks.json` | `vigilans-locks` | `locks/content/Locks.ts` | doors and chests, their open frames and rewards |

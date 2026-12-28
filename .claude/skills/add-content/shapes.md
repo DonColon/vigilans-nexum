@@ -145,7 +145,7 @@ Loader: `TileMapFormat.ts` → `parseTileMapDocument`. Asset id `map-<name>`; `M
 | `version` | yes | `1` |
 | `columns`, `rows` | yes | positive integers; the display in `game.config.ts` shows about 27×15 at 48 px; a smaller map is centred, a bigger one scrolls |
 | `tileWidth`, `tileHeight` | yes | 24 for `vigilans-24` |
-| `tileset` | yes | spritesheet asset id (`vigilans-24`) |
+| `tileset` | yes | spritesheet asset id (`vigilans-24`). Its animated tiles move by themselves, a map names their first frame |
 | `background` | no | hex colour behind transparent tiles |
 | `layers[]` | yes, ≥ 1 | `{ name, tiles[], flips?[] }`; `tiles` is `columns × rows` frame indices, row-major; `flips` same length, bitmask 1 horizontal / 2 vertical / 4 diagonal |
 | `tileTerrain` | no | frame index (as a string key) → `plain forest bush tree mountain water wall fort fire` |
