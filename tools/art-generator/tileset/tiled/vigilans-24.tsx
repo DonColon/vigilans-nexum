@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <tileset version="1.10" tiledversion="1.10.2" name="vigilans-24" tilewidth="24" tileheight="24" tilecount="4896" columns="48">
- <image source="../../../src/assets/tilesets/vigilans-24.png" width="1152" height="2448"/>
+ <image source="../../../../src/assets/tilesets/vigilans-24.png" width="1152" height="2448"/>
  <tile id="0"><properties><property name="name" value="grass0"/><property name="terrain" value="plain"/></properties></tile>
  <tile id="1"><properties><property name="name" value="grass1"/><property name="terrain" value="plain"/></properties></tile>
  <tile id="2"><properties><property name="name" value="grass2"/><property name="terrain" value="plain"/></properties></tile>

@@ -6,7 +6,7 @@ A page that puts a unit together from body, head, weapon and mount, and shows it
 npm run unit-builder
 ```
 
-It loads the layers and `modular.json` straight from `src/assets/sprites/modular/`, where `tools/sprites/export_sprites.py` writes them. Reload the page after an export.
+It loads the layers and `modular.json` straight from `src/assets/sprites/modular/`, where `tools/art-generator/sprites/export_sprites.py` writes them. Reload the page after an export.
 
 | File | Content |
 |---|---|

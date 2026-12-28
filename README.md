@@ -115,7 +115,7 @@ vigilans-nexum
 │   ├── core                      # one spec per framework class
 │   ├── game                      # one folder per feature
 │   └── tools                     # specs that run in Node: build tooling, generated assets, wiki references
-├── tools                         # offline.ts (build step); sprites, tileset: Python generators for the art; unit-builder: page to try out the sprite layers
+├── tools                         # offline.ts (build step); art-generator: Python scripts for sprites and tileset; unit-builder: page to try out the sprite layers (npm run unit-builder)
 ├── wiki                          # the design document: design, story, notes (see wiki/README.md)
 ├── eslint.config.js              # includes the import-direction rules
 ├── tsconfig.json, vite.config.ts, vitest.config.ts, vitest.setup.ts

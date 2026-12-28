@@ -1,11 +1,11 @@
 """Writes the finished sprites and the modular layers to src/assets/sprites and an overview to output/.
-Run: python tools/sprites/export_sprites.py  (needs numpy and Pillow, see README.md)."""
+Run: python tools/art-generator/sprites/export_sprites.py  (needs numpy and Pillow, see README.md)."""
 import json,os,shutil
 HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 from units import *
 from units import SHEETS
 import modular
-ASSETS=os.path.join(HERE,'..','..','src','assets','sprites')
+ASSETS=os.path.join(HERE,'..','..','..','src','assets','sprites')
 PREVIEW=os.path.join(HERE,'output'); shutil.rmtree(PREVIEW,ignore_errors=True); os.makedirs(PREVIEW)
 def save(a,p): Image.fromarray(a).save(p)
 def sprite_id(g,n): return f'{g}/{n}'.replace('_','-')
