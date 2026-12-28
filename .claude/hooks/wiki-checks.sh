@@ -1,45 +1,49 @@
 #!/usr/bin/env bash
-# Vigilans Nexum – Prüfungen des Wikis (wiki/) vor dem Commit.
+# Checks the design document (wiki/) before a commit.
 #
-# Arbeitet ausschließlich auf dem Index (git diff --cached), nie auf dem
-# Arbeitsverzeichnis. Prüft drei Invarianten aus wiki/CLAUDE.md:
-#   1. Kein {{PLATZHALTER}} aus einem Template  -> blockiert den Commit
-#   2. Neue Datei ohne Indexeintrag             -> warnt
-#   3. design/ oder story/ ohne CHANGELOG       -> warnt
+# Looks at the index only (git diff --cached), never at the working tree, and
+# checks three invariants of wiki/CLAUDE.md:
+#   1. a {{PLACEHOLDER}} left over from a template  -> blocks the commit
+#   2. a new page without an entry in an index      -> warns
+#   3. design/ or story/ changed, CHANGELOG not     -> warns
 #
-# ZWEI MODI, dieselben Prüfungen:
-#   --json   für den Claude-Code-Hook: gibt JSON auf stdout, Exit immer 0.
-#            Blockiert über permissionDecision "deny".
-#   (ohne)   für den Git-Hook .git/hooks/pre-commit: gibt Text auf stderr,
-#            Exit 1 blockiert den Commit. Das ist der Standard, damit ein
-#            versehentlicher Direktaufruf nicht stumm JSON ausgibt.
+# Two modes, the same checks:
+#   --json   PreToolUse hook (Bash|PowerShell): reads the hook's JSON on stdin,
+#            ignores everything but git commit, answers in JSON, always exits 0.
+#   (none)   git hook .git/hooks/pre-commit: text on stderr, exit 1 blocks. The
+#            default, so that a call by hand does not print JSON.
 #
-# Meldungen sind bewusst EINZEILIG: Damit braucht die JSON-Ausgabe kein
-# Escaping von Zeilenumbrüchen, was unter Git Bash unzuverlässig ist.
-# Die einzigen eingesetzten Werte sind Git-Pfade (Vorwärts-Slashes, unter
-# Windows dürfen sie kein " enthalten) und Platzhalternamen aus [A-Za-z0-9_-].
+# Messages are one line each: JSON then needs no escaping of line breaks, which
+# is unreliable in Git Bash. The only values put into them are git paths and
+# placeholder names made of [A-Za-z0-9_-].
 #
-# Manuell testen:  bash .claude/hooks/wiki-checks.sh
+# Try it by hand:  bash .claude/hooks/wiki-checks.sh
 set -uo pipefail
 
 mode="text"
 [ "${1:-}" = "--json" ] && mode="json"
 
-emit_block() { # $1 = Begründung
+if [ "$mode" = "json" ]; then
+  input=$(cat)
+  printf '%s' "$input" | grep -qE 'git( -C ("[^"]+"|[^ ]+))? commit' || exit 0
+  . "$(dirname "$0")/git-target-dir.sh"
+  cd "$git_dir" 2>/dev/null || exit 0
+fi
+
+emit_block() { # $1 = reason
   if [ "$mode" = "json" ]; then
     printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"%s"}}' "$1"
     exit 0
   fi
-  printf 'COMMIT GESTOPPT: %s\n' "$1" >&2
-  printf 'Umgehen mit: git commit --no-verify\n' >&2
+  printf 'COMMIT STOPPED: %s\n' "$1" >&2
   exit 1
 }
 
-emit_warn() { # $1 = Warnungen
+emit_warn() { # $1 = warnings
   if [ "$mode" = "json" ]; then
-    printf '{"systemMessage":"%s"}' "$1"
+    printf '{"systemMessage":"%s","hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"%s"}}' "$1" "$1"
   else
-    printf 'Hinweis: %s\n' "$1" >&2
+    printf 'Note: %s\n' "$1" >&2
   fi
   exit 0
 }
@@ -47,7 +51,7 @@ emit_warn() { # $1 = Warnungen
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$root" || exit 0
 
-staged=$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null)
+staged=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACM 2>/dev/null)
 [ -z "$staged" ] && exit 0
 
 warnings=""
@@ -55,13 +59,9 @@ add_warning() {
   if [ -z "$warnings" ]; then warnings="$1"; else warnings="$warnings  |  $1"; fi
 }
 
-# ── 1. Platzhalter ───────────────────────────────────────────────────────────
-# Template-Platzhalter der Form {{FELDNAME}} in neu hinzugefügten Zeilen.
-#
-# Zwei Ausnahmen, beide notwendig:
-#   *_TEMPLATE.md  – Templates SOLLEN Platzhalter enthalten, das ist ihr Zweck
-#   `...`          – Text in Backticks redet ÜBER Platzhalter, statt einen zu
-#                    benutzen. Skills und CHANGELOG tun das ständig.
+# 1. Placeholders of the form {{FIELD}} in added lines. Two exceptions:
+#   *_TEMPLATE.md  templates are supposed to contain them
+#   `...`          text in backticks talks about a placeholder instead of using it
 SCOPE=(-- 'wiki/*.md' ':(exclude)*_TEMPLATE.md')
 strip_code() { sed 's/`[^`]*`//g'; }
 
@@ -73,12 +73,11 @@ if [ -n "$placeholders" ]; then
     | while read -r f; do
         [ -f "$f" ] && strip_code < "$f" | grep -qE '\{\{[A-Za-z0-9_-]+\}\}' && echo "$f"
       done | head -4 | tr '\n' ' ')
-  emit_block "Platzhalter im Commit: ${placeholders}in ${files}-- ein aus einem Template kopierter Wert ist noch nicht ersetzt. Ausfuellen oder den Abschnitt loeschen; kein Platzhalter bleibt stehen."
+  emit_block "Placeholder in the commit: ${placeholders}in ${files}- a value copied from a template has not been replaced yet. Fill it in or delete the section."
 fi
 
-# ── 2. Neue Datei ohne Indexeintrag ──────────────────────────────────────────
-# "Neue Datei ohne Indexeintrag existiert nicht." Der Index ist die README.md
-# im eigenen Ordner oder im uebergeordneten (playable/ -> characters/README.md).
+# 2. A new page without an entry in an index. The index is the README.md in its
+# own folder or the one above (playable/ -> characters/README.md).
 missing=""
 while read -r f; do
   [ -z "$f" ] && continue
@@ -96,13 +95,12 @@ while read -r f; do
   [ -z "$found" ] && missing="${missing}${f} "
 done <<< "$(git diff --cached --name-only --diff-filter=A -- '*.md' 2>/dev/null)"
 
-[ -n "$missing" ] && add_warning "Ohne Indexeintrag: ${missing}-- eine neue Datei, die in keiner README.md verlinkt ist, existiert fuer die naechste Sitzung nicht."
+[ -n "$missing" ] && add_warning "Missing from the index: ${missing}- a new page that no README.md links to does not exist for the next session."
 
-# ── 3. CHANGELOG nicht angefasst ─────────────────────────────────────────────
+# 3. The changelog.
 if echo "$staged" | grep -qE '^wiki/(design|story)/' && ! echo "$staged" | grep -qx 'wiki/CHANGELOG.md'; then
-  add_warning "wiki/design/ oder wiki/story/ geaendert, wiki/CHANGELOG.md nicht. War es eine Entscheidung, gehoert sie unter [Unreleased]; Tippfehler und Formulierungen brauchen keinen Eintrag."
+  add_warning "wiki/design/ or wiki/story/ changed, wiki/CHANGELOG.md did not. A decision belongs under [Unreleased]; typos and wording need no entry."
 fi
 
-# ── Ausgabe ──────────────────────────────────────────────────────────────────
 [ -n "$warnings" ] && emit_warn "$warnings"
 exit 0

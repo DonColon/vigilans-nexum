@@ -1,5 +1,5 @@
 ---
-name: 'mechanicraft'
+name: mechanicraft
 description: "Binding rules for specifying game mechanics in Vigilans Nexum — the documents in design/mechanics/. Load before writing or revising any mechanic specification, before proposing a new system, before moving an item off the mechanics backlog, and before answering how a rule works. Covers the derivation order from purpose to in-world introduction, the design pillar run, the rule-versus-tuning-value boundary and where each number lives (the mechanic's own Balancing section, or the Balancing Guide for cross-system values), the interaction and trap-option checks, and the known drift in the existing mechanic files. Catalog entries belong to the catalog, unit numbers to `statcraft`, battles to `levelcraft`."
 ---
 

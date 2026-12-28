@@ -52,4 +52,4 @@ When the user names a version, use that one. The command changes `package.json` 
 
 ## 4. Confirm
 
-One line: the branch, and the version (raised or already prepared). Then begin with the work itself, with the skill that fits: `create-game-feature`, `add-content`, `i18n-sync`.
+One line: the branch, and the version (raised or already prepared). Then begin with the work itself, with the skill that fits; the table in `CLAUDE.md` lists them. A mechanic or content that has no page in the wiki yet starts there (`wiki/CLAUDE.md`: ask first, write after), the game follows on the same branch.

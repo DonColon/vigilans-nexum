@@ -63,8 +63,9 @@ Never work from memory of this project. The spec changes:
 2. **Run the pillars.** Bonds, depth, weight, integration, fairness. If more than two come back "no", redesign.
 3. **Prefer Fire Emblem convention where nothing argues against it.** Deviate deliberately, and write down why.
 4. **Write the reason next to the rule.** A number without a rationale gets "fixed" by someone later. A number with one survives.
-5. **Update every index you touch.** New mechanic files belong in `design/mechanics/README.md`; new levels in `design/levels/README.md`.
-6. **Leave gaps visible.** Empty tables and unwritten specs are deliberate placeholders in this project. Mark them as open, do not fill them with invented values.
+5. **Name what the game has to follow.** The game implements your pages. After a change, grep `src/` for the page's file name (`@see wiki/...` in code, `"wiki"` in `src/assets/data/`) and list in your report which files now deviate and in which values. You do not edit `src/`, and your page never links there.
+6. **Update every index you touch.** New mechanic files belong in `design/mechanics/README.md`; new levels in `design/levels/README.md`.
+7. **Leave gaps visible.** Empty tables and unwritten specs are deliberate placeholders in this project. Mark them as open, do not fill them with invented values.
 
 ## What Makes This Game Itself
 
