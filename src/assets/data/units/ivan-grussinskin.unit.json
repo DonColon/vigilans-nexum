@@ -5,6 +5,7 @@
 	"id": "ivan-grussinskin",
 	"name": "Ivan Grussinskin",
 	"faction": "player",
+	"sprite": "ivan",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-lance",

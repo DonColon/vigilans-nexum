@@ -5,6 +5,7 @@
 	"id": "leona-kaori",
 	"name": "Leona Kaori",
 	"faction": "player",
+	"sprite": "leona",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-sword",

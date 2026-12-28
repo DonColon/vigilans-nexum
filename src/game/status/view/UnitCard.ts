@@ -4,6 +4,7 @@ import { FontStyleSettings } from "@/core/graphics/styles/text/FontStyle";
 import { i18n } from "@/core/i18n/I18n";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { LEVEL_UP_EXPERIENCE, UnitData, UnitFaction } from "@/game/units/components/UnitComponent";
+import { UnitTheme } from "@/game/units/view/UnitTheme";
 
 /**
  * The card that pops up over a unit while the cursor rests on it - Fire
@@ -24,7 +25,7 @@ import { LEVEL_UP_EXPERIENCE, UnitData, UnitFaction } from "@/game/units/compone
 const LABEL_FAMILY = "'kenney-mini', 'Trebuchet MS', sans-serif";
 
 export const UnitCard = {
-	/** Gap between the tip of the arrow and the tile it points at. */
+	/** Gap between the tip of the arrow and what it points at: the unit's head, or its tile from below. */
 	gap: 2,
 	/** Corner radius of the plate - well rounded, a speech bubble rather than the squared-off corner readouts. */
 	radius: 8,
@@ -177,7 +178,7 @@ export function unitCardPlacement(tile: Rectangle, viewport: Dimension, height: 
 	// says nothing.
 	const x = Math.max(UnitCard.inset, Math.min(centreX - width / 2, viewport.width - UnitCard.inset - width));
 
-	let y = tileY - reach - height;
+	let y = tileY - UnitTheme.figureRise - reach - height;
 	let below = false;
 
 	if (y < UnitCard.inset) {

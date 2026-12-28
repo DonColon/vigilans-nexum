@@ -47,7 +47,7 @@ export type {
 	ItemCatalogDocument
 } from "@/game/units/content/UnitCatalog";
 export { UnitTheme } from "@/game/units/view/UnitTheme";
-export { drawUnitToken, drawWeaponGlyph } from "@/game/units/view/UnitToken";
+export { drawUnitPortrait, drawUnitToken, drawWeaponGlyph } from "@/game/units/view/UnitToken";
 
 export { UnitPopComponent } from "@/game/units/components/UnitPopComponent";
 export type { UnitPopData } from "@/game/units/components/UnitPopComponent";

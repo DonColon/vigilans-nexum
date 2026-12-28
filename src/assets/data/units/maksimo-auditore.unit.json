@@ -5,6 +5,7 @@
 	"id": "maksimo-auditore",
 	"name": "Maksimo Auditore",
 	"faction": "player",
+	"sprite": "maksimo",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-bow",

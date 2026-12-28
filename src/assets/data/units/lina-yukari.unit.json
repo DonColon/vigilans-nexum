@@ -5,6 +5,7 @@
 	"id": "lina-yukari",
 	"name": "Lina Yukari",
 	"faction": "player",
+	"sprite": "lina",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-lance",

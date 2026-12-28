@@ -276,8 +276,10 @@ export class CampaignFlowSystem extends ReactiveSystem {
 
 			if (veteran !== null) {
 				// In the prologue a child keeps the level but carries what this battle hands out.
+				// How anybody looks is the battle's to say, not the save's.
 				const placed = sheet.read();
-				sheet.update(rested(prologue ? { ...veteran, inventory: placed.inventory, weapon: placed.weapon } : veteran));
+				const returning = { ...veteran, sprite: placed.sprite };
+				sheet.update(rested(prologue ? { ...returning, inventory: placed.inventory, weapon: placed.weapon } : returning));
 			}
 		}
 

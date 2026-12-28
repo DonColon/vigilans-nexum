@@ -372,18 +372,18 @@ suite("Chain Flow Test Suite", () => {
 			world.unregisterSystem(TransformSystem);
 		});
 
-		test("The bar runs across the top of the soldier's tile, one segment per point, the worn ones dark", () => {
+		test("The bar runs over the soldier's head, as wide as his tile, one segment per point, the worn ones dark", () => {
 			wear({ shield: 3 });
 			render();
 
-			// The soldier stands on 15,12 of a 24px grid at the origin: his tile starts at 360,288.
+			// The soldier stands on 15,12 of a 24px grid at the origin: his tile starts at 360,288, and his figure rises 18px above it.
 			// Inset 2 leaves 24 - 2·2 = 20px; nine segments share it with eight 1px gaps: (20 - 8) / 9 = 4/3 each.
 			expect(drawn).toHaveLength(1 + 9);
-			expect(box(drawn[0].rectangle)).toStrictEqual([361, 289, 22, 7]); // the outline, a pixel round the bar
+			expect(box(drawn[0].rectangle)).toStrictEqual([361, 271, 22, 7]); // the outline, a pixel round the bar
 			expect(drawn[0].color).toBe(ChainTheme.outline);
 
 			expect(drawn[1].rectangle.getPosition().x).toBeCloseTo(362);
-			expect(drawn[1].rectangle.getPosition().y).toBe(290);
+			expect(drawn[1].rectangle.getPosition().y).toBe(272);
 			expect(drawn[1].rectangle.getWidth()).toBeCloseTo(4 / 3);
 			expect(drawn[1].rectangle.getHeight()).toBe(5);
 			// The last segment ends where the bar does: 362 + 8·(4/3 + 1) + 4/3 = 382.

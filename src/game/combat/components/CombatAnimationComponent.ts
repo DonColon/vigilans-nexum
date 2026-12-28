@@ -1,8 +1,11 @@
 import { Component } from "@/core/ecs/Component";
 import { JsonSchema } from "@/core/ecs/JsonSchema";
+import { Facing } from "@/game/units/content/Facing";
 import { PopKind } from "@/game/units/components/UnitPopComponent";
 
 export interface CombatAnimationData extends JsonSchema {
+	/** The way to its opponent, which is where it looks. */
+	facing: Facing;
 	/** Fractional tile offset added to the token position while it swings / recoils. */
 	offsetColumn: number;
 	offsetRow: number;

@@ -15,7 +15,7 @@ python tools/art-generator/sprites/export_sprites.py
 
 An export overwrites the files it writes and deletes nothing in `src/assets`: when a sprite is renamed or dropped, remove its old PNG by hand. `test/tools/GeneratedAssets.spec.ts` finds leftovers.
 
-The game does not use these sprites yet.
+The game puts the layers together in `src/game/units` (`content/SpriteLayers.ts`, `view/UnitSprite.ts`): the field `sprite` of a unit sheet names its head or a finished figure. It loads only the pictures listed at the top of `src/asset.manifest.ts`. Units on foot only so far, and without the `uniques`.
 
 ## Format
 

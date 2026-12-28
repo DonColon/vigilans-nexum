@@ -44,7 +44,7 @@ import { BADGE_DIAMETER, drawBadge, drawPanel, drawText, uiAssetsReady } from "@
 import { UITheme } from "@/game/ui/view/UITheme";
 import { menuRowColor } from "@/game/ui/view/UIMenuPanel";
 import { UnitComponent, InventoryEntry, UnitData } from "@/game/units/components/UnitComponent";
-import { drawUnitToken } from "@/game/units/view/UnitToken";
+import { drawUnitPortrait } from "@/game/units/view/UnitToken";
 import { unitById, tileOf } from "@/game/units/rules/UnitLookup";
 
 /** Room the stat column keeps for a label before its bar starts, and for the number after it. */
@@ -119,7 +119,7 @@ export class StatusRenderSystem extends RenderSystem {
 		const height = statusHeaderHeight() - UITheme.padding / 2;
 		const centreY = top + height / 2;
 
-		drawUnitToken(graphics, unit.faction, unit.weapon?.type ?? null, new Vector2D(x + STATUS_TOKEN_RADIUS, centreY), STATUS_TOKEN_RADIUS);
+		drawUnitPortrait(graphics, this.assetStorage, unit, new Vector2D(x + STATUS_TOKEN_RADIUS, centreY), STATUS_TOKEN_RADIUS);
 
 		const textX = x + 2 * STATUS_TOKEN_RADIUS + UITheme.padding / 2;
 

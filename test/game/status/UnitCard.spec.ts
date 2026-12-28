@@ -3,6 +3,7 @@ import { i18n } from "@/core/i18n/I18n";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { UnitCard, UNIT_CARD_HEIGHT, UNIT_CARD_ROWS, ENEMY_CARD_ROWS, unitCardHeight, unitCardLines, unitCardPlacement, unitCardRows } from "@/game/status/view/UnitCard";
 import { UnitComponent } from "@/game/units/components/UnitComponent";
+import { UnitTheme } from "@/game/units/view/UnitTheme";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import dardanDocument from "@/assets/data/units/dardan.unit.json";
 import besnikDocument from "@/assets/data/units/besnik.unit.json";
@@ -74,23 +75,23 @@ suite("Unit Card Test Suite", () => {
 	suite("Placement", () => {
 		const reach = UnitCard.gap + UnitCard.arrow.height;
 
-		test("Above the tile and centred on it, the arrow pointing down at the tile's middle", () => {
+		test("Above the unit's head and centred on its tile, the arrow pointing down at the tile's middle", () => {
 			const { box, below, anchorX } = unitCardPlacement(tile(10, 10), viewport);
 
 			expect(below).toBe(false);
-			expect(box.getPosition().y + box.getHeight() + reach).toBe(10 * cell);
+			expect(box.getPosition().y + box.getHeight() + reach).toBe(10 * cell - UnitTheme.figureRise);
 			expect(box.getPosition().x + box.getWidth() / 2).toBe(10 * cell + cell / 2);
 			expect(anchorX).toBe(10 * cell + cell / 2);
 			expect(box.getWidth()).toBe(UnitCard.width);
 			expect(box.getHeight()).toBe(UNIT_CARD_HEIGHT);
 		});
 
-		test("A shorter card - an enemy's - still ends the same reach above the tile", () => {
+		test("A shorter card - an enemy's - still ends the same reach above the head", () => {
 			const height = unitCardHeight(ENEMY_CARD_ROWS);
 			const { box } = unitCardPlacement(tile(10, 10), viewport, height);
 
 			expect(box.getHeight()).toBe(height);
-			expect(box.getPosition().y + box.getHeight() + reach).toBe(10 * cell);
+			expect(box.getPosition().y + box.getHeight() + reach).toBe(10 * cell - UnitTheme.figureRise);
 		});
 
 		test("A unit at the top edge gets its card underneath, the arrow pointing up", () => {

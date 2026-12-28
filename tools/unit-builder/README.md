@@ -10,7 +10,7 @@ It loads the layers and `modular.json` straight from `src/assets/sprites/modular
 
 | File | Content |
 |---|---|
-| `compose.js` | the assembly: `bodyFor()` picks the body, `compose()` draws one frame. The model for the engine later on. |
+| `compose.js` | the assembly: `bodyFor()` picks the body, `compose()` draws one frame. The game does the same in `src/game/units`, for units on foot; keep both alike. |
 | `main.js` | the page: choices, tiles, animation |
 | `grass.png` | background of the preview |
 

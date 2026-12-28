@@ -4,6 +4,7 @@
 	"id": "ruffian",
 	"name": "Ruffian",
 	"faction": "enemy",
+	"sprite": "generic-man",
 	"class": "swordsman",
 	"level": 1,
 	"weapon": "bronze-sword",

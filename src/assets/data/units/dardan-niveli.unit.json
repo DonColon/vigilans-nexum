@@ -5,6 +5,7 @@
 	"id": "dardan-niveli",
 	"name": "Dardan Niveli",
 	"faction": "player",
+	"sprite": "dardan",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-sword",

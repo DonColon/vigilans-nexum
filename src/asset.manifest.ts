@@ -1,4 +1,17 @@
+import { AssetType } from "@/core/assets/Asset";
 import { AssetManifest } from "@/core/assets/AssetManifest";
+import { FIGURE_FRAME, SPRITE_ROWS, SPRITE_STEPS, SpriteAssets } from "@/game/units/content/SpriteLayers";
+
+/** A picture of the unit sprites, cut into frames of `frame` pixels. */
+function sprite(id: string, file: string, columns: number, rows: number, frame = 48): AssetType {
+	return { id, type: "image", subtype: "spritesheet", url: `/sprites/${file}.png`, layout: { type: "grid", tileWidth: frame, tileHeight: frame, columns, rows } };
+}
+
+/** Bodies of the classes, heads and finished figures the units and placements name, and a weapon for each weapon type. */
+const bodies = ["citizen", "swordsman", "axe-fighter", "archer"];
+const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "generic-man", "generic-man-blond", "generic-woman", "generic-bearded", "hood"];
+const weapons = ["sword", "lance", "axe", "bow", "knife", "gauntlet", "staff"];
+const figures = ["story/red-soldier", "enemies-npcs/bandit", "classes-blue/cleric"];
 
 const assetManifest: AssetManifest = {
 	bundles: {
@@ -76,6 +89,16 @@ const assetManifest: AssetManifest = {
 				url: "/ui/divider-fade.png",
 				layout: { type: "grid", tileWidth: 96, tileHeight: 22, columns: 1, rows: 1 }
 			},
+			// How the units look, drawn by tools/art-generator/sprites: layers that are
+			// put together per unit, and figures that come finished - see
+			// src/game/units/content/SpriteLayers.ts. Only what the game's units wear is
+			// loaded; test/tools/GeneratedAssets.spec.ts finds what is missing.
+			{ id: SpriteAssets.layers, type: "json", url: "/sprites/modular/modular.json" },
+			sprite(SpriteAssets.shadow, "modular/shadow-small", 1, 1),
+			...bodies.map((id) => sprite(SpriteAssets.body(id), `modular/bodies/${id}`, SPRITE_STEPS, 10)),
+			...heads.map((id) => sprite(SpriteAssets.head(id), `modular/heads/${id}`, 3, 1)),
+			...weapons.map((id) => sprite(SpriteAssets.weapon(id), `modular/weapons/${id}`, 4, 1)),
+			...figures.map((id) => sprite(SpriteAssets.figure(id), id, SPRITE_STEPS, SPRITE_ROWS, FIGURE_FRAME)),
 			// The game's rulebook: the shared catalogs every unit sheet resolves
 			// against. Seeded into the catalog registry by the UnitsFeature - see
 			// src/game/units/content/UnitCatalog.ts.

@@ -4,6 +4,7 @@
 	"id": "hasan",
 	"name": "Hasan Eyletmez",
 	"faction": "enemy",
+	"sprite": "hasan",
 	"class": "axe-fighter",
 	"level": 1,
 	"weapon": "bronze-axe",

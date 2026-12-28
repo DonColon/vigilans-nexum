@@ -5,6 +5,7 @@
 	"id": "older-child",
 	"name": "Gefolgsmann",
 	"faction": "enemy",
+	"sprite": "generic-man",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-sword",

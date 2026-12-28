@@ -5,6 +5,7 @@
 	"id": "hasan-duel",
 	"name": "Hasan Eyletmez",
 	"faction": "enemy",
+	"sprite": "hasan",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-sword",

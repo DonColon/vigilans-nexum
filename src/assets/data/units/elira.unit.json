@@ -4,6 +4,7 @@
 	"id": "elira",
 	"name": "Elira Krasniqi",
 	"faction": "player",
+	"sprite": "generic-woman",
 	"class": "axe-fighter",
 	"level": 1,
 	"weapon": "iron-axe",

@@ -5,6 +5,7 @@
 	"id": "hasan-eyletmez",
 	"name": "Hasan Eyletmez",
 	"faction": "player",
+	"sprite": "hasan",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-axe",

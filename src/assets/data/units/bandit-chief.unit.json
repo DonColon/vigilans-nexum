@@ -4,6 +4,7 @@
 	"id": "bandit-chief",
 	"name": "Bandit Chief",
 	"faction": "enemy",
+	"sprite": "generic-bearded",
 	"class": "axe-fighter",
 	"level": 3,
 	"weapon": "iron-axe",

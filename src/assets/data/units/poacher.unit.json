@@ -4,6 +4,7 @@
 	"id": "poacher",
 	"name": "Poacher",
 	"faction": "enemy",
+	"sprite": "hood",
 	"class": "archer",
 	"level": 1,
 	"weapon": "bronze-bow",
