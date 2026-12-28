@@ -1,0 +1,39 @@
+# Tileset
+
+Python scripts that draw the tileset and lay out twelve sample maps.
+
+```bash
+pip install -r tools/requirements.txt
+python tools/tileset/export_tiles.py
+```
+
+| Output | Content |
+|---|---|
+| `src/assets/tilesets/vigilans-24.png` | the atlas: 24 × 24 pixels per tile, 48 columns, `index = row × 48 + column` from 0 |
+| `src/assets/data/maps/*.tilemap.json` | the sample maps in the engine's format |
+| `src/assets/lighting/` | one light layer per map, its use described in `lighting.json` |
+| `tools/tileset/tiled/` | the tileset for Tiled with autotiles, animations and terrain ids, the list of names with their indices, the same maps as `.tmx` |
+| `tools/tileset/output/` | previews and the entry for the asset manifest. Not versioned, recreated by every run |
+
+**Existing maps are kept**, in `src/assets/data/maps` as well as in `tiled/maps`, so an export never destroys work done by hand. `--overwrite-maps` generates all twelve anew.
+
+## In Tiled
+
+Open the `.tmx` files in `tiled/maps/` directly. Paint paths, water, cliffs, forest, walls and carpets with the terrain tool, the transitions set themselves. There is no converter from `.tmx` to the engine's `.tilemap.json` yet: a map changed in Tiled does not reach the game by itself.
+
+## In the game
+
+The game does not use this tileset yet. To do so, take over the entry from `output/asset-manifest-entry.json` into the bundle `BattleMap` in `src/asset.manifest.ts` and register a map like the existing ones. `cellSize: 48` stays, the tiles then appear at exactly twice their size. Animated tiles and the light layer do not exist in the engine yet.
+
+## Rules
+
+- Bright gold (`gold` in `lib.py`) is reserved for Nexus symbols and the threads of the bond. Crests and flags use `ochre`.
+- New tiles always go to the end of the atlas (`additions.py`), so existing indices stay valid.
+- `rng(...)` seeds from the names it is given: renaming one changes the art. `SEEDS` in `lib.py` keeps the seeds of names that were translated.
+
+## Notes on single tiles
+
+- **Thysia:** limewashed houses on sandstone floor (`thysia_floor0` to `5`, trims `thysia_trim_h` and `_v`).
+- **Jetties:** autotiles `jetty` and `jetty_lengthwise`, `jetty_threshold_*` for the step onto the shore. On cells next to the shore, choose the variant without an edge on the land side.
+- **Ships:** autotile `ship` for decks of any size, below it a row of `hull_side_l`, `_m` or `_porthole`, `_r`. Boarding planks: `plank_v_*`, `plank_h_*`.
+- **Bow and stern** taper tile by tile. Either paint the deck in that shape with the autotile `ship` and put a `hull_side_*` below every lower edge, or take the finished pieces `ship_tip_left_*` and `_right_*` for 3, 4 or 5 rows of deck.

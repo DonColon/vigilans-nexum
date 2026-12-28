@@ -69,7 +69,7 @@ vigilans-nexum
 │   │   │   ├── deployments       # which units a battle starts with, where, and what it is won by
 │   │   │   ├── maps              # *.tilemap.json
 │   │   │   ├── houses, locks, conversations
-│   │   ├── fonts, icons, tilesets, ui
+│   │   ├── fonts, icons, lighting, sprites, tilesets, ui
 │   │   └── manifest.json         # the web app manifest (PWA), not the asset manifest
 │   ├── core                      # The framework - knows nothing about this game
 │   │   ├── assets                # AssetManifest, AssetLoader, AssetStorage
@@ -114,7 +114,8 @@ vigilans-nexum
 ├── test
 │   ├── core                      # one spec per framework class
 │   ├── game                      # one folder per feature
-│   └── tools                     # specs that run in Node: build tooling, wiki references
+│   └── tools                     # specs that run in Node: build tooling, generated assets, wiki references
+├── tools                         # offline.ts (build step); sprites, tileset: Python generators for the art; unit-builder: page to try out the sprite layers
 ├── wiki                          # the design document: design, story, notes (see wiki/README.md)
 ├── eslint.config.js              # includes the import-direction rules
 ├── tsconfig.json, vite.config.ts, vitest.config.ts, vitest.setup.ts
@@ -865,7 +866,7 @@ Interface strings are separate from content: flat `[locale].json` tables under `
 - **ESLint 10** flat config: `@eslint/js` and `typescript-eslint` recommended rules, Prettier as a rule, `no-console` except `warn` / `error` / `info` / `table`, and the three layering rules above.
 - **Prettier**: tabs, print width 200, no trailing commas; `.editorconfig` fixes CRLF line endings.
 - **Vitest 4** under jsdom with `vitest-canvas-mock`; coverage through Istanbul.
-- **CI** (`.github/workflows/ci-build.yml`), on pushes to `main`, `dev` and `feature**` and on pull requests: version check, format check, lint, the test suite with coverage (Codecov, SonarCloud), a build and a smoke test of it in a browser; then, on `main` and `dev`, a GitHub release and a Netlify deployment. A change to the wiki, `.claude/`, `README.md` or `CLAUDE.md` alone only has its wiki references checked - it needs no new version and releases nothing.
+- **CI** (`.github/workflows/ci-build.yml`), on pushes to `main`, `dev` and `feature**` and on pull requests: version check, format check, lint, the test suite with coverage (Codecov, SonarCloud), a build and a smoke test of it in a browser; then, on `main` and `dev`, a GitHub release and a Netlify deployment. A change to the wiki, the art generators, `.claude/`, `README.md` or `CLAUDE.md` alone only has its wiki references checked - it needs no new version and releases nothing.
 
 ## License
 
