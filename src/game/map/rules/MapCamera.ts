@@ -47,9 +47,22 @@ export function cameraOffset({ offset, cursor, cellSize, mapSize, viewSize }: Ca
 	return clamped(Math.max(lowest, Math.min(highest, offset)), mapSize, viewSize);
 }
 
-/** The view with the cursor in its middle - where a battle opens, on the commander. */
+/** The view with the cursor in its middle. */
 export function cameraCentred({ cursor, cellSize, mapSize, viewSize }: Omit<CameraAxis, "offset">): number {
 	return clamped(Math.round((viewSize - cellSize) / 2 - cursor), mapSize, viewSize);
+}
+
+/**
+ * The view a battle opens with: the field it is fought on in the middle, given
+ * by where it starts and how long it is, or the commander under the cursor when
+ * the field is larger than the screen. Either way the cursor keeps its margin,
+ * so the view does not start to glide on the next frame.
+ */
+export function cameraOpening({ fieldStart, fieldSize, ...axis }: Omit<CameraAxis, "offset"> & { fieldStart: number; fieldSize: number }): number {
+	const { mapSize, viewSize } = axis;
+	const offset = fieldSize <= viewSize ? clamped(Math.round((viewSize - fieldSize) / 2 - fieldStart), mapSize, viewSize) : cameraCentred(axis);
+
+	return cameraOffset({ ...axis, offset });
 }
 
 /** The next frame of a glide from `from` to `to`: whole pixels, so the art stays crisp, and landing rather than creeping. */

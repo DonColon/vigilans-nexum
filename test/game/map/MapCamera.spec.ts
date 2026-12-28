@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { CAMERA_MARGIN_TILES, cameraCentred, cameraGlide, cameraOffset } from "@/game/map/rules/MapCamera";
+import { CAMERA_MARGIN_TILES, cameraCentred, cameraGlide, cameraOffset, cameraOpening } from "@/game/map/rules/MapCamera";
+import { GridComponent } from "@/game/map/components/GridComponent";
+import { parseTileMap } from "@/game/map/content/TileMaps";
 import { hudOnRight, hudPlateX, TileInfoHud } from "@/game/map/view/TileInfoHud";
 
 describe("Map Camera Test Suite", () => {
@@ -49,6 +51,35 @@ describe("Map Camera Test Suite", () => {
 		expect(offset + row * cellSize + cellSize / 2).toBe(axis.viewSize / 2);
 		expect(cameraCentred({ ...axis, cursor: 0 })).toBe(0);
 		expect(cameraCentred({ ...axis, cursor: 30 * cellSize })).toBe(axis.viewSize - axis.mapSize);
+	});
+
+	it("A battle opens with its field in the middle, wherever on it the commander stands", () => {
+		// The duel's park, rows 12 to 18, centre 15.5 of a view 15 rows high: the map starts 8 rows above it.
+		for (const row of [12, 13, 18]) {
+			expect(cameraOpening({ ...axis, cursor: row * cellSize, fieldStart: 12 * cellSize, fieldSize: 7 * cellSize })).toBe(-8 * cellSize);
+		}
+	});
+
+	it("A field larger than the view opens on the commander", () => {
+		const cursor = 15 * cellSize;
+
+		expect(cameraOpening({ ...axis, cursor, fieldStart: 7 * cellSize, fieldSize: 17 * cellSize })).toBe(cameraCentred({ ...axis, cursor }));
+	});
+
+	it("A commander at the very edge of a field that fills the view keeps the margin", () => {
+		// Rows 8 to 22 fill the view at -8; row 22 needs two more rows below it.
+		expect(cameraOpening({ ...axis, cursor: 22 * cellSize, fieldStart: 8 * cellSize, fieldSize: 15 * cellSize })).toBe(-10 * cellSize);
+	});
+
+	it("The field is the rectangle around the tiles in play, or the whole map", () => {
+		const grid = GridComponent.of(parseTileMap(new Array(6).fill(".".repeat(8))), cellSize);
+		const areas = [
+			{ column: 3, row: 1, columns: 2, rows: 1 },
+			{ column: 2, row: 2, columns: 4, rows: 2 }
+		];
+
+		expect(GridComponent.fieldBounds(grid)).toStrictEqual({ column: 0, row: 0, columns: 8, rows: 6 });
+		expect(GridComponent.fieldBounds(GridComponent.confinedTo(grid, areas))).toStrictEqual({ column: 2, row: 1, columns: 4, rows: 3 });
 	});
 
 	it("The view glides to where it is going, in whole pixels, and lands", () => {

@@ -8,7 +8,7 @@ import { GameCoreService } from "@/core/service/GameCoreService";
 import { CursorComponent } from "@/game/map/components/CursorComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
-import { cameraCentred, cameraGlide, cameraOffset } from "@/game/map/rules/MapCamera";
+import { cameraGlide, cameraOffset, cameraOpening } from "@/game/map/rules/MapCamera";
 
 /**
  * The battle map's camera. Everything on the map hangs below the map's
@@ -18,8 +18,10 @@ import { cameraCentred, cameraGlide, cameraOffset } from "@/game/map/rules/MapCa
  *
  * It follows the cursor, which is also how it follows everything else: the
  * enemy phase puts the cursor on whoever is acting, the forecast on its target.
- * A battle opens with the view already centred on the commander, once the units
- * feature has dropped the cursor there; from then on the view glides.
+ * A battle opens with the view already centred on the field it is fought on, or
+ * on the commander when that field is larger than the screen, once the units
+ * feature has confined the grid and dropped the cursor; from then on the view
+ * glides.
  */
 export class MapCameraSystem extends UpdateSystem {
 	@GameCoreService(Display)
@@ -80,7 +82,13 @@ export class MapCameraSystem extends UpdateSystem {
 
 		if (this.opening) {
 			this.opening = false;
-			this.target = { map: map.getID(), x: cameraCentred(across), y: cameraCentred(down) };
+			const field = GridComponent.fieldBounds(grid);
+
+			this.target = {
+				map: map.getID(),
+				x: cameraOpening({ ...across, fieldStart: field.column * grid.cellSize, fieldSize: field.columns * grid.cellSize }),
+				y: cameraOpening({ ...down, fieldStart: field.row * grid.cellSize, fieldSize: field.rows * grid.cellSize })
+			};
 			transform.update({ ...local, x: this.target.x, y: this.target.y });
 			return;
 		}

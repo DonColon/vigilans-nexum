@@ -98,6 +98,20 @@ export class GridComponent extends Component<GridData> {
 		return { ...grid, area: [...area].sort((a, b) => a - b), tiles: grid.tiles.map((terrain, cell) => (area.has(cell) ? terrain : Terrain.WALL)) };
 	}
 
+	/** The smallest rectangle around the tiles in play: the whole map, unless the battle is confined to part of it. */
+	public static fieldBounds(grid: GridData): GridArea {
+		if (grid.area.length === 0) {
+			return { column: 0, row: 0, columns: grid.columns, rows: grid.rows };
+		}
+
+		const columns = grid.area.map((cell) => cell % grid.columns);
+		const rows = grid.area.map((cell) => Math.floor(cell / grid.columns));
+		const column = Math.min(...columns);
+		const row = Math.min(...rows);
+
+		return { column, row, columns: Math.max(...columns) - column + 1, rows: Math.max(...rows) - row + 1 };
+	}
+
 	/**
 	 * Terrain of a tile, or null when the coordinates are off the map.
 	 */
