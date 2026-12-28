@@ -1,6 +1,6 @@
 ---
 name: storycraft
-description: "Binding craft rules for all Vigilans Nexum chapter prose (German) — voice, dialogue, structure, and the traps to avoid. Load before writing or revising any chapter, scene, or dialogue for this project, and before editing existing chapter text. Covers sentence rhythm, character idiolect, scene and sequel structure, recurring symbol systems, the thematic question every scene answers, and the known crutch words and padding patterns."
+description: "Craft rules for the German chapter prose of Vigilans Nexum in wiki/story/chapters/: voice, rhythm, dialogue, scene structure, symbols, known crutch words and padding. Load before writing or revising any chapter, scene or dialogue, boss lines included. Character sheets are charactercraft."
 ---
 
 > **Paths:** the design document lives in `wiki/`. Every `design/`, `story/`, `notes/`, `CHANGELOG.md` and `CLAUDE.md` below means the one under `wiki/`, e.g. `wiki/story/characters/`. Read `wiki/CLAUDE.md` before you start.
@@ -17,6 +17,26 @@ Charakterstimmen: Jede Figur spricht anders. Wer viel redet wenn er unsicher ist
 Ton: Ernst aber nie hoffnungslos. Humor entsteht weil Menschen Menschen sind – nie erzwungen. Epik entsteht durch Intimität, nicht durch Lautstärke. Hoffnung ist etwas das man verdienen muss.
 
 ---
+
+## Bevor eine Zeile geschrieben wird
+
+Geschrieben wird eine bestätigte Szene, nach dem Ablauf in `CLAUDE.md` – diese eine, nicht die nächste. Vorher gelesen, nicht erinnert:
+
+| Was | Wo |
+|---|---|
+| Aufbau der Story, Kapitelindex, welche Stränge parallel laufen | `story/README.md` |
+| Kapitelformat: Szenenüberschriften, Level-Kasten, `END OF CHAPTER`, Verlinkung | `story/Writing-Style-Guide.md` |
+| Persönlichkeit und Sprachmuster jeder Figur, die spricht | ihr Bogen in `story/characters/` |
+| Mythologie, Kalender | `story/lore/` |
+| Das Kapitel davor; bei einer weiteren Szene der bisherige Text des Kapitels | `story/chapters/` |
+| Wann und auf welcher Stufe jemand beitritt, vor jeder Rekrutierungsszene | `design/Progression-System.md` |
+| Wunde, Lüge und Testmoment der Kernfiguren | `notes/Character-Arcs.md` |
+
+- **Kontinuität:** Stimme, Wetter, Zustand des Nexus-Bands und eingeführte Objekte bleiben von Szene zu Szene gleich.
+- **Keine erfundene Zahl.** Level, Werte, Gegnerzahlen, Rundenzahlen und Klassennamen kommen aus `design/`, auch im Level-Kasten. Fehlt eine, wird um sie herum geschrieben und die Lücke gemeldet.
+- **Kein stiller Widerspruch** zu einem Bogen oder zur Lore. Handelt eine Figur gegen ihren Bogen, ist das ein begründeter Bogenschritt, oder der Bogen wird vorher geändert.
+
+**Bei Widerspruch zwischen den Quellen** gilt für Prosa dieser Skill, für Bögen `charactercraft`, für das Format der Style Guide. `notes/` ist datierte Analyse und überstimmt keinen davon.
 
 ## Die Frage, die jede Szene beantwortet
 
@@ -113,6 +133,7 @@ Zwei Fallen dabei:
 - Trägt die Szene ihre Aussage, ohne sie am Ende auszusprechen?
 - Wenn etwas verloren ging: bekommt es sein Sequel, oder wird sofort weitergearbeitet?
 - Nutzt das Kapitel eine Form, die drei Kapitel vorher schon dieselbe war?
+- Figuren, Orte und Level relativ verlinkt, Kapitel in `story/README.md` eingetragen?
 
 ---
 

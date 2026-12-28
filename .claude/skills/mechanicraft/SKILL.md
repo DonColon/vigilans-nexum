@@ -1,6 +1,6 @@
 ---
 name: mechanicraft
-description: "Binding rules for specifying game mechanics in Vigilans Nexum — the documents in design/mechanics/. Load before writing or revising any mechanic specification, before proposing a new system, before moving an item off the mechanics backlog, and before answering how a rule works. Covers the derivation order from purpose to in-world introduction, the design pillar run, the rule-versus-tuning-value boundary and where each number lives (the mechanic's own Balancing section, or the Balancing Guide for cross-system values), the interaction and trap-option checks, and the known drift in the existing mechanic files. Catalog entries belong to the catalog, unit numbers to `statcraft`, battles to `levelcraft`."
+description: "Rules for the mechanic specifications in wiki/design/mechanics/: purpose, cost, rules, balancing values, interactions, introduction. Load before writing or revising a mechanic, proposing a system, taking one off the backlog, and before answering how a rule works. Building it in code is create-game-feature; unit numbers are statcraft, battles levelcraft."
 ---
 
 > **Paths:** the design document lives in `wiki/`. Every `design/`, `story/`, `notes/`, `CHANGELOG.md` and `CLAUDE.md` below means the one under `wiki/`, e.g. `wiki/story/characters/`. Read `wiki/CLAUDE.md` before you start.
@@ -155,4 +155,4 @@ Wo der Bestand heute konkret abweicht, steht in `notes/Mechanics-Drift.md`.
 
 ---
 
-Systemspezifikation gehört zu Rulewright. Ihre Zahlen trägt der Abschnitt `## Balancing` der Mechanik, die systemübergreifenden `design/Balancing-Guide.md`, die Einträge der Katalog, die Werte einer Einheit `statcraft`, die Karte `levelcraft`. Dieser Skill trägt die Regeln, `notes/Mechanics-Drift.md` den Stand des Bestands.
+Die Zahlen einer Mechanik trägt der Abschnitt `## Balancing` der Mechanik, die systemübergreifenden `design/Balancing-Guide.md`, die Einträge der Katalog, die Werte einer Einheit `statcraft`, die Karte `levelcraft`. Dieser Skill trägt die Regeln, `notes/Mechanics-Drift.md` den Stand des Bestands.

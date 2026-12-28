@@ -1,6 +1,6 @@
 ---
 name: statcraft
-description: "Binding rules for the gameplay half of a Vigilans Nexum character sheet — joining level and tier, base stats, growth rates, max stats, abilities, combat arts, weapon proficiencies and the validation of the canon class path. Load before filling or revising any stat block in story/characters/, before inventing a class, ability or combat art for a unit, and before answering questions about how strong a unit is. Covers the derivation order, the budget and cap discipline, the reachability check, element-locked magic proficiencies, and the known drift in existing sheets. The narrative half belongs to `charactercraft`."
+description: "Rules for the gameplay half of a character sheet in wiki/story/characters/: joining level, base stats, growths, caps, abilities, combat arts, weapon ranks, check of the class path. Load before filling or revising a stat block, before inventing a class or ability for a unit, and before answering how strong a unit is. The person on the same sheet is charactercraft; generic enemies are levelcraft."
 ---
 
 > **Paths:** the design document lives in `wiki/`. Every `design/`, `story/`, `notes/`, `CHANGELOG.md` and `CLAUDE.md` below means the one under `wiki/`, e.g. `wiki/story/characters/`. Read `wiki/CLAUDE.md` before you start.
@@ -54,7 +54,7 @@ Reihenfolge ist nicht Geschmack. Wer bei den Basiswerten anfängt, muss dreimal 
 
 **1 – Beitrittslevel und Tier.** Aus der Rekrutierungstabelle in `Progression-System.md`. Der Part bestimmt das Level, das Level bestimmt das Klassen-Tier. Eine Figur, die in Part 06 beitritt, startet nicht als Base-Klasse.
 
-**2 – Canon Class Path.** Dieser Pfad wird **nicht hier gesetzt, sondern geprüft.** Er sagt, was die Figur in der Story wird – eine Entscheidung von Dardan, festgehalten von Lorekeeper. Dem Spieler wird er nie genannt: bei den Vigilant Knights, die als Citizen starten, ist die Klassenwahl wirklich seine.
+**2 – Canon Class Path.** Dieser Pfad wird **nicht hier gesetzt, sondern geprüft.** Er sagt, was die Figur in der Story wird – eine Entscheidung von Dardan, festgehalten in der Story-Hälfte (`charactercraft`). Dem Spieler wird er nie genannt: bei den Vigilant Knights, die als Citizen starten, ist die Klassenwahl wirklich seine.
 
 Die Prüfung gegen `catalog/Unit-Classes.md`: Jeder Klassenname muss dort existieren, und jede Klasse muss aus ihrer Vorgängerin tatsächlich hervorgehen können. Es gibt keine Unique-Klassen: Ein Lord Title (Aetherblade, Ashborn, …) ist der Name einer Master-Klasse, wenn Dardan oder Hasan sie halten, und der Lord Kit kommt obendrauf – auf jedem anderen Bogen endet der Pfad mit dem Namen der Master-Klasse. Hält der Pfad nicht, wird er gemeldet – nicht stillschweigend umgeschrieben, denn dann zeigt ein Kapitel eine Figur in einer Klasse, die es nicht geben kann.
 
@@ -153,6 +153,6 @@ Welche Bögen heute konkret betroffen sind, steht in `notes/Character-Sheet-Drif
 
 ---
 
-Systemarbeit gehört zu Rulewright. Die Story-Hälfte desselben Bogens trägt `charactercraft` und wird **zuerst** geschrieben – die persönliche Fähigkeit übersetzt, was dort über die Figur steht, und kann ohne sie nicht abgeleitet werden.
+Die Story-Hälfte desselben Bogens trägt `charactercraft` und wird **zuerst** geschrieben – die persönliche Fähigkeit übersetzt, was dort über die Figur steht, und kann ohne sie nicht abgeleitet werden. Ist sie noch leer: melden und anhalten, keine Figur zu einer Zahl erfinden. Ihre Abschnitte werden hier nicht angefasst.
 
 Dieser Skill trägt die Regeln, `design/` trägt die Zahlen, `notes/Character-Sheet-Drift.md` trägt den aktuellen Stand des Bestands.

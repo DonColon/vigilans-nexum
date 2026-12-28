@@ -1,6 +1,6 @@
 ---
 name: i18n-sync
-description: Keeps the Vigilans Nexum interface strings in sync - the flat en.json / de.json tables under src/game/i18n against every i18n() call in src - by finding keys used but undefined, defined but unused, missing from one locale, or with placeholders that differ between locales, then adding the missing keys with a German and an English wording. Use whenever the user asks to add, translate, rename or clean up a label, menu row, message or any UI text, mentions a missing translation or a key showing up raw in the game, or after a feature has added i18n() calls; also use it to add a new language.
+description: "Keeps the interface strings of Vigilans Nexum in sync: the en.json / de.json tables in src/game/i18n against every i18n() call. Use to add, translate, rename or clean up a label, menu row or message, when a key shows up raw in the game, after code added i18n() calls, or for a new language. Names and dialogue in content documents are add-content."
 argument-hint: [key or feature to sync, or "audit"]
 ---
 
@@ -46,7 +46,7 @@ Copy `en.json` to `src/game/i18n/<code>.json` (`<code>` is the BCP 47 primary ta
 
 ## Pitfalls that have bitten
 
-- `de.json` and `en.json` are each ~110 lines; an edit that only touches one is the most common way this breaks, and it breaks in CI, not locally, unless the i18n specs run.
+- An edit that only touches one of `de.json` and `en.json` is the most common way this breaks, and it breaks in CI, not locally, unless the i18n specs run.
 - Placeholders are filled by **name**; a translation that reorders them is fine, one that renames them is broken silently.
 - The checker's regex finds `i18n("literal")`, dotted template prefixes (`` `x.${ ``) and any dotted string literal that is a defined key. A key built by concatenation (`"roster." + stat`) is invisible to it - write templates, not concatenation, so the tooling keeps working.
 - A menu row's **id** (`ids` on `MenuComponent`, what `ui:menuConfirmed` reports) is not its label; only the label is a key. Do not put `i18n` keys in `ids`.

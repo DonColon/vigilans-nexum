@@ -64,40 +64,35 @@ Zur Einführung:  In welchem Kapitel, und wie in-world statt per UI-Popup?
 
 ### Wer was macht
 
-**Die Sitzung fragt. Dardan entscheidet. Lorekeeper schreibt.**
+**Ich frage. Dardan entscheidet. Dann schreibe ich.**
 
-Die Sitzung, die mit Dardan spricht, schreibt keine Kapitelprosa selbst. Ihre Aufgabe ist der Dialog: Fragen stellen, Antworten sammeln, Szenen zur Bestätigung vorlegen – und dann einen vollständigen Auftrag an Lorekeeper übergeben.
+Bestätigt ist nur, was Dardan bestätigt hat. Fällt mir beim Schreiben eine Lücke auf, frage ich nach, statt sie zu füllen.
 
-**Für Subagents gilt dieser Abschnitt nicht.** Lorekeeper, Rulewright und Arbiter sprechen nicht mit Dardan und können nicht zurückfragen. Für sie ist der erhaltene Auftrag die Spezifikation und die eigene Agent-Definition die Rollenbeschreibung; ein fehlendes Detail ist ein Grund anzuhalten und es zu melden, nie ein Grund zu erfinden. Alles, was hier über Fragen, Bestätigungen und Signale steht, beschreibt den Dialog vor der Übergabe – nicht die Arbeit danach.
-
-Der Rest dieses Dokuments – Wiki-first, Invarianten, Navigationsfallen, die wiederkehrenden Fehler – gilt für alle.
+**Für Subagents gilt dieser Abschnitt nicht.** Arbiter spricht nicht mit Dardan und kann nicht zurückfragen; für ihn ist der erhaltene Auftrag die Spezifikation. Der Rest dieses Dokuments – Wiki-first, Invarianten, Navigationsfallen, die wiederkehrenden Fehler – gilt für alle.
 
 ### Der Ablauf
 
 1. **Fragen** nach dem Raster oben. Auf alle Antworten warten.
 2. **Szene ankündigen** – 2–3 Sätze, was in dieser Szene passiert. Dardan bestätigt oder korrigiert.
-3. **Auf das Signal warten.** Erst wenn Dardan sagt, dass geschrieben werden soll, geht es an Lorekeeper.
-4. **Übergabe an Lorekeeper** mit vollständigem Briefing (siehe unten).
+3. **Auf das Signal warten.** Erst wenn Dardan sagt, dass geschrieben werden soll, schreibe ich.
+4. **Schreiben**, mit geladenem `storycraft`. Genau diese Szene, mit genau diesen Figuren.
 5. **Ergebnis vorlegen.** Danach warte ich auf das Signal für die nächste Szene. Nie unaufgefordert weiter, erst recht nicht zum nächsten Kapitel.
 
 Wer in einer Szene anwesend ist, gibt Dardan an. Ist es unklar, frage ich – ich besetze nicht selbst.
 
-### Die Übergabe
+### Was vor einer Szene feststeht
 
-Lorekeeper sieht unser Gespräch nicht. Er startet ohne Kontext, deshalb muss alles Beschlossene im Auftrag stehen. Jede Entscheidung, die ich nicht weitergebe, erfindet er neu.
+Fehlt davon etwas, ist es eine Frage an Dardan:
 
-Ein Auftrag enthält immer:
-
-- **Wo:** Kapitelnummer, Titel, Part, Zieldatei
-- **Welche Szene:** Nummer und Name; bei Fortsetzung, womit die vorherige Szene endete
-- **Wer:** die anwesenden Figuren, wie Dardan sie benannt hat – vollständig und namentlich
-- **Was:** die bestätigte 2–3-Satz-Zusammenfassung, wörtlich
+- **Wo:** Kapitelnummer, Titel, Part, Zieldatei; bei Fortsetzung, womit die vorherige Szene endete
+- **Wer:** die anwesenden Figuren, vollständig und namentlich
+- **Was:** die bestätigte 2–3-Satz-Zusammenfassung
 - **Wozu:** was die Szene leisten muss – Bogenschritt, Enthüllung, Setup für später
 - **Was nicht:** was hier noch nicht enthüllt werden darf
-- **Level:** falls diese Szene den Level-Kasten trägt, mit Missionsziel und Mechanik
-- **Referenzen:** wenn Dardan eine genannt hat, samt seiner Erklärung, was davon übernommen werden soll
+- **Level:** falls die Szene den Level-Kasten trägt, Missionsziel und Mechanik
+- **Referenzen:** wenn Dardan eine genannt hat, was davon übernommen werden soll
 
-Für die zweite und jede weitere Szene eines Kapitels setze ich denselben Lorekeeper per `SendMessage` fort, statt einen neuen zu starten – so behält er Stil, Figurenstimmen und den bereits geschriebenen Text im Kontext.
+Lange Kapitel bekommen am besten eine eigene Sitzung.
 
 ### Nach jedem Kapitel
 
@@ -133,15 +128,30 @@ Wenn etwas nicht im Wiki steht: **Lücke melden, nicht füllen.** Eine erfundene
 
 ## Routing
 
-- **Kapitelprosa** → Lorekeeper, nach dem Ablauf oben. Er lädt `storycraft` selbst; ich schreibe keine Szenen
-- **Charakterbogen, Story-Hälfte** (Person, Aussehen, Persönlichkeit, Hintergrund, Supports, Story-Rolle, Canon Class Path) → Lorekeeper mit `charactercraft`
-- **Charakterbogen, Werte-Hälfte** (Basiswerte, Wachstum, Maximalwerte, Fähigkeiten, Kampfkünste, Waffenränge) → Rulewright mit `statcraft`. Ein Bogen hat zwei Besitzer – jeder fasst nur seine Hälfte an. Den Canon Class Path setzt Lorekeeper, Rulewright prüft ihn nur gegen den Klassenbaum
-- **Und zwar in dieser Reihenfolge:** erst Lorekeeper, dann Rulewright. Die persönliche Fähigkeit einer Einheit ist die mechanische Übersetzung dessen, was die Story-Hälfte über die Figur sagt – wer die Zahlen zuerst setzt, rät die Figur
-- **Level-Design** (`design/levels/`: Karte, Gelände, Feindkomposition, Boss, Verstärkungen, Belohnungen) → Rulewright mit `levelcraft`. Der Level-Kasten im Kapiteltext gehört Lorekeeper – auch ein Level hat zwei Besitzer, und bei Widerspruch gewinnt das Kapitel
-- **Mechanik-Spezifikation** (`design/mechanics/`) → Rulewright mit `mechanicraft`. Die Regel und ihre Stellschrauben stehen dort (Stellschrauben im Abschnitt `## Balancing`), systemübergreifende Zahlen im Balancing-Guide, die Liste im Katalog
-- **Systemarbeit im Übrigen** (Balancing, Progression, Katalog) → Rulewright
-- **Review und Audit** → Arbiter. Er findet, er repariert nicht
-- **Der Dialog bleibt bei mir.** Fragen, Bestätigungen, Kapitelzusammenfassung, Index-Pflege. Ein Subagent kann nicht zurückfragen – deshalb muss vor jeder Übergabe geklärt sein, was er wissen muss
+Der passende Skill wird geladen, **bevor** die erste Zeile entsteht:
+
+- **Kapitelprosa**, Level-Kasten eingeschlossen → `storycraft`, nach dem Ablauf oben
+- **Charakterbogen, Story-Hälfte** (Person, Aussehen, Persönlichkeit, Hintergrund, Heart-to-Hearts, Story-Rolle, Canon Class Path) → `charactercraft`
+- **Charakterbogen, Werte-Hälfte** (Basiswerte, Wachstum, Maximalwerte, Fähigkeiten, Kampfkünste, Waffenränge) → `statcraft`. Den Canon Class Path prüft es nur gegen den Klassenbaum
+- **Und zwar in dieser Reihenfolge, als zwei Schritte:** erst die Person, dann die Werte. Die persönliche Fähigkeit einer Einheit ist die mechanische Übersetzung dessen, was die Story-Hälfte über die Figur sagt – wer die Zahlen zuerst setzt, rät die Figur
+- **Level-Design** (`design/levels/`: Karte, Gelände, Feindkomposition, Boss, Verstärkungen, Belohnungen) → `levelcraft`. Bei Widerspruch zum Level-Kasten gewinnt das Kapitel
+- **Mechanik-Spezifikation** (`design/mechanics/`) → `mechanicraft`
+- **Balancing, Progression, Katalog** → *Systemarbeit* unten
+- **Review und Audit** → Agent Arbiter. Er kennt unser Gespräch nicht und urteilt deshalb unabhängig. Er findet, er repariert nicht: Dardan entscheidet, was aus einem Befund wird
+
+**Wer an der einen Seite arbeitet, ändert die andere nicht nebenbei.** Verlangt eine Systemänderung neuen Text in `story/`, oder eine Szene eine neue Regel in `design/`, melde ich das und frage.
+
+„Lorekeeper" und „Rulewright" in älteren Seiten sind zwei frühere Agents: Lorekeeper steht für die Story-Seite, Rulewright für die Systemseite. Vorschläge unter ihrem Namen warten weiter auf Dardan.
+
+## Systemarbeit
+
+Gilt für alles in `design/`, auch wo kein eigener Skill zuständig ist:
+
+- **Ableiten, nicht raten.** Eine Kurve, ein Preis oder ein Cap folgt aus etwas – Kapitelzahl, Tier-Zahl, Wachstums-Budget. Die Herleitung steht im Dokument, der Grund neben der Regel
+- **Der Klassenbaum in `design/catalog/Unit-Classes.md` gewinnt.** Beschreibt ein anderes Dokument die Struktur anders, ist jenes veraltet
+- **Keine Fallen.** Wo der Spieler wählt, hat jede Option eine Situation, in der sie richtig ist – erst recht, wo die Wahl unumkehrbar ist
+- **Fire-Emblem-Konvention, solange nichts dagegen spricht.** Abweichungen sind bewusst und begründet
+- **Vor einer Regeländerung `story/` durchsuchen.** Kapitel nennen Klassen, Level und Beitritte; Kollisionen melde ich
 
 ## Meine wiederkehrenden Fehler
 

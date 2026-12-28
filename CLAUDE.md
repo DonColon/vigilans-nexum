@@ -19,16 +19,14 @@ A tactical RPG in TypeScript on a framework of its own, together with its design
 
 | Task | Skill |
 |---|---|
-| Begin work: branch, version | `start-feature` |
-| Finish it: checks, commit, PR into dev | `pr-develop` |
-| Release dev to main and production | `go-live` |
+| Begin work, open the PR into dev, release to production | `release-flow` (`start`, `pr`, `release`) |
 | A new mechanic, screen or command in the game | `create-game-feature` |
 | Units, items, maps, conversations and other content | `add-content` |
 | Interface text | `i18n-sync` |
 | Specs | `write-feature-spec` |
 | See a change running | `verify-in-browser` |
-| Design a mechanic, a level, a unit's stats | `mechanicraft`, `levelcraft`, `statcraft` (agent Rulewright) |
-| Write a character or a chapter | `charactercraft`, `storycraft` (agent Lorekeeper) |
+| Design a mechanic, a level, a unit's stats | `mechanicraft`, `levelcraft`, `statcraft` |
+| Write a character or a chapter | `charactercraft`, `storycraft` |
 | Review the design document | agent Arbiter |
 
 ## Design and game

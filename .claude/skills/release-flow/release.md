@@ -1,12 +1,8 @@
----
-name: go-live
-description: Releases Vigilans Nexum from dev to main and production - scope and version check, a look at the preview, PR dev to main, watching release and deploy, smoke test of the live game, branch cleanup. Use for "PR nach main", "setz es produktiv", "go live", "Release", "ist gemerged, jetzt main".
-argument-hint: "[optional: version]"
----
-
 # Release: dev → main → production
 
 A merge into `main` publishes the full release and deploys to Netlify production. A fully released version can not be overwritten, only followed by a higher one.
+
+The rules at the top of [SKILL.md](SKILL.md) apply here as well.
 
 ## 1. Scope
 
@@ -19,7 +15,7 @@ gh release list --repo DonColon/vigilans-nexum --limit 5
 ```
 
 - Nothing between main and dev: there is nothing to release, say so.
-- The version must be higher than the latest full release; a pre-release of the same version is expected. Otherwise raise it on a `fix/` branch through `pr-develop`, never directly on dev.
+- The version must be higher than the latest full release; a pre-release of the same version is expected. Otherwise raise it on a `fix/` branch through a pull request into dev, never directly on dev.
 
 ## 2. Is dev healthy?
 
