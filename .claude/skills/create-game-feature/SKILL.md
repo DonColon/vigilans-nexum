@@ -1,6 +1,6 @@
 ---
 name: create-game-feature
-description: Adds a new gameplay feature to Vigilans Nexum under src/game/<feature>, laid out and wired the way the framework expects - folders, components, rules, states, commands, systems, events, content, i18n, specs and registration in src/index.ts. Use whenever the user asks to add, scaffold, design or extend a feature, mechanic, screen, command, overlay or phase of the game; it explains the framework's architecture and conventions so the result matches the existing features.
+description: "Builds or extends a gameplay feature of Vigilans Nexum in TypeScript under src/game/<feature>: a mechanic, screen, command, overlay or phase, laid out and wired the way the framework expects. Use for any request that needs new game code. Data alone (units, items, maps, dialogue) is add-content; specifying the rule in the wiki is mechanicraft."
 argument-hint: <feature-name> <one-line purpose>
 ---
 
@@ -22,7 +22,7 @@ Read the **Features** table in `README.md` (`## Features`): every feature and wh
 
 The wiki leads, the game implements. Read the mechanic's page in `wiki/design/mechanics/` (index: its `README.md`) and take rules and values from there, from its `## Balancing` section and from `wiki/design/Balancing-Guide.md`.
 
-- **No page, or one that leaves the rule open**: a gap. Say so and ask whether to specify it first (agent Rulewright with `mechanicraft`, by the rules of `wiki/CLAUDE.md`) or to build with provisional values. Never invent a rule silently.
+- **No page, or one that leaves the rule open**: a gap. Say so and ask whether to specify it first (`mechanicraft`, by the rules of `wiki/CLAUDE.md`) or to build with provisional values. Never invent a rule silently.
 - **The code has to deviate**: report it. When the user agrees, the page changes in the same pull request.
 
 The comment on the feature class ends with `@see wiki/design/<page>.md`, one line per page. The game points at the wiki, never the other way round. `test/tools/WikiReferences.spec.ts` fails on a page that does not exist.
@@ -65,7 +65,7 @@ The comment on the feature class ends with `@see wiki/design/<page>.md`, one lin
 
 8. **Register it in the README.** Add a row to the *Features* table in `README.md` at the feature's install position, in the same one-line "Owns" style as its neighbours. If it adds a scheduled system, add it to the *Render layers and priorities* table; if it adds a document format, add it to the table in *Content and assets*; if it adds a folder the layout tree should show, add that line.
 
-9. **Specs** under `test/game/<feature>/`: a pure spec for the rules and content (`<Name>.spec.ts`) and a flow spec that installs the real features and drives the event queue (`<Name>Flow.spec.ts`) - templates in templates.md; the harness, the event cascades with their pass counts, the fixtures and the helper idioms are in the `write-feature-spec` skill. A new event chain goes into its `cascades.md`.
+9. **Specs** under `test/game/<feature>/`: a pure spec for the rules and content (`<Name>.spec.ts`) and a flow spec that installs the real features and drives the event queue (`<Name>Flow.spec.ts`) - templates, harness, event cascades with their pass counts, fixtures and helper idioms are in the `write-feature-spec` skill. A new event chain goes into its `cascades.md`.
 
 10. **Verify**, in this order, and fix what fails: `npx tsc --noEmit`; `npm run lint` (this is what enforces the folder layering); `npx vitest run test/game/<feature>`; `npx vitest run` (the whole suite - a new event or key can break another spec). Run the full suite **before** you change anything and note what already fails; anything failing afterwards that did not fail then is yours. Then see it in the game with the `verify-in-browser` skill (it starts the dev server and drives frames by hand, since rAF is frozen in an automation tab).
 

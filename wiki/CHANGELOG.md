@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+**Lorekeeper and Rulewright are dissolved, Arbiter stays** (decided by Dardan, 2026-12-28)
+- **The session that talks to Dardan now writes prose and specs itself, with the craft skills.** The two agents could not see the conversation or ask back, so every decision had to be handed over in a briefing, and whatever was missing there was lost or invented. Their knowledge had already moved into the skills; the rules that stood only in the agents are now in `storycraft`, `statcraft` and `CLAUDE.md`.
+- **Arbiter stays because it does not know the conversation.** A reviewer is worth something only if it did not take part in the decisions.
+- **What stays the same:** ask first, confirm each scene, wait for the signal; the two halves of a character sheet are written separately, person before numbers; the chapter wins over the level document. Older pages keep the names Lorekeeper (story side) and Rulewright (systems side).
+
 **The maps of Level 01 are drawn with the game's own tileset** (decided by Dardan, 2026-12-28)
 - **`vigilans-24` replaces the Kenney 1-Bit Pack on both maps.** Only the look changes: size, obstacles, cover and starting tiles of all three fights stay as they were. The tile numbers in the level's legends belong to the sketches there, which keep the old tileset.
 

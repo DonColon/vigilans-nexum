@@ -1,6 +1,6 @@
 ---
 name: write-feature-spec
-description: Writes or extends Vitest specs for Vigilans Nexum the way the project's existing specs are built - pure rule specs, view specs, and flow specs that install the real features, stub the map by state type, drive the EventBus queue pass by pass and run scheduled systems by hand. Use whenever the user asks for tests, specs, coverage or a regression test for a feature, rule, view, command or bug in src/game or src/core, or when a feature or content change is done and needs its specs; it knows the harness in vitest.setup.ts, the event cascades and how many queue passes each costs, the shipped fixtures and the helper idioms.
+description: "Writes or extends Vitest specs for Vigilans Nexum: rule specs, view specs, and flow specs that drive the event queue against the real features. Use for tests, coverage or a regression test in src/game or src/core, and when a finished feature, fix or content change needs its specs."
 argument-hint: <feature or file> <what to cover>
 ---
 
@@ -17,13 +17,13 @@ Expected values come from the wiki page the feature names (`@see wiki/...`), not
 | What is under test | Shape | File | Read first |
 |---|---|---|---|
 | A pure function - a rule, a formula, a content parser | **Rule spec**: build data, call, assert hand-computed values | `test/game/<feature>/<Name>.spec.ts` | `test/game/combat/CombatMath.spec.ts`, `test/game/objective/Outcome.spec.ts` |
-| A view helper - lines, layout, placement, colours | **View spec**: same as a rule spec, with the viewport / cell numbers from `game.config.ts` (1536×768, cell 32) | `test/game/<feature>/<View>.spec.ts` | `test/game/status/UnitCard.spec.ts` |
+| A view helper - lines, layout, placement, colours | **View spec**: same as a rule spec, with an explicit viewport; the game's own is 1280×720 (`game.config.ts`) at 48 px a cell (`MapTheme.cellSize`) | `test/game/<feature>/<View>.spec.ts` | `test/game/status/UnitCard.spec.ts` |
 | A feature reacting to events and states - "when X, then Y is on screen / on the sheet" | **Flow spec**: install real features, stub the map, drive the queue | `test/game/<feature>/<Name>Flow.spec.ts` (or `<Name>.spec.ts` when the feature has one flow file, as `Visit.spec.ts`, `Trade.spec.ts`) | `test/game/experience/ExperienceFlow.spec.ts`, `test/game/objective/ObjectiveFlow.spec.ts` |
 | A framework class under `src/core` | One spec per class, no game features installed | `test/core/<path>/<Class>.spec.ts` | its neighbours |
 
 A bug fix gets a test in the existing file of the right shape, named for the behaviour, not the bug. Prefer a rule spec: if the behaviour can be pulled into a pure function in `rules/`, do that and test it there; the flow spec then only checks the wiring.
 
-Skeletons for the rule and flow shapes are in `.claude/skills/create-game-feature/templates.md` (the last two sections). Use them; do not re-derive the setup from scratch.
+Skeletons for the rule and flow shapes are in [templates.md](templates.md). Use them; do not re-derive the setup from scratch.
 
 ## The harness, in eight facts
 

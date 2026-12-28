@@ -1,6 +1,6 @@
 ---
 name: levelcraft
-description: "Binding rules for Vigilans Nexum level design — the design documents in design/levels/, their derivation from the chapter, map and objective design, enemy composition, boss units, reinforcements, rewards and difficulty variants. Load before creating or revising any file in design/levels/, before designing a map or enemy roster for a chapter, and before answering questions about how a battle plays. Covers the derivation order, objective variety across a part, the deployment and enemy-level bands, the mandatory agreement between the chapter's level box and the design document, and the known drift in the existing levels. The level box inside the chapter text belongs to Lorekeeper."
+description: "Rules for the level documents in wiki/design/levels/: map, objective, enemy roster, boss, reinforcements, rewards, difficulty variants. Load before designing or revising a battle and before answering how one plays. The level box inside the chapter text is storycraft; building the finished level in the game is add-content."
 ---
 
 > **Paths:** the design document lives in `wiki/`. Every `design/`, `story/`, `notes/`, `CHANGELOG.md` and `CLAUDE.md` below means the one under `wiki/`, e.g. `wiki/story/characters/`. Read `wiki/CLAUDE.md` before you start.
@@ -11,14 +11,14 @@ Ein Level ist die Stelle, an der Story und Systeme dasselbe sagen müssen. Das K
 
 ---
 
-## Zwei Dateien, zwei Besitzer
+## Zwei Dateien, zwei Aufgaben
 
 Jedes Level existiert an zwei Orten. Das ist kein Versehen, sondern die Arbeitsteilung:
 
-| | Wo | Wer | Was |
+| | Wo | Skill | Was |
 |---|---|---|---|
-| **Level-Kasten** | im Kapiteltext | Lorekeeper | Sieg, Niederlage, Sekundärziel, Mechaniken, Aufstellung – die Kurzfassung, die der Leser sieht |
-| **Level-Design** | `design/levels/Level-XX-*.md` | Rulewright | Karte, Gelände, Feindkomposition, Boss, Verstärkungen, Belohnungen, Schwierigkeitsvarianten |
+| **Level-Kasten** | im Kapiteltext | `storycraft` | Sieg, Niederlage, Sekundärziel, Mechaniken, Aufstellung – die Kurzfassung, die der Leser sieht |
+| **Level-Design** | `design/levels/Level-XX-*.md` | `levelcraft` | Karte, Gelände, Feindkomposition, Boss, Verstärkungen, Belohnungen, Schwierigkeitsvarianten |
 
 **Der Kasten ist die Zusammenfassung, das Dokument die Ausführung.** Beide müssen dasselbe sagen. Wo sie das nicht tun, gewinnt der Kapiteltext – er ist geschrieben, gelesen und in der Story verankert; das Design-Dokument entsteht danach.
 
@@ -76,7 +76,7 @@ Die Feindzahl folgt dem Deployment-Limit und der Kartengröße. Mehr Gegner sind
 
 **6 – Der Boss.** Ein benannter Boss hat einen eigenen Charakterbogen, und **dort stehen seine Werte** – als Zeile unter *Stats by Appearance*, eine je Kapitel, in dem er auftritt. Das Level-Dokument verlinkt den Bogen und trägt nur, was zu diesem Gefecht gehört: Ausrüstung, KI-Muster, Position, Verstärkungsverhalten, Dialoge.
 
-Existiert der Bogen noch nicht oder fehlt die Zeile für dieses Kapitel, ist das eine Meldung an Rulewright bzw. Lorekeeper – keine Einladung, die Werte hier zu erfinden. Sie stünden dann an einem zweiten Ort und würden beim ersten Balancing-Durchgang auseinanderlaufen.
+Existiert der Bogen noch nicht oder fehlt die Zeile für dieses Kapitel, ist das eine Meldung an Dardan (Werte: `statcraft`, Person: `charactercraft`) – keine Einladung, die Werte hier zu erfinden. Sie stünden dann an einem zweiten Ort und würden beim ersten Balancing-Durchgang auseinanderlaufen.
 
 Der Boss braucht eine Fähigkeit, die den Kampf verändert, und einen Grund, warum man ihn nicht einfach umstellt. Seine Dialoge – vor dem Kampf, bei Niederlage, optional gegen eine bestimmte Figur – stehen im Level-Dokument und sind der einzige Ort, an dem hier Prosa entsteht. Sie folgen `storycraft` und der Stimme aus dem Charakterbogen.
 
@@ -171,4 +171,4 @@ Wo der Bestand heute konkret abweicht – mit Kapitel, Befund und Schwere – st
 
 ---
 
-Level-Design gehört zu Rulewright. Der Kasten im Kapiteltext gehört Lorekeeper und folgt `story/Writing-Style-Guide.md`; Boss-Dialoge folgen `storycraft`. Dieser Skill trägt die Regeln, `design/Balancing-Guide.md` trägt die Zahlen, `notes/Level-Design-Drift.md` trägt den Stand des Bestands.
+Der Kasten im Kapiteltext folgt `story/Writing-Style-Guide.md`; Boss-Dialoge folgen `storycraft`. Dieser Skill trägt die Regeln, `design/Balancing-Guide.md` trägt die Zahlen, `notes/Level-Design-Drift.md` trägt den Stand des Bestands.

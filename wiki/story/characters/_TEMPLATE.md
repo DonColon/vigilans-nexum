@@ -81,7 +81,7 @@
 <!-- Prosa: Warum schließt sie sich an? Was gewinnt sie, was riskiert sie,
      was hätte sie stattdessen tun können? Nur bei rekrutierbaren Figuren. -->
 
-<!-- ┈┈┈┈┈┈┈┈┈┈ ab hier Rulewright ┈┈┈┈┈┈┈┈┈┈ -->
+<!-- ┈┈┈┈┈┈┈┈┈┈ ab hier statcraft ┈┈┈┈┈┈┈┈┈┈ -->
 
 **Joining Level:**
 

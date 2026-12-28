@@ -1,6 +1,6 @@
 ---
 name: charactercraft
-description: "Binding rules for the narrative half of a Vigilans Nexum character sheet — personal data, appearance, personality, backstory, recruitment framing, elemental affinity, Heart-to-Hearts, story role. Load before creating or revising any file in story/characters/, and before answering questions about who a character is. Covers section order and form, the wound/lie/test-moment method, idiolect, the wiki-first verification pass, and the known drift in existing sheets. The gameplay half (stats, growth rates, classes, abilities) belongs to `statcraft`."
+description: "Rules for the narrative half of a character sheet in wiki/story/characters/: person, appearance, personality, speech pattern, backstory, recruitment, affinity, Heart-to-Hearts, story role. Load before creating or revising a sheet and before answering who a character is. Stats, classes and abilities of the same sheet are statcraft; chapter prose is storycraft."
 ---
 
 > **Paths:** the design document lives in `wiki/`. Every `design/`, `story/`, `notes/`, `CHANGELOG.md` and `CLAUDE.md` below means the one under `wiki/`, e.g. `wiki/story/characters/`. Read `wiki/CLAUDE.md` before you start.
@@ -63,13 +63,13 @@ Feste Reihenfolge:
 
 ```
 Personal Information · Appearance · Personality · Backstory · Recruitment
-─── Rulewright ───────────────────────────────────────────────
+─── statcraft ────────────────────────────────────────────────
 [Werteblock] · Abilities · Combat Arts · Weapon Proficiencies
-─── Lorekeeper ───────────────────────────────────────────────
+─── charactercraft ──────────────────────────────────────────────
 Canon Class Path · Heart-to-Hearts · Story Role · Trivia
 ```
 
-*Recruitment* ist geteilt: die Prosa gehört hierher, Beitrittslevel, Startklasse und Ausrüstung zu `statcraft`. *Canon Class Path* steht auf der Story-Seite, weil er sagt, was die Figur **wird** – Rulewright prüft ihn nur gegen den Klassenbaum.
+*Recruitment* ist geteilt: die Prosa gehört hierher, Beitrittslevel, Startklasse und Ausrüstung zu `statcraft`. *Canon Class Path* steht auf der Story-Seite, weil er sagt, was die Figur **wird** – `statcraft` prüft ihn nur gegen den Klassenbaum.
 
 Am Dateiende `**Version:**`, `**Created:**`, `**Last Updated:**`. HTML-Kommentare aus dem Template werden vor dem Speichern gelöscht.
 
@@ -124,7 +124,7 @@ Anders als der MBTI-Typ hat dieses Feld **keine Werteliste**, und das ist der Pu
 
 **Die Probe: Könnte jemand daraus eine Dialogzeile schreiben, ohne die Figur zu kennen?** Bei „warmherzig, aber nicht schwach" nicht – das ist Haltung. Bei „erste Person Plural, wo andere ‚du' sagen" schon – das ist Struktur. Steht im Feld Haltung, ist es nicht ausgefüllt, nur belegt.
 
-Dieses Feld ist der Grund, warum der Tag-Test in `storycraft` überhaupt bestehbar ist. Es ist die Zeile, die Lorekeeper zwanzig Kapitel später nachschlägt.
+Dieses Feld ist der Grund, warum der Tag-Test in `storycraft` überhaupt bestehbar ist. Es ist die Zeile, die beim Schreiben zwanzig Kapitel später nachgeschlagen wird.
 
 ### Backstory – drei bis fünf Absätze
 
@@ -151,7 +151,7 @@ Die großen Gespräche des Affinity-Systems (`design/mechanics/Affinity.md`). Zw
 - **S ist nur das Maximum der Skala**, keine Paarung. Es gibt keine Heirat, kein exklusives Paar, kein gebundenes Ende. Ob zwei Figuren einander lieben, entscheidet die Story auf dem Bogen und im Kapitel – nicht ein Rang. Ein „S-Support: Endgame only" ist ein Rest des alten Modells und wird gestrichen.
 - Ein Gespräch darf zusätzlich hinter einem Kapitel liegen („nicht vor Ch 30"), wenn es Wissen braucht, das die Gruppe vorher nicht hat. Dann steht das Kapitel dabei.
 
-Die drei skizzieren eine Bewegung: das erste stellt die Frage, das zweite legt etwas offen, das dritte verändert etwas. Ein Satz pro Gespräch genügt. Auf dem Bogen steht der Rang vor dem Satz, damit Lorekeeper beim Ausschreiben weiß, wie weit das Paar da schon ist.
+Die drei skizzieren eine Bewegung: das erste stellt die Frage, das zweite legt etwas offen, das dritte verändert etwas. Ein Satz pro Gespräch genügt. Auf dem Bogen steht der Rang vor dem Satz, damit beim Ausschreiben klar ist, wie weit das Paar da schon ist.
 
 ### Story Role
 
@@ -219,6 +219,6 @@ Nur, was den Bogen sonst nirgends berührt und trotzdem eine Szene tragen könnt
 
 ---
 
-Die Gameplay-Hälfte desselben Bogens gehört zu `statcraft`, der Ton der Kapitelprosa zu `storycraft`. Geschrieben wird der Bogen von Lorekeeper; die Zahlen darin setzt Rulewright – und zwar **danach**: die persönliche Fähigkeit einer Einheit übersetzt, was hier über die Figur steht.
+Die Gameplay-Hälfte desselben Bogens gehört zu `statcraft`, der Ton der Kapitelprosa zu `storycraft`. Die Zahlen kommen **danach**, in einem eigenen Schritt: die persönliche Fähigkeit einer Einheit übersetzt, was hier über die Figur steht.
 
 Wo der Bestand heute von diesen Regeln abweicht, steht in `notes/Character-Sheet-Drift.md`. Dieser Skill trägt die Regeln, jene Datei den Stand.

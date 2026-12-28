@@ -1,6 +1,6 @@
 ---
 name: verify-in-browser
-description: Launches Vigilans Nexum in the dev server and drives it in Chrome to see a change working - moves the cursor, confirms, opens menus, walks a unit, fights, and screenshots or records the result - using the dev-only window.game handle to pump frames, since rAF is frozen in an automation tab. Use whenever the user asks to run, start, launch, screenshot, record or "check in the game / browser" that something works, or when a feature, content or UI change is done and needs to be seen live rather than only in the specs.
+description: "Runs Vigilans Nexum in the dev server and drives it in Chrome, frame by frame through window.game, to see a change working and to screenshot or record it. Use to run, start, launch or screenshot the game, to check something in it, and when a visible change is done but was not seen live yet."
 argument-hint: <what to see working, e.g. "the Seize row appears on the throne">
 ---
 

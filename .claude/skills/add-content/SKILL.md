@@ -1,6 +1,6 @@
 ---
 name: add-content
-description: Adds or changes game content for Vigilans Nexum - a unit sheet, a class, a weapon, an item, a deployment placement or objective, a conversation, a house, a door or chest, or a whole new scenario / map - as the JSON documents under src/assets/data, and wires them through the asset manifest, vitest.setup.ts and the scenario constants. Use whenever the user asks to add a character, enemy, boss, weapon, staff, item, map, chapter, scenario, dialogue, house, chest or door, or to move, rename or retune any of those; it knows every document's shape and the cross-references the loaders check at startup.
+description: "Adds or changes game content of Vigilans Nexum as JSON under src/assets/data: units, enemies, bosses, classes, weapons, staves, items, placements, objectives, conversations, houses, doors, chests, maps, scenarios, chapters. Use to add, move, rename or retune any of them in the game. New behaviour in code is create-game-feature; designing the content in the wiki is statcraft, levelcraft or storycraft."
 argument-hint: <unit | class | weapon | item | placement | conversation | house | lock | scenario> <what>
 ---
 
@@ -17,7 +17,7 @@ Arguments: `$ARGUMENTS` - the first word is the kind of content, the rest says w
 | Content | Page | When it is missing or silent |
 |---|---|---|
 | Unit sheet | `wiki/story/characters/` (person, stats, class path) | `charactercraft`, then `statcraft` |
-| Class, weapon, item, tome | `wiki/design/catalog/` | agent Rulewright |
+| Class, weapon, item, tome | `wiki/design/catalog/` | *Systemarbeit* in `wiki/CLAUDE.md` |
 | Deployment, objective, houses, locks, map | `wiki/design/levels/` | `levelcraft` |
 | Conversation | the chapter in `wiki/story/chapters/` | `storycraft` |
 
