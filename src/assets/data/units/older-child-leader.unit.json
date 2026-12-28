@@ -5,6 +5,7 @@
 	"id": "older-child-leader",
 	"name": "Anführer",
 	"faction": "enemy",
+	"sprite": "generic-man-blond",
 	"class": "citizen",
 	"level": 2,
 	"weapon": "bronze-axe",

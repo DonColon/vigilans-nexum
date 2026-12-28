@@ -131,7 +131,7 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | `map` | the grid, the cursor, the `MapState` the battle lives in, the terrain readout |
 | `lighting` | the light of a battle map: its ambient colour, the pools of lanterns and fires and their flicker, computed from the tile map's `lighting` field |
 | `ui` | textboxes (`DialogState`), menus (`MenuState`), notices (`PopupState`) and their rendering |
-| `units` | putting units on the map from the deployment sheet, their sheets, tokens and positions |
+| `units` | putting units on the map from the deployment sheet, their sheets, positions and figures: put together from the sprite layers once per look, standing, walking, fighting, drained of colour once they have acted |
 | `turn` | the turn counter, the phases, the phase banner |
 | `roster` | the "Units" army list screen |
 | `options` | the options screen; the settings themselves live on the core `OptionsService` |

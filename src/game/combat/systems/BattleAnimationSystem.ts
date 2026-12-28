@@ -5,6 +5,7 @@ import { EventBus } from "@/core/events/EventBus";
 import { GameStateManager } from "@/core/GameStateManager";
 import { GameCoreService } from "@/core/service/GameCoreService";
 import { UnitComponent } from "@/game/units/components/UnitComponent";
+import { Facing, facingTowards } from "@/game/units/content/Facing";
 import { unitById } from "@/game/units/rules/UnitLookup";
 import { BattleAnimationComponent } from "@/game/combat/components/BattleAnimationComponent";
 import { CombatAnimationComponent } from "@/game/combat/components/CombatAnimationComponent";
@@ -58,32 +59,27 @@ export class BattleAnimationSystem extends UpdateSystem {
 		const now = data.elapsed + elapsed;
 		component.update({ ...data, elapsed: now });
 
-		const frame = battleAnimationFrame(
-			data.steps,
-			data.startAttackerHp,
-			data.startDefenderHp,
-			{ column: data.attackerColumn, row: data.attackerRow },
-			{ column: data.defenderColumn, row: data.defenderRow },
-			now
-		);
+		const attackerTile = { column: data.attackerColumn, row: data.attackerRow };
+		const defenderTile = { column: data.defenderColumn, row: data.defenderRow };
+		const frame = battleAnimationFrame(data.steps, data.startAttackerHp, data.startDefenderHp, attackerTile, defenderTile, now);
 
-		this.applyTokenState(attacker, frame.attacker);
-		this.applyTokenState(defender, frame.defender);
+		this.applyTokenState(attacker, frame.attacker, facingTowards(attackerTile, defenderTile));
+		this.applyTokenState(defender, frame.defender, facingTowards(defenderTile, attackerTile));
 
 		if (frame.done) {
 			this.finish(data.attackerId, data.defenderId, data.attackerDefeated, data.defenderDefeated, [attacker, defender]);
 		}
 	}
 
-	private applyTokenState(entity: Entity | null, token: BattleAnimationFrame["attacker"]): void {
+	private applyTokenState(entity: Entity | null, token: BattleAnimationFrame["attacker"], facing: Facing): void {
 		if (entity === null) {
 			return;
 		}
 
 		if (entity.hasComponent(CombatAnimationComponent)) {
-			entity.getComponent(CombatAnimationComponent).update(token);
+			entity.getComponent(CombatAnimationComponent).update({ ...token, facing });
 		} else {
-			entity.addComponent(CombatAnimationComponent, token);
+			entity.addComponent(CombatAnimationComponent, { ...token, facing });
 		}
 	}
 

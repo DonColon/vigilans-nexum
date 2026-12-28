@@ -1,3 +1,4 @@
+import { AssetStorage } from "@/core/assets/AssetStorage";
 import { Query } from "@/core/ecs/Query";
 import { Color } from "@/core/graphics/color/Color";
 import { Graphics } from "@/core/graphics/rendering/Graphics";
@@ -18,7 +19,7 @@ import { PendingMoveComponent } from "@/game/movement/components/PendingMoveComp
 import { WalkComponent } from "@/game/movement/components/WalkComponent";
 import { UnitCard, UnitCardBar, unitCardHeight, unitCardLines, unitCardPlacement, unitCardRows } from "@/game/status/view/UnitCard";
 import { UnitComponent } from "@/game/units/components/UnitComponent";
-import { drawUnitToken } from "@/game/units/view/UnitToken";
+import { drawUnitPortrait } from "@/game/units/view/UnitToken";
 import { unitAt } from "@/game/units/rules/UnitLookup";
 
 /**
@@ -47,6 +48,9 @@ import { unitAt } from "@/game/units/rules/UnitLookup";
  * cover.
  */
 export class UnitCardRenderSystem extends MapRenderSystem {
+	@GameCoreService(AssetStorage)
+	private assetStorage!: AssetStorage;
+
 	@GameCoreService(GameStateManager)
 	private stateManager!: GameStateManager;
 
@@ -105,7 +109,7 @@ export class UnitCardRenderSystem extends MapRenderSystem {
 		const tokenX = x + UnitCard.padding + UnitCard.tokenRadius;
 		const tokenY = y + UnitCard.padding + UnitCard.lineHeight;
 
-		drawUnitToken(graphics, sheet.faction, sheet.weapon?.type ?? null, new Vector2D(tokenX, tokenY), UnitCard.tokenRadius);
+		drawUnitPortrait(graphics, this.assetStorage, sheet, new Vector2D(tokenX, tokenY), UnitCard.tokenRadius);
 
 		const left = x + UnitCard.padding + 2 * UnitCard.tokenRadius + UnitCard.tokenGap;
 		const right = x + card.getWidth() - UnitCard.padding;

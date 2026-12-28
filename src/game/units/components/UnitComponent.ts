@@ -100,6 +100,8 @@ export interface UnitData extends JsonSchema {
 	id: string;
 	name: string;
 	faction: UnitFaction;
+	/** How it looks on the map: the head it wears on the body of its class, or a finished figure (`<group>/<name>`); "" is a plain token. */
+	sprite: string;
 	className: string;
 	classLabel: string;
 	/** Which rung of the promotion ladder the class is on - what a level is worth in a fight. */

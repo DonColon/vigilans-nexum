@@ -3,6 +3,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { assetManifest } from "../../src/asset.manifest";
 import { parseTileMapDocument } from "../../src/game/map/content/TileMapFormat";
+import { WeaponType } from "../../src/game/units/content/UnitCatalog";
+import { isFigure, SpriteAssets } from "../../src/game/units/content/SpriteLayers";
 import { SeizeMarkerTheme } from "../../src/game/objective/view/SeizeMarker";
 
 /**
@@ -54,6 +56,32 @@ suite("Generated Assets Test Suite", () => {
 
 		expect(entry?.layout).toEqual({ type: "grid", tileWidth: 24, tileHeight: 24, columns: width / 24, rows: height / 24 });
 		expect(SeizeMarkerTheme.frame).toBe(read("tools/art-generator/tileset/tiled/vigilans-24.index.json").ui_target.index);
+	});
+
+	test("the manifest loads what every unit and placement wears, cut the way it is drawn", () => {
+		const entries = Object.values(assetManifest.bundles).flatMap(
+			(assets) => assets as { id: string; url: string; layout?: { tileWidth: number; tileHeight: number; columns: number; rows: number } }[]
+		);
+		const pictures = entries.filter(({ id }) => id.startsWith("sprite-") && id !== SpriteAssets.layers);
+		const loaded = new Set(pictures.map(({ id }) => id));
+
+		for (const { id, url, layout } of pictures) {
+			const png = readFileSync(join("src/assets", url));
+
+			expect([layout!.tileWidth * layout!.columns, layout!.tileHeight * layout!.rows], id).toEqual([png.readUInt32BE(16), png.readUInt32BE(20)]);
+		}
+
+		const { classes } = read(join(sprites, "modular/modular.json"));
+		const units = entries.filter(({ id }) => id.startsWith("unit-")).map(({ url }) => read(join("src/assets", url)));
+		const placements = readdirSync("src/assets/data/deployments").flatMap((file) => read(join("src/assets/data/deployments", file)).units as { unit: string; sprite?: string }[]);
+		const placed = placements.filter(({ sprite }) => sprite !== undefined).map(({ unit, sprite }) => ({ ...units.find(({ id }) => id === unit), sprite }));
+
+		const needed = [...units, ...placed].flatMap(({ sprite, class: worn }) =>
+			isFigure(sprite) ? [SpriteAssets.figure(sprite)] : [SpriteAssets.head(sprite), SpriteAssets.body(classes[worn]?.body)]
+		);
+
+		expect(placed).not.toEqual([]);
+		expect([...needed, ...Object.values(WeaponType).map(SpriteAssets.weapon)].filter((id) => !loaded.has(id))).toEqual([]);
 	});
 
 	test("the engine reads every map, and the generated ones bring their light", () => {

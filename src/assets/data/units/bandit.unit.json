@@ -4,6 +4,7 @@
 	"id": "bandit",
 	"name": "Bandit",
 	"faction": "enemy",
+	"sprite": "enemies-npcs/bandit",
 	"class": "axe-fighter",
 	"level": 1,
 	"weapon": "bronze-axe",

@@ -4,6 +4,7 @@
 	"id": "besnik",
 	"name": "Besnik Kastrati",
 	"faction": "enemy",
+	"sprite": "generic-bearded",
 	"class": "axe-fighter",
 	"level": 1,
 	"weapon": "bronze-axe",

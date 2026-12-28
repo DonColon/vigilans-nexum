@@ -5,6 +5,7 @@
 	"id": "marven-camini",
 	"name": "Marven Camini",
 	"faction": "player",
+	"sprite": "marven",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-axe",

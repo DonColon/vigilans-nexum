@@ -5,6 +5,7 @@
 	"id": "mikael-flaco",
 	"name": "Mikael Flaco",
 	"faction": "player",
+	"sprite": "mikael",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-bow",
