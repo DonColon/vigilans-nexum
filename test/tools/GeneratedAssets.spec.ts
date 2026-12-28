@@ -1,7 +1,9 @@
 import { expect, suite, test } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { assetManifest } from "../../src/asset.manifest";
 import { parseTileMapDocument } from "../../src/game/map/content/TileMapFormat";
+import { SeizeMarkerTheme } from "../../src/game/objective/view/SeizeMarker";
 
 /**
  * The generators under tools/ write their art into src/assets and delete
@@ -41,6 +43,17 @@ suite("Generated Assets Test Suite", () => {
 
 		expect(entries.filter(({ body, mount, weapon }) => !(body in bodies) || !weapons.includes(weapon) || (mount !== null && !(mount in mounts)))).toEqual([]);
 		expect((Object.values(uniques) as Record<string, string>[]).flatMap(Object.values).filter((body) => !(body in bodies))).toEqual([]);
+	});
+
+	test("the manifest cuts the atlas the way it was packed, and the seize flag is its flag", () => {
+		const atlas = readFileSync("src/assets/tilesets/vigilans-24.png");
+		const [width, height] = [atlas.readUInt32BE(16), atlas.readUInt32BE(20)];
+		const entry = Object.values(assetManifest.bundles)
+			.flatMap((assets) => assets as { id: string; layout?: Record<string, unknown> }[])
+			.find(({ id }) => id === "vigilans-24");
+
+		expect(entry?.layout).toEqual({ type: "grid", tileWidth: 24, tileHeight: 24, columns: width / 24, rows: height / 24 });
+		expect(SeizeMarkerTheme.frame).toBe(read("tools/art-generator/tileset/tiled/vigilans-24.index.json").ui_target.index);
 	});
 
 	test("the engine reads every map and has a light layer for the generated ones", () => {

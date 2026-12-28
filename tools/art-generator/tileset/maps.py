@@ -2,7 +2,7 @@ from atlas import *
 LAY=['ground','details','objects1','objects2','objects3','objects4']
 class Map:
     def __init__(s,name,w,h,base,title,tint=None,lights=(),var=None):
-        s.name,s.w,s.h,s.title,s.tint=name,w,h,title,tint; s.lights=list(lights); s.g=rng('map',name)
+        s.name,s.w,s.h,s.title,s.tint=name,w,h,title,tint; s.lights=list(lights); s.g=rng('map',name); s.wiki=None
         s.L={l:[-1]*(w*h) for l in LAY}; s.auto=[]
         for y in range(h):
             for x in range(w): s.L['ground'][y*w+x]=idx(s.pick(base))

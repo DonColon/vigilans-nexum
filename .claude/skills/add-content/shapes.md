@@ -143,12 +143,14 @@ Loader: `TileMapFormat.ts` → `parseTileMapDocument`. Asset id `map-<name>`; `M
 | `format` | yes | `"vigilans-tilemap"` |
 | `version` | yes | `1` |
 | `columns`, `rows` | yes | positive integers; the display in `game.config.ts` shows about 27×15 at 48 px; a smaller map is centred, a bigger one scrolls |
-| `tileWidth`, `tileHeight` | yes | 16 for `kenney-1bit` |
-| `tileset` | yes | spritesheet asset id (`kenney-1bit`) |
+| `tileWidth`, `tileHeight` | yes | 24 for `vigilans-24` |
+| `tileset` | yes | spritesheet asset id (`vigilans-24`) |
 | `background` | no | hex colour behind transparent tiles |
 | `layers[]` | yes, ≥ 1 | `{ name, tiles[], flips?[] }`; `tiles` is `columns × rows` frame indices, row-major; `flips` same length, bitmask 1 horizontal / 2 vertical / 4 diagonal |
 | `tileTerrain` | no | frame index (as a string key) → `plain forest bush tree mountain water wall fort fire` |
 | `defaultTerrain` | no | terrain of any frame not in `tileTerrain` |
+
+The chapters' maps are generated: change them in `tools/art-generator/tileset/chapters.py`, delete the old `.tilemap.json` and run the export (the README there). The topmost layer with a mapped frame decides a tile's terrain, so an object of several tiles blocks each of them; for one tile there are `tree_small0` to `2` and `well_small`.
 
 Terrain properties (`Terrain.ts`): plain 1 move; forest and bush 2 move, +1 def, +20 avoid; mountain 3 move, +2 def, +30 avoid; fort 2 move, +2 def, +20 avoid; water, wall, tree and fire impassable.
 

@@ -8,8 +8,8 @@ import { Terrain, TerrainType } from "@/game/map/content/Terrain";
  */
 export const MapTheme = {
 	/**
-	 * Edge length of a tile on screen, in pixels. The tileset art is 16x16, so
-	 * this draws it at exactly 3x - a whole number of screen pixels per art
+	 * Edge length of a tile on screen, in pixels. The tileset art is 24x24, so
+	 * this draws it at exactly 2x - a whole number of screen pixels per art
 	 * pixel, which is what keeps it crisp. The screen shows about 27x15 of them
 	 * (see `game.config.ts`); a bigger map scrolls (`MapCameraSystem`) and a
 	 * smaller one is centred.

@@ -4,8 +4,23 @@ const assetManifest: AssetManifest = {
 	bundles: {
 		BattleMap: [
 			{
+				// The tileset of the chapters' maps, drawn by tools/art-generator/tileset,
+				// which also writes this layout to its output/asset-manifest-entry.json.
+				id: "vigilans-24",
+				type: "image",
+				subtype: "spritesheet",
+				url: "/tilesets/vigilans-24.png",
+				layout: {
+					type: "grid",
+					tileWidth: 24,
+					tileHeight: 24,
+					columns: 48,
+					rows: 103
+				}
+			},
+			{
 				// Packed 1-bit tilesheet: 49 columns, no gutter, art on transparency.
-				// Both shipped maps are authored against this layout.
+				// The turn counter's digits and the unused Level-01 sketches.
 				id: "kenney-1bit",
 				type: "image",
 				subtype: "spritesheet",
@@ -265,13 +280,13 @@ const assetManifest: AssetManifest = {
 			// The tile maps the chapters are fought on, `map-<name>` as the campaign
 			// sheet names them; MapState builds whichever the chapter asks for.
 			// Chapter 01 "Every End...": fights 1 and 2 are fought on the market
-			// square drawn in Tiled.
+			// square. Both chapter maps come from tools/art-generator/tileset/chapters.py.
 			{
 				id: "map-market-square",
 				type: "json",
 				url: "/data/maps/market-square.tilemap.json"
 			},
-			// Fight 3 is fought in the burning orphanage's yard, drawn in Tiled.
+			// Fight 3 is fought in the burning orphanage's yard.
 			{
 				id: "map-bellum-orphanage-war",
 				type: "json",

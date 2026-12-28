@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.10.2" name="vigilans-24" tilewidth="24" tileheight="24" tilecount="4896" columns="48">
- <image source="../../../../src/assets/tilesets/vigilans-24.png" width="1152" height="2448"/>
+<tileset version="1.10" tiledversion="1.10.2" name="vigilans-24" tilewidth="24" tileheight="24" tilecount="4944" columns="48">
+ <image source="../../../../src/assets/tilesets/vigilans-24.png" width="1152" height="2472"/>
  <tile id="0"><properties><property name="name" value="grass0"/><property name="terrain" value="plain"/></properties></tile>
  <tile id="1"><properties><property name="name" value="grass1"/><property name="terrain" value="plain"/></properties></tile>
  <tile id="2"><properties><property name="name" value="grass2"/><property name="terrain" value="plain"/></properties></tile>
@@ -2787,6 +2787,10 @@
  <tile id="4861"><properties><property name="name" value="ship_tip_right_5"/><property name="terrain" value="water"/></properties></tile>
  <tile id="4862"><properties><property name="name" value="ship_tip_right_5"/></properties></tile>
  <tile id="4863"><properties><property name="name" value="ship_tip_right_5"/></properties></tile>
+ <tile id="4896"><properties><property name="name" value="tree_small0"/><property name="terrain" value="tree"/></properties></tile>
+ <tile id="4897"><properties><property name="name" value="tree_small1"/><property name="terrain" value="tree"/></properties></tile>
+ <tile id="4898"><properties><property name="name" value="tree_small2"/><property name="terrain" value="tree"/></properties></tile>
+ <tile id="4899"><properties><property name="name" value="well_small"/><property name="terrain" value="water"/></properties></tile>
  <wangsets>
   <wangset name="path" type="mixed" tile="142"><wangcolor name="path" color="#7fa653" tile="142" probability="1"/>
    <wangtile tileid="96" wangid="0,0,0,0,0,0,0,0"/>

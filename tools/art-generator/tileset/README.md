@@ -1,6 +1,6 @@
 # Tileset
 
-Python scripts that draw the tileset and lay out twelve sample maps.
+Python scripts that draw the tileset and lay out the maps of the chapters and twelve sample maps.
 
 ```bash
 pip install -r tools/art-generator/requirements.txt
@@ -10,12 +10,12 @@ python tools/art-generator/tileset/export_tiles.py
 | Output | Content |
 |---|---|
 | `src/assets/tilesets/vigilans-24.png` | the atlas: 24 × 24 pixels per tile, 48 columns, `index = row × 48 + column` from 0 |
-| `src/assets/data/maps/*.tilemap.json` | the sample maps in the engine's format |
+| `src/assets/data/maps/*.tilemap.json` | the maps in the engine's format |
 | `src/assets/lighting/` | one light layer per map, its use described in `lighting.json` |
 | `tools/art-generator/tileset/tiled/` | the tileset for Tiled with autotiles, animations and terrain ids, the list of names with their indices, the same maps as `.tmx` |
 | `tools/art-generator/tileset/output/` | previews and the entry for the asset manifest. Not versioned, recreated by every run |
 
-**Existing maps are kept**, in `src/assets/data/maps` as well as in `tiled/maps`, so an export never destroys work done by hand. `--overwrite-maps` generates all twelve anew.
+**Existing maps are kept**, in `src/assets/data/maps` as well as in `tiled/maps`, so an export never destroys work done by hand. `--overwrite-maps` generates all of them anew. To redraw a single map, delete its two files and run the export.
 
 ## In Tiled
 
@@ -23,7 +23,11 @@ Open the `.tmx` files in `tiled/maps/` directly. Paint paths, water, cliffs, for
 
 ## In the game
 
-The game does not use this tileset yet. To do so, take over the entry from `output/asset-manifest-entry.json` into the bundle `BattleMap` in `src/asset.manifest.ts` and register a map like the existing ones. `cellSize: 48` stays, the tiles then appear at exactly twice their size. Animated tiles and the light layer do not exist in the engine yet.
+The tileset is registered as `vigilans-24` in `src/asset.manifest.ts`; when the atlas grows, its number of rows changes there too (`output/asset-manifest-entry.json`). A tile is drawn at exactly twice its size.
+
+The maps the chapters are fought on are in `chapters.py`, the samples in `demos.py`. The samples are not in the manifest. **The terrain of a chapter's map is game design**: `test/game/campaign/Level01.spec.ts` holds it tile by tile.
+
+Animated tiles and the light layer do not exist in the engine yet, so a map looks brighter in the game than in its preview, and its fire stands still.
 
 ## Rules
 

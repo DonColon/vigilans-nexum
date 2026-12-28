@@ -16287,5 +16287,33 @@
   "height": 6,
   "terrain": "water",
   "group": "ship_tips"
+ },
+ "tree_small0": {
+  "index": 4896,
+  "width": 1,
+  "height": 1,
+  "terrain": "tree",
+  "group": "single_tile"
+ },
+ "tree_small1": {
+  "index": 4897,
+  "width": 1,
+  "height": 1,
+  "terrain": "tree",
+  "group": "single_tile"
+ },
+ "tree_small2": {
+  "index": 4898,
+  "width": 1,
+  "height": 1,
+  "terrain": "tree",
+  "group": "single_tile"
+ },
+ "well_small": {
+  "index": 4899,
+  "width": 1,
+  "height": 1,
+  "terrain": "water",
+  "group": "single_tile"
  }
 }

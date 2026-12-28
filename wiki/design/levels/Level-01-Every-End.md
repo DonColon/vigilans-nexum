@@ -106,7 +106,7 @@ Feuer richtet keinen Schaden an; brennende Felder sind unpassierbare Dekoration 
 
 ### Kartenskizze
 
-Die Legenden ordnen jedem Symbol eine Bedeutung, die Kachel(n) aus dem Tileset des Spiels und die Gelände-Id der Engine zu. Tileset: Kenney 1-Bit Pack (CC0), `kenney-1bit`, 16 × 16 Pixel, 49 Spalten, `Index = Reihe × 49 + Spalte`, ab 0. Die Engine kennt heute `plain`, `forest`, `mountain`, `water`, `wall`, `fort`. **Die Zuordnung zur Engine-Id ist nur die Abbildung für die Tilemap – die Geländewerte bleiben *offen* (siehe oben).**
+Die Legenden ordnen jedem Symbol eine Bedeutung, die Kachel(n) aus dem Tileset der Skizzen und die Gelände-Id der Engine zu. **Die Kachelnummern gehören zu diesen Skizzen, nicht zu den Karten im Spiel:** Die sind mit dem eigenen Tileset `vigilans-24` gezeichnet (24 × 24 Pixel, 48 Spalten); Bedeutung und Gelände der Symbole gelten auch dort. Tileset der Skizzen: Kenney 1-Bit Pack (CC0), `kenney-1bit`, 16 × 16 Pixel, 49 Spalten, `Index = Reihe × 49 + Spalte`, ab 0. Die Engine kennt heute `plain`, `forest`, `mountain`, `water`, `wall`, `fort`. **Die Zuordnung zur Engine-Id ist nur die Abbildung für die Tilemap – die Geländewerte bleiben *offen* (siehe oben).**
 
 Zwei Dinge, die beim Bau der Tilemaps zählen:
 
