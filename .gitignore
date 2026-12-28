@@ -113,3 +113,7 @@ graphify-out/
 # Playwright smoke test output
 test-results/
 playwright-report/
+
+# Output of the sprite and tileset generators
+tools/art-generator/*/output/
+__pycache__/

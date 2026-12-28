@@ -37,7 +37,8 @@
 		"test": "vitest",
 		"test:coverage": "vitest run --coverage",
 		"test:smoke": "playwright test",
-		"start": "vite --host"
+		"start": "vite --host",
+		"unit-builder": "vite --config tools/unit-builder/vite.config.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

@@ -1,0 +1,40 @@
+# Unit sprites
+
+Python scripts that draw every unit sprite of the game.
+
+```bash
+pip install -r tools/art-generator/requirements.txt
+python tools/art-generator/sprites/export_sprites.py
+```
+
+| Output | Content |
+|---|---|
+| `src/assets/sprites/<group>/` | finished figures, one PNG each, listed in `sprites.json` |
+| `src/assets/sprites/modular/` | body, head, weapon and mount as layers of their own, described in `modular.json` |
+| `tools/art-generator/sprites/output/` | overview of all sprites, animated mounts. Not versioned, recreated by every run |
+
+An export overwrites the files it writes and deletes nothing in `src/assets`: when a sprite is renamed or dropped, remove its old PNG by hand. `test/tools/GeneratedAssets.spec.ts` finds leftovers.
+
+The game does not use these sprites yet.
+
+## Format
+
+32 × 32 on foot, 48 × 48 mounted, beast and golem. 4 frames in 4 rows: idle diagonal, walk down, walk diagonally left, walk up. Right is the mirrored left row.
+
+## Rules
+
+- Bright gold (`gold` in `lib.py`) is reserved for Nexus symbols and the threads of the bond. Crests and flags use `ochre`.
+- `rng(...)` seeds from the names it is given: renaming one changes the art.
+
+## Modular units
+
+Mount, body, head and weapon as separate layers (paper doll), all 48 × 48. The [unit builder](../../unit-builder/README.md) shows them assembled.
+
+- The **body** and the **mount** come from the class, the **head** and skin tone from the figure, the **weapon** from the equipment.
+- There are: citizen, 18 base classes, 29 master classes, plus Martial Monk, Martial Saint and Valkyrie. 28 heads of figures, 8 heads for enemies, 20 weapons, 5 mounts.
+- **Master bodies of their own** (`uniques` in `modular.json`): Dardan and Hasan have a variant for each of the 29 master classes, Tifa for Divine Monk, Aylin for Celestial Valkyrie. `paths` holds the fixed class paths of Tifa and Aylin.
+- New traits or other colours for a master class: table `MK` in `masters.py`.
+- `modular.json` holds the anchor points per frame, the draw order, team colours and skin tones. The foot point is at (24, 44).
+- Compose each unit once and cache the result, not anew in every frame.
+- **Mancer classes:** the element is in the cut, cloth and colour of the clothes, with a few small particles on foot. Both are in `mancer.py` (`front` and `fx`). There are no particles in the saddle.
+- **Mounts** are drawn stocky (`compact.py`): horse 32, flying mounts 36 pixels wide, about 40 high. A unit occupies one tile and rises above it, so draw units row by row from top to bottom.
