@@ -1,5 +1,6 @@
 import { Component } from "@/core/ecs/Component";
 import { JsonSchema } from "@/core/ecs/JsonSchema";
+import { MapLighting } from "@/game/map/content/MapLighting";
 import { EMPTY_TILE } from "@/game/map/content/TileMapFormat";
 
 export interface TileMapLayerData extends JsonSchema {
@@ -22,6 +23,8 @@ export interface TileMapData extends JsonSchema {
 	background: string;
 	/** Visual layers, bottom first, drawn in order. */
 	layers: TileMapLayerData[];
+	/** The light the map is seen in, null for none; the lighting feature takes it from here. */
+	lighting: MapLighting | null;
 }
 
 /**

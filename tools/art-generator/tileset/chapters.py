@@ -79,7 +79,7 @@ def bellum_orphanage_war():
     m.house('ruin',0,15,13,2,0); m.house('ruin',18,15,13,2,0)
     for n,x,y in(('cart',14,15),('rubble_cobble',16,16),('rubble_cobble',13,14),('wreckage',18,14),('rubble_dark',6,4),('rubble_cobble',24,8),('wreckage',2,14),('rubble_dark',27,4),('rubble_cobble',4,9)): m.obj(n,x,y)
     town=((1,1),(4,0),(2,2),(5,3),(0,6),(3,5),(4,7),(1,8),(2,11),(5,10),(3,12),(0,13),(26,0),(29,1),(27,3),(30,2),(25,6),(28,5),(30,7),(27,8),(26,11),(29,10),(28,13),(30,12),(3,15),(9,16),(6,15),(20,15),(25,16),(29,15),(14,15),(17,16),(4,14),(24,4),(6,9))
-    for x,y in sorted(fires)+list(town): m.obj('blaze',x,y); m.light(x,y,2.4,(255,150,70),.22)
+    for x,y in sorted(fires)+list(town): m.obj('blaze',x,y); m.light(x,y,2.4,(255,150,70),.22,.45)
     return m
 
 CHAPTERS=[market_square,bellum_orphanage_war]

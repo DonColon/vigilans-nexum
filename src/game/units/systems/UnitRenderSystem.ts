@@ -13,6 +13,7 @@ import { walkPoint } from "@/game/movement/view/PathWalk";
 import { CombatAnimationComponent, CombatAnimationData } from "@/game/combat/components/CombatAnimationComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
+import { drawLit, mapLight, MapLightView } from "@/game/lighting/view/MapLight";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
 import { drawText } from "@/game/ui/view/UIPanel";
 import { UITheme } from "@/game/ui/view/UITheme";
@@ -50,6 +51,9 @@ interface FloatingPop {
  * On the "background" layer above the tileset art and the move overlay, so it
  * never clears anything (GridRenderSystem wipes the layer every frame). The
  * cursor is drawn over the top from its own layer.
+ *
+ * A token stands in the light of the map; its HP bar, the flashes of a fight
+ * and the floating labels are there to be read and do not.
  */
 export class UnitRenderSystem extends MapRenderSystem {
 	public initialize(): this {
@@ -70,6 +74,7 @@ export class UnitRenderSystem extends MapRenderSystem {
 
 		const graphics = this.display.getLayer("background");
 		const { origin, cellSize } = view;
+		const light = mapLight(view);
 
 		// Floating labels are drawn in a second pass so no token can overdraw them.
 		const pops: FloatingPop[] = [];
@@ -82,7 +87,7 @@ export class UnitRenderSystem extends MapRenderSystem {
 			const x = origin.x + (tile.column + anim.offsetColumn) * cellSize;
 			const y = origin.y + (tile.row + anim.offsetRow) * cellSize;
 
-			this.renderUnit(graphics, unit, anim, x, y, cellSize);
+			this.renderUnit(graphics, light, unit, anim, x, y, cellSize);
 
 			if (anim.popText !== "") {
 				pops.push({ text: anim.popText, kind: anim.popKind, age: anim.popAge, x, y });
@@ -139,18 +144,23 @@ export class UnitRenderSystem extends MapRenderSystem {
 		return entity.getComponent(GridPositionComponent).read();
 	}
 
-	private renderUnit(graphics: Graphics, unit: UnitData, anim: CombatAnimationData, x: number, y: number, cellSize: number): void {
+	private renderUnit(graphics: Graphics, light: MapLightView | null, unit: UnitData, anim: CombatAnimationData, x: number, y: number, cellSize: number): void {
 		const colors = UnitTheme.faction[unit.faction];
 		const centre = new Vector2D(x + cellSize / 2, y + cellSize / 2);
 		const radius = (cellSize * UnitTheme.tokenSize) / 2;
 
 		const tokenAlpha = anim.alpha * (unit.hasMoved ? UnitTheme.movedAlpha : 1);
 
-		graphics.alpha(anim.alpha);
-		graphics.fillColor(UnitTheme.shadow).fillCircle(new Circle(centre.x, centre.y + radius * 0.28, radius));
+		// Half a tile of room around the token, for its shadow.
+		const area = new Rectangle(x - cellSize / 2, y - cellSize / 2, cellSize * 2, cellSize * 2);
 
-		graphics.alpha(tokenAlpha);
-		drawUnitToken(graphics, unit.faction, unit.weapon?.type ?? null, centre, radius);
+		drawLit(graphics, light, area, (target) => {
+			target.alpha(anim.alpha);
+			target.fillColor(UnitTheme.shadow).fillCircle(new Circle(centre.x, centre.y + radius * 0.28, radius));
+
+			target.alpha(tokenAlpha);
+			drawUnitToken(target, unit.faction, unit.weapon?.type ?? null, centre, radius);
+		});
 
 		if (anim.flash > 0) {
 			graphics.alpha(anim.alpha * anim.flash * 0.8);

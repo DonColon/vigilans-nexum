@@ -189,7 +189,8 @@ suite("Unit Locks Test Suite", () => {
 			columns: COLUMNS,
 			rows: ROWS,
 			background: "",
-			layers: [{ name: "terrain", tiles, flips: new Array(COLUMNS * ROWS).fill(0) }]
+			layers: [{ name: "terrain", tiles, flips: new Array(COLUMNS * ROWS).fill(0) }],
+			lighting: null
 		};
 	};
 

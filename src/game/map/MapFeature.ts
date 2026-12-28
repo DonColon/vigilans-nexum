@@ -38,10 +38,9 @@ export class MapFeature extends GameFeature {
 				// the flat terrain colours first, the tileset art over them, the
 				// cursor on top of both.
 				{ system: GridRenderSystem, priority: 10 },
-				// 14 rather than 15: it leaves the slot right above the terrain art
-				// free for the enemy-range overlay (ThreatRenderSystem), which has to
-				// land between the map and the move overlay (16).
-				{ system: TileMapRenderSystem, priority: 14 },
+				// 13: right above the terrain art comes its light (LightingRenderSystem,
+				// 14), and only then whatever marks tiles (from 15).
+				{ system: TileMapRenderSystem, priority: 13 },
 				{ system: CursorRenderSystem, priority: 20 },
 				// On the "ui" layer above UIRenderSystem (50), which owns and clears
 				// it - the corner readout stays legible over an open menu.

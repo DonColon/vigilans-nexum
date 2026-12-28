@@ -43,7 +43,7 @@ export class ObjectiveFeature extends GameFeature {
 				{ system: ObjectiveSystem, priority: 6 },
 				// Alongside MenuSystem / RosterSystem in the update phase.
 				{ system: ObjectiveScreenSystem, priority: 10 },
-				// On the background layer between the terrain art (14) and the range
+				// On the background layer between the lit terrain art (14) and the range
 				// overlays (16, 17): the flag is part of the ground, under the units (18).
 				{ system: SeizeMarkerRenderSystem, priority: 15 },
 				// Above the corner HUDs (54, 55), with the other full screens.

@@ -10,12 +10,11 @@ python tools/art-generator/tileset/export_tiles.py
 | Output | Content |
 |---|---|
 | `src/assets/tilesets/vigilans-24.png` | the atlas: 24 × 24 pixels per tile, 48 columns, `index = row × 48 + column` from 0 |
-| `src/assets/data/maps/*.tilemap.json` | the maps in the engine's format |
-| `src/assets/lighting/` | one light layer per map, its use described in `lighting.json` |
+| `src/assets/data/maps/*.tilemap.json` | the maps in the engine's format, their light in the field `lighting` |
 | `tools/art-generator/tileset/tiled/` | the tileset for Tiled with autotiles, animations and terrain ids, the list of names with their indices, the same maps as `.tmx` |
 | `tools/art-generator/tileset/output/` | previews and the entry for the asset manifest. Not versioned, recreated by every run |
 
-**Existing maps are kept**, in `src/assets/data/maps` as well as in `tiled/maps`, so an export never destroys work done by hand. `--overwrite-maps` generates all of them anew. To redraw a single map, delete its two files and run the export.
+**Existing maps are kept**, in `src/assets/data/maps` as well as in `tiled/maps`, so an export never destroys work done by hand. A map that has no field `lighting` yet gets it added, everything else in the file stays. `--overwrite-maps` generates all of them anew. To redraw a single map, delete its two files and run the export.
 
 ## In Tiled
 
@@ -27,7 +26,7 @@ The tileset is registered as `vigilans-24` in `src/asset.manifest.ts`; when the 
 
 The maps the chapters are fought on are in `chapters.py`, the samples in `demos.py`. The samples are not in the manifest. **The terrain of a chapter's map is game design**: `test/game/campaign/Level01.spec.ts` holds it tile by tile.
 
-Animated tiles and the light layer do not exist in the engine yet, so a map looks brighter in the game than in its preview, and its fire stands still.
+`tint` and `light(...)` of a map become its field `lighting`; the game computes the light from it (`src/game/lighting`). `lightmap()` in `maps.py` draws the same light for the previews, so a change to the steps or the dither belongs in both. Animated tiles do not exist in the engine yet.
 
 ## Rules
 

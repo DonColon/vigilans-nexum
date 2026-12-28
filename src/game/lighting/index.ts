@@ -1,0 +1,10 @@
+export { LightingFeature } from "@/game/lighting/LightingFeature";
+export { LightingComponent, FLICKER_STEP_MS } from "@/game/lighting/components/LightingComponent";
+export type { LightingData } from "@/game/lighting/components/LightingComponent";
+export { LightingFlowSystem } from "@/game/lighting/systems/LightingFlowSystem";
+export { LightingSystem } from "@/game/lighting/systems/LightingSystem";
+export { LightingRenderSystem } from "@/game/lighting/systems/LightingRenderSystem";
+export { lightLevels, lightPixels, LIGHT_MAXIMUM, FLICKER_VARIANTS } from "@/game/lighting/rules/LightMap";
+export type { LightLevels, LightMapSize, LightPixels } from "@/game/lighting/rules/LightMap";
+export { drawLight, drawLit, mapLight, prepareLight } from "@/game/lighting/view/MapLight";
+export type { MapLightView } from "@/game/lighting/view/MapLight";

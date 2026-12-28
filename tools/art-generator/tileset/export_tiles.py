@@ -1,5 +1,6 @@
-"""Writes the atlas, the maps and their light layers to src/assets, the Tiled files to tiled/ and a preview to output/.
-Maps that exist already are kept, since they may have been edited by hand; --overwrite-maps generates them anew.
+"""Writes the atlas and the maps to src/assets, the Tiled files to tiled/ and a preview to output/.
+Maps that exist already are kept, since they may have been edited by hand; they only get the field "lighting" when they
+have none. --overwrite-maps generates them anew.
 Run: python tools/art-generator/tileset/export_tiles.py [--overwrite-maps]  (needs numpy and Pillow, see README.md)."""
 import json,os,shutil,sys
 OVERWRITE='--overwrite-maps' in sys.argv[1:]
@@ -9,7 +10,7 @@ from chapters import CHAPTERS
 from xml.sax.saxutils import quoteattr as Q
 ASSETS=os.path.join(HERE,'..','..','..','src','assets'); TILED=os.path.join(HERE,'tiled')
 PREVIEW=os.path.join(HERE,'output'); shutil.rmtree(PREVIEW,ignore_errors=True)
-for d in(f'{ASSETS}/tilesets',f'{ASSETS}/data/maps',f'{ASSETS}/lighting',f'{TILED}/maps',PREVIEW): os.makedirs(d,exist_ok=True)
+for d in(f'{ASSETS}/tilesets',f'{ASSETS}/data/maps',f'{TILED}/maps',PREVIEW): os.makedirs(d,exist_ok=True)
 def save(a,p): Image.fromarray(a).save(p)
 def write(p,s):
     with open(p,'w',encoding='utf-8',newline='\n') as f: f.write(s)
@@ -17,6 +18,12 @@ kept=[]
 def write_map(p,s):
     if os.path.exists(p) and not OVERWRITE: kept.append(os.path.basename(p))
     else: write(p,s)
+def add_lighting(p,light):
+    """Adds the field at the end of a map that has none, the rest of the file stays as it is"""
+    with open(p,encoding='utf-8',newline='') as f: s=f.read()
+    if light is None or 'lighting' in json.loads(s): return
+    end=s.rstrip(); body=end[:-1].rstrip(); gap=end[len(body):-1]
+    write(p,body+(','+gap+'\t' if gap else ', ')+'"lighting": '+json.dumps(light)+end[len(body):]+s[len(end):])
 save(ATLAS,f'{ASSETS}/tilesets/vigilans-24.png')
 # names -> index
 names={r['name']:dict(index=idx(r['name']),width=POS[r['name']][2],height=POS[r['name']][3],terrain=r['terrain'],group=r['group']) for r in REG if '~' not in r['name']}
@@ -49,10 +56,8 @@ for fn in ALL+CHAPTERS:
     for q,l in enumerate(ls): o.append(f' <layer id="{q+1}" name="{l}" width="{m.w}" height="{m.h}"><data encoding="csv">\n'+',\n'.join(','.join(str(i+1) for i in m.L[l][r*m.w:(r+1)*m.w]) for r in range(m.h))+'\n</data></layer>')
     o.append('</map>'); mid=m.name.replace('_','-'); write_map(f'{TILED}/maps/{mid}.tmx','\n'.join(o))
     fr={i for l in ls for i in m.L[l] if i in TERR}
-    write_map(f'{ASSETS}/data/maps/{mid}.tilemap.json',json.dumps(dict(format='vigilans-tilemap',version=1,**({'wiki':m.wiki} if m.wiki else {}),columns=m.w,rows=m.h,tileWidth=T,tileHeight=T,tileset='vigilans-24',background='#241b28',layers=[dict(name=l,tiles=m.L[l]) for l in ls],tileTerrain={str(i):TERR[i] for i in sorted(fr)},defaultTerrain='wall')))
-    lm=m.lightmap(); save(np.clip(lm*255/1.35,0,255).astype(np.uint8),f'{ASSETS}/lighting/{mid}.png')
+    write_map(f'{ASSETS}/data/maps/{mid}.tilemap.json',json.dumps(dict(format='vigilans-tilemap',version=1,**({'wiki':m.wiki} if m.wiki else {}),columns=m.w,rows=m.h,tileWidth=T,tileHeight=T,tileset='vigilans-24',background='#241b28',layers=[dict(name=l,tiles=m.L[l]) for l in ls],tileTerrain={str(i):TERR[i] for i in sorted(fr)},defaultTerrain='wall',**({'lighting':m.lighting()} if m.lighting() else {})))); add_lighting(f'{ASSETS}/data/maps/{mid}.tilemap.json',m.lighting())
     im=m.lit(0); scale(im,2).convert('RGB').save(f'{PREVIEW}/{mid}.png'); ims.append((m,im)); stats.append(m.name)
-write(f'{ASSETS}/lighting/lighting.json',json.dumps({'note':'Multiply value/255*1.35 with the finished map (a layer above map and units)','maximum':1.35},ensure_ascii=False))
 # overview
 def grid(sel,path,cw=720,ch=480,cols=2):
     W=Image.new('RGB',(cols*cw+(cols+1)*12,((len(sel)+cols-1)//cols)*(ch+12)+12),(28,24,36))
