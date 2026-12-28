@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-classes",
 	"version": 1,
+	"wiki": "design/catalog/Unit-Classes.md",
 	"classes": {
 		"swordsman": {
 			"name": "Swordsman",

@@ -16,7 +16,7 @@ import { JsonSchema } from "@/core/ecs/JsonSchema";
  * shapes) so that [[UnitData]] can depend on it and not the other way round.
  */
 
-/** The weapon categories a class may be trained in - see `design/catalog/Unit-Classes.md`. */
+/** The weapon categories a class may be trained in - see `wiki/design/catalog/Unit-Classes.md`. */
 export type WeaponType = (typeof WeaponType)[keyof typeof WeaponType];
 
 export const WeaponType = {

@@ -10,6 +10,7 @@ Loader: `UnitSheets.ts` → `buildUnit(document)`. One file per character, asset
 |---|---|---|
 | `format` | yes | `"vigilans-unit"` |
 | `version` | yes | `1` |
+| `wiki` | if there is a page | the wiki page the document follows, relative to `wiki/` (`story/characters/playable/Dardan-Niveli.md`). Allowed on every document type; the game ignores it, a spec fails when the page does not exist or a playable character's sheet lacks it |
 | `id` | yes | kebab-case, matches the file name and the asset id |
 | `name` | yes | display name, shown as written (not localised) |
 | `faction` | yes | `"player"` or `"enemy"` |

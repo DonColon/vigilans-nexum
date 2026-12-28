@@ -5,7 +5,7 @@ import { ClassTier, getItem, getWeapon, isCatalogItem, isCatalogWeapon, isStaff,
 
 /**
  * The eight-plus-one attributes every unit carries, matching the character
- * sheets in the wiki (`design/catalog`), plus movement. Growth rates and stat
+ * sheets in the wiki (`wiki/design/catalog`), plus movement. Growth rates and stat
  * caps use the same shape - a percentage per level for growths, a ceiling for
  * caps.
  *

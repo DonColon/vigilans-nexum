@@ -23,6 +23,8 @@ import { PrepareSystem } from "@/game/prepare/systems/PrepareSystem";
  * top, [[PrepareExchangeSystem]] the packs once one is open against the
  * convoy or another; [[PrepareRenderSystem]] washes the deploy tiles and
  * [[PrepareItemsRenderSystem]] draws the packs under the army list.
+ *
+ * @see wiki/design/Progression-System.md
  */
 export class PrepareFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {

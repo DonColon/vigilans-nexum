@@ -25,6 +25,10 @@ import { ForecastState } from "@/game/combat/states/ForecastState";
  *    map and `combat:resolved` lets MovementFeature spend the attacker.
  *
  * The feature is the wiring; [[CombatFlowSystem]] is the flow.
+ *
+ * @see wiki/design/mechanics/Combat-Fundamentals.md
+ * @see wiki/design/mechanics/Weapon-Triangles.md
+ * @see wiki/design/Balancing-Guide.md
  */
 export class CombatFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {

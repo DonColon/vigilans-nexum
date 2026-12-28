@@ -24,6 +24,8 @@ const STAT_KEYS: (keyof UnitStats)[] = ["hp", "mp", "strength", "magic", "dexter
 export interface UnitDocument {
 	format: "vigilans-unit";
 	version: 1;
+	/** The wiki page the sheet follows, relative to `wiki/`. Not read by the game; test/tools/WikiReferences.spec.ts checks it exists. */
+	wiki?: string;
 	id: string;
 	name: string;
 	faction: UnitFaction;

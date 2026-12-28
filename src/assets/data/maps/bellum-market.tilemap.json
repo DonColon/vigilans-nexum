@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-tilemap",
 	"version": 1,
+	"wiki": "story/locations/cities/Bellum.md",
 	"columns": 24,
 	"rows": 18,
 	"tileWidth": 16,
