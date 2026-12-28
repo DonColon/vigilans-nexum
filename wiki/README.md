@@ -31,6 +31,7 @@ This repository is the complete Game Design Document (GDD) for the project. It i
 ### Design Resources
 - **[Balancing Guide](design/Balancing-Guide.md)** – Numerical design principles
 - **[Progression System](design/Progression-System.md)** – Level curve & class advancement
+- **[Sound Effects](design/sounds/Sound-Effects.md)** – Every sound effect the game needs, with its generation prompt
 - **[Writing Style Guide](story/Writing-Style-Guide.md)** – Narrative consistency guidelines
 - **[Personality Types](story/Personality-Types.md)** – MBTI reference for character design
 
