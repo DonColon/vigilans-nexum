@@ -48,7 +48,7 @@ suite("Seize Marker Test Suite", () => {
 
 		const map = world.createEntity();
 		map.addComponent(GridComponent, GridComponent.of(parseTileMap(new Array(4).fill(".".repeat(8))), 48));
-		map.addComponent(TileMapComponent, { tileset: "kenney-1bit", tileWidth: 16, tileHeight: 16, columns: 8, rows: 4, background: "", layers: [] });
+		map.addComponent(TileMapComponent, { tileset: "kenney-1bit", tileWidth: 16, tileHeight: 16, columns: 8, rows: 4, background: "", layers: [], lighting: null });
 		map.addComponent(TransformComponent, { ...identityTransform });
 	});
 
