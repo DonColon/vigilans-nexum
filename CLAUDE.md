@@ -6,7 +6,7 @@ A tactical RPG in TypeScript on a framework of its own, together with its design
 |---|---|---|
 | `src/`, `test/` | the game and its specs | [README.md](README.md): architecture, conventions, content formats |
 | `wiki/` | the design document: design, story, numbers | [wiki/CLAUDE.md](wiki/CLAUDE.md) |
-| `tools/` | the generators for tileset and sprites, the unit builder | the README in each folder |
+| `tools/` | `art-generator` (Python scripts for sprites and tileset), `unit-builder` (`npm run unit-builder`) | the README in each folder |
 
 ## Workflow
 
