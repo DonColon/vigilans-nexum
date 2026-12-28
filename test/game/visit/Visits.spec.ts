@@ -49,7 +49,8 @@ suite("Visit System Test Suite", () => {
 		columns: COLUMNS,
 		rows: ROWS,
 		background: "",
-		layers
+		layers,
+		lighting: null
 	});
 
 	const house = (column: number, row: number): House => ({ id: "cottage", column, row, openDoor: 447, reward: "", pages: [] });

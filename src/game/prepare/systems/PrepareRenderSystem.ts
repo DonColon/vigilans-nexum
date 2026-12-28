@@ -12,7 +12,7 @@ import { unitById, unitsInWorld } from "@/game/units/rules/UnitLookup";
 /**
  * Washes the deploy tiles while the preparations screen is up, and lights the
  * tile of the unit picked up in formation. On the background layer between
- * the terrain art (14) and the units (18), with the seize marker: part of the
+ * the lit terrain art (14) and the units (18), with the seize marker: part of the
  * ground, under the tokens.
  */
 export class PrepareRenderSystem extends MapRenderSystem {

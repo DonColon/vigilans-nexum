@@ -33,4 +33,6 @@ export type { MapCommandContext } from "@/game/map/commands/MapCommand";
 
 export { Terrain, terrainProperties, getTerrainProperties, isPassable, IMPASSABLE } from "@/game/map/content/Terrain";
 export type { TerrainType, TerrainProperties } from "@/game/map/content/Terrain";
+export { parseMapLighting } from "@/game/map/content/MapLighting";
+export type { MapLight, MapLighting } from "@/game/map/content/MapLighting";
 export { MapTheme } from "@/game/map/view/MapTheme";

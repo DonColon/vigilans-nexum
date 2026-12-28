@@ -56,11 +56,9 @@ suite("Generated Assets Test Suite", () => {
 		expect(SeizeMarkerTheme.frame).toBe(read("tools/art-generator/tileset/tiled/vigilans-24.index.json").ui_target.index);
 	});
 
-	test("the engine reads every map and has a light layer for the generated ones", () => {
-		const documents = readdirSync(maps).map((file) => ({ file, document: read(join(maps, file)) }));
-		const generated = documents.filter(({ document }) => document.tileset === "vigilans-24");
+	test("the engine reads every map, and the generated ones bring their light", () => {
+		const parsed = readdirSync(maps).map((file) => parseTileMapDocument(read(join(maps, file))));
 
-		documents.forEach(({ document }) => expect(() => parseTileMapDocument(document)).not.toThrow());
-		expect(generated.map(({ file }) => file.replace(".tilemap.json", ""))).toEqual(pngsIn("src/assets/lighting"));
+		expect(parsed.filter(({ tileset, lighting }) => (tileset === "vigilans-24") !== (lighting !== null))).toEqual([]);
 	});
 });

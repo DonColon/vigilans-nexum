@@ -100,7 +100,8 @@ export class MapState extends GameState {
 			columns: tilemap.columns,
 			rows: tilemap.rows,
 			background: tilemap.background ?? "",
-			layers: tilemap.layers.map((layer) => ({ name: layer.name, tiles: [...layer.tiles], flips: [...layer.flips] }))
+			layers: tilemap.layers.map((layer) => ({ name: layer.name, tiles: [...layer.tiles], flips: [...layer.flips] })),
+			lighting: tilemap.lighting
 		});
 		this.map.addComponent(TransformComponent, {
 			...identityTransform,

@@ -69,7 +69,7 @@ vigilans-nexum
 │   │   │   ├── deployments       # which units a battle starts with, where, and what it is won by
 │   │   │   ├── maps              # *.tilemap.json
 │   │   │   ├── houses, locks, conversations
-│   │   ├── fonts, icons, lighting, sprites, tilesets, ui
+│   │   ├── fonts, icons, sprites, tilesets, ui
 │   │   └── manifest.json         # the web app manifest (PWA), not the asset manifest
 │   ├── core                      # The framework - knows nothing about this game
 │   │   ├── assets                # AssetManifest, AssetLoader, AssetStorage
@@ -129,6 +129,7 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | Feature | Owns |
 |---|---|
 | `map` | the grid, the cursor, the `MapState` the battle lives in, the terrain readout |
+| `lighting` | the light of a battle map: its ambient colour, the pools of lanterns and fires and their flicker, computed from the tile map's `lighting` field |
 | `ui` | textboxes (`DialogState`), menus (`MenuState`), notices (`PopupState`) and their rendering |
 | `units` | putting units on the map from the deployment sheet, their sheets, tokens and positions |
 | `turn` | the turn counter, the phases, the phase banner |
@@ -472,14 +473,15 @@ The `Display` creates one canvas per configured layer (`background`, `gameplay`,
 | Schedule | Priority | Systems |
 |---|---|---|
 | update | 6 | `ObjectiveSystem` - ahead of the two clocks it must beat to a quiet map |
-| update | 8 | the clocks: `TurnSystem`, `PhaseBannerSystem`, `BattleAnimationSystem`, `ExperienceSystem`, `EnemyPhaseSystem`, `ChainSystem`, `UnitWalkSystem`, `UnitPopSystem` |
+| update | 8 | the clocks: `TurnSystem`, `PhaseBannerSystem`, `BattleAnimationSystem`, `ExperienceSystem`, `EnemyPhaseSystem`, `LightingSystem`, `ChainSystem`, `UnitWalkSystem`, `UnitPopSystem` |
 | update | 9 | `PrepareSystem` - runs the cursor commands for the preparations screen just ahead of `CursorSystem`, which syncs the cursor's transform |
 | update | 10 | the screens, polling their commands: `CursorSystem`, `MenuSystem`, `DialogSystem`, `PopupSystem`, `ForecastSystem`, `TradeSystem`, `StaffChoiceSystem`, `TalkChoiceSystem`, `PositionalChoiceSystem`, `OptionsSystem`, `RosterSystem`, `StatusSystem`, `ObjectiveScreenSystem`, `CampaignSystem`, `PrepareExchangeSystem` |
 | update | 12 | `PathPreviewSystem` - after the cursor has moved |
 | sync | 0 | `TransformSystem` |
 | render `background` | 10 | `GridRenderSystem` - **clears the layer** |
 | render `background` | 11 | `CampaignRenderSystem` - the title screen and the chapter card, which never share the screen with a map |
-| render `background` | 14, 15, 16, 17, 18, 19 | `TileMapRenderSystem`, `SeizeMarkerRenderSystem` and `PrepareRenderSystem` (15), `ThreatRenderSystem`, `MovementRenderSystem`, `UnitRenderSystem`, `PositionalRenderSystem` (the landing wash, over the tokens) and `ChainRenderSystem` (the shield bar, over the tokens) (19) |
+| render `background` | 13, 14 | `TileMapRenderSystem`, `LightingRenderSystem` - the painted map and the light on it |
+| render `background` | 15, 16, 17, 18, 19 | `SeizeMarkerRenderSystem` and `PrepareRenderSystem` (15), `ThreatRenderSystem`, `MovementRenderSystem`, `UnitRenderSystem` (lights each token itself, `drawLit`: the markings of 15 to 17 lie between the map and the tokens and stay unlit), `PositionalRenderSystem` (the landing wash, over the tokens) and `ChainRenderSystem` (the shield bar, over the tokens) (19) |
 | render `gameplay` | 20 | `CursorRenderSystem` - **clears the layer** |
 | render `ui` | 50 | `UIRenderSystem` - **clears the layer**; menus, textboxes, popups |
 | render `ui` | 51-56 | `UnitCardRenderSystem` (51), `ForecastRenderSystem` and `ExperienceRenderSystem` (52), `TradeRenderSystem` (53), `TileInfoRenderSystem` (54), `TurnRenderSystem` (55), the options, roster, status and objective screens and the preparations' pack panels (56) |
@@ -843,7 +845,7 @@ Every document carries a `format` and a `version`, and the feature that owns it 
 | `units/*.unit.json` | `vigilans-unit` | `units/content/UnitSheets.ts` | a character: faction, class, level, pack, abilities, base stats, growths, caps |
 | `campaign/campaign.json` | `vigilans-campaign` | `campaign/content/Campaigns.ts` | the chapters in order: each a scenario id, a title per locale and the map it is fought on |
 | `deployments/*.deployment.json` | `vigilans-deployment` | `units/content/Deployments.ts` | the units and where they stand (a placement's `id` when one sheet stands there twice, `required` for a unit the preparations keep), each enemy's `behaviour`, the `objective`, the `capacity` and extra deploy `slots` |
-| `maps/*.tilemap.json` | `vigilans-tilemap` | `map/content/TileMaps.ts` | tile layers of frame indices into the tileset |
+| `maps/*.tilemap.json` | `vigilans-tilemap` | `map/content/TileMaps.ts` | tile layers of frame indices into the tileset, and the light the map is seen in |
 | `houses/*.houses.json` | `vigilans-houses` | `visit/content/Houses.ts` | who is in, what they say (per locale), what they hand over |
 | `locks/*.locks.json` | `vigilans-locks` | `locks/content/Locks.ts` | doors and chests, their open frames and rewards |
 | `conversations/*.conversations.json` | `vigilans-conversations` | `talk/content/Conversations.ts` | which pairs can talk, and the pages they say |

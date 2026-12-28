@@ -41,7 +41,7 @@ export class PrepareFeature extends GameFeature {
 				// With the menus' own tick (MenuSystem, 10): the packs' cursor.
 				{ system: PrepareExchangeSystem, priority: 10 },
 				// On the background layer with the seize marker (15): between the
-				// terrain art (14) and the units (18).
+				// lit terrain art (14) and the units (18).
 				{ system: PrepareRenderSystem, priority: 15 },
 				// On the ui layer above the menus (50), under the army list.
 				{ system: PrepareItemsRenderSystem, priority: 56 }

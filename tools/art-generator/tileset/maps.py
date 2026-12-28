@@ -2,7 +2,7 @@ from atlas import *
 LAY=['ground','details','objects1','objects2','objects3','objects4']
 class Map:
     def __init__(s,name,w,h,base,title,tint=None,lights=(),var=None):
-        s.name,s.w,s.h,s.title,s.tint=name,w,h,title,tint; s.lights=list(lights); s.g=rng('map',name); s.wiki=None
+        s.name,s.w,s.h,s.title,s.tint=name,w,h,title,tint; s.lights=list(lights); s.g=rng('map',name); s.wiki=None; s.flicker=[0]*len(s.lights)
         s.L={l:[-1]*(w*h) for l in LAY}; s.auto=[]
         for y in range(h):
             for x in range(w): s.L['ground'][y*w+x]=idx(s.pick(base))
@@ -49,7 +49,12 @@ class Map:
             for i in range(w):
                 if s.inb(x+i,y+j) and im[j*T:(j+1)*T,i*T:(i+1)*T,3].any(): s.L[l][(y+j)*s.w+x+i]=idx(n,i,j)
     def tree(s,n,x,y): n=s.pick(n); _,_,w,h=POS[n]; s.obj(n,x-(w-1)//2,y-h+1)
-    def light(s,x,y,r=3.2,c=(255,196,110),p=.55): s.lights.append((x+.5,y+.5,r,c,p))
+    def light(s,x,y,r=3.2,c=(255,196,110),p=.55,flicker=0): s.lights.append((x+.5,y+.5,r,c,p)); s.flicker.append(flicker)
+    def lighting(s):
+        """The light as data, for the map's JSON; None when the map is seen as it is painted"""
+        if not s.lights and (not s.tint or tuple(s.tint)==(255,255,255)): return None
+        hx=lambda c:'#%02x%02x%02x'%tuple(c)
+        return dict(ambient=hx(s.tint or (255,255,255)),lights=[dict(column=round(x-.5,3),row=round(y-.5,3),radius=r,color=hx(c),strength=p,**({'flicker':f} if f else {})) for (x,y,r,c,p),f in zip(s.lights,s.flicker)])
     def house(s,st,x,y,w,rr=2,fl=2,door=None,win=None,arc=(),lit=(),fx=()):
         """y = topmost roof row; then fl wall rows"""
         for j in range(rr):
@@ -77,7 +82,7 @@ class Map:
                     i=ANI.get(i,[i]*4)[f%4] ; x,y=i%COLS,i//COLS; over(c,ATLAS[y*T:y*T+T,x*T:x*T+T],(k%s.w)*T,(k//s.w)*T)
         return c
     def lightmap(s):
-        """Light layer: multiplied, in hard steps, to match the pixel look"""
+        """The light for the previews. The game computes the same from lighting(): src/game/lighting/rules/LightMap.ts"""
         hh,ww=s.h*T,s.w*T; m=np.ones((hh,ww,3),float)*(np.array(s.tint)/255 if s.tint else 1)
         yy,xx=np.mgrid[0:hh,0:ww]
         for (x,y,r,c,p) in s.lights:

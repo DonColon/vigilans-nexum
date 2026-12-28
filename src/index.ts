@@ -8,6 +8,7 @@ import { ExperienceFeature } from "@/game/experience";
 import { ConvoyFeature } from "@/game/convoy";
 import { StaffFeature } from "@/game/staff";
 import { LocksFeature } from "@/game/locks";
+import { LightingFeature } from "@/game/lighting";
 import { MapFeature } from "@/game/map";
 import { MovementFeature } from "@/game/movement";
 import { ObjectiveFeature } from "@/game/objective";
@@ -46,6 +47,9 @@ const movement = new MovementFeature({ dependencies: [units, ui] });
 const ai = new AIFeature({ dependencies: [units, turn, combat, movement] });
 
 game.install(new MapFeature());
+// The light over the map, computed from its tile map; the units feature draws
+// its tokens in it. It only needs the map.
+game.install(new LightingFeature());
 game.install(ui);
 game.install(units);
 game.install(turn);

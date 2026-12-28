@@ -12,7 +12,7 @@ import { seizeMarkerBob, SeizeMarkerTheme } from "@/game/objective/view/SeizeMar
 /**
  * Draws the seize marker - a red flag on the tile the battle is
  * won on, bobbing slowly - while the objective is a seize still being fought.
- * On the "background" layer between the terrain art (14) and the range
+ * On the "background" layer between the terrain art with its light (13, 14) and the range
  * overlays (16, 17), so an enemy wash or a picked-up unit's range reads over
  * it the way they read over the terrain, and the unit tokens (18) stand on
  * top of it. It never clears - GridRenderSystem wipes the layer every frame -

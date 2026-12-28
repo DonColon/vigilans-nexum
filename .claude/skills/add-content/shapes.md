@@ -149,6 +149,7 @@ Loader: `TileMapFormat.ts` → `parseTileMapDocument`. Asset id `map-<name>`; `M
 | `layers[]` | yes, ≥ 1 | `{ name, tiles[], flips?[] }`; `tiles` is `columns × rows` frame indices, row-major; `flips` same length, bitmask 1 horizontal / 2 vertical / 4 diagonal |
 | `tileTerrain` | no | frame index (as a string key) → `plain forest bush tree mountain water wall fort fire` |
 | `defaultTerrain` | no | terrain of any frame not in `tileTerrain` |
+| `lighting` | no | `{ ambient, lights[] }`: `ambient` is the `#rrggbb` the map is darkened to; a light is `{ column, row, radius, color, strength, flicker? }`, at the centre of its tile (fractions shift it), `radius` in tiles, `color` `#rrggbb`, `strength` 1 for the full colour, `flicker` 0-1 the share it loses at its low point. Left out, the map looks as it is painted |
 
 The chapters' maps are generated: change them in `tools/art-generator/tileset/chapters.py`, delete the old `.tilemap.json` and run the export (the README there). The topmost layer with a mapped frame decides a tile's terrain, so an object of several tiles blocks each of them; for one tile there are `tree_small0` to `2` and `well_small`.
 
