@@ -52,7 +52,7 @@ function loadImage(path) {
 }
 
 const [atlas, moves, spriteList, modular] = await Promise.all([
-	loadImage("./tilesets/vigilans-24.png"),
+	loadImage("./tilesets/vigilans-24.webp"),
 	loadJson("./data/tilesets/vigilans-24.animations.json"),
 	loadJson("./sprites/sprites.json"),
 	loadJson("./sprites/modular/modular.json")

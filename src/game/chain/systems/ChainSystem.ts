@@ -12,8 +12,8 @@ import { unitById, unitsInWorld } from "@/game/units/rules/UnitLookup";
  * Plays a running chain out, one strike at a time. While the [[ChainState]] is
  * on top - no fight and no experience bar over it - and no strike is being
  * fought, it hands the next striker to the combat feature through
- * `combat:confirmed`. A striker a counter has already felled, or one who no
- * longer reaches, is skipped. With nobody left it pops the state and reports
+ * `combat:confirmed`, as a sure strike: it lands once and is not countered. A
+ * striker who no longer reaches is skipped. With nobody left it pops the state and reports
  * `chain:finished`.
  */
 export class ChainSystem extends UpdateSystem {
@@ -64,6 +64,6 @@ export class ChainSystem extends UpdateSystem {
 		}
 
 		component.update({ ...chain, strikers: rest, current: strikerId });
-		this.events.dispatch("combat:confirmed", { attackerId: strikerId, defenderId: chain.targetId, weaponId });
+		this.events.dispatch("combat:confirmed", { attackerId: strikerId, defenderId: chain.targetId, weaponId, sure: true });
 	}
 }

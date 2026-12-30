@@ -1,4 +1,4 @@
-"""Writes the atlas and the maps to src/assets, the Tiled files to tiled/ and previews to output/.
+"""Writes the atlas and the maps to src/assets, the Tiled files with a copy of the atlas to tiled/ and previews to output/.
 
 Maps that exist already are kept, since they may have been edited by hand; they only get the field "lighting" when they
 have none. --overwrite-maps generates them anew.
@@ -38,9 +38,9 @@ def write(path, text):
         file.write(text)
 
 
-def save(image, path):
+def save(image, path, **options):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    image.save(path)
+    image.save(path, **options)
 
 
 def write_names():
@@ -108,7 +108,7 @@ def write_tiled_tileset(by_index):
         XML,
         f'<tileset version="1.10" tiledversion="1.10.2" name="vigilans-24" tilewidth="{TILE}" tileheight="{TILE}"'
         f' tilecount="{COLUMNS * ROWS}" columns="{COLUMNS}">',
-        f' <image source="../../../../src/assets/tilesets/vigilans-24.png" width="{COLUMNS * TILE}" height="{ROWS * TILE}"/>',
+        f' <image source="vigilans-24.png" width="{COLUMNS * TILE}" height="{ROWS * TILE}"/>',
         *(tiled_tile(index, by_index[index]) for index in sorted(by_index) if "~" not in by_index[index]["name"]),
         " <wangsets>",
     ]
@@ -212,14 +212,16 @@ def preview_motion(m, name):
 def write_manifest_entry():
     """What src/asset.manifest.ts has to say about the atlas."""
     layout = {"type": "grid", "tileWidth": TILE, "tileHeight": TILE, "columns": COLUMNS, "rows": ROWS}
-    entry = {"id": "vigilans-24", "type": "image", "subtype": "spritesheet", "url": "/tilesets/vigilans-24.png", "layout": layout}
+    entry = {"id": "vigilans-24", "type": "image", "subtype": "spritesheet", "url": "/tilesets/vigilans-24.webp", "layout": layout}
     write(f"{PREVIEW}/asset-manifest-entry.json", json.dumps([entry], indent=2))
 
 
 def main():
     overwrite = "--overwrite-maps" in sys.argv[1:]
     shutil.rmtree(PREVIEW, ignore_errors=True)
-    save(Image.fromarray(ATLAS), f"{ASSETS}/tilesets/vigilans-24.png")
+    # Too many colours for a palette. WebP is less than half the size, but not every Tiled opens it.
+    save(Image.fromarray(ATLAS), f"{ASSETS}/tilesets/vigilans-24.webp", lossless=True, quality=100, method=6)
+    save(Image.fromarray(ATLAS), f"{TILED}/vigilans-24.png")
     by_index = tiles_by_index()
     write_names()
     write_animations(by_index)

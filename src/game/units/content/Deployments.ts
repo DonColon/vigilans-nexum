@@ -20,6 +20,7 @@ export function deploymentAsset(scenario: string): string {
  * `chargeFromTurn` is the turn a holding unit breaks its position and charges.
  * `spectator` puts the unit on the map as a bystander: it holds its tile and
  * takes no part. `name`, `sprite` and `pack` replace what the sheet says for this battle.
+ * A unit the run already carries keeps its own pack instead; `adds` is what it finds for this battle on top of either.
  * `shield` makes the unit the battle's Special enemy, with a bar of that many
  * points (see src/game/chain). `hpFloor` is the HP it cannot be brought below.
  */
@@ -35,6 +36,7 @@ export interface DeploymentPlacement {
 	name?: LocalizedText;
 	sprite?: string;
 	pack?: PackEntry[];
+	adds?: PackEntry[];
 	shield?: number;
 	hpFloor?: number;
 }
@@ -163,6 +165,10 @@ export function parseDeployment(document: unknown): DeploymentDocument {
 
 		if (placement.pack !== undefined) {
 			assertPack(placement.pack, placement.unit as string);
+		}
+
+		if (placement.adds !== undefined) {
+			assertPack(placement.adds, placement.unit as string);
 		}
 	}
 

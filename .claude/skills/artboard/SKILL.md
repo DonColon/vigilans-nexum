@@ -30,10 +30,10 @@ A tile card is a family; a name in the note, such as `thysia_floor2: ...`, means
 | Card | Drawn in `tools/art-generator/` |
 |---|---|
 | `tile/<family>` | `tileset/`, the module of its subject. Names are often put together in loops, so search for part of the name |
-| `playable/`, `story/`, `enemies-npcs/`, `classes-<color>/` | `sprites/roster.py`: the look of each finished figure, from the parts in `figure.py` and `diagonal.py` |
+| `playable/`, `story/`, `enemies-npcs/` | `sprites/roster.py`: the look of each finished figure, from the parts in `figure.py` and `diagonal.py` |
 | `head/` | `HEADS` in `sprites/modular.py`, with the looks of `PLAYABLE` in `roster.py` |
 | `class/` | `CLASSES` in `sprites/modular.py`, `BETWEEN` and `MASTERS` in `masters.py`, traits in `traits.py` and `mancer.py` |
-| `own-body/<figure>/<class>` | `UNIQUES` in `sprites/masters.py` |
+| `own-body/<figure>/<class>` | `UNIQUES` and `OWN_BODIES` in `sprites/masters.py` |
 | `weapon/`, `mount/` | `sprites/weapons.py`, `mounts.py`, listed in `modular.py` |
 | `map/` | `tileset/demos.py` for samples, `chapters.py` for the maps that are played |
 

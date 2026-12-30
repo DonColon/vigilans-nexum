@@ -1,7 +1,7 @@
 import { expect, suite, test } from "vitest";
 import layersDocument from "@/assets/sprites/modular/modular.json";
 import { Facing, facingTowards } from "@/game/units/content/Facing";
-import { drain, isFigure, recolour, SpriteAssets, spriteColors, SpriteLayers, spriteParts } from "@/game/units/content/SpriteLayers";
+import { bodyOf, drain, isFigure, recolour, SpriteAssets, spriteColors, SpriteLayers, spriteParts } from "@/game/units/content/SpriteLayers";
 import { fightingPose, IDLE_STEP_MS, PoseRow, standingPose, walkingPose } from "@/game/units/view/UnitPose";
 
 /**
@@ -41,9 +41,16 @@ suite("Unit Figure Test Suite", () => {
 		});
 
 		test("A name with a group is a finished figure, one without is a head", () => {
-			expect(isFigure("story/red-soldier")).toBe(true);
+			expect(isFigure("story/riku")).toBe(true);
 			expect(isFigure("dardan")).toBe(false);
-			expect(SpriteAssets.figure("story/red-soldier")).toBe("sprite-figure-story/red-soldier");
+			expect(SpriteAssets.figure("story/riku")).toBe("sprite-figure-story/riku");
+		});
+
+		test("A figure with a body of its own in a class wears it, everybody else what the class wears", () => {
+			expect(bodyOf(layers, "red-soldier", "armored-knight")).toBe("red-soldier_armored-knight");
+			expect(bodyOf(layers, "red-soldier", "citizen")).toBe("citizen");
+			expect(bodyOf(layers, "great-helm", "armored-knight")).toBe("armored-knight");
+			expect(bodyOf(layers, "dardan", "no-such-class")).toBeNull();
 		});
 	});
 

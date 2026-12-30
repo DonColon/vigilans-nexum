@@ -26,6 +26,8 @@ export const WeaponType = {
 	BOW: "bow",
 	KNIFE: "knife",
 	GAUNTLET: "gauntlet",
+	/** A staff to fight with: it parries what strikes from beside it, see `GUARD_HIT` in the combat rules. */
+	BATTLE_STAFF: "battle-staff",
 	/** A healing staff: carried and readied like a weapon, but it never strikes - see {@link isStaff}. */
 	STAFF: "staff"
 } as const;

@@ -28,6 +28,13 @@ export interface SpriteLayers {
 	heads: Record<string, { skin: string | null }>;
 	/** The body a class wears, and the mount it rides. */
 	classes: Record<string, { body: string; mount: string | null }>;
+	/** Bodies only one figure wears, per head and class. */
+	uniques: Record<string, Record<string, string>>;
+}
+
+/** The body under a head in a class: the figure's own when it has one, else what everybody of the class wears. */
+export function bodyOf({ classes, uniques }: Pick<SpriteLayers, "classes" | "uniques">, head: string, className: string): string | null {
+	return uniques[head]?.[className] ?? classes[className]?.body ?? null;
 }
 
 /** Asset ids of the layers, the finished figures and the description of the layers. */

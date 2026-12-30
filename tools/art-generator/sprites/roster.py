@@ -1,4 +1,5 @@
-"""Every finished figure of the game with its look, and the sheet of its frames."""
+"""Every finished figure with its look, and the sheet of its frames: people in clothes of their own, and creatures.
+What a class wears is drawn as layers, see modular.py and masters.py."""
 
 import numpy as np
 
@@ -205,57 +206,7 @@ STORY = {  # story figures whose looks are documented
     "silver_knight": make_look(
         head="great_helm", arm="silver", top="iron", pads="silver", pants="silver", boots="silver", cape="white", weapon="sword"
     ),
-    "red_soldier": make_look(
-        head="great_helm",
-        arm="bloodred",
-        top="blackarm",
-        pads="bloodred",
-        pants="bloodred",
-        boots="bloodred",
-        broad=1,
-        trim="blackarm",
-        weapon="lance",
-        shield="bloodred",
-    ),
 }
-
-FACTIONS = {"blue": ("blue", "navy"), "red": ("red", "crimson"), "green": ("green", "forest")}
-
-
-def class_figures(c1, c2):
-    return {
-        "swordsman": make_look(top=c1, pads="leather", weapon="sword", hair_color="hdbrown"),
-        "lancer": make_look(top=c1, arm="iron", head="helm", pants=c2, weapon="lance"),
-        "axe_fighter": make_look(
-            top=c1, skin="skinb", hair_color="hblack", broad=1, beard="full", pads="leather", weapon="axe", pants="leather"
-        ),
-        "archer": make_look(top=c1, cape=c2, hair_color="hbrown", weapon="bow", pants="leather"),
-        "thief": make_look(top="blackarm", cape=c1, head="hood", weapon="knife"),
-        "martial_artist": make_look(top=c1, skin="skinb", hair="spikes", hair_color="hblack", weapon="gauntlet", pants="cream"),
-        "mage": make_look(top=c1, robe=1, trim="ochre", cape=c2, hair_color="hgray", weapon="tome:fire"),
-        "cleric": make_look(top="white", robe=1, trim=c1, hair="long", hair_color="hblond", weapon="staff"),
-        "knight": make_look(
-            head="great_helm", arm="iron", top=c1, pads=c1, pants="iron", boots="iron", broad=1, trim=c1, weapon="lance", shield=c1
-        ),
-        "cavalier": make_look(
-            head="helm", arm="iron", top=c1, pads=c1, mount="horse", mount_color="hbrown", mane="hblack", tack=c1, weapon="lance"
-        ),
-        "pegasus_rider": make_look(
-            hair="braid",
-            hair_color="hbrown",
-            top=c1,
-            arm=c1,
-            pads="silver",
-            mount="pegasus",
-            mount_color="white",
-            mane="hgray",
-            tack=c1,
-            weapon="lance",
-        ),
-        "griffon_rider": make_look(head="helm", arm="iron", top=c1, pads=c1, mount="griffon", mount_color="ochre", tack=c1, weapon="sword"),
-        "wyvern_rider": make_look(head="helm", arm="iron", top=c1, pads=c1, mount="wyvern", mount_color="slate", tack=c1, weapon="axe"),
-    }
-
 
 OTHERS = {
     "cultist": make_look(top="umbra", robe=1, cape="umbra", head="hood", trim="ash", weapon="tome:umbra"),
@@ -299,7 +250,6 @@ OTHERS = {
 GROUPS = {
     "playable": PLAYABLE,
     "story": STORY,
-    **{f"classes_{faction}": class_figures(*colors) for faction, colors in FACTIONS.items()},
     "enemies_npcs": OTHERS,
 }
 ROWS = [("i", "q"), ("w", "d"), ("w", "q"), ("w", "u")]

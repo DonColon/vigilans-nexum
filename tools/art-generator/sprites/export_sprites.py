@@ -9,13 +9,12 @@ import shutil
 import sys
 
 import numpy as np
-from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))  # for lib.py, which the tileset shares
 
 import modular  # noqa: E402
-from lib import COLORS, over, scale  # noqa: E402
+from lib import COLORS, over, save_png, scale  # noqa: E402
 from roster import finished_figures  # noqa: E402
 
 ASSETS = os.path.join(HERE, "..", "..", "..", "src", "assets", "sprites")
@@ -37,7 +36,7 @@ def write_figures(figures):
         sprite_id = f"{group}/{name}".replace("_", "-")
         path = os.path.join(ASSETS, f"{sprite_id}.png")
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        Image.fromarray(sheet).save(path)
+        save_png(sheet, path)
         listed.append(dict(id=sprite_id, frame=size))
     content = dict(
         rows=["idle_diagonal", "walk_down", "walk_diagonal_left", "walk_up"],

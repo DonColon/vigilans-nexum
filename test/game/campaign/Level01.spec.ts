@@ -1,7 +1,7 @@
 import { test, expect, suite } from "vitest";
 import { AssetStorage } from "@/core/assets/AssetStorage";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
-import { attackSpeed, computeStrike, doublesAt } from "@/game/combat/rules/CombatMath";
+import { attackSpeed, computeStrike, doublesAt, weaponTriangle } from "@/game/combat/rules/CombatMath";
 import { chapterNumber, parseCampaign } from "@/game/campaign/content/Campaigns";
 import { GridComponent, GridData } from "@/game/map/components/GridComponent";
 import { isPassable, Terrain, TerrainType } from "@/game/map/content/Terrain";
@@ -124,7 +124,7 @@ suite("Level 01 Test Suite", () => {
 		const dardan = placed("bellum-duel", "dardan-niveli");
 		const hasan = placed("bellum-duel", "hasan-duel");
 		const strike = (attacker: UnitData, weapon: UnitData["weapon"], defender: UnitData, ground: (typeof Terrain)[keyof typeof Terrain]) =>
-			computeStrike({ attacker, attackerWeapon: weapon as NonNullable<UnitData["weapon"]>, defender, defenderWeapon: defender.weapon, defenderTerrain: ground });
+			computeStrike({ attacker, attackerWeapon: weapon as NonNullable<UnitData["weapon"]>, defender, defenderWeapon: defender.weapon, defenderTerrain: ground, distance: weapon?.minRange ?? 1 });
 
 		test("Dardan carries the piece of wood readied, three stones and one remedy, under their story names", () => {
 			expect(dardan.inventory.map((entry) => [entry.id, entry.uses])).toStrictEqual([
@@ -248,6 +248,26 @@ suite("Level 01 Test Suite", () => {
 			expect(placed("bellum-brawl", "blond-leader")).toMatchObject({ level: 2, stats: expect.objectContaining({ hp: 20, strength: 6, speed: 6, defense: 5 }) });
 		});
 
+		test("The orphans bring five kinds of weapon, and everyone who strikes up close has a target to go for", () => {
+			const orphan = (id: string) => placed("bellum-brawl", id);
+			const against = (id: string, enemy: string) => weaponTriangle(orphan(id).weapon!.type, orphan(enemy).weapon!.type);
+
+			expect(["dardan-niveli", "hasan-eyletmez", "maksimo-auditore", "ivan-grussinskin", "lina-yukari", "leona-kaori"].map((id) => orphan(id).weapon?.id)).toStrictEqual([
+				"bronze-sword",
+				"bronze-axe",
+				"bronze-bow",
+				"bronze-lance",
+				"bronze-battle-staff",
+				"soothe"
+			]);
+			expect(against("dardan-niveli", "blond-leader")).toBe("advantage");
+			expect(against("hasan-eyletmez", "older-child-1")).toBe("advantage");
+			expect(against("hasan-eyletmez", "older-child-3")).toBe("disadvantage");
+			expect(against("ivan-grussinskin", "older-child-3")).toBe("advantage");
+			expect(against("ivan-grussinskin", "blond-leader")).toBe("disadvantage");
+			expect(against("lina-yukari", "older-child-1")).toBe("advantage");
+		});
+
 		test("The leader holds his post through turn 2 and charges from turn 3", () => {
 			const leader = sheet("bellum-brawl").units.find((placement) => placement.id === "blond-leader") as DeploymentPlacement;
 
@@ -330,11 +350,13 @@ suite("Level 01 Test Suite", () => {
 			const weaponOf = (id: string) => placed("bellum-soldier", id).weapon;
 
 			expect(weaponOf("dardan-niveli")).toMatchObject({ id: "bronze-knife", type: "knife", might: 2, name: expect.stringMatching(/Rostiger Dolch|Rusty Dagger/) });
-			expect(weaponOf("hasan-eyletmez")?.type).toBe("sword");
-			expect(weaponOf("maksimo-auditore")?.type).toBe("lance");
-			expect(weaponOf("leona-kaori")?.type).toBe("lance");
-			expect(weaponOf("ivan-grussinskin")?.type).toBe("bow");
-			expect(weaponOf("lina-yukari")?.type).toBe("bow");
+
+			// A fight entered on its own hands out what the children carry over from the brawl.
+			const packOf = (scenario: string, id: string) => sheet(scenario).units.find((placement) => placementId(placement) === id)?.pack;
+
+			for (const { unit } of units.filter((placement) => placement.unit !== "red-soldier")) {
+				expect(packOf("bellum-soldier", unit), unit).toStrictEqual(packOf("bellum-brawl", unit));
+			}
 		});
 
 		test("He is a slow Armored Knight: no child is struck twice in one fight, and every child at full health survives one blow", () => {
@@ -349,7 +371,8 @@ suite("Level 01 Test Suite", () => {
 					attackerWeapon: soldier.weapon as NonNullable<UnitData["weapon"]>,
 					defender: child,
 					defenderWeapon: child.weapon,
-					defenderTerrain: Terrain.PLAIN
+					defenderTerrain: Terrain.PLAIN,
+					distance: 1
 				});
 
 				expect(doublesAt(soldier, soldier.weapon, attackSpeed(child, child.weapon)), child.id).toBe(false);
@@ -362,10 +385,10 @@ suite("Level 01 Test Suite", () => {
 			const hasan = placed("bellum-soldier", "hasan-eyletmez");
 			const lina = placed("bellum-soldier", "lina-yukari");
 			const onGround = (attacker: UnitData, defender: UnitData) =>
-				computeStrike({ attacker, attackerWeapon: attacker.weapon as NonNullable<UnitData["weapon"]>, defender, defenderWeapon: defender.weapon, defenderTerrain: Terrain.PLAIN });
+				computeStrike({ attacker, attackerWeapon: attacker.weapon as NonNullable<UnitData["weapon"]>, defender, defenderWeapon: defender.weapon, defenderTerrain: Terrain.PLAIN, distance: 1 });
 
 			expect(soldier).toMatchObject({ boss: true, level: 13, faction: UnitFaction.ENEMY, stats: expect.objectContaining({ hp: 27, strength: 11, defense: 9 }) });
-			expect(onGround(hasan, soldier).damage).toBeLessThanOrEqual(1);
+			expect(onGround(hasan, soldier).damage).toBe(4); // the pan is an axe, his weapon a lance
 			expect(onGround(lina, soldier).damage).toBe(0);
 			expect(2 * onGround(soldier, lina).damage).toBeGreaterThanOrEqual(lina.stats.hp);
 		});
@@ -388,5 +411,6 @@ suite("Level 01 Test Suite", () => {
 
 		expect(() => parseDeployment({ ...document, units: [{ unit: "bandit", column: 1, row: 1, pack: [] }] })).toThrow(/pack/);
 		expect(() => parseDeployment({ ...document, units: [{ unit: "bandit", column: 1, row: 1, pack: [{ item: "bronze-bow", uses: 0 }] }] })).toThrow(/uses/);
+		expect(() => parseDeployment({ ...document, units: [{ unit: "bandit", column: 1, row: 1, adds: [] }] })).toThrow(/pack/);
 	});
 });

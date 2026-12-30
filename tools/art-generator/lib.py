@@ -156,3 +156,17 @@ def outline(a, c):
 def scale(a, k):
     """Enlarged by whole pixels, as an image."""
     return Image.fromarray(np.repeat(np.repeat(a, k, 0), k, 1))
+
+
+def save_png(a, path):
+    """Writes a picture with a palette when 256 colours are enough, which is much smaller. Every visible pixel stays exact."""
+    a = np.where(a[..., 3:] > 0, a, 0).astype(np.uint8)
+    # Read as numbers with alpha on top, so the see-through colours come first and only they need an alpha entry.
+    colors, places = np.unique(a.reshape(-1, 4).copy().view("<u4"), return_inverse=True)
+    if len(colors) > 256:
+        Image.fromarray(a).save(path, optimize=True)
+        return
+    palette = colors.view(np.uint8).reshape(-1, 4)
+    image = Image.fromarray(places.reshape(a.shape[:2]).astype(np.uint8))
+    image.putpalette(palette[:, :3].tobytes())
+    image.save(path, optimize=True, transparency=palette[palette[:, 3] < 255, 3].tobytes())

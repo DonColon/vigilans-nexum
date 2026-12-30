@@ -115,7 +115,7 @@ vigilans-nexum
 │   ├── core                      # one spec per framework class
 │   ├── game                      # one folder per feature
 │   └── tools                     # specs that run in Node: build tooling, generated assets, wiki references
-├── tools                         # offline.ts (build step); art-generator: Python scripts for sprites and tileset; unit-builder: page to try out the sprite layers (npm run unit-builder); sound-generator: Python scripts for sound effects; soundboard: page to listen to them (npm run soundboard); artboard: page to look at maps, units and tiles (npm run artboard)
+├── tools                         # shippedAssets.ts, offline.ts (build steps); art-generator: Python scripts for sprites and tileset; unit-builder: page to try out the sprite layers (npm run unit-builder); sound-generator: Python scripts for sound effects; soundboard: page to listen to them (npm run soundboard); artboard: page to look at maps, units and tiles (npm run artboard)
 ├── wiki                          # the design document: design, story, notes (see wiki/README.md)
 ├── eslint.config.js              # includes the import-direction rules
 ├── tsconfig.json, vite.config.ts, vitest.config.ts, vitest.setup.ts
@@ -822,7 +822,7 @@ Features are constructed and installed in the same order as in `src/index.ts` an
 
 ## Content and assets
 
-The game's content - every unit, class, weapon, item, map, deployment, house, lock and conversation - is JSON under `src/assets/data`, not TypeScript. `src/assets` is Vite's `publicDir`: it is copied verbatim to the root of the build so that the `AssetLoader` can fetch it at runtime under stable, unhashed URLs. Two rules follow:
+The game's content - every unit, class, weapon, item, map, deployment, house, lock and conversation - is JSON under `src/assets/data`, not TypeScript. `src/assets` is Vite's `publicDir`. The dev server serves all of it; a build gets only what `src/asset.manifest.ts` names, with the credits beside it, the icons and `manifest.json` (`tools/shippedAssets.ts`). Those files are copied verbatim to the root of the build so that the `AssetLoader` can fetch them at runtime under stable, unhashed URLs. Two rules follow:
 
 - Application code never `import`s anything from `src/assets`. It reads a document out of `AssetStorage` by the id the manifest gave it: `this.assets.getJson<T>(id)`.
 - Tests may import the documents directly - `vitest.setup.ts` does, to seed `AssetStorage` under the same ids - because a test has no loader.

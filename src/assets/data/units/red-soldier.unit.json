@@ -5,7 +5,7 @@
 	"id": "red-soldier",
 	"name": "Roter Soldat",
 	"faction": "enemy",
-	"sprite": "story/red-soldier",
+	"sprite": "red-soldier",
 	"class": "armored-knight",
 	"level": 13,
 	"boss": true,

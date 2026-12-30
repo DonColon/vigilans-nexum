@@ -304,7 +304,7 @@ suite("Campaign Flow Test Suite", () => {
 			assets.setJson(CAMPAIGN_ASSET, fixture);
 		});
 
-		test("Winning the duel leads on to the brawl under the same chapter number, keeping levels but not packs or the fallen", async () => {
+		test("Winning the duel leads on to the brawl under the same chapter number, keeping levels and packs but not the fallen", async () => {
 			await beginRun();
 
 			expect(card()?.read()).toBeUndefined();
@@ -319,7 +319,9 @@ suite("Campaign Flow Test Suite", () => {
 			expect(campaign().roster.map((member) => member.id)).toStrictEqual(["dardan-niveli"]);
 
 			const dardan = sheet("dardan-niveli");
-			dardan.update({ ...dardan.read(), level: 2, currentHP: 3 });
+			// He threw two of the three stones and used up the remedy.
+			const left = dardan.read().inventory.slice(0, 2);
+			dardan.update({ ...dardan.read(), level: 2, currentHP: 3, inventory: [left[0], { ...left[1], uses: 1 }] });
 			fell("hasan-duel");
 			acknowledge();
 
@@ -329,7 +331,10 @@ suite("Campaign Flow Test Suite", () => {
 
 			const veteran = sheet("dardan-niveli").read();
 			expect(veteran).toMatchObject({ level: 2, currentHP: veteran.stats.hp });
-			expect(veteran.inventory.map((entry) => entry.id)).toStrictEqual(["bronze-sword"]);
+			expect(veteran.inventory.map((entry) => [entry.id, entry.uses])).toStrictEqual([
+				["bronze-sword", 45],
+				["bronze-bow", 1]
+			]);
 			expect(sheet("leona-kaori").read().faction).toBe(UnitFaction.PLAYER);
 
 			fell("lina-yukari");
@@ -339,7 +344,7 @@ suite("Campaign Flow Test Suite", () => {
 			fell("blond-leader");
 			acknowledge();
 
-			// Fight 3 changes the map, not the chapter number, and hands out its own packs.
+			// Fight 3 changes the map, not the chapter number, and everyone still carries their own; Dardan finds the dagger.
 			expect(card()?.read()).toMatchObject({ chapter: "bellum-soldier", number: 1, map: "map-bellum-orphanage-war" });
 
 			enterBattle();
@@ -349,7 +354,10 @@ suite("Campaign Flow Test Suite", () => {
 				sheet("dardan-niveli")
 					.read()
 					.inventory.map((entry) => entry.id)
-			).toStrictEqual(["bronze-knife"]);
+			).toStrictEqual(["bronze-knife", "bronze-sword", "bronze-bow"]);
+			expect(sheet("dardan-niveli").read().weapon?.id).toBe("bronze-knife");
+			// Lina went down in the brawl and stands again, with her pack.
+			expect(sheet("lina-yukari").read().weapon?.id).toBe("bronze-battle-staff");
 
 			chainStarted();
 			acknowledge();

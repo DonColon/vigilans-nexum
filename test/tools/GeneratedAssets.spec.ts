@@ -9,7 +9,7 @@ import { tileCards, unitCards } from "../../tools/artboard/catalog.js";
 import { CAST, GROUNDS, SCENES } from "../../tools/artboard/scenes.js";
 import { SEQUENCES } from "../../tools/soundboard/sequences.js";
 import { soundAsset, soundFiles, SoundId } from "../../src/game/sound/content/Sounds";
-import { isFigure, SpriteAssets } from "../../src/game/units/content/SpriteLayers";
+import { bodyOf, isFigure, SpriteAssets } from "../../src/game/units/content/SpriteLayers";
 import { MapTheme } from "../../src/game/map/view/MapTheme";
 import { SeizeMarkerTheme } from "../../src/game/objective/view/SeizeMarker";
 
@@ -23,6 +23,19 @@ suite("Generated Assets Test Suite", () => {
 	const maps = "src/assets/data/maps";
 
 	const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+
+	/** Width and height of a PNG or a lossless WebP, out of its header. */
+	const sizeOf = (path: string): [number, number] => {
+		const file = readFileSync(path);
+
+		if (file.toString("latin1", 12, 16) !== "VP8L") {
+			return [file.readUInt32BE(16), file.readUInt32BE(20)];
+		}
+
+		// Two numbers of 14 bits, each one less than the size.
+		const bits = file.readUInt32LE(21);
+		return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+	};
 
 	const pngsIn = (directory: string) =>
 		readdirSync(directory, { recursive: true, encoding: "utf8" })
@@ -97,8 +110,8 @@ suite("Generated Assets Test Suite", () => {
 	test("the tileset's animations are shipped, stay inside the atlas, and move the fire, the water and the cursor", () => {
 		const animations = parseTileAnimations(read("src/assets/data/tilesets/vigilans-24.animations.json"));
 		const index = read("tools/art-generator/tileset/tiled/vigilans-24.index.json");
-		const png = readFileSync("src/assets/tilesets/vigilans-24.png");
-		const tiles = (png.readUInt32BE(16) / 24) * (png.readUInt32BE(20) / 24);
+		const [width, height] = sizeOf("src/assets/tilesets/vigilans-24.webp");
+		const tiles = (width / 24) * (height / 24);
 
 		expect(Object.values(assetManifest.bundles).flat()).toContainEqual({ id: tileAnimationsAsset("vigilans-24"), type: "json", url: "/data/tilesets/vigilans-24.animations.json" });
 		expect([...animations.values()].flatMap(({ frames }) => frames).filter((frame) => frame >= tiles)).toEqual([]);
@@ -109,8 +122,7 @@ suite("Generated Assets Test Suite", () => {
 	});
 
 	test("the manifest cuts the atlas the way it was packed, and the seize flag is its flag", () => {
-		const atlas = readFileSync("src/assets/tilesets/vigilans-24.png");
-		const [width, height] = [atlas.readUInt32BE(16), atlas.readUInt32BE(20)];
+		const [width, height] = sizeOf("src/assets/tilesets/vigilans-24.webp");
 		const entry = Object.values(assetManifest.bundles)
 			.flatMap((assets) => assets as { id: string; layout?: Record<string, unknown> }[])
 			.find(({ id }) => id === "vigilans-24");
@@ -127,18 +139,16 @@ suite("Generated Assets Test Suite", () => {
 		const loaded = new Set(pictures.map(({ id }) => id));
 
 		for (const { id, url, layout } of pictures) {
-			const png = readFileSync(join("src/assets", url));
-
-			expect([layout!.tileWidth * layout!.columns, layout!.tileHeight * layout!.rows], id).toEqual([png.readUInt32BE(16), png.readUInt32BE(20)]);
+			expect([layout!.tileWidth * layout!.columns, layout!.tileHeight * layout!.rows], id).toEqual(sizeOf(join("src/assets", url)));
 		}
 
-		const { classes } = read(join(sprites, "modular/modular.json"));
+		const layers = read(join(sprites, "modular/modular.json"));
 		const units = entries.filter(({ id }) => id.startsWith("unit-")).map(({ url }) => read(join("src/assets", url)));
 		const placements = readdirSync("src/assets/data/deployments").flatMap((file) => read(join("src/assets/data/deployments", file)).units as { unit: string; sprite?: string }[]);
 		const placed = placements.filter(({ sprite }) => sprite !== undefined).map(({ unit, sprite }) => ({ ...units.find(({ id }) => id === unit), sprite }));
 
 		const needed = [...units, ...placed].flatMap(({ sprite, class: worn }) =>
-			isFigure(sprite) ? [SpriteAssets.figure(sprite)] : [SpriteAssets.head(sprite), SpriteAssets.body(classes[worn]?.body)]
+			isFigure(sprite) ? [SpriteAssets.figure(sprite)] : [SpriteAssets.head(sprite), SpriteAssets.body(bodyOf(layers, sprite, worn) ?? "none")]
 		);
 
 		expect(placed).not.toEqual([]);
