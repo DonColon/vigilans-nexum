@@ -73,7 +73,7 @@ Der blonde Junge trat noch einen Schritt näher. „Und wenn nicht? Was wollt ih
 
 Hasan spannte seine Muskeln an. „Dann bringen wir euch bei, dass man uns nicht einfach tritt.“
 
-Die Waisenkinder rückten zusammen. Jeder von ihnen griff nach improvisierten Waffen – Stöcke, Holzstücke, alte Pfannen. Ihre Gesichter waren entschlossen. Sie würden nicht einfach untergehen.
+Die Waisenkinder rückten zusammen. Jeder von ihnen griff nach improvisierten Waffen – ein Holzstück, ein Stock, ein Besenstiel, eine alte Pfanne, eine Handvoll Steine. Leona wickelte ihr Salbentuch um einen Stock. Ihre Gesichter waren entschlossen. Sie würden nicht einfach untergehen.
 
 > **Tutorial – Teil 02 beginnt:** Die feindlichen Kinder
 >
@@ -109,7 +109,7 @@ Ein großer, bärtiger Händler stapfte auf die Kinder zu, gefolgt von zwei Frau
 
 „Was glaubt ihr, was ihr da tut?!“ donnerte der Händler, seine Stimme ließ selbst die Marktstände zittern.
 
-Hasan wich einen Schritt zurück. Maksimo hielt seinen Stock fester, als wollte er sich verteidigen. Doch Dardan hob die Hand, ein stummes Zeichen an die anderen, ruhig zu bleiben.
+Hasan wich einen Schritt zurück. Maksimo schloss die Faust fester um seinen letzten Stein, als wollte er sich verteidigen. Doch Dardan hob die Hand, ein stummes Zeichen an die anderen, ruhig zu bleiben.
 
 „Sie haben angefangen“, rief Ivan, die Stimme zitternd vor Wut und Tränen.
 
