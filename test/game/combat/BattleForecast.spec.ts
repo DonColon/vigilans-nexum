@@ -2,7 +2,7 @@ import { test, expect, suite } from "vitest";
 import { Terrain } from "@/game/map/content/Terrain";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { UnitComponent } from "@/game/units/components/UnitComponent";
-import { buildForecast, CombatRolls, resolveCombat } from "@/game/combat/rules/BattleForecast";
+import { buildForecast, CombatRolls, resolveCombat, sureStrike } from "@/game/combat/rules/BattleForecast";
 import dardanDocument from "../../support/units/dardan.unit.json";
 import hasanDocument from "../../support/units/hasan.unit.json";
 
@@ -53,6 +53,15 @@ suite("Battle Forecast Test Suite", () => {
 	const always: CombatRolls = { hit: () => true, crit: () => false };
 	const never: CombatRolls = { hit: () => false, crit: () => false };
 	const crits: CombatRolls = { hit: () => true, crit: () => true };
+
+	test("A sure strike lands once, however bad the odds, and is not countered", () => {
+		const forecast = meleeForecast();
+		const outcome = resolveCombat(sureStrike({ ...forecast, attacker: { ...forecast.attacker, hit: 0 } }));
+
+		expect(outcome.strikes).toHaveLength(1);
+		expect(outcome.strikes[0]).toMatchObject({ side: "attacker", connected: true });
+		expect(outcome).toMatchObject({ attackerHp: forecast.attacker.hp, attackerSwings: 1, defenderSwings: 0 });
+	});
 
 	test("resolveCombat plays attacker, counter, follow-up in order", () => {
 		const outcome = resolveCombat(meleeForecast(), always);

@@ -21,7 +21,7 @@ import { tileOf, unitById, unitsInWorld } from "@/game/units/rules/UnitLookup";
  *  - On `combat:fought`, every strike that landed on the target wears the bar
  *    down, as far as its last point, and every attacker is noted as having used
  *    its action until `turn:changed`. Inside a chain, the first strike breaks
- *    the shield instead, whether it lands or not - the rule's own words.
+ *    the shield instead.
  *  - `chain:requested` (the "Chain Attack" row) opens the preview. Backing out
  *    reports `chain:cancelled`; choosing a formation spends the two allies,
  *    pushes a [[ChainState]] and reports `chain:started`, which is what wins a

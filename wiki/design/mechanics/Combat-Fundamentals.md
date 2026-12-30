@@ -280,7 +280,7 @@ All entries: [Weapons](../catalog/Weapons.md) and [Magic Tomes](../catalog/Magic
 | **[Magic System](Magic-System.md)** | A mage's attack applies its element on a strike that lands. With doubling, two strikes can land: the second follows the Magic System's rule for an element already on the target (*Open Decisions → 1*) |
 | **[Combat Arts](Combat-Arts.md)** | An art is chosen on the Player Phase and never counters. Whether an art is countered and whether it can be followed up is *Open Decisions → 5* |
 | **[Abilities](Abilities.md)** | Several abilities change the strike order, add a strike, forbid a counter or a follow-up, or fix a strike to hit. They are exceptions written in their catalog rows (*Core Rules → 3*) |
-| **[Chain Attack](Chain-Attack.md)** | Whether the enemy counters inside a chain is [Chain Attack → Open Decisions → 4](Chain-Attack.md#open-decisions), not decided here |
+| **[Chain Attack](Chain-Attack.md)** | Inside a chain each unit lands one sure strike and the enemy does not counter ([Chain Attack → Core Rules → 4](Chain-Attack.md#4--sequence)) |
 | **[The Nexus](Nexus.md)** | *Bloodoath*'s echo strike is one ordinary strike with the ordinary rolls and cannot be countered. *Dawnbreak* strikes without a roll, without a counter and without a follow-up. *Earthbound* leaves a sealed unit its plain weapon strike under these rules. The Mastery *Exchange* recalculates a landed strike against Dardan with the rolls standing |
 | **[Beast Summon](Beast-Summon.md)** | The natural weapon has no Weight, so a beast's AS is its Speed. It counters at range 1 like any unit |
 | **Movement** (backlog) | Owns the Terrain Bonus to Defense and Avoid |

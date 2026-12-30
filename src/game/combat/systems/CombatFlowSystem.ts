@@ -5,7 +5,7 @@ import { activeGrid } from "@/game/map/rules/ActiveMap";
 import { UnitComponent } from "@/game/units/components/UnitComponent";
 import { unitsInWorld, unitById, enemiesOf } from "@/game/units/rules/UnitLookup";
 import { battleAnimationDuration, battleAnimationSteps } from "@/game/combat/view/BattleAnimation";
-import { resolveCombat } from "@/game/combat/rules/BattleForecast";
+import { resolveCombat, sureStrike } from "@/game/combat/rules/BattleForecast";
 import { weaponsReaching, targetsInReach, forecastBattle } from "@/game/combat/rules/Targeting";
 import { BattleAnimationState } from "@/game/combat/states/BattleAnimationState";
 import { OptionId } from "@/game/options/content/GameOptions";
@@ -98,7 +98,7 @@ export class CombatFlowSystem extends ReactiveSystem {
 		const defenderTile = defender.getComponent(GridPositionComponent).read();
 
 		const forecast = forecastBattle(armed, attackerTile, weapon, defenderData, defenderTile, grid);
-		const outcome = resolveCombat(forecast);
+		const outcome = resolveCombat(event.sure === true ? sureStrike(forecast) : forecast);
 
 		// Data changes land now; the BattleAnimationState only delays the visual.
 		const attackerAfter = UnitComponent.spendWeaponUses({ ...armed, currentHP: outcome.attackerHp }, event.weaponId, outcome.attackerSwings);

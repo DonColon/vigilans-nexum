@@ -130,6 +130,14 @@ export function buildForecast(input: ForecastInputs): BattleForecast {
 	};
 }
 
+/**
+ * `forecast` as a strike nobody can answer: the attacker lands exactly one, the
+ * defender does not counter. A strike of a chain attack is fought this way.
+ */
+export function sureStrike(forecast: BattleForecast): BattleForecast {
+	return { ...forecast, attacker: { ...forecast.attacker, hit: 100, attacks: 1 }, defender: { ...forecast.defender, attacks: 0 } };
+}
+
 /** Which side swung. */
 export type StrikeSide = "attacker" | "defender";
 

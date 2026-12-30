@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **The battle staff appears before its stage in Ch 04,** like the rusty dagger: the staging holds from Ch 02 on, and nothing from the prologue carries over.
 - **The children keep their packs from one prologue fight to the next.** Handing out new weapons each time made no sense to the player: Leona heals in one fight and holds a lance in the next. Only Dardan finds something new, the rusty dagger. Into Ch 02 still nothing carries over.
 - **The red soldier's shield has 7 points instead of 9.** With the carried packs only Maksimo throws stones without a counter; in 40 simulated fights careful play took 5.8 turns at 9 points and 4.3 at 7, and the fight is planned for three to four.
+- **In a chain attack each of the three lands one strike, and nobody is countered.** The rule was open and read as ordinary fights, so the children could miss or fall in the very moment they had worked for. It holds for every chain, not only in Ch 01.
 - **The brawl is fairer with the new weapons.** Played 100 times with the orphans led by the enemy's own simple AI, they win 62 fights instead of 14 when they charge at once, and 53 instead of 11 when they wait two turns.
 
 **The duel of Level 01 teaches items and rewards tactics** (decided by Dardan, 2026-12-30)

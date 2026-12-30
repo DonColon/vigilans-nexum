@@ -260,7 +260,12 @@ suite("Chain Flow Test Suite", () => {
 		expect(sheet("lina-yukari").hasMoved).toBe(true);
 
 		const attackers: string[] = [];
-		const stop = eventBus.subscribe("combat:fought", (event) => attackers.push(event.attackerId));
+		const blows: [number, boolean][] = [];
+		const hp = ["dardan-niveli", "hasan-eyletmez", "lina-yukari"].map((id) => sheet(id).currentHP);
+		const stop = eventBus.subscribe("combat:fought", (event) => {
+			attackers.push(event.attackerId);
+			blows.push([event.attackerHits, event.defenderSwung]);
+		});
 
 		for (let index = 0; index < 40 && finished === 0; index++) {
 			frame();
@@ -274,6 +279,13 @@ suite("Chain Flow Test Suite", () => {
 		stop();
 
 		expect(attackers).toStrictEqual(["dardan-niveli", "hasan-eyletmez", "lina-yukari"]);
+		// Everyone lands one strike, and he answers none of them.
+		expect(blows).toStrictEqual([
+			[1, false],
+			[1, false],
+			[1, false]
+		]);
+		expect(["dardan-niveli", "hasan-eyletmez", "lina-yukari"].map((id) => sheet(id).currentHP)).toStrictEqual(hp);
 		expect(chain()).toMatchObject({ shield: 0, strikers: [], current: "" });
 		expect(sheet("red-soldier").currentHP).toBeGreaterThanOrEqual(1);
 		expect(finished).toBe(1);

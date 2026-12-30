@@ -138,11 +138,12 @@ export interface CombatRequestedEvent extends GameEvent {
 	defenderId: string;
 }
 
-/** The player confirmed the forecast - fight with `weaponId`. */
+/** The player confirmed the forecast - fight with `weaponId`. `sure` makes it a single strike that lands and is not countered. */
 export interface CombatConfirmedEvent extends GameEvent {
 	attackerId: string;
 	defenderId: string;
 	weaponId: string;
+	sure?: boolean;
 }
 
 /** The player backed out of the forecast without fighting. */
