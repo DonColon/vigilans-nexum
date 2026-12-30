@@ -28,7 +28,7 @@ Das Level-Design zu Kapitel 01: drei Kämpfe auf zwei Karten – das Duell auf d
 
 ### Vor-Kampf-Zusammenfassung
 
-Ein sonniger Tag auf dem Marktplatz von Bellum. Die Waisenkinder spielen Helden; Dardan und Hasan tragen aus, wer heute „König der Helden“ ist – Hasans Kraft gegen Dardans Köpfchen. Dardan gewinnt mit einer Obstkiste als Deckung und einem geworfenen Stein. Die Frage, ob rohe Kraft oder kluge Taktik einen Helden ausmacht, bleibt offen.
+Ein sonniger Tag auf dem Marktplatz von Bellum. Die Waisenkinder spielen Helden; Dardan und Hasan tragen aus, wer heute „König der Helden“ ist – Hasans Kraft gegen Dardans Köpfchen. Dardan gewinnt mit einem Busch als Deckung, einer Dose Salbe und einem geworfenen Stein. Die Frage, ob rohe Kraft oder kluge Taktik einen Helden ausmacht, bleibt offen.
 
 Dann kommen die älteren Kinder: besser gekleidet, zwei Jahre älter, ein blonder Anführer und ein Mädchen mit kaltem Lächeln. Sie nennen die Waisen Ballast und Dreck. Die Waisen greifen zu Stöcken, Holzstücken und alten Pfannen und schlagen zurück – gemeinsam. Der Sieg kostet sie den Marktplatz: Die Erwachsenen jagen sie fort.
 
@@ -56,7 +56,7 @@ Zwei Karten. Kampf 1 und 2 spielen auf dem Marktplatz, Kampf 3 im Hof des brenne
 - **Besonderheiten:**
   - **Der Park** (K8–M10, Baum L9): ein Baum (unpassierbar) und zehn Buschfelder ringsum – Deckung in der Mitte, die beide Seiten zuerst erreichen wollen.
   - **Die Enge zwischen den Ständen** (F8–H10 und P8–R10): zwei Taschen an den Flanken, nördlich und südlich von Standreihen eingefasst (Reihen 7 und 11), offen zur Mitte (Spalte I bzw. O) und nach außen zur Hausfront (Spalte E bzw. S). Wer einen Gegner hier hineinlockt, nimmt ihn einzeln und aus zwei Richtungen – die Stelle aus dem Kapiteltext. Vor jeder Tasche öffnet sich eine Gasse (A9–C9 bzw. U9–X9).
-  - **Die alte Obstkiste** (I13): ein Deckungsfeld im Süden, Dardans Deckung in Kampf 1.
+  - **Die alte Obstkiste** (I13): ein Deckungsfeld im Süden.
   - **Karren** (H6, P6, H12, P12): unpassierbar, brechen die Sichtlinie der Steinwerferin nicht, aber ihre Wege.
   - **Das Rathaus** (H1–P3, Tor L3): unpassierbar, das dominante Gebäude des Platzes – höher als die Häuser (drei Reihen statt zwei), mit Bannern auf dem Dach und Laternen am Tor. Der Vorplatz davor (H4–P4) ist Pflaster. **Der blonde Anführer steht auf L4, direkt vor dem Rathaustor** – die besser gekleideten Kinder am Haus der Stadt, die Waisen am anderen Ende des Platzes.
   - **Die Gassen:** Zwei Gassen im Norden (G1–G3 und Q1–Q3), links und rechts des Rathauses – hierher kommen die älteren Kinder, und hierhin fliehen sie. Je eine Gasse im Westen (A9–C9) und Osten (U9–X9) – durch sie hallen die Rufe der Erwachsenen. Eine Gasse im Süden (L16–L18) hinter der Startzone der Waisen – ihr Weg zurück zum Waisenhaus. Alle Gassen sind begehbar und enden am Kartenrand; sie sind Sackgassen, kein Ausgang.
@@ -95,7 +95,7 @@ Diese Ortsdetails stehen bisher nur hier. Lorekeeper trägt sie in [Bellum](../.
 | ---------- | ------------------- | -------------- | --------------- | ------------ |
 | Pflaster (Ebene) – auch Gassen, Rathausvorplatz, Hof, Torweg | *offen* | *offen* | *offen* | – |
 | Busch (Park) | *offen* | *offen* | *offen* | Deckung; soll Ausweichen geben und mehr Bewegung kosten als Pflaster |
-| Obstkiste | *offen* | *offen* | *offen* | Deckung; soll Verteidigung geben – Dardans Deckung in Kampf 1 |
+| Obstkiste | *offen* | *offen* | *offen* | Deckung; soll Verteidigung geben |
 | Säcke (Karte A) | *offen* | *offen* | *offen* | Deckung; soll wie die Obstkiste Verteidigung geben |
 | Baum, Marktstand, Karren, Fass, Kistenstapel, Warenauslage | – | – | unpassierbar | – |
 | Häuser, Rathaus, Stadtkulisse (Kartenrand A) | – | – | unpassierbar | – |
@@ -166,6 +166,8 @@ Die Skizze zeigt die Aufstellung von **Kampf 2**. Die Spielfläche ist D4–T15;
 | `P` | Waisen | – | – |
 
 **Muster der Häuser.** Ein Haus ist eine Dachreihe über einer Wandreihe; Dach und Wand sind gleich breit. Im Norden (Reihen 2–3) und Süden (Reihen 16–17) stehen die Häuser nebeneinander, an Westen und Osten übereinander (je zwei Reihen, das Haus über der Gasse drei). Die Tür liegt im Westen und Osten in der Spalte, die an den Platz grenzt (C bzw. U), über den Gassen in der Wand, die zur Gasse zeigt (B8, W8). Das Rathaus: zwei Dachreihen mit Bannern (H1–P2) über einer Steinfassade mit Rundbogentor (H3–P3, Tor L3).
+
+**Im Spiel wird Kampf 1 im Park ausgetragen, und in dessen Mitte steht ein Busch** (Entscheidung Dardans, 2026-12-30): Dardans Deckung, zwei Felder von beiden Startfeldern entfernt. Er steht auch in Kampf 2, der auf derselben Karte spielt. So steht es auch im Kapiteltext. Die Obstkiste liegt außerhalb des Parks und spielt im Duell keine Rolle. Die folgende Beschreibung und die Skizze zeigen noch die frühere Fassung.
 
 **Kampf 1** nutzt nur den Süden (Reihen 12–15, Spalten H–P). Dardan startet auf J14, Hasan auf N14. Die vier Freunde stehen als Zuschauer am Rand des Kreises – Leona (I15) und Maksimo (J15) auf Dardans Seite, Lina (N15) und Ivan (O15) auf Hasans – als unbewegliche, nicht kämpfende Einheiten, die Felder belegen.
 
@@ -281,7 +283,7 @@ Der rostige Dolch ist ein Messer – ein Typ, den Citizens im eigentlichen Spiel
 
 | Kampf | Einheit | Waffen |
 | ----- | ------- | ------ |
-| 1 | Dardan | Holzstück (Bronze Sword) · Steine (Bronze Bow) mit **3 verbleibenden Uses** |
+| 1 | Dardan | Holzstück (Bronze Sword) · Steine (Bronze Bow) mit **3 verbleibenden Uses** · Heilmittel (Vulnerary) mit **1 verbleibenden Use** |
 | 2 | Dardan, Hasan | Holzstück bzw. Holzschwert (Bronze Sword) |
 | 2 | Maksimo, Leona | Stock (Bronze Lance) |
 | 2 | Ivan, Lina | Alte Pfanne (Bronze Axe) |
@@ -291,6 +293,8 @@ Der rostige Dolch ist ein Messer – ein Typ, den Citizens im eigentlichen Spiel
 | 3 | Ivan, Lina | Steine (Bronze Bow) |
 
 **Warum drei Steine in Kampf 1:** Drei Würfe reichen, um Reichweite zu lernen – Hasan kann auf Distanz 2 nicht antworten –, aber nicht, um den Kampf ohne Nahkampf zu gewinnen. Dardan muss am Ende herangehen und zutippen, wie im Text. Die verbleibenden Uses sind ein Zustand dieses Gegenstands in diesem Level, kein neuer Katalogwert.
+
+**Warum ein Heilmittel in Kampf 1** (Entscheidung Dardans, 2026-12-30): Der Kapitel-Kasten nennt *Gegenstände* als Mechanik dieses Kampfs. Mit dem Heilmittel lernt der Spieler, einen Gegenstand zu benutzen, und dass er dafür seine Aktion hergibt. Eine Anwendung genügt: Sie nimmt zwei von Hasans Treffern auf dem Gras zurück. Geprüft mit den Kampf- und KI-Regeln des Spiels: Wer nur mit dem Holzstück auf dem Gras zuschlägt, gewinnt in 6 % der Fälle; wer dabei rechtzeitig heilt, immer.
 
 **Fähigkeiten und Kampfkünste** ([Prolog-Fähigkeiten](../catalog/Abilities.md#prologue-abilities-ch-01-only), [Prolog-Kampfkünste](../catalog/Combat-Arts.md#prologue-combat-arts-ch-01-only)), fest und ohne Capacity:
 
@@ -317,6 +321,8 @@ Der rostige Dolch ist ein Messer – ein Typ, den Citizens im eigentlichen Spiel
 ### Feindkomposition
 
 **Kampf 1 – Hasan.** Hasan ist eine benannte Einheit; seine Werte stehen auf [seinem Bogen](../../story/characters/playable/Hasan-Eyletmez.md) und werden hier nicht dupliziert. **Der Bogen ist leer** (Lücke). Für Kampf 1 braucht der Bogen, was der Text behauptet: Hasan ist „körperlich stärker“ – mehr HP und Stärke als Dardan –, Dardan „hatte Köpfchen“ – mehr Geschick und Tempo als Hasan. Nur dann zeigt die erste Kampfvorschau die Frage des Kapitels ([Combat Fundamentals → Introduction](../mechanics/Combat-Fundamentals.md#introduction)).
+
+**Hasans HP im Duell: 19** (Entscheidung Dardans, 2026-12-30), so viele wie Dardan. Drei Steine und ein Schlag mit dem Holzstück bringen ihn damit genau auf 0 – der Weg aus dem Kapiteltext geht auf. Stärker bleibt er durch seine Stärke.
 
 | Einheit | Waffe | Position | KI |
 | ------- | ----- | -------- | -- |
@@ -417,13 +423,13 @@ Keine Truhen, keine Dörfer, keine Nebenziele: Nichts aus dem Prolog geht in Kap
 
 Die Kästen nennen die Mechaniken; das Level bringt sie über die Karte und die Kampfvorschau bei, nicht über Texttafeln.
 
-- **Kampf 1 – Bewegung, Attackieren, Gegenstände** ([Combat Fundamentals](../mechanics/Combat-Fundamentals.md#introduction)). Bewegung: der Weg zur Obstkiste. Attackieren: die erste Vorschau, Hasans Schaden gegen Dardans Trefferchance. Gegenstände: Dardans Inventar – Holzstück und Steine, der Wechsel ohne Aktion (*Adaptability*), die sichtbar schwindenden Uses der Steine.
+- **Kampf 1 – Bewegung, Attackieren, Gegenstände** ([Combat Fundamentals](../mechanics/Combat-Fundamentals.md#introduction)). Bewegung: der Weg zum Busch in der Mitte. Attackieren: die erste Vorschau, Hasans Schaden gegen Dardans Trefferchance. Gegenstände: Dardans Inventar – Holzstück und Steine, der Wechsel ohne Aktion (*Adaptability*), die sichtbar schwindenden Uses der Steine, und das Heilmittel, das eine Aktion kostet.
 - **Kampf 2 – Waffenvorteile, Umgebungsvorteile, Fähigkeiten, Kampfkünste.** Waffenvorteile: die Waffenmischung oben ([Weapon Triangles](../mechanics/Weapon-Triangles.md#introduction)). Umgebungsvorteile: der Park in der Mitte und die Enge zwischen den Ständen. Fähigkeiten: *Cover Each Other* – wer neben einem anderen Waisenkind steht, ist schwerer zu treffen ([Abilities](../mechanics/Abilities.md#introduction)). Kampfkünste: *Leg Sweep* – Dardan baut mit zwei Angriffen MP auf und bereitet Hasans Treffer vor ([Combat Arts](../mechanics/Combat-Arts.md#introduction)).
 - **Kampf 3 – Boss-Einheiten und Schilde, Kettenangriff** ([Chain Attack](../mechanics/Chain-Attack.md#introduction)). Der Schildbalken, wie ihn jeder Angriff zermürbt; die Formation; der Kettenangriff, der ihn bricht. Dazu die ersten aktiven Fähigkeiten – *Distract*, *Call Orders* – und *Sand in the Eyes*.
 
 ### Strategische Hinweise
 
-- **Kampf 1:** Die Steine treffen aus zwei Feldern, wo Hasans Holzschwert nicht antworten kann. Auf der Obstkiste steht Dardan besser als auf dem Pflaster.
+- **Kampf 1:** Die Steine treffen aus zwei Feldern, wo Hasans Holzschwert nicht antworten kann. Im Busch steht Dardan besser als auf dem Gras. Das Heilmittel lohnt sich, sobald zwei Treffer gesessen haben.
 - **Kampf 2:** Nicht jeder Gegner ist das richtige Ziel. Wer die Holzlatten in die Enge zwischen den Ständen lockt, kämpft dort einer gegen zwei.
 - **Kampf 3:** Er schlägt jede Runde ein Kind nieder. Wen, entscheidet Ivan.
 
@@ -461,7 +467,7 @@ Feindwerte skalieren nach der [Modus-Tabelle](../Balancing-Guide.md#-difficulty-
 
 ### Beabsichtigter Lösungsansatz
 
-- **Kampf 1:** Dardan geht hinter die Obstkiste, wirft aus zwei Feldern, wechselt aufs Holzstück, als die Steine aufgebraucht sind, und gewinnt das Nahduell mit Hasans HP schon unten. 3–4 Runden.
+- **Kampf 1:** Dardan nutzt den Busch als Deckung, wirft aus zwei Feldern, heilt sich, wenn Hasan ihn getroffen hat, wechselt aufs Holzstück, als die Steine aufgebraucht sind, und beendet das Duell mit einem Schlag. 4–5 Runden.
 - **Kampf 2:** Die Waisen rücken zu zweit vor (*Cover Each Other*), nehmen den Park, schicken die Pfannen gegen die Stöcke und die Stöcke gegen die Holzlatten, locken Gefolgsleute in die Enge. Ab Runde 3 kommt der Anführer; Dardan setzt *Leg Sweep*, Hasan trifft sicher. 5–7 Runden.
 - **Kampf 3:** Runde 1 umstellen, angreifen, Ivan lenkt ab, Hasan ruft Befehle, Maksimo blendet. Die Gegnerphase kostet Ivan. Runde 2–3 den Schild auf seinen letzten Punkt bringen und mit drei Kindern den Kettenangriff ausführen. Spätestens Runde 4 – danach sind keine drei Kinder mehr übrig.
 
@@ -487,7 +493,7 @@ Der Kampf ist nur fair, wenn sechs Kinder den Schild des Soldaten **in zwei Spie
 | **Bonds** | Ja. *Cover Each Other* belohnt Kinder, die zusammenstehen; in Kampf 3 kann nur ein Angriff dreier Kinder überhaupt etwas ausrichten; *Distract* lässt eines die anderen schützen. Die Stelle, an der der Nexus die Antwort ist, gibt es – aber sie gehört der Geschichte, nicht dem Spieler |
 | **Depth** | Ja. Kampf 1: Kiste, Steine oder Nahkampf. Kampf 2: Park, Enge oder offener Platz, und welches Kind auf welches Ziel. Kampf 3: wen Ivan opfert, wer in die Formation geht, und wo man ihn stellt – Mauer, Ecken und Brunnen nehmen ihm Nachbarfelder und damit Plätze für die Formation |
 | **Weight** | Teilweise. Der Prolog trägt nichts weiter, also verliert der Spieler nichts für immer. Innerhalb von Kampf 3 kostet jede verzögerte Runde ein Kind – und das Waisenhaus brennt ohnehin |
-| **Integration** | Ja. Jede Mechanik ist eine Zeile aus dem Text: die Obstkiste, der Stein, die Enge zwischen den Ständen, der Schlag an die Beine, der Sand, die Befehle, das Ablenken. Beide Karten liegen sichtbar in der Stadt: Häuserfronten, Gassen, das Rathaus am Markt; im Hof ein Tor, vor dem der Soldat steht, und Gassen, die verschüttet sind – die Kinder können nicht fliehen, und die Karte zeigt warum. Der Platztausch bleibt ungezeigt als Mechanik und gezeigt als Geschichte |
+| **Integration** | Ja. Jede Mechanik ist eine Zeile aus dem Text: der Busch, die Salbe, der Stein, die Enge zwischen den Ständen, der Schlag an die Beine, der Sand, die Befehle, das Ablenken. Beide Karten liegen sichtbar in der Stadt: Häuserfronten, Gassen, das Rathaus am Markt; im Hof ein Tor, vor dem der Soldat steht, und Gassen, die verschüttet sind – die Kinder können nicht fliehen, und die Karte zeigt warum. Der Platztausch bleibt ungezeigt als Mechanik und gezeigt als Geschichte |
 | **Fairness** | Ja, unter einer Bedingung: Die Geländewerte müssen gesetzt werden. Alles andere – Siegziel, Uhr, HP-Untergrenze, Schild – ist sichtbar, bevor der Spieler handelt |
 
 ---

@@ -19,7 +19,11 @@ Leona und Maksimo standen fest an Dardans Seite, während Lina und Ivan Hasan ih
 > - Attackieren
 > - Gegenstände
 
-Dardan wusste, dass Hasan körperlich stärker war. Aber Dardan hatte Köpfchen – und das zeigte er. Mit einem geschickten Manöver, bei dem er eine alte Obstkiste als Deckung nutzte und einen Stein als Ablenkung warf, brachte er Hasan aus dem Gleichgewicht. Mit einem schnellen Stoß tippte er ihn an der Brust, und Hasan stolperte zurück.
+Dardan wusste, dass Hasan körperlich stärker war. Das Holzschwert traf ihn an der Schulter, dann am Handgelenk, und beim zweiten Mal hätte er sein Stück Holz fast fallen lassen. Er wich hinter den Busch in der Mitte des kleinen Parks zurück. Hasan schlug nach ihm, Blätter flogen, mehr nicht.
+
+Dardan zog eine zerbeulte Dose Salbe aus der Tasche und strich sich einen Klecks auf das pochende Handgelenk. „Du verarztest dich? Mitten im Kampf?“, rief Hasan. Er lachte so sehr, dass er den Stein erst sah, als der neben ihm ins Gras schlug. Er drehte den Kopf. Nur kurz.
+
+Es reichte. Dardan kam um den Busch herum, ein schneller Stoß, und die Spitze seines Holzes tippte Hasan an die Brust. Hasan stolperte zurück.
 
 Ein Aufschrei ging durch die Menge. Einige Kinder jubelten, andere protestierten lauthals.
 

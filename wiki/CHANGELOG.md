@@ -10,6 +10,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+**The duel of Level 01 teaches items and rewards tactics** (decided by Dardan, 2026-12-30)
+- **Dardan carries a remedy with one use.** The chapter's box names items as a mechanic of this fight, but there was nothing to use. It also makes the fight fair: striking with the piece of wood alone wins 6 % of the time, healing in time wins it.
+- **A bush stands in the middle of the park,** as cover between the two. Fight 2 is fought on the same map and has it too.
+- **Hasan has 19 HP in the duel instead of 20,** so that three stones and one strike are exactly enough.
+- **The scene in Chapter 01 follows.** Dardan takes cover behind the bush instead of a fruit crate, treats his wrist with salve and distracts Hasan with a stone. *Bellum* names the small park in the middle of the market square.
+
+**The phases sound like a call to arms and its dark answer** (decided by Dardan, 2026-12-30)
+- **`phase/player` in *Sound Effects* is epic and warlike instead of bright.** The trumpet call in a major key sounded too merry for a battle. It is now low brass over war drums in a minor key, and ends on a chord without a third.
+- **`phase/enemy` is built the same way and turned around.** Same march, same drums, but the melody sinks where the player's climbs, and ends on a minor chord with a bell. The two are heard as a pair and still told apart at once.
+
 **Lorekeeper and Rulewright are dissolved, Arbiter stays** (decided by Dardan, 2026-12-28)
 - **The session that talks to Dardan now writes prose and specs itself, with the craft skills.** The two agents could not see the conversation or ask back, so every decision had to be handed over in a briefing, and whatever was missing there was lost or invented. Their knowledge had already moved into the skills; the rules that stood only in the agents are now in `storycraft`, `statcraft` and `CLAUDE.md`.
 - **Arbiter stays because it does not know the conversation.** A reviewer is worth something only if it did not take part in the decisions.
@@ -30,6 +40,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Bows join a chain by their own reach, and a unit that only walked and waited may still join.** Only an attack that turn rules a unit out. Movement 4 for the Armored move type is a proposal.
 
 ### Added
+
+**The sound effect list names every sound that exists** (decided by Dardan, 2026-12-30)
+- **37 sounds the generator already makes were missing from *Sound Effects*** and are listed now: seven Nexus abilities, the eight triple reactions, the start of six field effects, eight status effects (a table of their own), teleporting, and single cues for combat, experience, bond and staves. Text and length describe the finished sound.
 
 **Level 01 designed – the prologue as three fights on two maps**
 - **Two maps** (decided by Dardan): the market square of Bellum, with a small park – one tree, bushes around it – at its centre, the stalls, carts and the old fruit crate from the prose, for fights 1 and 2; the street before the burning orphanage for fight 3
