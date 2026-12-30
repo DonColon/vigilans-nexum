@@ -1,28 +1,29 @@
+import { AssetStorage } from "@/core/assets/AssetStorage";
 import { Query, QueryList } from "@/core/ecs/Query";
 import { TransformComponent } from "@/core/ecs/components/TransformComponent";
-import { Graphics } from "@/core/graphics/rendering/Graphics";
-import { Line } from "@/core/math/geometry/Line";
-import { Rectangle } from "@/core/math/geometry/Rectangle";
+import { GameCoreService } from "@/core/service/GameCoreService";
 import { CursorComponent } from "@/game/map/components/CursorComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
-import { MapTheme } from "@/game/map/view/MapTheme";
+import { animatedFrame, parseTileAnimations, TileAnimations, tileAnimationsAsset, TileAnimationsDocument } from "@/game/map/content/TileAnimations";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
-
-/** Pixels the cursor breathes in and out of the tile it sits on. */
-const PULSE_AMPLITUDE = 1.5;
-
-/** Milliseconds of a full breathing cycle. */
-const PULSE_PERIOD = 1400;
+import { MapTheme } from "@/game/map/view/MapTheme";
 
 /**
- * Draws the tile cursor as the four corner brackets Fire Emblem frames the
- * selected tile with. Reads the position off the transform, so the cursor
- * follows the map wherever the map is placed.
+ * Draws the tile cursor: the four corner brackets of the tileset, moving the
+ * way the tileset animates them. Reads the position off the transform, so the
+ * cursor follows the map wherever the map is placed. Draws nothing until the
+ * tileset and its animations have loaded.
  */
 export class CursorRenderSystem extends MapRenderSystem {
 	protected queries!: QueryList;
 
-	private time!: number;
+	@GameCoreService(AssetStorage)
+	private assetStorage!: AssetStorage;
+
+	/** Milliseconds the cursor has been drawn for - the clock of its animation. */
+	private time = 0;
+
+	private animations: TileAnimations | null = null;
 
 	public initialize(): this {
 		this.queries = {
@@ -40,8 +41,10 @@ export class CursorRenderSystem extends MapRenderSystem {
 		graphics.clearCanvas();
 
 		const map = this.queries.grids.getSingleResult();
+		const { sheet, frame, tileSize } = MapTheme.cursor;
+		const animations = this.loadedAnimations(sheet);
 
-		if (map === null) {
+		if (map === null || animations === null || !this.assetStorage.hasSpritesheet(sheet)) {
 			return;
 		}
 
@@ -49,53 +52,27 @@ export class CursorRenderSystem extends MapRenderSystem {
 
 		const { cellSize } = map.getComponent(GridComponent).read();
 		const transforms = this.transforms();
+		const shown = animatedFrame(animations, frame, 0, 0, this.time);
 
-		const pulse = PULSE_AMPLITUDE * (1 + Math.sin((this.time / PULSE_PERIOD) * 2 * Math.PI));
+		graphics.imageSmoothing();
 
 		for (const entity of this.queries.cursors.getResult()) {
 			const position = transforms.getWorldPosition(entity);
 
-			if (position === null) {
-				continue;
+			if (position !== null) {
+				graphics.drawTile(sheet, shown, position.x, position.y, cellSize / tileSize);
 			}
-
-			const tile = new Rectangle(position.x - pulse, position.y - pulse, cellSize + 2 * pulse, cellSize + 2 * pulse);
-
-			this.renderBrackets(graphics, tile);
 		}
 	}
 
-	private renderBrackets(graphics: Graphics, tile: Rectangle) {
-		const brackets = this.getBrackets(tile);
+	/** How the tiles of the cursor's sheet move, or null while that is still loading. */
+	private loadedAnimations(sheet: string): TileAnimations | null {
+		const asset = tileAnimationsAsset(sheet);
 
-		// Drawn twice: a dark, slightly wider pass underneath keeps the cursor
-		// readable on bright terrain like plains and forts.
-		graphics.strokeColor(MapTheme.cursorOutline).lineStyle({ width: MapTheme.cursorWidth + 2 });
-
-		for (const bracket of brackets) {
-			graphics.drawLine(bracket);
+		if (this.animations === null && this.assetStorage.hasJson(asset)) {
+			this.animations = parseTileAnimations(this.assetStorage.getJson<TileAnimationsDocument>(asset));
 		}
 
-		graphics.strokeColor(MapTheme.cursor).lineStyle({ width: MapTheme.cursorWidth });
-
-		for (const bracket of brackets) {
-			graphics.drawLine(bracket);
-		}
-	}
-
-	private getBrackets(tile: Rectangle): Line[] {
-		const { topLeft, topRight, bottomLeft, bottomRight } = tile.getCorners();
-		const length = Math.min(tile.getWidth(), tile.getHeight()) * MapTheme.cursorBracket;
-
-		return [
-			new Line(topLeft.x, topLeft.y, topLeft.x + length, topLeft.y),
-			new Line(topLeft.x, topLeft.y, topLeft.x, topLeft.y + length),
-			new Line(topRight.x, topRight.y, topRight.x - length, topRight.y),
-			new Line(topRight.x, topRight.y, topRight.x, topRight.y + length),
-			new Line(bottomLeft.x, bottomLeft.y, bottomLeft.x + length, bottomLeft.y),
-			new Line(bottomLeft.x, bottomLeft.y, bottomLeft.x, bottomLeft.y - length),
-			new Line(bottomRight.x, bottomRight.y, bottomRight.x - length, bottomRight.y),
-			new Line(bottomRight.x, bottomRight.y, bottomRight.x, bottomRight.y - length)
-		];
+		return this.animations;
 	}
 }

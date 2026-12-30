@@ -2,6 +2,7 @@ import { GameEvent } from "@/core/events/GameEvent";
 import type { StatBoost } from "@/game/units/content/UnitCatalog";
 import type { UnitFaction } from "@/game/units/components/UnitComponent";
 import type { Outcome } from "@/game/objective/components/ObjectiveComponent";
+import type { SoundId } from "@/game/sound/content/Sounds";
 
 /** The player pressed confirm on a battle map tile. */
 export interface TileConfirmedEvent extends GameEvent {
@@ -38,6 +39,14 @@ export interface DialogClosedEvent extends GameEvent {
 /** A notice was acknowledged and closed. */
 export interface PopupClosedEvent extends GameEvent {
 	popup: string;
+}
+
+/** The player chose something that cannot be had - an empty slot to continue, a tile nobody deploys on. Nothing happened. */
+export type RefusedEvent = GameEvent;
+
+/** A sound is to be heard now. Which take of it, and whether another sound stands for it already, is the sound feature's. */
+export interface SoundRequestedEvent extends GameEvent {
+	sound: SoundId;
 }
 
 /** The player pressed the cancel button on a battle map (Fire Emblem's B). */
@@ -184,6 +193,20 @@ export interface StaffRequestedEvent extends GameEvent {
 
 /** The player settled on a staff and an ally to use it on. */
 export interface StaffConfirmedEvent extends GameEvent {
+	unitId: string;
+	targetId: string;
+	staffId: string;
+}
+
+/** The healer raises the staff: the cast is on show from here to `staff:landed`. Not reported when battle animations are off. */
+export interface StaffRaisedEvent extends GameEvent {
+	unitId: string;
+	targetId: string;
+	staffId: string;
+}
+
+/** The cast has run its course; the staff takes effect now. */
+export interface StaffLandedEvent extends GameEvent {
 	unitId: string;
 	targetId: string;
 	staffId: string;
@@ -610,6 +633,8 @@ declare module "@/core/events/GameEvents" {
 		"ui:menuCancelled": MenuCancelledEvent;
 		"ui:dialogClosed": DialogClosedEvent;
 		"ui:popupClosed": PopupClosedEvent;
+		"ui:refused": RefusedEvent;
+		"sound:requested": SoundRequestedEvent;
 		"unit:selected": UnitSelectedEvent;
 		"unit:moved": UnitMovedEvent;
 		"unit:deselected": UnitDeselectedEvent;
@@ -633,6 +658,8 @@ declare module "@/core/events/GameEvents" {
 		"experience:shown": ExperienceShownEvent;
 		"staff:requested": StaffRequestedEvent;
 		"staff:confirmed": StaffConfirmedEvent;
+		"staff:raised": StaffRaisedEvent;
+		"staff:landed": StaffLandedEvent;
 		"staff:cancelled": StaffCancelledEvent;
 		"staff:resolved": StaffResolvedEvent;
 		"door:requested": DoorRequestedEvent;

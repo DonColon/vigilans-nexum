@@ -3,7 +3,7 @@ import { TextAlign } from "@/core/graphics/styles/text/TextAlign";
 import { ROSTER_COLUMNS, rosterCellX, rosterColumnLayout, rosterHeading, rosterHeight, rosterPanel, rosterWidth, STATUS_WIDTH } from "@/game/roster/view/RosterScreen";
 import { UITheme } from "@/game/ui/view/UITheme";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
 
 /** The army list's table: what each column reads off a sheet, and how the panel is sized around them. */
 suite("Roster Screen Test Suite", () => {

@@ -3,8 +3,8 @@ import { Terrain } from "@/game/map/content/Terrain";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { UnitComponent } from "@/game/units/components/UnitComponent";
 import { buildForecast, CombatRolls, resolveCombat } from "@/game/combat/rules/BattleForecast";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 suite("Battle Forecast Test Suite", () => {
 	const dardan = () => buildUnit(dardanDocument as UnitDocument);

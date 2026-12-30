@@ -11,7 +11,7 @@
 	"weapon": "bronze-sword",
 	"inventory": ["bronze-sword"],
 	"stats": {
-		"hp": 20,
+		"hp": 19,
 		"mp": 8,
 		"strength": 6,
 		"magic": 0,

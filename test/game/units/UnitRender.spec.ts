@@ -11,7 +11,7 @@ import { Spritesheet } from "@/core/graphics/components/Spritesheet";
 import { Display } from "@/core/graphics/Display";
 import { Vector2D } from "@/core/math/geometry/Vector2D";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
-import { CombatAnimationComponent, CombatAnimationData } from "@/game/combat/components/CombatAnimationComponent";
+import { ChargeKind, CombatAnimationComponent, CombatAnimationData } from "@/game/combat/components/CombatAnimationComponent";
 import { LightingComponent } from "@/game/lighting/components/LightingComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
@@ -157,6 +157,8 @@ suite("Unit Render Test Suite", () => {
 			offsetRow: 0,
 			flash: 1,
 			critFlash: 0.5,
+			charge: 0,
+			chargeKind: ChargeKind.CRITICAL,
 			hp: 3,
 			alpha: 1,
 			popText: "7",

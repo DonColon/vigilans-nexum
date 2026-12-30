@@ -6,7 +6,7 @@ A tactical RPG in TypeScript on a framework of its own, together with its design
 |---|---|---|
 | `src/`, `test/` | the game and its specs | [README.md](README.md): architecture, conventions, content formats |
 | `wiki/` | the design document: design, story, numbers | [wiki/CLAUDE.md](wiki/CLAUDE.md) |
-| `tools/` | `art-generator` (Python scripts for sprites and tileset), `unit-builder` (`npm run unit-builder`) | the README in each folder |
+| `tools/` | `art-generator` (Python scripts for sprites and tileset), `unit-builder` (`npm run unit-builder`), `sound-generator` (Python scripts for sound effects), `soundboard` and `artboard` (`npm run soundboard`, `npm run artboard`: pages to judge sounds and art and collect feedback) | the README in each folder |
 
 ## Workflow
 
@@ -22,6 +22,8 @@ A tactical RPG in TypeScript on a framework of its own, together with its design
 | Begin work, open the PR into dev, release to production | `release-flow` (`start`, `pr`, `release`) |
 | A new mechanic, screen or command in the game | `create-game-feature` |
 | Units, items, maps, conversations and other content | `add-content` |
+| Feedback from the soundboard: change or add sounds | `soundboard` |
+| Feedback from the artboard: change or add tiles, sprites, sample maps | `artboard` |
 | Interface text | `i18n-sync` |
 | Specs | `write-feature-spec` |
 | See a change running | `verify-in-browser` |

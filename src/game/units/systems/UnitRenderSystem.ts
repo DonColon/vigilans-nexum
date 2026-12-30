@@ -12,7 +12,7 @@ import { Vector2D } from "@/core/math/geometry/Vector2D";
 import { TextAlign } from "@/core/graphics/styles/text/TextAlign";
 import { WalkComponent } from "@/game/movement/components/WalkComponent";
 import { walkPoint } from "@/game/movement/view/PathWalk";
-import { CombatAnimationComponent, CombatAnimationData } from "@/game/combat/components/CombatAnimationComponent";
+import { ChargeKind, CombatAnimationComponent, CombatAnimationData } from "@/game/combat/components/CombatAnimationComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
 import { drawLit, mapLight, MapLightView } from "@/game/lighting/view/MapLight";
@@ -29,7 +29,20 @@ import { UnitTheme } from "@/game/units/view/UnitTheme";
 import { drawUnitToken } from "@/game/units/view/UnitToken";
 
 /** No fight animation running on this token - the neutral values. */
-const RESTING: CombatAnimationData = { facing: Facing.DOWN, offsetColumn: 0, offsetRow: 0, flash: 0, critFlash: 0, hp: 0, alpha: 1, popText: "", popKind: PopKind.DAMAGE, popAge: 0 };
+const RESTING: CombatAnimationData = {
+	facing: Facing.DOWN,
+	offsetColumn: 0,
+	offsetRow: 0,
+	flash: 0,
+	critFlash: 0,
+	charge: 0,
+	chargeKind: ChargeKind.CRITICAL,
+	hp: 0,
+	alpha: 1,
+	popText: "",
+	popKind: PopKind.DAMAGE,
+	popAge: 0
+};
 
 /** Dark-outline offsets for the floating combat text, so it reads on any terrain. */
 const POP_OUTLINE: readonly [number, number][] = [
@@ -220,20 +233,26 @@ export class UnitRenderSystem extends MapRenderSystem {
 			graphics.alpha(1);
 		}
 
-		this.renderCritRing(graphics, anim, new Vector2D(footX, footY - cellSize * UnitTheme.figureMiddle), (cellSize * UnitTheme.tokenSize) / 2);
+		this.renderRings(graphics, anim, new Vector2D(footX, footY - cellSize * UnitTheme.figureMiddle), (cellSize * UnitTheme.tokenSize) / 2);
 	}
 
-	/** The ring that opens over a unit struck by a critical. */
-	private renderCritRing(graphics: Graphics, anim: CombatAnimationData, centre: Vector2D, radius: number): void {
-		if (anim.critFlash <= 0) {
-			return;
+	/** The ring that closes in on a unit gathering itself, and the one that opens over a unit struck by a critical. */
+	private renderRings(graphics: Graphics, anim: CombatAnimationData, centre: Vector2D, radius: number): void {
+		if (anim.charge > 0) {
+			this.renderRing(graphics, UnitTheme.chargeRing[anim.chargeKind], anim.alpha * anim.charge, centre, radius * (0.4 + (1 - anim.charge) * 1.6));
 		}
 
-		graphics.alpha(anim.alpha * anim.critFlash);
+		if (anim.critFlash > 0) {
+			this.renderRing(graphics, UnitTheme.critRing, anim.alpha * anim.critFlash, centre, radius * (1 + (1 - anim.critFlash) * 1.4));
+		}
+	}
+
+	private renderRing(graphics: Graphics, color: Color, alpha: number, centre: Vector2D, radius: number): void {
+		graphics.alpha(alpha);
 		graphics
-			.strokeColor(UnitTheme.critRing)
+			.strokeColor(color)
 			.lineStyle({ width: 2 })
-			.strokeCircle(new Circle(centre.x, centre.y, radius * (1 + (1 - anim.critFlash) * 1.4)));
+			.strokeCircle(new Circle(centre.x, centre.y, radius));
 		graphics.alpha(1);
 	}
 
@@ -260,7 +279,7 @@ export class UnitRenderSystem extends MapRenderSystem {
 		}
 
 		graphics.alpha(1);
-		this.renderCritRing(graphics, anim, centre, radius);
+		this.renderRings(graphics, anim, centre, radius);
 	}
 
 	/**

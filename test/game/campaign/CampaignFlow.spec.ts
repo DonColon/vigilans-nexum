@@ -313,7 +313,7 @@ suite("Campaign Flow Test Suite", () => {
 				sheet("dardan-niveli")
 					.read()
 					.inventory.map((entry) => entry.id)
-			).toStrictEqual(["bronze-sword", "bronze-bow"]);
+			).toStrictEqual(["bronze-sword", "bronze-bow", "vulnerary"]);
 			expect(sheet("dardan-niveli").read().inventory[1].uses).toBe(3);
 			expect(sheet("leona-kaori").read().faction).toBe(UnitFaction.NEUTRAL);
 			expect(campaign().roster.map((member) => member.id)).toStrictEqual(["dardan-niveli"]);

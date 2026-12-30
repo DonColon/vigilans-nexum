@@ -4,7 +4,7 @@ import { Terrain, TerrainType } from "@/game/map/content/Terrain";
 /**
  * Flat, high contrast palette modelled on the battle map minimaps of Fire
  * Emblem Fates and Three Houses: saturated terrain blocks, hairline grid on
- * top of them and a warm cursor that reads against every tile colour.
+ * top of them. The cursor is a tile of the tileset.
  */
 export const MapTheme = {
 	/**
@@ -39,9 +39,10 @@ export const MapTheme = {
 	gridLine: Color.hex("#0d121b40"),
 	gridLineWidth: 1,
 
-	cursor: Color.hex("#ffe27a"),
-	cursorOutline: Color.hex("#3a2a06"),
-	cursorWidth: 3,
-	/** Length of a cursor bracket, as a fraction of the cell size. */
-	cursorBracket: 0.34
+	/** The tileset's `ui_cursor`; its frames and their pace are in the tileset's animations. */
+	cursor: {
+		sheet: "vigilans-24",
+		frame: 3413,
+		tileSize: 24
+	}
 } as const;

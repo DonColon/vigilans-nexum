@@ -115,7 +115,7 @@ vigilans-nexum
 │   ├── core                      # one spec per framework class
 │   ├── game                      # one folder per feature
 │   └── tools                     # specs that run in Node: build tooling, generated assets, wiki references
-├── tools                         # offline.ts (build step); art-generator: Python scripts for sprites and tileset; unit-builder: page to try out the sprite layers (npm run unit-builder)
+├── tools                         # offline.ts (build step); art-generator: Python scripts for sprites and tileset; unit-builder: page to try out the sprite layers (npm run unit-builder); sound-generator: Python scripts for sound effects; soundboard: page to listen to them (npm run soundboard); artboard: page to look at maps, units and tiles (npm run artboard)
 ├── wiki                          # the design document: design, story, notes (see wiki/README.md)
 ├── eslint.config.js              # includes the import-direction rules
 ├── tsconfig.json, vite.config.ts, vitest.config.ts, vitest.setup.ts
@@ -152,6 +152,7 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | `objective` | what the battle is won and lost by, the "Objective" readout, the seize marker on the map, the victory / defeat banner, the restart of a lost battle |
 | `campaign` | the title screen and its menu, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
 | `prepare` | battle preparations over the map before the first turn of a run's chapter: who deploys (the deployment's capacity, deploy tiles and required units), where each stands, what each carries and the convoy |
+| `sound` | the sound effects: which sound answers which event, swing, step and cursor move, and the takes played in turn |
 
 A new feature is added to this table at its install position - the [Building a feature](#building-a-feature) section says how one is built.
 
@@ -473,10 +474,11 @@ The `Display` creates one canvas per configured layer (`background`, `gameplay`,
 | Schedule | Priority | Systems |
 |---|---|---|
 | update | 6 | `ObjectiveSystem` - ahead of the two clocks it must beat to a quiet map |
-| update | 8 | the clocks: `TurnSystem`, `PhaseBannerSystem`, `BattleAnimationSystem`, `ExperienceSystem`, `EnemyPhaseSystem`, `LightingSystem`, `ChainSystem`, `UnitWalkSystem`, `UnitPopSystem` |
+| update | 8 | the clocks: `TurnSystem`, `PhaseBannerSystem`, `BattleAnimationSystem`, `StaffCastSystem`, `ExperienceSystem`, `EnemyPhaseSystem`, `LightingSystem`, `ChainSystem`, `UnitWalkSystem`, `UnitPopSystem` |
 | update | 9 | `PrepareSystem` - runs the cursor commands for the preparations screen just ahead of `CursorSystem`, which syncs the cursor's transform |
 | update | 10 | the screens, polling their commands: `CursorSystem`, `MenuSystem`, `DialogSystem`, `PopupSystem`, `ForecastSystem`, `TradeSystem`, `StaffChoiceSystem`, `TalkChoiceSystem`, `PositionalChoiceSystem`, `OptionsSystem`, `RosterSystem`, `StatusSystem`, `ObjectiveScreenSystem`, `CampaignSystem`, `PrepareExchangeSystem` |
 | update | 12 | `PathPreviewSystem` - after the cursor has moved |
+| update | 13, 14 | `SoundCueSystem`, `SoundPlayerSystem` - hear what the frame did, then play it |
 | sync | 0 | `TransformSystem` |
 | render `background` | 10 | `GridRenderSystem` - **clears the layer** |
 | render `background` | 11 | `CampaignRenderSystem` - the title screen and the chapter card, which never share the screen with a map |
@@ -649,7 +651,7 @@ The module augmentation is what makes `dispatch("objective:decided", { outcome }
 - `event.stopPropagation()` stops the remaining handlers of that delivery.
 - The bus keeps a history (100 events in the game's configuration) with per-event statistics; `printEventStatistics()` dumps it to the console.
 
-Names are `<feature>:<what happened>`. The game currently declares 67 of them under these prefixes: `map`, `ui`, `unit`, `combat`, `experience`, `staff`, `door` / `chest` / `lock`, `trade`, `talk`, `positional`, `threat`, `convoy`, `visit`, `options`, `roster`, `status`, `turn`, `seize`, `objective`. Two conventions carry the whole game:
+Names are `<feature>:<what happened>`. The game currently declares 95 of them under these prefixes: `map`, `ui`, `unit`, `combat`, `experience`, `staff`, `door` / `chest` / `lock`, `trade`, `talk`, `positional`, `threat`, `convoy`, `visit`, `options`, `roster`, `status`, `turn`, `seize`, `objective`. Two conventions carry the whole game:
 
 **Request, flow, result.** A command or a menu row asks for something (`combat:requested`, `trade:requested`, `seize:requested`); the owning feature's flow system does it and reports how it ended in the past tense (`combat:fought` then `combat:resolved`, `trade:swapped` then `trade:closed`, `objective:decided` then `objective:acknowledged`), with a `...:cancelled` when the player backed out. Whoever asked listens for the result; the feature that did the work never knows who asked.
 
@@ -830,7 +832,7 @@ The game's content - every unit, class, weapon, item, map, deployment, house, lo
 ```ts
 // src/asset.manifest.ts (excerpt)
 { id: "deployment-bellum-duel", type: "json", url: "/data/deployments/bellum-duel.deployment.json" },
-{ id: "unit-dardan", type: "json", url: "/data/units/dardan.unit.json" },
+{ id: "unit-dardan-niveli", type: "json", url: "/data/units/dardan-niveli.unit.json" },
 ```
 
 A document that follows a page of the design document names it in `wiki`, relative to the `wiki/` folder (`"wiki": "design/catalog/Weapons.md"`), and a feature does so with `@see wiki/...` on its class. `test/tools/WikiReferences.spec.ts` fails when such a page does not exist.
@@ -853,8 +855,8 @@ Every document carries a `format` and a `version`, and the feature that owns it 
 
 Adding content is therefore a data change:
 
-- **A character** is a `*.unit.json` sheet plus a manifest entry with the id `unit-<id>`; a placement in the deployment puts it on the map. The eight Vigilant Knights are keyed by their wiki slug (`dardan-niveli`, ...); the short-id sheets (`dardan`, `hasan`, `elira`, `teuta`, `besnik`) are the fixtures of the `spec` scenario in `test/support/SpecContent.ts`, which the specs are written against.
-- **A generic enemy** (`bandit`, `ruffian`, `poacher`, `bandit-chief`) is one sheet placed as often as needed, each placement with an `id` of its own (`bandit-1`, `bandit-2`) that the unit goes by on the map.
+- **A character** is a `*.unit.json` sheet plus a manifest entry with the id `unit-<id>`; a placement in the deployment puts it on the map. The eight Vigilant Knights are keyed by their wiki slug (`dardan-niveli`, ...); the short-id sheets in `test/support/units` (`dardan`, `hasan`, `bandit`, ...) are not part of the game: the specs are written against them and the scenarios in `test/support/SpecContent.ts`.
+- **A generic enemy** (`older-child`) is one sheet placed as often as needed, each placement with an `id` of its own (`older-child-1`, `older-child-2`) that the unit goes by on the map.
 - **A unit's abilities** are the optional `abilities` list on its sheet - ids such as `swap` or `shove`; the positional feature reads its six off it, anything else is carried along for the features to come.
 - **An enemy's behaviour** is the optional `behaviour` on its placement (`charge` or `hold`; bosses hold by default).
 - **The objective** is the `objective` block of the deployment: `{ "win": "rout" }` or `{ "win": "seize", "column", "row" }`.

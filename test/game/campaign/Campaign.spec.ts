@@ -15,9 +15,9 @@ import { mapAsset, scenarioAsset } from "@/game/map/content/Scenario";
 import { UnitComponent, UnitData } from "@/game/units/components/UnitComponent";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import campaignDocument from "@/assets/data/campaign/campaign.json";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import eliraDocument from "@/assets/data/units/elira.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import eliraDocument from "../../support/units/elira.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 /** The campaign sheet, the run's record and what a chapter hands the next one - all pure. */
 suite("Campaign Test Suite", () => {

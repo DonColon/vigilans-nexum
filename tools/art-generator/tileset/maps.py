@@ -1,103 +1,171 @@
-from atlas import *
-LAY=['ground','details','objects1','objects2','objects3','objects4']
+"""A map of tiles: layers, autotiles that find their edges, houses, light, and how it looks."""
+
+import numpy as np
+from atlas import ANIMATIONS, ATLAS, COLUMNS, PLACES, tile_index
+from autotile import NEIGHBOURS, canon
+from lib import TILE, over, rng
+from registry import AUTOTILES, TILES
+
+LAYERS = ["ground", "details", "objects1", "objects2", "objects3", "objects4"]
+WHITE = (255, 255, 255)
+
+
+def hex_color(color):
+    return "#%02x%02x%02x" % tuple(color)
+
+
 class Map:
-    def __init__(s,name,w,h,base,title,tint=None,lights=(),var=None):
-        s.name,s.w,s.h,s.title,s.tint=name,w,h,title,tint; s.lights=list(lights); s.g=rng('map',name); s.wiki=None; s.flicker=[0]*len(s.lights)
-        s.L={l:[-1]*(w*h) for l in LAY}; s.auto=[]
-        for y in range(h):
-            for x in range(w): s.L['ground'][y*w+x]=idx(s.pick(base))
-    def pick(s,b): return b if isinstance(b,str) else s.g.choice(b)
-    def inb(s,x,y): return 0<=x<s.w and 0<=y<s.h
-    def ground(s,x0,y0,x1,y1,b):
-        for y in range(y0,y1+1):
-            for x in range(x0,x1+1):
-                if s.inb(x,y): s.L['ground'][y*s.w+x]=idx(s.pick(b))
-    def cells(s,*rects):
-        c=set()
-        for r in rects:
-            x0,y0,x1,y1=r
-            c|={(x,y) for x in range(x0,x1+1) for y in range(y0,y1+1)}
-        return c
-    def put(s,cell,i,layer=None):
-        x,y=cell
-        if not s.inb(x,y): return
-        k=y*s.w+x
-        if layer: s.L[layer][k]=i; return
-        top=max([n for n,l in enumerate(LAY) if s.L[l][k]>=0]); s.L[LAY[min(len(LAY)-1,top+1)]][k]=i
-    def autot(s,name,cells,layer=None,border=True,link=()):
-        """link: neighbouring cells it joins without an edge (bridge, shore)"""
-        cells=set(cells); link=set(link)
-        for (x,y) in cells:
-            m=0
-            for b,dx,dy in((N,0,-1),(NE,1,-1),(E_,1,0),(SE,1,1),(S,0,1),(SW,-1,1),(W_,-1,0),(NW,-1,-1)):
-                if (x+dx,y+dy) in cells or (x+dx,y+dy) in link or (border and not s.inb(x+dx,y+dy)): m|=b
-            s.put((x,y),idx(AUTO[name][canon(m)]),layer)
-    def lin(s,name,cells):
-        cells=set(cells)
-        for (x,y) in cells:
-            m=sum(b for b,dx,dy in((1,0,-1),(2,1,0),(4,0,1),(8,-1,0)) if (x+dx,y+dy) in cells); s.put((x,y),idx(f'{name}_{m}'))
-    def obj(s,n,x,y):
-        """x,y = upper left cell"""
-        n=s.pick(n); _,_,w,h=POS[n]
-        lv=0
-        for j in range(h):
+    """Columns and rows start at 0 in the upper left. Where a method takes a list of tile names, it picks one at random."""
+
+    def __init__(self, name, w, h, base, title, tint=None, wiki=None):
+        self.name, self.w, self.h, self.title, self.tint, self.wiki = name, w, h, title, tint, wiki
+        self.random = rng("map", name)
+        self.lights = []  # x, y, radius, colour, strength, flicker
+        self.layers = {layer: [-1] * (w * h) for layer in LAYERS}
+        self.ground(0, 0, w - 1, h - 1, base)
+
+    def pick(self, names):
+        return names if isinstance(names, str) else self.random.choice(names)
+
+    def inside(self, x, y):
+        return 0 <= x < self.w and 0 <= y < self.h
+
+    def topmost(self, k):
+        return max(i for i, layer in enumerate(LAYERS) if self.layers[layer][k] >= 0)
+
+    def ground(self, x0, y0, x1, y1, names):
+        """Replaces the ground of a rectangle, both corners included."""
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if self.inside(x, y):
+                    self.layers["ground"][y * self.w + x] = tile_index(self.pick(names))
+
+    def cells(self, *rects):
+        """The cells of rectangles (x0, y0, x1, y1), both corners included."""
+        cells = set()
+        for x0, y0, x1, y1 in rects:
+            # one rectangle at a time: the order of the set decides which cell gets which random tile
+            cells |= {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+        return cells
+
+    def put(self, x, y, index, layer=None):
+        """Puts a tile on top of what lies there, or into the layer named."""
+        if self.inside(x, y):
+            k = y * self.w + x
+            self.layers[layer or LAYERS[min(len(LAYERS) - 1, self.topmost(k) + 1)]][k] = index
+
+    def autotile(self, name, cells, layer=None, link=()):
+        """Paints cells with an autotile. link: neighbouring cells it joins without an edge (bridge, shore)."""
+        cells = set(cells)
+        joined = cells | set(link)
+        for x, y in cells:
+            m = sum(bit for bit, dx, dy in NEIGHBOURS if (x + dx, y + dy) in joined or not self.inside(x + dx, y + dy))
+            self.put(x, y, tile_index(AUTOTILES[name][canon(m)]), layer)
+
+    def line(self, name, cells):
+        """Paints cells with a fence or wall."""
+        cells = set(cells)
+        for x, y in cells:
+            m = sum(bit for bit, dx, dy in ((1, 0, -1), (2, 1, 0), (4, 0, 1), (8, -1, 0)) if (x + dx, y + dy) in cells)
+            self.put(x, y, tile_index(f"{name}_{m}"))
+
+    def obj(self, names, x, y):
+        """Places an object, x and y are its upper left cell. All its cells lie on the same layer."""
+        name = self.pick(names)
+        _, _, w, h = PLACES[name]
+        cells = [(i, j) for j in range(h) for i in range(w) if self.inside(x + i, y + j)]
+        level = max((self.topmost((y + j) * self.w + x + i) for i, j in cells), default=0)
+        layer = LAYERS[min(len(LAYERS) - 1, level + 1)]
+        img = TILES[name]["img"]
+        for i, j in cells:
+            if img[j * TILE : (j + 1) * TILE, i * TILE : (i + 1) * TILE, 3].any():
+                self.put(x + i, y + j, tile_index(name, i, j), layer)
+
+    def tree(self, names, x, y):
+        """Places an object by the cell its trunk stands on."""
+        name = self.pick(names)
+        _, _, w, h = PLACES[name]
+        self.obj(name, x - (w - 1) // 2, y - h + 1)
+
+    def light(self, x, y, r=3.2, c=(255, 196, 110), p=0.55, flicker=0):
+        """A light in the middle of a cell: r radius in cells, c colour, p strength."""
+        self.lights.append((x + 0.5, y + 0.5, r, c, p, flicker))
+
+    def lighting(self):
+        """The light as data, for the map's JSON; None when the map is seen as it is painted."""
+        if not self.lights and tuple(self.tint or WHITE) == WHITE:
+            return None
+        lights = [
+            dict(column=round(x - 0.5, 3), row=round(y - 0.5, 3), radius=r, color=hex_color(c), strength=p)
+            | ({"flicker": flicker} if flicker else {})
+            for x, y, r, c, p, flicker in self.lights
+        ]
+        return dict(ambient=hex_color(self.tint or WHITE), lights=lights)
+
+    def house(self, style, x, y, w, roof=2, storeys=2, door=None, arcade=(), extras=()):
+        """A house of w columns, y is its topmost roof row; below the roof one row per storey.
+        door and arcade are columns, extras are (object, column, row) counted from the upper left."""
+
+        def edge(i):
+            return "l" if i == 0 else "r" if i == w - 1 else "m"
+
+        for j in range(roof):
+            row = "t" if j == 0 else "b" if j == roof - 1 else "m"
             for i in range(w):
-                if s.inb(x+i,y+j): k=(y+j)*s.w+x+i; lv=max(lv,max(q for q,l in enumerate(LAY) if s.L[l][k]>=0))
-        l=LAY[min(len(LAY)-1,lv+1)]
-        im=REG[NAMES[n]]['img']
-        for j in range(h):
+                self.put(x + i, y + j, tile_index(f"{style}_roof_{row}{edge(i)}"))
+        for storey in range(storeys):
             for i in range(w):
-                if s.inb(x+i,y+j) and im[j*T:(j+1)*T,i*T:(i+1)*T,3].any(): s.L[l][(y+j)*s.w+x+i]=idx(n,i,j)
-    def tree(s,n,x,y): n=s.pick(n); _,_,w,h=POS[n]; s.obj(n,x-(w-1)//2,y-h+1)
-    def light(s,x,y,r=3.2,c=(255,196,110),p=.55,flicker=0): s.lights.append((x+.5,y+.5,r,c,p)); s.flicker.append(flicker)
-    def lighting(s):
-        """The light as data, for the map's JSON; None when the map is seen as it is painted"""
-        if not s.lights and (not s.tint or tuple(s.tint)==(255,255,255)): return None
-        hx=lambda c:'#%02x%02x%02x'%tuple(c)
-        return dict(ambient=hx(s.tint or (255,255,255)),lights=[dict(column=round(x-.5,3),row=round(y-.5,3),radius=r,color=hx(c),strength=p,**({'flicker':f} if f else {})) for (x,y,r,c,p),f in zip(s.lights,s.flicker)])
-    def house(s,st,x,y,w,rr=2,fl=2,door=None,win=None,arc=(),lit=(),fx=()):
-        """y = topmost roof row; then fl wall rows"""
-        for j in range(rr):
-            rn='t' if j==0 else 'b' if j==rr-1 else 'm'
-            for i in range(w): s.put((x+i,y+j),idx(f'{st}_roof_{rn}{"l" if i==0 else "r" if i==w-1 else "m"}'))
-        for f in range(fl):
-            low=f==fl-1; yy=y+rr+f
-            for i in range(w):
-                e='l' if i==0 else 'r' if i==w-1 else 'm'; n=f'{st}_wall_{"lower" if low else "upper"}_{e}'
-                if not low and min(i,w-1-i)%2==1: n=f'{st}_window_upper' + ('_lit' if (i,f) in lit or lit=='all' and s.g.random()<.7 else '')
-                if not low and w<=3 and i==1: n=f'{st}_window_flowers' if st in('bellum','thysia') else f'{st}_window_upper'
-                if low:
-                    if door is not None and i==door: n=f'{st}_doorway'
-                    elif i in arc: n=f'{st}_arcade'
-                    elif 0<i<w-1 and door is not None and abs(i-door)>1 and not arc: n=f'{st}_window_lower'
-                s.put((x+i,yy),idx(n))
-        for (n,i,j) in fx: s.obj(n if n in NAMES else f'{st}_{n}',x+i,y+j)
-        for i in range(w): 
-            if s.inb(x+i,y+rr+fl) : s.put((x+i,y+rr+fl),idx('shadows_s'),None)
-    def compose(s,f=0,light=True):
-        c=np.zeros((s.h*T,s.w*T,4),np.uint8)
-        for l in LAY:
-            for k,i in enumerate(s.L[l]):
-                if i>=0:
-                    i=ANI.get(i,[i]*4)[f%4] ; x,y=i%COLS,i//COLS; over(c,ATLAS[y*T:y*T+T,x*T:x*T+T],(k%s.w)*T,(k//s.w)*T)
-        return c
-    def lightmap(s):
+                part = self.ground_floor(i, w, door, arcade) if storey == storeys - 1 else self.upper_floor(i, w, style)
+                self.put(x + i, y + roof + storey, tile_index(f"{style}_{part}"))
+        for name, i, j in extras:
+            self.obj(name if name in TILES else f"{style}_{name}", x + i, y + j)
+        for i in range(w):
+            self.put(x + i, y + roof + storeys, tile_index("shadows_s"))
+
+    @staticmethod
+    def ground_floor(i, w, door, arcade):
+        if i == door:
+            return "doorway"
+        if i in arcade:
+            return "arcade"
+        if 0 < i < w - 1 and door is not None and abs(i - door) > 1 and not arcade:
+            return "window_lower"
+        return f"wall_lower_{'l' if i == 0 else 'r' if i == w - 1 else 'm'}"
+
+    @staticmethod
+    def upper_floor(i, w, style):
+        if w <= 3 and i == 1:
+            return "window_flowers" if style in ("bellum", "thysia") else "window_upper"
+        if min(i, w - 1 - i) % 2 == 1:
+            return "window_upper"
+        return f"wall_upper_{'l' if i == 0 else 'r' if i == w - 1 else 'm'}"
+
+    def picture(self, frame=0):
+        """The map as it is painted, without its light."""
+        a = np.zeros((self.h * TILE, self.w * TILE, 4), np.uint8)
+        for layer in LAYERS:
+            for k, index in enumerate(self.layers[layer]):
+                if index >= 0:
+                    index = ANIMATIONS.get(index, [index] * 4)[frame % 4]
+                    x, y = index % COLUMNS * TILE, index // COLUMNS * TILE
+                    over(a, ATLAS[y : y + TILE, x : x + TILE], (k % self.w) * TILE, (k // self.w) * TILE)
+        return a
+
+    def lightmap(self):
         """The light for the previews. The game computes the same from lighting(): src/game/lighting/rules/LightMap.ts"""
-        hh,ww=s.h*T,s.w*T; m=np.ones((hh,ww,3),float)*(np.array(s.tint)/255 if s.tint else 1)
-        yy,xx=np.mgrid[0:hh,0:ww]
-        for (x,y,r,c,p) in s.lights:
-            d=np.hypot((xx//2*2)-x*T,((yy//2*2)-y*T)*1.15)/(r*T); q=np.clip(1-d,0,1); z=q*7; fr=z-np.floor(z); q=(np.floor(z)+np.where(((xx//2+yy//2)%2)==0,fr>.42,fr>.72))/7
-            m+=(q*p)[...,None]*(np.array(c)/255)
-        return np.clip(m,0,1.35)
-    def lit(s,f=0,extra=None):
-        c=s.compose(f); 
-        if extra: extra(c)
-        r=c[...,:3].astype(float)*s.lightmap(); c[...,:3]=np.clip(r,0,255); return c
-ANI={}
-for r in REG:
-    if '~' in r['name']:
-        b,f=r['name'].split('~'); x,y,w,h=POS[b]
-        for j in range(h):
-            for i in range(w): ANI.setdefault(idx(b,i,j),[idx(b,i,j)]*4)[int(f)]=idx(r['name'],i,j)
-for k,v in ANI.items():
-    if v[2]==k and v[3]==k and v[1]!=k: v[2],v[3]=k,v[1]
+        height, width = self.h * TILE, self.w * TILE
+        total = np.ones((height, width, 3), float) * (np.array(self.tint) / 255 if self.tint else 1)
+        rows, columns = np.mgrid[0:height, 0:width]
+        checker = (columns // 2 + rows // 2) % 2 == 0
+        for x, y, r, c, p, _ in self.lights:
+            distance = np.hypot((columns // 2 * 2) - x * TILE, ((rows // 2 * 2) - y * TILE) * 1.15) / (r * TILE)
+            steps = np.clip(1 - distance, 0, 1) * 7
+            rest = steps - np.floor(steps)
+            strength = (np.floor(steps) + np.where(checker, rest > 0.42, rest > 0.72)) / 7
+            total += (strength * p)[..., None] * (np.array(c) / 255)
+        return np.clip(total, 0, 1.35)
+
+    def lit_picture(self, frame=0):
+        a = self.picture(frame)
+        a[..., :3] = np.clip(a[..., :3].astype(float) * self.lightmap(), 0, 255)
+        return a

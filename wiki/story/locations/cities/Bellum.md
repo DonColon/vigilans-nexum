@@ -23,7 +23,7 @@
 
 ### Districts & Landmarks
 
-- **Marktplatz:** Herz der Stadt; Schauplatz von Kindheitserinnerungen und Kämpfen
+- **Marktplatz:** Herz der Stadt; Schauplatz von Kindheitserinnerungen und Kämpfen; in seiner Mitte ein kleiner Park mit Bäumen und Büschen
 - **Hafen:** Geschäftiger Fischereihafen; riecht nach Salz, Fisch und Teer; Piraten-Ankerpunkt (Part 1)
 - **Rathaus:** Sitz des Bürgermeisters; Ausgangspunkt der diplomatischen Reise
 - **Waisenhaus:** Heimat von Dardan, Hasan und den Vigilant Knights seit Kindheit

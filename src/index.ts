@@ -6,6 +6,7 @@ import { ChainFeature } from "@/game/chain";
 import { CombatFeature } from "@/game/combat";
 import { ExperienceFeature } from "@/game/experience";
 import { ConvoyFeature } from "@/game/convoy";
+import { SoundFeature } from "@/game/sound";
 import { StaffFeature } from "@/game/staff";
 import { LocksFeature } from "@/game/locks";
 import { LightingFeature } from "@/game/lighting";
@@ -128,6 +129,9 @@ game.install(campaign);
 // through the UI feature and holds the turn feature's opening banner back, so
 // it is installed after all of them.
 game.install(new PrepareFeature({ dependencies: [ui, units, convoy, turn, campaign, roster] }));
+// What all of it sounds like. It listens to every feature above and watches
+// their screens and animations, so it is installed last.
+game.install(new SoundFeature({ dependencies: [ui, units, turn, combat, movement, campaign] }));
 // A bundle that fails to load or a database that will not open stops the game
 // before the first frame - say why rather than leave a blank canvas.
 game.start().catch((error: unknown) => console.error("The game could not be started:", error));

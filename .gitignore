@@ -114,6 +114,7 @@ graphify-out/
 test-results/
 playwright-report/
 
-# Output of the sprite and tileset generators
+# Output of the sprite, tileset and sound generators
 tools/art-generator/*/output/
+tools/sound-generator/output/
 __pycache__/

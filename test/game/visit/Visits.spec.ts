@@ -5,7 +5,7 @@ import { ServiceRegistry } from "@/core/service/ServiceRegistry";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { UnitComponent, UnitFaction } from "@/game/units/components/UnitComponent";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
 import { TileMapData, TileMapComponent } from "@/game/map/components/TileMapComponent";
 import { EMPTY_TILE } from "@/game/map/content/TileMapFormat";
 import { House } from "@/game/visit/content/Houses";

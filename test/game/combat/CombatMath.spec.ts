@@ -3,8 +3,8 @@ import { Terrain } from "@/game/map/content/Terrain";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { WeaponType } from "@/game/units/content/UnitCatalog";
 import { attackSpeed, avoidRate, computeStrike, critRate, damagePerHit, doublesAt, hitRate, TRIANGLE_HIT, TRIANGLE_MIGHT, weaponReaches, weaponTriangle } from "@/game/combat/rules/CombatMath";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 /**
  * The Radiant Dawn combat formulas. Numbers are worked out by hand from the two

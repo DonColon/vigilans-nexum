@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soundboard</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--background:#14264a;--deep:#0d1a35;--field:#1c3160;--button:#2a4580;--ink:#eef3ff;--dim:#a9bbe0;--accent:#7cc4ff;--change:#ff8674}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--background);color:var(--ink);font:500 17px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.05;margin:0}h1{font-size:34px}h2{font-size:23px}
+[hidden]{display:none!important}
+.inner{max-width:1240px;margin:auto;padding-inline:16px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:4px;background:var(--button);padding:6px 14px}button:hover{background:#35559b}
+button[aria-pressed=true],.primary{background:var(--accent);color:var(--deep);font-weight:700}
+input[type=search],input[type=text],textarea{background:var(--deep);border:2px solid #35559b;border-radius:4px;min-height:44px;padding:6px 12px;font-size:16px;width:100%}
+input[type=range],input[type=checkbox]{accent-color:var(--accent);vertical-align:middle}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--deep);padding-block:22px}header p{margin:8px 0 16px;color:var(--dim);max-width:68ch}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#sequences{margin-bottom:14px}
+#timeline{position:relative;background:#0a1429;border-radius:4px;overflow:hidden;min-height:100px;margin-bottom:12px}
+#timeline i{position:absolute;height:13px;min-width:4px;background:#3c66b8;border-radius:2px}#timeline i.playing{background:var(--accent)}
+#playhead{position:absolute;inset-block:0;left:0;width:2px;background:var(--ink)}
+#play{min-width:110px}#now{color:var(--dim)}
+.bar{position:sticky;top:0;z-index:2;background:var(--background);padding-block:12px;border-bottom:2px solid var(--button)}.bar .row{flex-wrap:nowrap}#marked{color:var(--dim);flex:none}#open,#copy{flex:none}
+section{padding-block:24px 4px}
+.sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.sounds li{background:var(--field);border-radius:4px;padding:12px;display:grid;gap:8px;align-content:start}
+.sounds b{overflow-wrap:anywhere}.sounds small{float:right;color:var(--dim);font-size:14px;line-height:25px}.sounds p{margin:0;color:var(--dim);font-size:15px;line-height:1.35}
+.sounds canvas{width:100%;height:38px;display:block}.sounds li.playing{box-shadow:inset 0 0 0 2px var(--accent)}
+.sounds .change,.sounds .remove{margin-inline-start:auto}.sounds .change[aria-pressed=true]{background:var(--change);color:var(--deep)}
+#feedback{height:180px;margin-top:16px}
+#add{background:var(--field);border-radius:4px;padding:16px;margin-top:16px;display:grid;gap:12px;max-width:640px}#add label{display:grid;gap:4px}#add textarea{height:90px;resize:vertical}
+#problem{margin:0;color:var(--change)}#problem:empty{display:none}
+@media(max-width:600px){.bar .row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<h1>Soundboard</h1>
+<p>Sequences play the sounds the way they follow each other in the game. Below, every sound on its own.</p>
+<div id="sequences" class="row"></div>
+<div id="timeline"><div id="playhead"></div></div>
+<div class="row"><button id="play" class="primary">Play</button><label>Volume <input id="volume" type="range" min="0" max="100" value="80"></label><span id="now" role="status"></span></div>
+</div></header>
+<div class="bar"><div class="inner row"><input id="search" type="search" placeholder="Search" aria-label="Search sounds"><span id="marked"></span><button id="open" aria-expanded="false" aria-controls="add">Add sound</button><button id="copy">Copy feedback</button></div></div>
+<main class="inner"><textarea id="feedback" aria-label="Feedback to copy" readonly hidden></textarea>
+<form id="add" novalidate hidden>
+<label>Category and name <input id="new-id" type="text" list="categories" placeholder="door/open" autocomplete="off" spellcheck="false"></label>
+<datalist id="categories"></datalist>
+<label>Description <textarea id="new-description" placeholder="What does it sound like, and when is it heard?"></textarea></label>
+<p id="problem" role="alert"></p>
+<div class="row"><button class="primary">Add to feedback</button><button id="close" type="button">Close</button></div>
+</form>
+<section id="requests" hidden><h2>New sounds</h2><ul class="sounds"></ul></section>
+<div id="groups"></div><p id="none" hidden>No sound matches the search.</p></main>
+<div style="height:60px"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

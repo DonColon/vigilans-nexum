@@ -24,9 +24,9 @@ import {
 import { UnitComponent, INVENTORY_SIZE, UnitData, UnitFaction } from "@/game/units/components/UnitComponent";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { getWeapon } from "@/game/units/content/UnitCatalog";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import teutaDocument from "@/assets/data/units/teuta.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import teutaDocument from "../../support/units/teuta.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 /** The unit sheet: what each column reads off a unit, and how the page is sized around them. */
 suite("Status Screen Test Suite", () => {

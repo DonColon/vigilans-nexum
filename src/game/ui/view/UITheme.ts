@@ -76,8 +76,8 @@ export const UITheme = {
 	/** Faint fill washed across the highlighted menu row, behind the text and inside the brackets. */
 	menuSelectionFill: Color.hex("#ffe07a14"),
 	/**
-	 * The selected menu row is framed by four corner brackets, the same shape the
-	 * map cursor uses (CursorRenderSystem) but static - no pulse. Drawn twice, a
+	 * The selected menu row is framed by four corner brackets, like the map
+	 * cursor (CursorRenderSystem) but static, and drawn as lines. Drawn twice, a
 	 * dark wider pass under a gold one, so it reads against the panel.
 	 */
 	menuCursor: Color.hex("#ffe27a"),

@@ -57,6 +57,11 @@ export const UnitTheme = {
 	hitFlash: Color.hex("#ffffff"),
 	/** Expanding ring on a critical hit. */
 	critRing: Color.hex("#ffe27a"),
+	/** The ring that closes in on a unit gathering itself. Keyed by [[ChargeKind]]. */
+	chargeRing: {
+		critical: Color.hex("#ffe27a"),
+		heal: Color.hex("#7fe3a0")
+	},
 
 	/**
 	 * The floating numbers that pop over a token - a damage number or "Miss"
