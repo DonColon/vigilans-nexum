@@ -5,11 +5,16 @@ import { assetManifest } from "../../src/asset.manifest";
 import { parseTileAnimations, tileAnimationsAsset } from "../../src/game/map/content/TileAnimations";
 import { parseTileMapDocument } from "../../src/game/map/content/TileMapFormat";
 import { WeaponType } from "../../src/game/units/content/UnitCatalog";
+import { tileCards, unitCards } from "../../tools/artboard/catalog.js";
+import { CAST, GROUNDS, SCENES } from "../../tools/artboard/scenes.js";
+import { SEQUENCES } from "../../tools/soundboard/sequences.js";
+import { soundAsset, soundFiles, SoundId } from "../../src/game/sound/content/Sounds";
 import { isFigure, SpriteAssets } from "../../src/game/units/content/SpriteLayers";
+import { MapTheme } from "../../src/game/map/view/MapTheme";
 import { SeizeMarkerTheme } from "../../src/game/objective/view/SeizeMarker";
 
 /**
- * The generators under tools/ write their art into src/assets and delete
+ * The generators under tools/ write their art and sounds into src/assets and delete
  * nothing there. The lists they write have to match the files that lie beside
  * them, in both directions.
  */
@@ -40,6 +45,47 @@ suite("Generated Assets Test Suite", () => {
 		expect(pngsIn(join(sprites, "modular/weapons"))).toEqual([...weapons].sort());
 	});
 
+	test("sounds.json lists exactly the sound files, and the soundboard plays only listed sounds", () => {
+		const { sounds } = read("src/assets/audio/sounds.json") as { sounds: { id: string; files: string[] }[] };
+		const shipped = readdirSync("src/assets/audio", { recursive: true, encoding: "utf8" })
+			.filter((path) => path.endsWith(".mp3"))
+			.map((path) => path.replaceAll("\\", "/").slice(0, -".mp3".length));
+		const played = Object.values(SEQUENCES as Record<string, [number, string][]>).flatMap((sequence) => sequence.map(([, id]) => id));
+
+		expect(shipped.sort()).toEqual(sounds.flatMap(({ files }) => files).sort());
+		expect(played.filter((id) => !sounds.some((sound) => sound.id === id))).toEqual([]);
+	});
+
+	test("the manifest loads exactly the sounds the game plays, with every take the generator made", () => {
+		const { sounds } = read("src/assets/audio/sounds.json") as { sounds: { id: string; files: string[] }[] };
+		const used = Object.values(SoundId);
+		const loaded = Object.values(assetManifest.bundles)
+			.flat()
+			.filter(({ type }) => type === "audio");
+
+		expect(used.map((id) => sounds.find((sound) => sound.id === id)?.files)).toEqual(used.map(soundFiles));
+		expect(loaded.map(({ id, url }) => ({ id, url }))).toEqual(used.flatMap(soundFiles).map((file) => ({ id: soundAsset(file), url: `/audio/${file}.mp3` })));
+	});
+
+	test("the artboard shows every tile, every sprite and every map of the tileset", () => {
+		const index = read("tools/art-generator/tileset/tiled/vigilans-24.index.json");
+		const list = read(join(sprites, "sprites.json"));
+		const modular = read(join(sprites, "modular/modular.json"));
+		const tiles = tileCards(index);
+		const units = unitCards(list, modular);
+		const ids = [...tiles, ...units].map(({ id }) => id);
+		const finished = list.sprites.map(({ id }: { id: string }) => id);
+		const drawn = readdirSync(maps).filter((file) => read(join(maps, file)).tileset === "vigilans-24");
+
+		expect(ids).toHaveLength(new Set(ids).size);
+		expect([...new Set(tiles.flatMap(({ pieces }) => pieces.map(({ name }) => name)))].sort()).toEqual(Object.keys(index).sort());
+		expect(ids).toEqual(expect.arrayContaining([...finished, ...Object.keys(modular.heads).map((id) => `head/${id}`)]));
+		expect(units.filter(({ unit }) => unit && !(unit.body in modular.bodies))).toEqual([]);
+		expect(drawn.sort()).toEqual(SCENES.map((name) => `${name}.tilemap.json`).sort());
+		expect(CAST.filter((id) => !finished.includes(id))).toEqual([]);
+		expect(Object.values(GROUNDS).filter((name) => !(name in index))).toEqual([]);
+	});
+
 	test("every class wears layers that exist", () => {
 		const { bodies, classes, mounts, uniques, weapons } = read(join(sprites, "modular/modular.json"));
 		const entries = Object.values(classes) as { body: string; mount: string | null; weapon: string }[];
@@ -48,7 +94,7 @@ suite("Generated Assets Test Suite", () => {
 		expect((Object.values(uniques) as Record<string, string>[]).flatMap(Object.values).filter((body) => !(body in bodies))).toEqual([]);
 	});
 
-	test("the tileset's animations are shipped, stay inside the atlas, and move the fire and the water", () => {
+	test("the tileset's animations are shipped, stay inside the atlas, and move the fire, the water and the cursor", () => {
 		const animations = parseTileAnimations(read("src/assets/data/tilesets/vigilans-24.animations.json"));
 		const index = read("tools/art-generator/tileset/tiled/vigilans-24.index.json");
 		const png = readFileSync("src/assets/tilesets/vigilans-24.png");
@@ -57,6 +103,8 @@ suite("Generated Assets Test Suite", () => {
 		expect(Object.values(assetManifest.bundles).flat()).toContainEqual({ id: tileAnimationsAsset("vigilans-24"), type: "json", url: "/data/tilesets/vigilans-24.animations.json" });
 		expect([...animations.values()].flatMap(({ frames }) => frames).filter((frame) => frame >= tiles)).toEqual([]);
 		expect(animations.get(index.blaze.index)).toMatchObject({ scatter: true });
+		expect(MapTheme.cursor.frame).toBe(index.ui_cursor.index);
+		expect(new Set(animations.get(MapTheme.cursor.frame)?.frames).size).toBeGreaterThan(1);
 		expect(animations.get(index.water_255.index)).toMatchObject({ scatter: false });
 	});
 
