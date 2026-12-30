@@ -67,7 +67,7 @@ Zwei Karten. Kampf 1 und 2 spielen auf dem Marktplatz, Kampf 3 im Hof des brenne
 
 - **Schauplatz:** Der Hof vor dem Waisenhaus, am Ende der Straße, die die Kinder heraufkommen. Das Waisenhaus an der Nordseite: Dach eingestürzt, Fenster geborsten, Rauch und Flammen. Den Hof umschließt eine Mauer mit einem einzigen Tor im Süden; im Hof ein Brunnen. Links und rechts der Mauer Nachbarhäuser mit Dächern, Türen und Fenstern – einige brennen, die Stadt wird angegriffen. Zwischen ihnen zweigen Gassen ab, verschüttet von eingestürzten Häusern, Schutt und brennenden Karren. Hinter dem Tor sieht man die Straße weiterlaufen, selbst voller Trümmer. *„Im Hof aber die Kinder stehen vor dem brennenden Waisenhaus und der rote Soldat steht bei der Mauer, deswegen können die Kinder nicht fliehen.“* (Dardan)
 - **Größe:** 20 × 16 Felder, davon **68 begehbar** (vorher 65 von 11 × 9): der Hof F5–O11 (10 × 7) ohne drei Hindernisse, plus der Torweg J12. Ein Gegner, sechs Kinder: Die Karte muss nur Platz für die Dreiecksformation um den Soldaten und für das Ausweichen vor seiner Reichweite lassen, nicht für einen Anmarsch. Der ganze Zuwachs liegt im Rand.
-- **Geprüft – Formation und Uhr:** Die Geometrie ist die der vorigen Fassung, gespiegelt: Der Soldat startet fünf Reihen vor der vorderen Reihe der Kinder (J11 → J6; vorher F2 → F7), und er hat auf seinem Startfeld vier begehbare Nachbarfelder (I11, K11, J10, J12; vorher drei). Damit können drei Kinder mit Bewegung 5 schon in Runde 1 neben ihm stehen (Hasan I6 → I11, Dardan J6 → J10, Leona K6 → K11), wie im beabsichtigten Lösungsweg. Der Hof ist mit 10 × 7 so breit wie die alte Straße plus eine Spalte und so tief wie vorher plus eine Reihe – genug, um seiner Reichweite auszuweichen, nicht genug, um ihr auf Dauer zu entkommen. Die Uhr bleibt ein Kind pro Gegnerphase, der Kettenangriff bleibt bis Runde 4 möglich.
+- **Geprüft – Formation und Uhr:** Die Geometrie ist die der vorigen Fassung, gespiegelt: Der Soldat startet fünf Reihen vor der vorderen Reihe der Kinder (J11 → J6; vorher F2 → F7), und er hat auf seinem Startfeld vier begehbare Nachbarfelder (I11, K11, J10, J12; vorher drei). Damit können drei Kinder mit Bewegung 5 ihn schon in Runde 1 erreichen (Hasan I6 → I11, Dardan J6 → J10, Maksimo I5 → I10 mit den Steinen). Der Hof ist mit 10 × 7 so breit wie die alte Straße plus eine Spalte und so tief wie vorher plus eine Reihe – genug, um seiner Reichweite auszuweichen, nicht genug, um ihr auf Dauer zu entkommen. Die Uhr bleibt ein Kind pro Gegnerphase, der Kettenangriff bleibt bis Runde 4 möglich.
 - **Besonderheiten:**
   - **Das Waisenhaus** (E2–P4, Tür J4): unpassierbar, brennend. Die Kinder stehen direkt davor.
   - **Die Hofmauer** (Spalten E und P, Reihen 5–11; Reihe 12 außer dem Tor): unpassierbar – die Wand, gegen die Hasan im Text geworfen wird.
@@ -292,10 +292,10 @@ Der rostige Dolch ist ein Messer und der Besenstiel ein Kampfstab – zwei Typen
 | 2 | Maksimo | Steine (Bronze Bow) |
 | 2 | Lina | Besenstiel (Bronze Battle Staff) |
 | 2 | Leona | Stock mit Salbentuch (Soothe) |
-| 3 | Dardan | Rostiger Dolch (Bronze Knife) |
-| 3 | Hasan | Holzschwert (Bronze Sword) |
-| 3 | Maksimo, Leona | Stock (Bronze Lance) |
-| 3 | Ivan, Lina | Steine (Bronze Bow) |
+| 3 | Dardan | zusätzlich: Rostiger Dolch (Bronze Knife) |
+| 3 | alle anderen | nichts Neues |
+
+**Das Inventar wird mitgenommen** (Entscheidung Dardans, 2026-12-30): Die Tabelle nennt, was in einem Kampf dazukommt. Wer schon gekämpft hat, behält seinen Rucksack mit den verbleibenden Uses – auch Dardans übrige Steine und das unbenutzte Heilmittel.
 
 **Warum sechs verschiedene Waffen in Kampf 2** (Entscheidung Dardans, 2026-12-30): Jedes Waisenkind hat eine eigene Aufgabe. Leona heilt und greift nicht an, Maksimo wirft aus der Entfernung, Lina hält mit dem Besenstiel eine Stelle ([Guard](../catalog/Weapons.md#battle-staves)). Geprüft mit den Kampf- und KI-Regeln des Spiels, je 100 Kämpfe, die Waisen von derselben einfachen KI geführt wie ihre Gegner: Stürmen sie sofort los, gewinnen sie 62 statt vorher 14 Kämpfe, warten sie zwei Runden, 53 statt 11.
 
@@ -314,7 +314,7 @@ Der rostige Dolch ist ein Messer und der Besenstiel ein Kampfstab – zwei Typen
 | 3 | Hasan | *Call Orders* |
 | 3 | Maksimo | *Sand in the Eyes* |
 
-**Zwischen den Kämpfen** werden HP voll aufgefüllt und Gegenstände auf den Stand der obigen Tabelle gesetzt. MP beginnen jeden Kampf bei 0 – der Startwert eines Nicht-Magiers ist im [Magic System](../mechanics/Magic-System.md) nicht geregelt (Lücke); 0 ist die vorsichtige Lesart und deckt sich mit der Ableitung der Prolog-Kunstkosten: zwei Angriffe, dann die Kunst ([Combat Arts → Prologue values](../mechanics/Combat-Arts.md#prologue-values)). Level und Erfahrung laufen innerhalb des Kapitels weiter und verfallen an seinem Ende.
+**Zwischen den Kämpfen** werden HP voll aufgefüllt; das Inventar bleibt, wie es ist. MP beginnen jeden Kampf bei 0 – der Startwert eines Nicht-Magiers ist im [Magic System](../mechanics/Magic-System.md) nicht geregelt (Lücke); 0 ist die vorsichtige Lesart und deckt sich mit der Ableitung der Prolog-Kunstkosten: zwei Angriffe, dann die Kunst ([Combat Arts → Prologue values](../mechanics/Combat-Arts.md#prologue-values)). Level und Erfahrung laufen innerhalb des Kapitels weiter und verfallen an seinem Ende.
 
 **Vorbereitungen vor dem Kampf:**
 - Konvoi zugänglich: Nein
@@ -438,7 +438,7 @@ Die Kästen nennen die Mechaniken; das Level bringt sie über die Karte und die 
 
 - **Kampf 1:** Die Steine treffen aus zwei Feldern, wo Hasans Holzschwert nicht antworten kann. Im Busch steht Dardan besser als auf dem Gras. Das Heilmittel lohnt sich, sobald zwei Treffer gesessen haben.
 - **Kampf 2:** Nicht jeder Gegner ist das richtige Ziel. Wer die Holzlatten in die Enge zwischen den Ständen lockt, kämpft dort einer gegen zwei.
-- **Kampf 3:** Er schlägt jede Runde ein Kind nieder. Wen, entscheidet Ivan.
+- **Kampf 3:** Einen Hieb hält jedes unverletzte Kind aus, den zweiten kaum eines. Wer verwundet ist, gehört aus seiner Reichweite und zu Leona.
 
 ---
 
@@ -476,7 +476,7 @@ Feindwerte skalieren nach der [Modus-Tabelle](../Balancing-Guide.md#-difficulty-
 
 - **Kampf 1:** Dardan nutzt den Busch als Deckung, wirft aus zwei Feldern, heilt sich, wenn Hasan ihn getroffen hat, wechselt aufs Holzstück, als die Steine aufgebraucht sind, und beendet das Duell mit einem Schlag. 4–5 Runden.
 - **Kampf 2:** Die Waisen rücken zu zweit vor (*Cover Each Other*), nehmen den Park, schicken Hasan und Lina gegen die Stöcke und Ivan gegen die Holzlatten, Maksimo wirft aus der zweiten Reihe, Leona verbindet, wen es trifft. Sie locken Gefolgsleute in die Enge. Ab Runde 3 kommt der Anführer; Dardan setzt *Leg Sweep*, Hasan trifft sicher. 5–7 Runden.
-- **Kampf 3:** Runde 1 umstellen, angreifen, Ivan lenkt ab, Hasan ruft Befehle, Maksimo blendet. Die Gegnerphase kostet Ivan. Runde 2–3 den Schild auf seinen letzten Punkt bringen und mit drei Kindern den Kettenangriff ausführen. Spätestens Runde 4 – danach sind keine drei Kinder mehr übrig.
+- **Kampf 3:** Maksimo wirft jede Runde Steine. Ein unverletztes Kind fängt den Hieb ab und kontert; danach geht es aus der Reichweite, und Leona verbindet es. Ivan lenkt ab, Hasan ruft Befehle, Maksimo blendet. Steht der Schild auf dem letzten Punkt, führen drei Kinder den Kettenangriff aus. Leona gehört nicht dazu: Mit dem Heilstab schlägt sie nicht zu, es sei denn, jemand gibt ihr eine Waffe.
 
 ### Typische Fehler
 
@@ -492,6 +492,8 @@ Dardan hat für die Niederlage in Kampf 1 nur „Dardan fällt“ festgelegt. **
 ### Was die Schildbalken-Größe leisten muss
 
 Der Kampf ist nur fair, wenn sechs Kinder den Schild des Soldaten **in zwei Spielerphasen** mit gewöhnlichen Angriffen und den beiden Prolog-Künsten auf seinen letzten Punkt bringen können. Dann bleiben zwei Gegnerphasen Puffer, bevor weniger als drei Kinder stehen. Daran ist die Balkengröße in [Chain Attack → Balancing](../mechanics/Chain-Attack.md#balancing) gemessen (Entscheidung Dardans, 2026-11-07). Geprüft am 2026-11-07 in zehn automatisch gespielten Durchläufen, also keine menschlichen Testrunden: Nach zwei Spielerphasen stand der Balken meist auf 1 oder 2. Wer verwundete Kinder aus dem Nahkampf nimmt, gewann 5 von 5 Durchläufen in Runde 3 oder 4. Wer immer mit allen angreift, verlor 4 von 5, weil Dardan im Konter fiel.
+
+**Mit dem mitgenommenen Inventar** wirft nur noch Maksimo gefahrlos Steine, dafür heilt Leona, und Hasan und Lina sind gegen seine Lanze im Vorteil. Simuliert am 2026-12-30 mit den Regeln des Spiels, je 40 Kämpfe auf Level 1, ohne Dardans übrige Steine und ohne Prolog-Künste: Greift nur Maksimo an, während unverletzte Kinder den Hieb abfangen, fällt bei 9 Punkten in 39 Kämpfen niemand, im Schnitt nach 5,8 Runden. Mit 7 Punkten sind es 37 Kämpfe und 4,3 Runden, mit 5 Punkten 40 und 3,1. Der Balken bleibt bei 9; damit dauert dieser vorsichtige Weg länger als die oben geforderten zwei Spielerphasen (**offen für Dardan**).
 
 ### Pillars
 

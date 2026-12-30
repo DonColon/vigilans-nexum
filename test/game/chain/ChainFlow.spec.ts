@@ -108,10 +108,10 @@ suite("Chain Flow Test Suite", () => {
 		component.update({ ...component.read(), shield: 1 });
 		moveTo("dardan-niveli", 15, 11);
 		moveTo("hasan-eyletmez", 14, 12);
-		moveTo("leona-kaori", 16, 12);
+		moveTo("lina-yukari", 16, 12);
 		moveTo("maksimo-auditore", 2, 2);
 		moveTo("ivan-grussinskin", 2, 3);
-		moveTo("lina-yukari", 2, 4);
+		moveTo("leona-kaori", 2, 4); // she carries a healing staff and cannot strike
 		unit("dardan-niveli").addComponent(PendingMoveComponent, { originColumn: 15, originRow: 11 });
 	};
 
@@ -121,7 +121,7 @@ suite("Chain Flow Test Suite", () => {
 	};
 
 	const confirmFormation = () => {
-		eventBus.dispatch("ui:menuConfirmed", { menu: CHAIN_MENU, row: "hasan-eyletmez|leona-kaori", index: 0, item: "" });
+		eventBus.dispatch("ui:menuConfirmed", { menu: CHAIN_MENU, row: "hasan-eyletmez|lina-yukari", index: 0, item: "" });
 		settle();
 	};
 
@@ -239,7 +239,7 @@ suite("Chain Flow Test Suite", () => {
 		formation();
 		chooseChain();
 
-		expect(menu()).toMatchObject({ id: CHAIN_MENU, items: ["Dardan > Hasan > Leona"] });
+		expect(menu()).toMatchObject({ id: CHAIN_MENU, items: ["Dardan > Hasan > Lina"] });
 
 		stateManager.pop();
 		eventBus.dispatch("ui:menuCancelled", { menu: CHAIN_MENU });
@@ -257,7 +257,7 @@ suite("Chain Flow Test Suite", () => {
 		expect(stateManager.peek()).toBeInstanceOf(ChainState);
 		expect(objective().outcome).toBe(Outcome.VICTORY);
 		expect(sheet("hasan-eyletmez").hasMoved).toBe(true);
-		expect(sheet("leona-kaori").hasMoved).toBe(true);
+		expect(sheet("lina-yukari").hasMoved).toBe(true);
 
 		const attackers: string[] = [];
 		const stop = eventBus.subscribe("combat:fought", (event) => attackers.push(event.attackerId));
@@ -273,7 +273,7 @@ suite("Chain Flow Test Suite", () => {
 
 		stop();
 
-		expect(attackers).toStrictEqual(["dardan-niveli", "hasan-eyletmez", "leona-kaori"]);
+		expect(attackers).toStrictEqual(["dardan-niveli", "hasan-eyletmez", "lina-yukari"]);
 		expect(chain()).toMatchObject({ shield: 0, strikers: [], current: "" });
 		expect(sheet("red-soldier").currentHP).toBeGreaterThanOrEqual(1);
 		expect(finished).toBe(1);
@@ -325,7 +325,7 @@ suite("Chain Flow Test Suite", () => {
 
 		stop();
 
-		expect(confirmed).toStrictEqual(["dardan-niveli", "leona-kaori"]);
+		expect(confirmed).toStrictEqual(["dardan-niveli", "lina-yukari"]);
 		expect(chain()).toMatchObject({ strikers: [], current: "" });
 		expect(finished).toBe(1);
 	});

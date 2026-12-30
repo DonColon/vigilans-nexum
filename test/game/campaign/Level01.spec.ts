@@ -350,11 +350,13 @@ suite("Level 01 Test Suite", () => {
 			const weaponOf = (id: string) => placed("bellum-soldier", id).weapon;
 
 			expect(weaponOf("dardan-niveli")).toMatchObject({ id: "bronze-knife", type: "knife", might: 2, name: expect.stringMatching(/Rostiger Dolch|Rusty Dagger/) });
-			expect(weaponOf("hasan-eyletmez")?.type).toBe("sword");
-			expect(weaponOf("maksimo-auditore")?.type).toBe("lance");
-			expect(weaponOf("leona-kaori")?.type).toBe("lance");
-			expect(weaponOf("ivan-grussinskin")?.type).toBe("bow");
-			expect(weaponOf("lina-yukari")?.type).toBe("bow");
+
+			// A fight entered on its own hands out what the children carry over from the brawl.
+			const packOf = (scenario: string, id: string) => sheet(scenario).units.find((placement) => placementId(placement) === id)?.pack;
+
+			for (const { unit } of units.filter((placement) => placement.unit !== "red-soldier")) {
+				expect(packOf("bellum-soldier", unit), unit).toStrictEqual(packOf("bellum-brawl", unit));
+			}
 		});
 
 		test("He is a slow Armored Knight: no child is struck twice in one fight, and every child at full health survives one blow", () => {
@@ -386,7 +388,7 @@ suite("Level 01 Test Suite", () => {
 				computeStrike({ attacker, attackerWeapon: attacker.weapon as NonNullable<UnitData["weapon"]>, defender, defenderWeapon: defender.weapon, defenderTerrain: Terrain.PLAIN, distance: 1 });
 
 			expect(soldier).toMatchObject({ boss: true, level: 13, faction: UnitFaction.ENEMY, stats: expect.objectContaining({ hp: 27, strength: 11, defense: 9 }) });
-			expect(onGround(hasan, soldier).damage).toBeLessThanOrEqual(1);
+			expect(onGround(hasan, soldier).damage).toBe(4); // the pan is an axe, his weapon a lance
 			expect(onGround(lina, soldier).damage).toBe(0);
 			expect(2 * onGround(soldier, lina).damage).toBeGreaterThanOrEqual(lina.stats.hp);
 		});
@@ -409,5 +411,6 @@ suite("Level 01 Test Suite", () => {
 
 		expect(() => parseDeployment({ ...document, units: [{ unit: "bandit", column: 1, row: 1, pack: [] }] })).toThrow(/pack/);
 		expect(() => parseDeployment({ ...document, units: [{ unit: "bandit", column: 1, row: 1, pack: [{ item: "bronze-bow", uses: 0 }] }] })).toThrow(/uses/);
+		expect(() => parseDeployment({ ...document, units: [{ unit: "bandit", column: 1, row: 1, adds: [] }] })).toThrow(/pack/);
 	});
 });

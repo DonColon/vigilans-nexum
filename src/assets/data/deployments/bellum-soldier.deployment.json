@@ -31,6 +31,15 @@
 			"required": true,
 			"pack": [
 				{
+					"item": "bronze-sword",
+					"name": {
+						"de": "Holzstück",
+						"en": "Piece of Wood"
+					}
+				}
+			],
+			"adds": [
+				{
 					"item": "bronze-knife",
 					"name": {
 						"de": "Rostiger Dolch",
@@ -46,10 +55,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-sword",
+					"item": "bronze-axe",
 					"name": {
-						"de": "Holzschwert",
-						"en": "Wooden Sword"
+						"de": "Alte Pfanne",
+						"en": "Old Pan"
 					}
 				}
 			]
@@ -61,10 +70,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-lance",
+					"item": "soothe",
 					"name": {
-						"de": "Stock",
-						"en": "Stick"
+						"de": "Stock mit Salbentuch",
+						"en": "Stick with Salve Cloth"
 					}
 				}
 			]
@@ -76,10 +85,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-lance",
+					"item": "bronze-bow",
 					"name": {
-						"de": "Stock",
-						"en": "Stick"
+						"de": "Steine",
+						"en": "Stones"
 					}
 				}
 			]
@@ -91,10 +100,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-bow",
+					"item": "bronze-lance",
 					"name": {
-						"de": "Steine",
-						"en": "Stones"
+						"de": "Stock",
+						"en": "Stick"
 					}
 				}
 			]
@@ -106,10 +115,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-bow",
+					"item": "bronze-battle-staff",
 					"name": {
-						"de": "Steine",
-						"en": "Stones"
+						"de": "Besenstiel",
+						"en": "Broomstick"
 					}
 				}
 			]

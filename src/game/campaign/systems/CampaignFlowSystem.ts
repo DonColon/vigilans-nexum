@@ -14,6 +14,8 @@ import { SaveSlotSummary, SlotPurpose } from "@/game/campaign/components/SaveSlo
 import { TitleComponent } from "@/game/campaign/components/TitleComponent";
 import { CAMPAIGN_ASSET, CampaignChapter, CampaignDocument, chapterAfter, chapterById, chapterNumber, parseCampaign } from "@/game/campaign/content/Campaigns";
 import { rested, rosterOf } from "@/game/campaign/rules/Roster";
+import { deploymentAsset, parseDeployment, placementId } from "@/game/units/content/Deployments";
+import { withAdded } from "@/game/units/content/UnitSheets";
 import { ChapterCardState } from "@/game/campaign/states/ChapterCardState";
 import { SaveSlotState } from "@/game/campaign/states/SaveSlotState";
 import { TitleState } from "@/game/campaign/states/TitleState";
@@ -261,7 +263,7 @@ export class CampaignFlowSystem extends ReactiveSystem {
 		const data = CampaignComponent.opened(component.read());
 		component.update(data);
 
-		const prologue = chapterById(this.campaign(), data.chapter)?.prologue === true;
+		const placements = parseDeployment(this.assets.getJson(deploymentAsset(data.chapter))).units;
 
 		for (const unit of unitsOfFaction(unitsInWorld(this.world), UnitFaction.PLAYER)) {
 			const sheet = unit.getComponent(UnitComponent);
@@ -275,11 +277,10 @@ export class CampaignFlowSystem extends ReactiveSystem {
 			const veteran = CampaignComponent.veteran(data, id);
 
 			if (veteran !== null) {
-				// In the prologue a child keeps the level but carries what this battle hands out.
-				// How anybody looks is the battle's to say, not the save's.
-				const placed = sheet.read();
-				const returning = { ...veteran, sprite: placed.sprite };
-				sheet.update(rested(prologue ? { ...returning, inventory: placed.inventory, weapon: placed.weapon } : returning));
+				// How anybody looks is the battle's to say, not the save's - the pack is the unit's own.
+				const returning = { ...veteran, sprite: sheet.read().sprite };
+				const placement = placements.find((candidate) => placementId(candidate) === id);
+				sheet.update(rested(placement === undefined ? returning : withAdded(returning, placement)));
 			}
 		}
 

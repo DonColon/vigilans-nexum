@@ -232,7 +232,7 @@ export function placedUnit(unit: UnitData, placement: DeploymentPlacement): Unit
 	};
 
 	if (placement.pack === undefined) {
-		return placed;
+		return withAdded(placed, placement);
 	}
 
 	if (placement.pack.length > INVENTORY_SIZE) {
@@ -242,5 +242,30 @@ export function placedUnit(unit: UnitData, placement: DeploymentPlacement): Unit
 	const readied = placement.pack.find((entry) => isCatalogWeapon(entry.item))?.item ?? "";
 	const inventory = placement.pack.map((entry) => packEntry(entry, unit, readied));
 
-	return { ...placed, inventory, weapon: inventory.find((entry) => entry.equipped)?.weapon ?? null };
+	return withAdded({ ...placed, inventory, weapon: inventory.find((entry) => entry.equipped)?.weapon ?? null }, placement);
+}
+
+/**
+ * `unit` with what the placement `adds` to its pack: at the front, the first
+ * weapon among it readied, the rest of the pack behind it as it was.
+ */
+export function withAdded(unit: UnitData, placement: DeploymentPlacement): UnitData {
+	if (placement.adds === undefined) {
+		return unit;
+	}
+
+	if (placement.adds.length + unit.inventory.length > INVENTORY_SIZE) {
+		console.error(`"${unit.id}" has no room for what the battle adds to its pack`);
+		return unit;
+	}
+
+	const readied = placement.adds.find((entry) => isCatalogWeapon(entry.item))?.item ?? "";
+	const added = placement.adds.map((entry) => packEntry(entry, unit, readied));
+	const weapon = added.find((entry) => entry.equipped)?.weapon ?? null;
+
+	if (weapon === null) {
+		return { ...unit, inventory: [...unit.inventory, ...added] };
+	}
+
+	return { ...unit, inventory: [...added, ...unit.inventory.map((entry) => ({ ...entry, equipped: false }))], weapon };
 }
