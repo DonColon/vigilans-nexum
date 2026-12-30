@@ -38,7 +38,11 @@
 		"test:coverage": "vitest run --coverage",
 		"test:smoke": "playwright test",
 		"start": "vite --host",
-		"unit-builder": "vite --config tools/unit-builder/vite.config.ts"
+		"unit-builder": "vite --config tools/unit-builder/vite.config.ts",
+		"soundboard": "vite --config tools/soundboard/vite.config.ts",
+		"soundboard:build": "vite build --config tools/soundboard/vite.config.ts",
+		"artboard": "vite --config tools/artboard/vite.config.ts",
+		"artboard:build": "vite build --config tools/artboard/vite.config.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

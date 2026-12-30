@@ -325,9 +325,13 @@ export class PrepareFlowSystem extends ReactiveSystem {
 		if (onMap !== null) {
 			if (PrepareComponent.canBench(prepare, unitId)) {
 				this.bench(onMap);
+			} else {
+				this.events.dispatch("ui:refused", {});
 			}
 		} else if (canDeployMore(prepare, units)) {
 			this.deploy(unitId, freeSlots(prepare, units)[0]);
+		} else {
+			this.events.dispatch("ui:refused", {});
 		}
 
 		this.refreshPickList(index);
@@ -441,6 +445,7 @@ export class PrepareFlowSystem extends ReactiveSystem {
 		}
 
 		if (!PrepareComponent.isSlot(prepare, tile)) {
+			this.events.dispatch("ui:refused", {});
 			return;
 		}
 

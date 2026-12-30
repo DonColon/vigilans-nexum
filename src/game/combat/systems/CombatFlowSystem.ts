@@ -123,7 +123,7 @@ export class CombatFlowSystem extends ReactiveSystem {
 			defenderDefeated: outcome.defenderDefeated
 		});
 
-		const steps = battleAnimationSteps(armed.currentHP, defenderData.currentHP, outcome.strikes);
+		const steps = battleAnimationSteps(armed.currentHP, defenderData.currentHP, outcome.strikes, { attacker: weapon.type, defender: defenderData.weapon?.type ?? null });
 
 		// With animations turned off the fight still goes through the animation
 		// state, just starting at the end of itself: the deaths, the pop and the

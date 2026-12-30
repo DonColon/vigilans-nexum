@@ -1,4 +1,4 @@
-# Sound effect prompts for ElevenLabs
+# Sound effects
 
 Every sound effect the game needs, one ElevenLabs *Sound Effects* prompt each. Sounds the current build can play today are marked **now**; the rest cover the design document (magic, reactions, chain attacks, beasts, later chapters) so the library is built once, in one style.
 
@@ -62,8 +62,8 @@ Some prompts already carry a material or a texture ("wood", "steel", "wet"); tho
 
 | File | Prompt | Duration | Loop |
 |---|---|---|---|
-| `phase/player` | Heroic short brass swell with a sword-draw shing as the banner "Player Phase" sweeps across the screen, confident, 1.5 seconds | 1.5 s | – |
-| `phase/enemy` | Ominous low drum hit with a dark metallic rise as the banner "Enemy Phase" sweeps across the screen, threatening | 1.5 s | – |
+| `phase/player` | Epic, warlike call to arms as the banner "Player Phase" sweeps across the screen: low brass in a marching rhythm over war drums, climbing in a minor key to one held, bare chord with choir and a sword-draw shing. Grim and determined, never merry | 2.8 s | – |
+| `phase/enemy` | Dark answer to the player phase as the banner "Enemy Phase" sweeps across the screen: the same march of low brass and war drums, but its melody sinks, onto one held minor chord with low choir and a tolling bell. Threatening | 2.8 s | – |
 | `phase/ally` | Bright friendly swell with a soft bell as the banner "Ally Phase" sweeps across the screen | 1.5 s | – |
 | `phase/other` | Neutral wind-like sweep with a muted drum for a neutral faction's phase banner | 1.5 s | – |
 | `phase/banner-whoosh` | Fast cloth banner whoosh sweeping left to right across the screen, no tone | 0.8 s | – |
@@ -102,7 +102,16 @@ Some prompts already carry a material or a texture ("wood", "steel", "wet"); tho
 | `position/knockback` | Heavy strike knocking a target backwards, a whoosh and a skidding thud | 0.8 s | – |
 | `position/draw` | Quick pull with a whoosh ending in a soft stop, a unit dragged one tile towards another | 0.6 s | – |
 | `position/pull-mystic` | Magical tether snapping taut then pulling, a glassy chime with a whoosh that ends in a soft thud | 0.9 s | – |
+| `position/teleport-out` | A unit pulled upwards by magic and gone, a rising whoosh | 1.3 s | – |
+| `position/teleport-in` | A unit rushing down out of nowhere and arriving on its tile | 1.9 s | – |
 | `nexus/exchange` | Signature ability sound: two glowing threads of light intertwine and swap places, a warm rising and falling chime with a soft magical whoosh, hopeful and intimate, not flashy | 1.2 s | – |
+| `nexus/lifeline` | The thread between two units tightens and holds | 2.3 s | – |
+| `nexus/heartpulse` | Heartbeat sending out three waves, each larger than the last | 5.1 s | – |
+| `nexus/earthbound` | Three heavy locks closing one after the other, then the seal | 6.4 s | – |
+| `nexus/soulcairn` | Distant choir with two harp notes | 3.1 s | – |
+| `nexus/wavelength` | Waves of a choir coming from left and right and meeting in the middle | 3.9 s | – |
+| `nexus/bloodoath` | Two racing hearts, then only one is left | 3.6 s | – |
+| `nexus/dawnbreak` | Friends gather, the blade charges, then one great blow | 4.8 s | – |
 
 ## 6. Combat: weapons — **now**
 
@@ -118,6 +127,7 @@ One swing sound per weapon type; the hit and miss sounds in section 7 are layere
 | `weapon/battle-staff` | Quarterstaff strike, a wooden shaft whistling through the air and cracking | 0.6 s | – |
 | `weapon/chain` | Length of iron chain whipped through the air, rattling links then a snap | 0.8 s | – |
 | `weapon/bow` | Bowstring released, a taut twang and the whistle of an arrow leaving | 0.6 s | – |
+| `weapon/bow-draw` | Bow drawn, creaking wood under tension | 0.7 s | – |
 | `weapon/arrow-hit` | Arrow striking a target, a sharp thunk with a short shaft quiver | 0.5 s | – |
 | `weapon/cannon-fire` | Medieval cannon firing, a deep boom with a burst of black powder, tight and punchy, short tail | 1.2 s | – |
 | `weapon/cannon-hit` | Cannonball impact on earth, a heavy crunching thud with scattering debris, short | 0.9 s | – |
@@ -134,17 +144,19 @@ One swing sound per weapon type; the hit and miss sounds in section 7 are layere
 | `hit/critical` | Devastating critical hit, a heavy impact with a sharp glass-like shatter and a short high ring, dramatic | 0.9 s | – |
 | `hit/effective` | Weapon striking a weak point, an impact with a piercing bright flash tone | 0.7 s | – |
 | `hit/miss` | Weapon swinging through empty air, a clean whoosh with no impact | 0.5 s | – |
+| `hit/no-damage` | Blow that does no damage, a bright ting and then a clank | 0.3 s | – |
 | `hit/block` | Shield block, a dull wooden-and-iron thud | 0.5 s | – |
 | `combat/start` | Short tense sting as two units square off, a low drum and a rising string swell, one second | 1.0 s | – |
 | `combat/forecast-open` | Parchment scroll unrolling quickly with a small tick, battle forecast appearing | 0.7 s | – |
 | `combat/advantage` | Quick upward bright double note when a weapon has the advantage in the forecast | 0.5 s | – |
 | `combat/disadvantage` | Quick downward muted double note when a weapon is at a disadvantage in the forecast | 0.5 s | – |
 | `combat/double` | Two rapid consecutive whooshes, a follow-up attack cue, short | 0.6 s | – |
+| `combat/critical-cue` | Critical hit about to land, a suction and then a glint | 1.9 s | – |
 | `combat/chain-cue` | Sharp attention chime as adjacent allies ready a chain attack, a rising three-note trill | 0.7 s | – |
 | `combat/chain-strike` | Several allies striking in rapid sequence, three overlapping quick impacts ending in a shield shattering | 1.2 s | – |
 | `combat/shield-crack` | Magical shield cracking once, a glassy crack with a short hum | 0.6 s | – |
 | `combat/shield-break` | Magical shield shattering completely, glass bursting outward with a low thump | 0.9 s | – |
-| `hp/drain` | Rapid descending tick-tick-tick as a health bar drains, short, mechanical, seamless loop | 0.5 s | loop |
+| `hp/drain` | Quick harp run downwards, in step with the health bar as it drains | 0.45 s | – |
 | `hp/gain` | Rapid rising soft ticks as a health bar refills, seamless loop | 0.5 s | loop |
 | `unit/defeated` | A unit falling in battle, a heavy collapse and a slow fading descending tone, sorrowful, no scream | 1.5 s | – |
 | `unit/death-sting` | Short mournful musical sting, a low string chord fading, for a permanent death | 2.5 s | – |
@@ -155,6 +167,7 @@ One swing sound per weapon type; the hit and miss sounds in section 7 are layere
 | File | Prompt | Duration | Loop |
 |---|---|---|---|
 | `exp/fill` | Experience bar filling, a rising smooth sweep of quick ticks, seamless loop | 0.8 s | loop |
+| `exp/tick` | Single plucked harp note, one per step of the experience bar | 0.3 s | – |
 | `exp/level-up` | Triumphant short level-up fanfare, four ascending bright notes with a sparkle, one and a half seconds | 1.5 s | – |
 | `exp/stat-up` | Small bright pop with a rising tick as a stat increases on a level-up screen | 0.4 s | – |
 | `exp/stat-none` | Tiny flat muted tick for a stat that did not increase | 0.3 s | – |
@@ -162,6 +175,7 @@ One swing sound per weapon type; the hit and miss sounds in section 7 are layere
 | `exp/rank-up` | Weapon rank rising, a short metallic shing with a bright note | 0.8 s | – |
 | `exp/ability-learned` | New ability learned, a curious rising chime with a page-turn | 1.0 s | – |
 | `bond/rank-up` | Support rank rising between two characters, a warm two-voice chime intertwining, tender | 1.5 s | – |
+| `bond/up` | Bond growing a little, two quiet harp notes | 1.1 s | – |
 | `bond/adjacent` | Very soft warm hum as two bonded allies stand next to each other, subtle | 0.6 s | – |
 
 ## 9. Staves and support magic — **now**
@@ -170,6 +184,7 @@ One swing sound per weapon type; the hit and miss sounds in section 7 are layere
 |---|---|---|---|
 | `staff/cast` | Healing staff raised, a soft magical hum swelling with a gentle bell | 0.8 s | – |
 | `staff/heal` | Healing light showering an ally, a warm sparkling shimmer that resolves into a soft chime | 1.2 s | – |
+| `staff/heal-all` | Healing light over the whole army, a large choir with bells | 3.1 s | – |
 | `staff/physic` | Distant healing spell arcing across the battlefield, a soft whoosh of light landing in a shimmer | 1.2 s | – |
 | `staff/restore` | Status ailment cleansed, a bright clean sweep like a bell being wiped clean | 1.0 s | – |
 | `staff/rescue` | Rescue spell warping an ally, a light suction whoosh, a pause, and a soft reappearance pop | 1.2 s | – |
@@ -238,6 +253,14 @@ Generate the named reactions; the *template* at the end covers any reaction not 
 | `reaction/shadow-monolith` | Dark stone pillar rising and cursing, a grinding rumble with a low ominous tone | 1.2 s | – |
 | `reaction/soul-eater` | Life force being drained, a reversed sucking whoosh with a faint heartbeat | 1.0 s | – |
 | `reaction/dissolution` | Light and darkness annihilating each other, a silent pause then a massive bright-and-dark burst | 1.5 s | – |
+| `reaction/conflagration` | Wind and steam feeding a giant fire | 2.9 s | – |
+| `reaction/ice-storm` | Blizzard with lightning in it | 2.5 s | – |
+| `reaction/volcanic-eruption` | The ground quakes, a volcano erupts, lava falls | 3.3 s | – |
+| `reaction/biocontamination` | Bubbling growth that charges up and bursts | 2.1 s | – |
+| `reaction/holy-ice-field` | Ice spreading over the ground with a choir and bells | 3.0 s | – |
+| `reaction/dark-firestorm` | Dark explosion with lightning | 3.0 s | – |
+| `reaction/whirl-of-life` | Wind full of petals with harp and choir | 3.0 s | – |
+| `reaction/death-frost` | Everything freezes and sets, then a single deep bell | 4.0 s | – |
 | `reaction/three-element` | Massive triple-element reaction, a building rumble that erupts into a layered explosion, dramatic, two seconds | 2.0 s | – |
 | *template* | *[element one] and [element two] reacting, [physical description], [one-word mood], short* | 1.0 s | – |
 
@@ -256,6 +279,25 @@ Generate the named reactions; the *template* at the end covers any reaction not 
 | `field/storm` | Storm field with gusting wind on one tile, seamless loop | 2.0 s | loop |
 | `field/crystal` | Crystal field resonating, a glassy sustained shimmer, seamless loop | 2.0 s | loop |
 | `field/bloom` | Blossom field, soft rustling petals with a faint healing chime, seamless loop | 2.0 s | loop |
+| `field/burning-start` | Ground catching fire, the flames spreading slowly | 1.2 s | – |
+| `field/flooded-start` | A wave rolling in over the field | 1.4 s | – |
+| `field/frozen-start` | Ground frozen at a stroke | 1.4 s | – |
+| `field/electrified-start` | Buzzing current taking hold of the water | 1.2 s | – |
+| `field/light-start` | Light field appearing, a choir with sparkle | 2.5 s | – |
+| `field/shadow-start` | Shadow field appearing, a dark choir | 2.5 s | – |
+
+### Status effects
+
+| File | Prompt | Duration | Loop |
+|---|---|---|---|
+| `status/poison` | Unit poisoned, bubbling with a sinking tone | 1.1 s | – |
+| `status/poison-damage` | Poison doing its damage at the start of a turn, a heartbeat with bubbling | 0.7 s | – |
+| `status/freeze` | Unit frozen, ice creeping up and locking | 1.4 s | – |
+| `status/paralyze` | Unit paralysed, five twitching discharges | 0.7 s | – |
+| `status/blind` | Unit blinded, a flash of light and then ringing ears | 1.3 s | – |
+| `status/fear` | Unit afraid, a heartbeat that quickens | 1.3 s | – |
+| `status/root` | Unit rooted, vines growing and taking hold | 1.0 s | – |
+| `status/sleep` | Unit falling asleep, bells like a music box | 2.5 s | – |
 
 ## 12. Combat arts, abilities and the beast — design doc
 

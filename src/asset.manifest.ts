@@ -1,5 +1,6 @@
 import { AssetType } from "@/core/assets/Asset";
 import { AssetManifest } from "@/core/assets/AssetManifest";
+import { soundAsset, soundFiles, SoundId } from "@/game/sound/content/Sounds";
 import { FIGURE_FRAME, SPRITE_ROWS, SPRITE_STEPS, SpriteAssets } from "@/game/units/content/SpriteLayers";
 
 /** A picture of the unit sprites, cut into frames of `frame` pixels. */
@@ -7,11 +8,16 @@ function sprite(id: string, file: string, columns: number, rows: number, frame =
 	return { id, type: "image", subtype: "spritesheet", url: `/sprites/${file}.png`, layout: { type: "grid", tileWidth: frame, tileHeight: frame, columns, rows } };
 }
 
+/** The sounds the game plays, every take of them, for the "sound" channel. */
+const sounds = Object.values(SoundId)
+	.flatMap(soundFiles)
+	.map((file): AssetType => ({ id: soundAsset(file), type: "audio", subtype: "sound", url: `/audio/${file}.mp3` }));
+
 /** Bodies of the classes, heads and finished figures the units and placements name, and a weapon for each weapon type. */
-const bodies = ["citizen", "swordsman", "axe-fighter", "archer"];
-const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "generic-man", "generic-man-blond", "generic-woman", "generic-bearded", "hood"];
+const bodies = ["citizen"];
+const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "generic-man", "generic-man-blond", "generic-woman"];
 const weapons = ["sword", "lance", "axe", "bow", "knife", "gauntlet", "staff"];
-const figures = ["story/red-soldier", "enemies-npcs/bandit", "classes-blue/cleric"];
+const figures = ["story/red-soldier"];
 
 const assetManifest: AssetManifest = {
 	bundles: {
@@ -105,6 +111,9 @@ const assetManifest: AssetManifest = {
 			...heads.map((id) => sprite(SpriteAssets.head(id), `modular/heads/${id}`, 3, 1)),
 			...weapons.map((id) => sprite(SpriteAssets.weapon(id), `modular/weapons/${id}`, 4, 1)),
 			...figures.map((id) => sprite(SpriteAssets.figure(id), id, SPRITE_STEPS, SPRITE_ROWS, FIGURE_FRAME)),
+			// Made by tools/sound-generator; which ones, and when they are heard, is
+			// src/game/sound.
+			...sounds,
 			// The game's rulebook: the shared catalogs every unit sheet resolves
 			// against. Seeded into the catalog registry by the UnitsFeature - see
 			// src/game/units/content/UnitCatalog.ts.
@@ -149,33 +158,8 @@ const assetManifest: AssetManifest = {
 				type: "json",
 				url: "/data/deployments/bellum-soldier.deployment.json"
 			},
-			{
-				id: "unit-dardan",
-				type: "json",
-				url: "/data/units/dardan.unit.json"
-			},
-			{
-				id: "unit-elira",
-				type: "json",
-				url: "/data/units/elira.unit.json"
-			},
-			{
-				id: "unit-hasan",
-				type: "json",
-				url: "/data/units/hasan.unit.json"
-			},
-			{
-				id: "unit-besnik",
-				type: "json",
-				url: "/data/units/besnik.unit.json"
-			},
-			{
-				id: "unit-teuta",
-				type: "json",
-				url: "/data/units/teuta.unit.json"
-			},
-			// The eight Vigilant Knights, keyed by their wiki slug, and the generic
-			// enemies a deployment places by instance (see the `id` on a placement).
+			// The eight Vigilant Knights, keyed by their wiki slug, and their enemies. A
+			// deployment can place one sheet several times (see the `id` on a placement).
 			{
 				id: "unit-dardan-niveli",
 				type: "json",
@@ -215,26 +199,6 @@ const assetManifest: AssetManifest = {
 				id: "unit-marven-camini",
 				type: "json",
 				url: "/data/units/marven-camini.unit.json"
-			},
-			{
-				id: "unit-bandit",
-				type: "json",
-				url: "/data/units/bandit.unit.json"
-			},
-			{
-				id: "unit-ruffian",
-				type: "json",
-				url: "/data/units/ruffian.unit.json"
-			},
-			{
-				id: "unit-poacher",
-				type: "json",
-				url: "/data/units/poacher.unit.json"
-			},
-			{
-				id: "unit-bandit-chief",
-				type: "json",
-				url: "/data/units/bandit-chief.unit.json"
 			},
 			{
 				id: "unit-hasan-duel",

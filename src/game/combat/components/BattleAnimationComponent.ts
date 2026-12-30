@@ -1,11 +1,14 @@
 import { Component } from "@/core/ecs/Component";
 import { JsonSchema } from "@/core/ecs/JsonSchema";
 import type { StrikeSide } from "@/game/combat/rules/BattleForecast";
+import type { WeaponType } from "@/game/units/content/UnitCatalog";
 
 /** One swing of a fight as the animation replays it - what `battleAnimationSteps` turns the resolved strikes into. */
 export interface BattleAnimationStep extends JsonSchema {
 	/** Which of the two combatants swings. */
 	role: StrikeSide;
+	/** What it swings, null for nothing. A bow has to be drawn first. */
+	weapon: WeaponType | null;
 	connected: boolean;
 	critical: boolean;
 	/** HP this swing takes off the target (0 on a miss) - shown as the floating number. */

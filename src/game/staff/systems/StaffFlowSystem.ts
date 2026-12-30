@@ -1,8 +1,12 @@
 import { ReactiveSystem } from "@/core/ecs/ReactiveSystem";
 import { Entity } from "@/core/ecs/Entity";
-import { StaffConfirmedEvent, StaffRequestedEvent, MenuCancelledEvent, MenuConfirmedEvent } from "@/game.events";
+import { StaffConfirmedEvent, StaffLandedEvent, StaffRequestedEvent, MenuCancelledEvent, MenuConfirmedEvent } from "@/game.events";
 import { STAFF_MENU, staffRequest } from "@/game/staff/view/StaffMenus";
+import { STAFF_CAST_MS } from "@/game/staff/view/StaffCast";
+import { StaffCastState } from "@/game/staff/states/StaffCastState";
 import { StaffState } from "@/game/staff/states/StaffState";
+import { OptionId } from "@/game/options/content/GameOptions";
+import { optionEnabled } from "@/game/options/GameSettings";
 import { healingBy, staffTargetsOf, StaffTarget } from "@/game/staff/rules/Staves";
 import { MenuState } from "@/game/ui/states/MenuState";
 import { UnitComponent, InventoryEntry } from "@/game/units/components/UnitComponent";
@@ -23,7 +27,9 @@ import { tileToScreen } from "@/game/map/rules/ActiveMap";
  *  - A chosen staff opens [[StaffState]]: the map cursor moves onto the nearest
  *    wounded ally and any direction steps between the others the staff reaches,
  *    the way a talk picks its partner. `staff:confirmed` settles it.
- *  - The staff is then raised: the ally's HP climbs by the staff's might plus
+ *  - The staff is then raised: a [[StaffCastState]] holds the map while the
+ *    healer gathers itself, until `staff:landed`.
+ *  - The staff takes effect: the ally's HP climbs by the staff's might plus
  *    the healer's magic (never past their maximum), one charge comes off the
  *    staff - a staff that runs out breaks like a weapon - and `staff:resolved`
  *    reports it. The [[UnitsFeature]] floats the restored HP over the ally;
@@ -45,6 +51,7 @@ export class StaffFlowSystem extends ReactiveSystem {
 		this.subscribe("ui:menuConfirmed", (event) => this.onStaffChosen(event));
 		this.subscribe("ui:menuCancelled", (event) => this.onStaffCancelled(event));
 		this.subscribe("staff:confirmed", (event) => this.raise(event));
+		this.subscribe("staff:landed", (event) => this.heal(event));
 
 		return this;
 	}
@@ -162,11 +169,23 @@ export class StaffFlowSystem extends ReactiveSystem {
 	}
 
 	/**
-	 * The staff comes down: HP onto the ally, a charge off the staff. Nothing is
-	 * animated beyond the number the units feature floats - a heal has no
-	 * exchange of blows to play out.
+	 * The staff goes up. With battle animations off the cast starts at its own
+	 * end, the way a fight does, and is not reported.
 	 */
 	private raise(event: StaffConfirmedEvent): void {
+		const { unitId, targetId, staffId } = event;
+		const animated = optionEnabled(OptionId.BATTLE_ANIMATIONS);
+
+		this.stateManager.getState(StaffCastState).request({ unitId, targetId, staffId, elapsed: animated ? 0 : STAFF_CAST_MS });
+		this.stateManager.push(StaffCastState);
+
+		if (animated) {
+			this.events.dispatch("staff:raised", { unitId, targetId, staffId });
+		}
+	}
+
+	/** The staff takes effect: HP onto the ally, a charge off the staff. The units feature floats the number. */
+	private heal(event: StaffLandedEvent): void {
 		const units = this.units();
 		const healer = unitById(units, event.unitId);
 		const target = unitById(units, event.targetId);

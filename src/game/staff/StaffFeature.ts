@@ -1,7 +1,10 @@
 import { GameFeature, GameFeatureConfig } from "@/core/GameFeature";
 import { staffCommands } from "@/game/staff/commands/StaffCommands";
 import { StaffChoiceComponent } from "@/game/staff/components/StaffChoiceComponent";
+import { StaffCastComponent } from "@/game/staff/components/StaffCastComponent";
+import { StaffCastState } from "@/game/staff/states/StaffCastState";
 import { StaffState } from "@/game/staff/states/StaffState";
+import { StaffCastSystem } from "@/game/staff/systems/StaffCastSystem";
 import { StaffChoiceSystem } from "@/game/staff/systems/StaffChoiceSystem";
 import { StaffFlowSystem } from "@/game/staff/systems/StaffFlowSystem";
 
@@ -19,7 +22,9 @@ import { StaffFlowSystem } from "@/game/staff/systems/StaffFlowSystem";
  *  - A chosen staff opens [[StaffState]]: the map cursor moves onto the nearest
  *    wounded ally and any direction steps between the others the staff reaches,
  *    the way a talk picks its partner. `staff:confirmed` settles it.
- *  - The staff is then raised: the ally's HP climbs by the staff's might plus
+ *  - The staff is then raised: a [[StaffCastState]] holds the map while the
+ *    healer gathers itself, until `staff:landed`.
+ *  - The staff takes effect: the ally's HP climbs by the staff's might plus
  *    the healer's magic (never past their maximum), one charge comes off the
  *    staff - a staff that runs out breaks like a weapon - and `staff:resolved`
  *    reports it. The [[UnitsFeature]] floats the restored HP over the ally;
@@ -38,13 +43,15 @@ import { StaffFlowSystem } from "@/game/staff/systems/StaffFlowSystem";
 export class StaffFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {
 		super({
-			components: [StaffChoiceComponent],
-			states: [StaffState],
+			components: [StaffChoiceComponent, StaffCastComponent],
+			states: [StaffState, StaffCastState],
 			commands: [...staffCommands],
-			// Alongside MenuSystem / TalkChoiceSystem in the update phase.
 			systems: [
 				// Event-driven: the feature's flow.
 				{ system: StaffFlowSystem },
+				// One of the clocks, with BattleAnimationSystem.
+				{ system: StaffCastSystem, priority: 8 },
+				// Alongside MenuSystem / TalkChoiceSystem in the update phase.
 				{ system: StaffChoiceSystem, priority: 10 }
 			],
 			...config

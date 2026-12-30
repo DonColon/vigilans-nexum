@@ -111,6 +111,8 @@ export class CampaignSystem extends UpdateSystem {
 				if (slot !== null) {
 					this.events.dispatch("campaign:slotChosen", { purpose: data.purpose, slot: slot.slot });
 				}
+			} else {
+				this.events.dispatch("ui:refused", {});
 			}
 
 			return;

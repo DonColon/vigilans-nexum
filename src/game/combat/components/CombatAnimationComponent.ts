@@ -3,6 +3,16 @@ import { JsonSchema } from "@/core/ecs/JsonSchema";
 import { Facing } from "@/game/units/content/Facing";
 import { PopKind } from "@/game/units/components/UnitPopComponent";
 
+/** What a unit gathers itself for, which is what the closing ring is coloured by. */
+export type ChargeKind = (typeof ChargeKind)[keyof typeof ChargeKind];
+
+export const ChargeKind = {
+	/** A blow that will be a critical. */
+	CRITICAL: "critical",
+	/** A staff raised to heal. */
+	HEAL: "heal"
+} as const;
+
 export interface CombatAnimationData extends JsonSchema {
 	/** The way to its opponent, which is where it looks. */
 	facing: Facing;
@@ -13,6 +23,10 @@ export interface CombatAnimationData extends JsonSchema {
 	flash: number;
 	/** 0-1 expanding ring on a critical. */
 	critFlash: number;
+	/** 0-1 through gathering, a ring that closes in on the unit; 0 when it gathers for nothing. */
+	charge: number;
+	/** What it gathers for. Meaningless while `charge` is 0. */
+	chargeKind: ChargeKind;
 	/** HP the bar should show (drains during the animation). */
 	hp: number;
 	/** 0-1 token opacity, for a death fade. */
@@ -28,7 +42,8 @@ export interface CombatAnimationData extends JsonSchema {
 /**
  * Transient token overrides while a fight animates - a lunge offset, a hit
  * flash, a draining HP value, a fade-out. `BattleAnimationSystem` adds it to the
- * two combatants for the length of the animation; `UnitRenderSystem` layers it
+ * two combatants for the length of the animation, `StaffCastSystem` to a healer
+ * raising a staff; `UnitRenderSystem` layers it
  * over the normal token draw. Absent = the token renders straight from its
  * sheet.
  */
