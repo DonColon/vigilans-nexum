@@ -269,7 +269,7 @@ Alle sind **Citizens auf Level 1** ([Progression System](../Progression-System.m
 
 **Empfohlenes Level:** 1
 
-**Ausrüstung – die improvisierten Waffen.** Welche Katalogeinträge die improvisierten Waffen benutzen, entscheidet dieses Level ([Growth Modifiers → Citizen weapon access](../mechanics/Growth-Modifiers.md#4--citizen-weapon-access)). Jede benutzt einen **bestehenden Bronze-Eintrag** aus [Weapons](../catalog/Weapons.md) mit allen seinen Werten; nur der Name auf dem Bildschirm ist der aus dem Text. So entsteht keine einzige neue Zahl, und die Dreiecksbeziehungen stimmen ab dem ersten Kampf.
+**Ausrüstung – die improvisierten Waffen.** Welche Katalogeinträge die improvisierten Waffen benutzen, entscheidet dieses Level ([Growth Modifiers → Citizen weapon access](../mechanics/Growth-Modifiers.md#4--citizen-weapon-access)). Jede benutzt einen **bestehenden Eintrag des Rangs F** aus [Weapons](../catalog/Weapons.md) – Bronze, beim Heilstab *Soothe* – mit allen seinen Werten; nur der Name auf dem Bildschirm ist der aus dem Text. So entsteht keine einzige neue Zahl, und die Dreiecksbeziehungen stimmen ab dem ersten Kampf.
 
 | Improvisierte Waffe | Katalogeintrag | Warum dieser Typ |
 | ------------------- | -------------- | ---------------- |
@@ -277,20 +277,27 @@ Alle sind **Citizens auf Level 1** ([Progression System](../Progression-System.m
 | Stock | Bronze Lance | lang, gestoßen, auf Abstand gehalten |
 | Brett, alte Pfanne | Bronze Axe | schwer, stumpf, mit Wucht geschwungen |
 | Steine | Bronze Bow | geworfen, Reichweite 2–3, keine Antwort im Nahkampf |
+| Besenstiel | Bronze Battle Staff | langer Schaft ohne Spitze, mit beiden Händen geführt: wehrt ab, statt zuzustechen |
+| Stock mit Salbentuch | Soothe | verbindet, statt zu schlagen |
 | Rostiger Dolch | Bronze Knife | Dardans Klinge in Kampf 3 |
 
-Der rostige Dolch ist ein Messer – ein Typ, den Citizens im eigentlichen Spiel erst ab Kapitel 04 halten. Die Staffelung gilt ausdrücklich ab Kapitel 02 ([Growth Modifiers → 4](../mechanics/Growth-Modifiers.md#4--citizen-weapon-access)); der Prolog folgt dem Text. [Weapon Triangles → Open Decisions → 5](../mechanics/Weapon-Triangles.md#open-decisions) hält diese Prolog-Ausnahme fest.
+Der rostige Dolch ist ein Messer und der Besenstiel ein Kampfstab – zwei Typen, die Citizens im eigentlichen Spiel erst ab Kapitel 04 halten. Die Staffelung gilt ausdrücklich ab Kapitel 02 ([Growth Modifiers → 4](../mechanics/Growth-Modifiers.md#4--citizen-weapon-access)); der Prolog folgt dem Text. [Weapon Triangles → Open Decisions → 5](../mechanics/Weapon-Triangles.md#open-decisions) hält diese Prolog-Ausnahme fest.
 
 | Kampf | Einheit | Waffen |
 | ----- | ------- | ------ |
 | 1 | Dardan | Holzstück (Bronze Sword) · Steine (Bronze Bow) mit **3 verbleibenden Uses** · Heilmittel (Vulnerary) mit **1 verbleibenden Use** |
-| 2 | Dardan, Hasan | Holzstück bzw. Holzschwert (Bronze Sword) |
-| 2 | Maksimo, Leona | Stock (Bronze Lance) |
-| 2 | Ivan, Lina | Alte Pfanne (Bronze Axe) |
+| 2 | Dardan | Holzstück (Bronze Sword) |
+| 2 | Hasan | Alte Pfanne (Bronze Axe) |
+| 2 | Ivan | Stock (Bronze Lance) |
+| 2 | Maksimo | Steine (Bronze Bow) |
+| 2 | Lina | Besenstiel (Bronze Battle Staff) |
+| 2 | Leona | Stock mit Salbentuch (Soothe) |
 | 3 | Dardan | Rostiger Dolch (Bronze Knife) |
 | 3 | Hasan | Holzschwert (Bronze Sword) |
 | 3 | Maksimo, Leona | Stock (Bronze Lance) |
 | 3 | Ivan, Lina | Steine (Bronze Bow) |
+
+**Warum sechs verschiedene Waffen in Kampf 2** (Entscheidung Dardans, 2026-12-30): Jedes Waisenkind hat eine eigene Aufgabe. Leona heilt und greift nicht an, Maksimo wirft aus der Entfernung, Lina hält mit dem Besenstiel eine Stelle ([Guard](../catalog/Weapons.md#battle-staves)). Geprüft mit den Kampf- und KI-Regeln des Spiels, je 100 Kämpfe, die Waisen von derselben einfachen KI geführt wie ihre Gegner: Stürmen sie sofort los, gewinnen sie 62 statt vorher 14 Kämpfe, warten sie zwei Runden, 53 statt 11.
 
 **Warum drei Steine in Kampf 1:** Drei Würfe reichen, um Reichweite zu lernen – Hasan kann auf Distanz 2 nicht antworten –, aber nicht, um den Kampf ohne Nahkampf zu gewinnen. Dardan muss am Ende herangehen und zutippen, wie im Text. Die verbleibenden Uses sind ein Zustand dieses Gegenstands in diesem Level, kein neuer Katalogwert.
 
@@ -341,7 +348,7 @@ Der rostige Dolch ist ein Messer – ein Typ, den Citizens im eigentlichen Spiel
 
 **Gesamte Feindanzahl:** 1 (Kampf 1) · 6 (Kampf 2) · 1 (Kampf 3)
 
-**Warum diese Waffenmischung:** Jede Waffe der Waisen hat ein gutes und ein schlechtes Ziel in Reichweite ([Weapon Triangles → Introduction](../mechanics/Weapon-Triangles.md#introduction)). Schwerter (Dardan, Hasan) schlagen das Brett des Anführers und verlieren gegen die Stöcke; Stöcke (Maksimo, Leona) schlagen die Holzlatten; Pfannen (Ivan, Lina) schlagen die Stöcke. Das Mädchen mit den Steinen verliert gegen jeden Nahkämpfer, der sie erreicht. Dass das Ziel des Kampfes ein Brett trägt, heißt: Dardan und Hasan sind die richtigen Waffen gegen den Anführer – wie im Text.
+**Warum diese Waffenmischung:** Jeder Nahkämpfer der Waisen hat ein gutes Ziel, und wer Schwert, Axt oder Lanze führt, auch ein schlechtes ([Weapon Triangles → Introduction](../mechanics/Weapon-Triangles.md#introduction)). Dardans Holzstück schlägt das Brett des Anführers und verliert gegen die Stöcke; Hasans Pfanne schlägt die Stöcke und verliert gegen die Holzlatten; Ivans Stock schlägt die Holzlatten und verliert gegen das Brett. Linas Besenstiel schlägt die Stöcke und hat hier kein schlechtes Ziel. Maksimos Steine stehen außerhalb des Rads, Leona greift nicht an. Das Mädchen mit den Steinen verliert gegen jeden Nahkämpfer, der sie erreicht. Dass das Ziel des Kampfes ein Brett trägt, heißt: Dardan hat die richtige Waffe gegen den Anführer; Hasan steht ihm mit der Pfanne gleich gegenüber.
 
 ### Boss-Einheit
 
@@ -468,12 +475,12 @@ Feindwerte skalieren nach der [Modus-Tabelle](../Balancing-Guide.md#-difficulty-
 ### Beabsichtigter Lösungsansatz
 
 - **Kampf 1:** Dardan nutzt den Busch als Deckung, wirft aus zwei Feldern, heilt sich, wenn Hasan ihn getroffen hat, wechselt aufs Holzstück, als die Steine aufgebraucht sind, und beendet das Duell mit einem Schlag. 4–5 Runden.
-- **Kampf 2:** Die Waisen rücken zu zweit vor (*Cover Each Other*), nehmen den Park, schicken die Pfannen gegen die Stöcke und die Stöcke gegen die Holzlatten, locken Gefolgsleute in die Enge. Ab Runde 3 kommt der Anführer; Dardan setzt *Leg Sweep*, Hasan trifft sicher. 5–7 Runden.
+- **Kampf 2:** Die Waisen rücken zu zweit vor (*Cover Each Other*), nehmen den Park, schicken Hasan und Lina gegen die Stöcke und Ivan gegen die Holzlatten, Maksimo wirft aus der zweiten Reihe, Leona verbindet, wen es trifft. Sie locken Gefolgsleute in die Enge. Ab Runde 3 kommt der Anführer; Dardan setzt *Leg Sweep*, Hasan trifft sicher. 5–7 Runden.
 - **Kampf 3:** Runde 1 umstellen, angreifen, Ivan lenkt ab, Hasan ruft Befehle, Maksimo blendet. Die Gegnerphase kostet Ivan. Runde 2–3 den Schild auf seinen letzten Punkt bringen und mit drei Kindern den Kettenangriff ausführen. Spätestens Runde 4 – danach sind keine drei Kinder mehr übrig.
 
 ### Typische Fehler
 
-- In Kampf 2 Dardan oder Hasan auf ein Kind mit Stock schicken: Nachteil, und beide sind Niederlagebedingung.
+- In Kampf 2 Dardan auf ein Kind mit Stock oder Hasan auf eines mit Holzlatte schicken: Nachteil, und beide sind Niederlagebedingung.
 - In Kampf 3 versuchen, den Soldaten zu töten. Die HP-Untergrenze ist sichtbar, damit dieser Fehler nicht mehr als einen Zug kostet.
 - In Kampf 3 die Kinder einzeln heranführen, sodass das niedergeschlagene Kind eines aus der späteren Formation ist.
 - In Kampf 3 in eine Hofecke oder an den Brunnen ausweichen. Er folgt dorthin – und in den Ecken hat er zu wenige freie Nachbarfelder für drei Nahkämpfer: in F11 und O11 zwei, in F5 und O5 neben den Trümmern nur eines. Neben dem Brunnen oder an der Mauer bleiben drei – genau genug, solange keines davon besetzt ist. Wer den Kettenangriff will, stellt ihn auf offenem Pflaster.
@@ -509,7 +516,7 @@ Der Kampf ist nur fair, wenn sechs Kinder den Schild des Soldaten **in zwei Spie
 
 ---
 
-**Version:** 1.2
+**Version:** 1.3
 **Erstellt:** 2026-10-22
-**Zuletzt aktualisiert:** 2026-11-07 – der rote Soldat ist ein Armored Knight (Level 13 als Ausnahme, Iron Lance, Spd 6, kein Doppelangriff, Entscheidung Dardans); Schildbalken-Größe gesetzt. Davor 2026-11-01 – beide Karten vergrößert und als Stadtkarten neu gezeichnet (Häuserrand, Gassen, Rathaus am Markt; Kampf 3 im Hof mit Mauer, Tor und Brunnen, der Soldat startet am Tor), mit Kachellegende zum Tileset des Spiels; Gefechtsfläche und Tempo unverändert
+**Zuletzt aktualisiert:** 2026-12-30 – jedes Waisenkind trägt in Kampf 2 eine eigene Waffe (Entscheidung Dardans). Davor 2026-11-07 – der rote Soldat ist ein Armored Knight (Level 13 als Ausnahme, Iron Lance, Spd 6, kein Doppelangriff, Entscheidung Dardans); Schildbalken-Größe gesetzt. Davor 2026-11-01 – beide Karten vergrößert und als Stadtkarten neu gezeichnet (Häuserrand, Gassen, Rathaus am Markt; Kampf 3 im Hof mit Mauer, Tor und Brunnen, der Soldat startet am Tor), mit Kachellegende zum Tileset des Spiels; Gefechtsfläche und Tempo unverändert
 **Designer:** Rulewright

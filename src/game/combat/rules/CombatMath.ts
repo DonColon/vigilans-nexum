@@ -11,11 +11,19 @@ import { WeaponData, WeaponType } from "@/game/units/content/UnitCatalog";
  * Avoid; biorhythm, supports and skills are not modelled yet.
  */
 
-/** Each key beats its value on the weapon triangle. Bows, knives and gauntlets stand outside it. */
-const TRIANGLE_BEATS: Partial<Record<WeaponType, WeaponType>> = {
-	[WeaponType.SWORD]: WeaponType.AXE,
-	[WeaponType.AXE]: WeaponType.LANCE,
-	[WeaponType.LANCE]: WeaponType.SWORD
+/**
+ * Each key beats its values on the weapon triangle. Bows stand outside it. Of the
+ * wheel in `wiki/design/catalog/Weapons.md` this holds the sword, axe and lance
+ * and every edge of the battle staff; the other edges of knife and gauntlet are
+ * still missing.
+ */
+const TRIANGLE_BEATS: Partial<Record<WeaponType, readonly WeaponType[]>> = {
+	[WeaponType.SWORD]: [WeaponType.AXE],
+	[WeaponType.AXE]: [WeaponType.LANCE],
+	[WeaponType.LANCE]: [WeaponType.SWORD],
+	[WeaponType.BATTLE_STAFF]: [WeaponType.LANCE],
+	[WeaponType.KNIFE]: [WeaponType.BATTLE_STAFF],
+	[WeaponType.GAUNTLET]: [WeaponType.BATTLE_STAFF]
 };
 
 /** Weapon types that draw on Magic rather than Strength - staves for now, tomes once they exist. */
@@ -24,6 +32,8 @@ const MAGIC_WEAPON_TYPES: ReadonlySet<WeaponType> = new Set([WeaponType.STAFF]);
 /** Weapon-triangle bonus: advantage adds it to Might and Hit, disadvantage subtracts it. */
 export const TRIANGLE_MIGHT = 1;
 export const TRIANGLE_HIT = 10;
+/** Guard: Hit an attack from the next tile loses against a readied battle staff - see `wiki/design/Balancing-Guide.md`. */
+export const GUARD_HIT = 10;
 /** This much more Attack Speed than the opponent and you land a follow-up strike. */
 export const DOUBLE_THRESHOLD = 4;
 /** A landed critical multiplies the damage of that strike by this. */
@@ -33,11 +43,11 @@ export type TriangleRelation = "advantage" | "disadvantage" | "neutral";
 
 /** How `attacker`'s weapon type fares against `defender`'s on the triangle. */
 export function weaponTriangle(attacker: WeaponType, defender: WeaponType): TriangleRelation {
-	if (TRIANGLE_BEATS[attacker] === defender) {
+	if (TRIANGLE_BEATS[attacker]?.includes(defender)) {
 		return "advantage";
 	}
 
-	if (TRIANGLE_BEATS[defender] === attacker) {
+	if (TRIANGLE_BEATS[defender]?.includes(attacker)) {
 		return "disadvantage";
 	}
 
@@ -88,6 +98,11 @@ export function avoidRate(unit: UnitData, weapon: WeaponData | null, terrain: Te
 	return attackSpeed(unit, weapon) * 2 + unit.stats.luck + getTerrainProperties(terrain).avoid;
 }
 
+/** Hit an attack from `distance` tiles away loses to the defender's weapon: a battle staff parries a blow, not an arrow. */
+export function guardPenalty(weapon: WeaponData | null, distance: number): number {
+	return weapon?.type === WeaponType.BATTLE_STAFF && distance === 1 ? GUARD_HIT : 0;
+}
+
 /** Critical rate: `Weapon Critical + floor(Dex/2)`. */
 export function critRate(unit: UnitData, weapon: WeaponData): number {
 	return weapon.critical + Math.floor(unit.stats.dexterity / 2);
@@ -122,6 +137,8 @@ export interface StrikeInputs {
 	defenderWeapon: WeaponData | null;
 	/** Terrain the defender stands on. */
 	defenderTerrain: TerrainType;
+	/** Manhattan tiles between the two. */
+	distance: number;
 }
 
 /** The displayed damage / hit / crit for one weapon against one target. */
@@ -129,7 +146,8 @@ export function computeStrike(input: StrikeInputs): Strike {
 	const relation = input.defenderWeapon === null ? "neutral" : weaponTriangle(input.attackerWeapon.type, input.defenderWeapon.type);
 
 	const damage = damagePerHit(input.attacker, input.attackerWeapon, input.defender, input.defenderTerrain, relation);
-	const hit = clampPercent(hitRate(input.attacker, input.attackerWeapon, relation) - avoidRate(input.defender, input.defenderWeapon, input.defenderTerrain));
+	const evasion = avoidRate(input.defender, input.defenderWeapon, input.defenderTerrain) + guardPenalty(input.defenderWeapon, input.distance);
+	const hit = clampPercent(hitRate(input.attacker, input.attackerWeapon, relation) - evasion);
 	const crit = clampPercent(critRate(input.attacker, input.attackerWeapon) - critAvoid(input.defender));
 
 	return { damage, hit, crit, relation };

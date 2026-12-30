@@ -149,6 +149,18 @@
 			"maxRange": 1,
 			"uses": 45
 		},
+		"bronze-battle-staff": {
+			"name": "Bronze Battle Staff",
+			"type": "battle-staff",
+			"rank": "E",
+			"might": 3,
+			"hit": 100,
+			"critical": 0,
+			"weight": 6,
+			"minRange": 1,
+			"maxRange": 1,
+			"uses": 15
+		},
 		"bronze-bow": {
 			"name": "Bronze Bow",
 			"type": "bow",
@@ -165,10 +177,10 @@
 			"name": "Soothe",
 			"type": "staff",
 			"rank": "E",
-			"might": 6,
+			"might": 3,
 			"hit": 100,
 			"critical": 0,
-			"weight": 1,
+			"weight": 2,
 			"minRange": 1,
 			"maxRange": 1,
 			"uses": 15,

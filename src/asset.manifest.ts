@@ -16,7 +16,7 @@ const sounds = Object.values(SoundId)
 /** Bodies of the classes, heads and finished figures the units and placements name, and a weapon for each weapon type. */
 const bodies = ["citizen", "red-soldier_armored-knight"];
 const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "red-soldier", "generic-man", "generic-man-blond", "generic-woman"];
-const weapons = ["sword", "lance", "axe", "bow", "knife", "gauntlet", "staff"];
+const weapons = ["sword", "lance", "axe", "bow", "knife", "gauntlet", "battle-staff", "staff"];
 const figures: string[] = [];
 
 const assetManifest: AssetManifest = {

@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+**In the brawl of Level 01 every orphan carries a weapon of their own** (decided by Dardan, 2026-12-30)
+- **Hasan an axe, Ivan a lance, Maksimo a bow, Lina a battle staff, Leona a healing staff;** Dardan keeps the sword. Six children with three weapon types played alike; now each has a job, and healing is seen in the first chapter. On screen they stay improvised: old pan, stick, stones, broomstick, a stick with a salve cloth.
+- **The battle staff appears before its stage in Ch 04,** like the rusty dagger: the staging holds from Ch 02 on, and nothing from the prologue carries over.
+- **The fight is fairer for it.** Played 100 times with the orphans led by the enemy's own simple AI, they win 62 fights instead of 14 when they charge at once, and 53 instead of 11 when they wait two turns.
+
 **The duel of Level 01 teaches items and rewards tactics** (decided by Dardan, 2026-12-30)
 - **Dardan carries a remedy with one use.** The chapter's box names items as a mechanic of this fight, but there was nothing to use. It also makes the fight fair: striking with the piece of wood alone wins 6 % of the time, healing in time wins it.
 - **A bush stands in the middle of the park,** as cover between the two. Fight 2 is fought on the same map and has it too.

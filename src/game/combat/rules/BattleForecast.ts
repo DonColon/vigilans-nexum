@@ -61,7 +61,8 @@ export function buildForecast(input: ForecastInputs): BattleForecast {
 		attackerWeapon,
 		defender,
 		defenderWeapon,
-		defenderTerrain: input.defenderTerrain
+		defenderTerrain: input.defenderTerrain,
+		distance
 	});
 
 	const attackerSpeed = attackSpeed(attacker, attackerWeapon);
@@ -106,7 +107,8 @@ export function buildForecast(input: ForecastInputs): BattleForecast {
 		attackerWeapon: defenderWeapon,
 		defender: attacker,
 		defenderWeapon: attackerWeapon,
-		defenderTerrain: input.attackerTerrain
+		defenderTerrain: input.attackerTerrain,
+		distance
 	});
 
 	return {
