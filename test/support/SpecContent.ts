@@ -4,7 +4,7 @@
  * cast and tiles stay put however the story's chapters change.
  *
  *  - `spec` is the scenario most specs dispatch `map:ready` with: a small cast
- *    off the short-id sheets, and a house, a door, a chest and conversations.
+ *    off the sheets in `units/`, and a house, a door, a chest and conversations.
  *  - `chapter-one` and `chapter-two` are a plain two-chapter campaign, on plain
  *    maps, for the specs that follow a run from battle to battle.
  */

@@ -18,8 +18,8 @@ import { ExperienceData, ExperiencePhase } from "@/game/experience/components/Ex
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { ClassTier, getWeapon, NO_BOOST, STAT_NAMES, StatBoost } from "@/game/units/content/UnitCatalog";
 import { LEVEL_UP_EXPERIENCE, MAX_LEVEL, UnitData } from "@/game/units/components/UnitComponent";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 /**
  * The Radiant Dawn experience formulas (Normal mode) and the level they add up

@@ -5,8 +5,8 @@ import { UnitCard, UNIT_CARD_HEIGHT, UNIT_CARD_ROWS, ENEMY_CARD_ROWS, unitCardHe
 import { UnitComponent } from "@/game/units/components/UnitComponent";
 import { UnitTheme } from "@/game/units/view/UnitTheme";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import besnikDocument from "@/assets/data/units/besnik.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import besnikDocument from "../../support/units/besnik.unit.json";
 
 /**
  * The card over the unit under the cursor: what it says, and where it goes so

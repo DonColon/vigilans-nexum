@@ -40,7 +40,7 @@ Everything a document refers to by id must exist where the loader looks it up - 
 
 ## Procedure
 
-1. **Read the loader and the shipped example.** Open the loader from the table and one existing document of the kind (`dardan.unit.json`, `bellum-duel.deployment.json`, ...). Note every `throw new GameError` - each is a rule the document must satisfy. Copy the shipped document's key order and formatting (tabs, one field per line, `format` and `version` first).
+1. **Read the loader and the shipped example.** Open the loader from the table and one existing document of the kind (`dardan-niveli.unit.json`, `bellum-duel.deployment.json`, ...). Note every `throw new GameError` - each is a rule the document must satisfy. Copy the shipped document's key order and formatting (tabs, one field per line, `format` and `version` first).
 
 2. **Write the document** under `src/assets/data/<kind>/`. Ids are kebab-case and unique across their kind. Text the player reads (`name`, `description`, `ability`, conversation and house `text` / `speaker`) is content and stays in the document - localised text is a `{ "de": ..., "en": ... }` object with **both** locales; interface strings (menu rows, labels) are not content and go through `i18n` instead (`i18n-sync` skill).
 
@@ -80,12 +80,12 @@ Everything a document refers to by id must exist where the loader looks it up - 
 
 ## Pitfalls that have bitten
 
-- A unit sheet may leave out `stats.movement`; the class fills it in. `growths.movement` and `maxStats.movement` are all but never written (movement does not grow). `dardan.unit.json` carries `movement: 99` as a dev convenience - do not copy it into a shipped character.
+- A unit sheet may leave out `stats.movement`; the class fills it in. `growths.movement` and `maxStats.movement` are all but never written (movement does not grow).
 - `experience` on a sheet is 0-99; 100 is a level-up and the loader rejects it.
 - A `staff` is a weapon: it lives in `weapons.json` with `type: "staff"`, `might` is the HP it restores on top of the healer's magic, and `experience` is what one use earns (0 on anything swung).
 - An item has exactly one effect: `heal` (a number or `"full"`), `boost` (a partial stat record), or `unlocks` (`"door"` or `"chest"`). Do not combine them.
 - Map coordinates are `column`, `row`, zero-based, row-major.
 - Placements are read at `map:ready`; edit the deployment and reload the page, no build step.
-- A placement may carry an `id` - what the unit goes by on the map - so one generic sheet (`bandit`, `ruffian`, `poacher`, `bandit-chief`) stands several times as `bandit-1`, `bandit-2`; ids must be unique within a sheet. A player placement may be `required: true` (the preparations screen keeps it on the map); the sheet may name a `capacity` and extra deploy `slots` for units the roster brings that it does not name.
-- The eight Vigilant Knights are `units/<wiki-slug>.unit.json` (`dardan-niveli`, `hasan-eyletmez`, `maksimo-auditore`, `ivan-grussinskin`, `leona-kaori`, `lina-yukari`, `mikael-flaco`, `marven-camini`), all Citizens (sword / lance / axe / bow / staff). The short-id sheets `dardan`, `hasan`, `elira`, `teuta`, `besnik` are the fixtures of the `spec` scenario the specs are written against - do not retune them for the campaign.
+- A placement may carry an `id` - what the unit goes by on the map - so one generic sheet (`older-child`) stands several times as `older-child-1`, `older-child-2`; ids must be unique within a sheet. A player placement may be `required: true` (the preparations screen keeps it on the map); the sheet may name a `capacity` and extra deploy `slots` for units the roster brings that it does not name.
+- The eight Vigilant Knights are `units/<wiki-slug>.unit.json` (`dardan-niveli`, `hasan-eyletmez`, `maksimo-auditore`, `ivan-grussinskin`, `leona-kaori`, `lina-yukari`, `mikael-flaco`, `marven-camini`), all Citizens (sword / lance / axe / bow / staff). The short-id sheets in `test/support/units` (`dardan`, `hasan`, `bandit`, ...) are fixtures the specs are written against - they are not in the game, so do not place or retune them for the campaign.
 - The screen shows about 27×15 tiles (1280×720 at 48 px). A smaller map is centred with bands around it; a bigger one (`market-square`, 31×31) scrolls with the cursor (`MapCameraSystem`), so no display change is needed. An empty cell (`-1`) takes `defaultTerrain`, and frame 0 is the sheet's one blank tile - which is how a Tiled map tells empty walkable ground (0, mapped `plain`) from an empty roof (-1, default `wall`).

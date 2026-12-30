@@ -17,8 +17,8 @@ import { parse<Name>s } from "@/game/<feature>/content/<Name>s";
 import { can<Verb> } from "@/game/<feature>/rules/<Name>";
 import { UnitComponent, UnitData } from "@/game/units/components/UnitComponent";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 /** TEMPLATE: one sentence on what these rules decide. */
 suite("<Name> Test Suite", () => {

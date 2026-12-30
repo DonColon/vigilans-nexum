@@ -6,8 +6,8 @@ import { weaponReach, threatRangeOf, threatRangeOfAll, ThreatUnit } from "@/game
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { getWeapon } from "@/game/units/content/UnitCatalog";
 import { InventoryKind, UnitData, UnitFaction } from "@/game/units/components/UnitComponent";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 /**
  * The maths behind the enemy-range overlay: one unit's reach, worked out the
