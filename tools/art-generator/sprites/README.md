@@ -9,13 +9,13 @@ python tools/art-generator/sprites/export_sprites.py
 
 | Output | Content |
 |---|---|
-| `src/assets/sprites/<group>/` | finished figures, one PNG each, listed in `sprites.json` |
+| `src/assets/sprites/<group>/` | finished figures: people in clothes of their own, and creatures. One PNG each, listed in `sprites.json` |
 | `src/assets/sprites/modular/` | body, head, weapon and mount as layers of their own, described in `modular.json` |
 | `tools/art-generator/sprites/output/` | overview of all sprites, animated mounts. Not versioned, recreated by every run |
 
 An export overwrites the files it writes and deletes nothing in `src/assets`: when a sprite is renamed or dropped, remove its old PNG by hand. `test/tools/GeneratedAssets.spec.ts` finds leftovers.
 
-The game puts the layers together in `src/game/units` (`content/SpriteLayers.ts`, `view/UnitSprite.ts`): the field `sprite` of a unit sheet names its head or a finished figure. It loads only the pictures listed at the top of `src/asset.manifest.ts`. Units on foot only so far, and without the `uniques`.
+The game puts the layers together in `src/game/units` (`content/SpriteLayers.ts`, `view/UnitSprite.ts`): the field `sprite` of a unit sheet names its head or a finished figure. A figure with a body of its own in its class (`uniques`) wears that. It loads only the pictures listed at the top of `src/asset.manifest.ts`. Units on foot only so far.
 
 ## Files
 
@@ -33,7 +33,7 @@ The game puts the layers together in `src/game/units` (`content/SpriteLayers.ts`
 
 ## Format
 
-32 × 32 on foot, 48 × 48 mounted, beast and golem. 4 frames in 4 rows: idle diagonal, walk down, walk diagonally left, walk up. Right is the mirrored left row.
+32 × 32 on foot, 48 × 48 mounted, beast and golem. PNG with a palette (`save_png` in `../lib.py`). 4 frames in 4 rows: idle diagonal, walk down, walk diagonally left, walk up. Right is the mirrored left row.
 
 ## Rules
 
@@ -45,8 +45,10 @@ The game puts the layers together in `src/game/units` (`content/SpriteLayers.ts`
 Mount, body, head and weapon as separate layers (paper doll), all 48 × 48. The [unit builder](../../unit-builder/README.md) shows them assembled.
 
 - The **body** and the **mount** come from the class, the **head** and skin tone from the figure, the **weapon** from the equipment.
-- There are: citizen, 18 base classes, 29 master classes, plus Martial Monk, Martial Saint and Valkyrie. 28 heads of figures, 8 heads for enemies, 20 weapons, 5 mounts.
+- There are: citizen, 18 base classes, 29 master classes, plus the classes between them that are drawn so far (`BETWEEN` in `masters.py`). 28 heads of playable figures, one of the red soldier, 8 heads for enemies, 20 weapons, 5 mounts.
 - **Master bodies of their own** (`uniques` in `modular.json`): Dardan and Hasan have a variant for each of the 29 master classes, Tifa for Divine Monk, Aylin for Celestial Valkyrie. `paths` holds the fixed class paths of Tifa and Aylin.
+- **Class clothes in fixed colours**, whatever the side: `OWN_BODIES` and `OWN_HEADS` in `masters.py`. The red soldier wears them as an Armored Knight.
+- A class is drawn as layers only, never as a finished figure in every team colour.
 - New traits or other colours for a master class: table `MASTERS` in `masters.py`, one function per trait in `traits.py`.
 - `modular.json` holds the anchor points per frame, the draw order, team colours and skin tones. The foot point is at (24, 44).
 - Compose each unit once and cache the result, not anew in every frame.

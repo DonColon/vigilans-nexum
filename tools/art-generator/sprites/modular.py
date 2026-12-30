@@ -4,15 +4,14 @@ All layers are 48x48. Team colour and skin are swapped by way of fixed key colou
 import json
 import os
 
-from PIL import Image
 import numpy as np
 
 from colors import OUTLINE
 from diagonal import draw_head, rider_diagonal, torso, walking_figure
 from figure import gait, layer_look, make_look
-from lib import COLORS, around, fill, outline, pixel, shadow
+from lib import COLORS, around, fill, outline, pixel, save_png, shadow
 from mancer import MANCER
-from masters import BODIES, CLASS_LIST, PATHS, UNIQUES
+from masters import BODIES, CLASS_LIST, OWN_HEADS, PATHS, UNIQUES
 from mounts import SEAT_DIAGONAL, SEAT_STRAIGHT, hover, mount_diagonal, mount_straight
 from roster import PLAYABLE
 from shapes import lay, tube
@@ -47,7 +46,7 @@ TOMES = dict(
     pyro="fire", aero="aero", electro="electro", hydro="water", cryo="lightblue", geo="geo", dendro="leaf", lux="lux", umbra="purple"
 )
 
-HEADS = PLAYABLE | {
+HEADS = PLAYABLE | OWN_HEADS | {
     "generic_man": make_look(hair_color="hdbrown", skin="skin_tone"),
     "generic_man_blond": make_look(hair_color="hblond", hair="forward", skin="skin_tone"),
     "generic_woman": make_look(hair_color="hbrown", hair="braid", skin="skin_tone"),
@@ -293,7 +292,7 @@ def export(folder):
 
     def save(a, path):
         os.makedirs(os.path.dirname(os.path.join(folder, path)), exist_ok=True)
-        Image.fromarray(a).save(os.path.join(folder, path))
+        save_png(a, os.path.join(folder, path))
 
     layers = describe()
     for name, look in (CLASSES | BODIES).items():

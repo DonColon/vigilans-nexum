@@ -19,7 +19,7 @@ Loader: `UnitSheets.ts` → `buildUnit(document)`. One file per character, asset
 | `weapon` | yes | key in `weapons.json`; its `type` must be in the class's `weaponTypes` |
 | `inventory` | no | weapon / item ids in pack order; the equipped `weapon` is put first if not listed; at most 8 entries in total. Omitted: just the weapon |
 | `experience` | no | 0-99 towards the next level |
-| `sprite` | no | how it looks: a head out of `sprites/modular/heads` (`dardan`, `generic-woman`), worn on the body of its class with the readied weapon in hand, or a finished figure as `<group>/<name>` out of `sprites` (`story/red-soldier`) for a class without a body on foot. Left out, a plain token. The head, body or figure must be in the lists at the top of `src/asset.manifest.ts` |
+| `sprite` | no | how it looks: a head out of `sprites/modular/heads` (`dardan`, `generic-woman`), worn on the body of its class (or the figure's own body there, `uniques` in `modular.json`) with the readied weapon in hand, or a finished figure as `<group>/<name>` out of `sprites` (`enemies-npcs/bandit`) for a class without a body on foot. Left out, a plain token. The head, body or figure must be in the lists at the top of `src/asset.manifest.ts` |
 | `commander` | no | `true` on the army's leader - the cursor starts there; a seize is won by this unit; their fall is a defeat |
 | `boss` | no | `true` on the chapter boss - worth more experience, defaults to `hold` behaviour |
 | `abilities` | no | ids of the abilities the character has learned, each once; the positional feature knows `swap shove reposition knockback draw-back mystic-pull`, any other id is carried along unread |

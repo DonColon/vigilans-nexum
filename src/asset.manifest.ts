@@ -14,10 +14,10 @@ const sounds = Object.values(SoundId)
 	.map((file): AssetType => ({ id: soundAsset(file), type: "audio", subtype: "sound", url: `/audio/${file}.mp3` }));
 
 /** Bodies of the classes, heads and finished figures the units and placements name, and a weapon for each weapon type. */
-const bodies = ["citizen"];
-const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "generic-man", "generic-man-blond", "generic-woman"];
+const bodies = ["citizen", "red-soldier_armored-knight"];
+const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "red-soldier", "generic-man", "generic-man-blond", "generic-woman"];
 const weapons = ["sword", "lance", "axe", "bow", "knife", "gauntlet", "staff"];
-const figures = ["story/red-soldier"];
+const figures: string[] = [];
 
 const assetManifest: AssetManifest = {
 	bundles: {
@@ -28,7 +28,7 @@ const assetManifest: AssetManifest = {
 				id: "vigilans-24",
 				type: "image",
 				subtype: "spritesheet",
-				url: "/tilesets/vigilans-24.png",
+				url: "/tilesets/vigilans-24.webp",
 				layout: {
 					type: "grid",
 					tileWidth: 24,

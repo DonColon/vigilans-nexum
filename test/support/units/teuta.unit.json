@@ -4,7 +4,7 @@
 	"id": "teuta",
 	"name": "Teuta Berisha",
 	"faction": "player",
-	"sprite": "classes-blue/cleric",
+	"sprite": "generic-woman",
 	"class": "cleric",
 	"level": 1,
 	"weapon": "heal",

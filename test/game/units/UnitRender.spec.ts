@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, suite, test, vi } from "vitest";
 import layersDocument from "@/assets/sprites/modular/modular.json";
 import dardanDocument from "@/assets/data/units/dardan-niveli.unit.json";
 import soldierDocument from "@/assets/data/units/red-soldier.unit.json";
+import banditDocument from "../../support/units/bandit.unit.json";
 import { AssetStorage } from "@/core/assets/AssetStorage";
 import { identityTransform, TransformComponent } from "@/core/ecs/components/TransformComponent";
 import { TransformSystem } from "@/core/ecs/systems/TransformSystem";
@@ -31,7 +32,7 @@ import { drawUnitPortrait } from "@/game/units/view/UnitToken";
 /**
  * Units on the screen: whose figure is drawn, in which pose, where and in what
  * order. The pictures are empty here - an 8x8 field of 48 pixel tiles at 0,0,
- * Dardan with the shipped layers and the red soldier as a finished figure.
+ * Dardan and the red soldier with the shipped layers, a bandit as a finished figure.
  */
 suite("Unit Render Test Suite", () => {
 	const world = ServiceRegistry.get<World>(World);
@@ -50,6 +51,7 @@ suite("Unit Render Test Suite", () => {
 
 	const dardan = (changes: Partial<UnitData> = {}): UnitData => ({ ...buildUnit(dardanDocument as unknown as UnitDocument), ...changes }) as UnitData;
 	const soldier = (): UnitData => buildUnit(soldierDocument as unknown as UnitDocument);
+	const bandit = (): UnitData => buildUnit(banditDocument as unknown as UnitDocument);
 
 	const sheet = (id: string, frame: number, columns: number, rows: number) =>
 		assets.setSpritesheet(id, Spritesheet.fromGrid(new Image(), { type: "grid", tileWidth: frame, tileHeight: frame, columns, rows }));
@@ -89,7 +91,10 @@ suite("Unit Render Test Suite", () => {
 		sheet(SpriteAssets.body("citizen"), 48, 4, 10);
 		sheet(SpriteAssets.head("dardan"), 48, 3, 1);
 		sheet(SpriteAssets.weapon("sword"), 48, 4, 1);
-		sheet(SpriteAssets.figure("story/red-soldier"), 32, 4, 4);
+		sheet(SpriteAssets.body("red-soldier_armored-knight"), 48, 4, 10);
+		sheet(SpriteAssets.head("red-soldier"), 48, 3, 1);
+		sheet(SpriteAssets.weapon("lance"), 48, 4, 1);
+		sheet(SpriteAssets.figure("enemies-npcs/bandit"), 32, 4, 4);
 
 		const map = world.createEntity();
 		map.addComponent(GridComponent, GridComponent.of(parseTileMap(new Array(8).fill(".".repeat(8))), 48));
@@ -110,10 +115,16 @@ suite("Unit Render Test Suite", () => {
 	});
 
 	test("A finished figure has smaller frames and stands on the same line", () => {
-		place(soldier(), 2, 3);
+		place(bandit(), 2, 3);
 
 		// Its foot is pixel 16,29: 120 - 32, 186 - 58.
-		expect(render()[0]).toMatchObject({ picture: figureOf(soldier()).figure, x: 88, y: 128, size: 64 });
+		expect(render()[0]).toMatchObject({ picture: figureOf(bandit()).figure, x: 88, y: 128, size: 64 });
+	});
+
+	test("The red soldier is put together with the armour only he wears", () => {
+		// Only his own body is loaded, not the one of his class.
+		expect(figureOf(soldier())).toMatchObject({ frame: 48, foot: [24, 44] });
+		expect(unitSprite(assets, { ...soldier(), sprite: "dardan" })).toBeNull();
 	});
 
 	test("It is put together once for everybody who looks alike", () => {

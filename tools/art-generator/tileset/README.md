@@ -9,10 +9,10 @@ python tools/art-generator/tileset/export_tiles.py
 
 | Output | Content |
 |---|---|
-| `src/assets/tilesets/vigilans-24.png` | the atlas: 24 × 24 pixels per tile, 48 columns, `index = row × 48 + column` from 0 |
+| `src/assets/tilesets/vigilans-24.webp` | the atlas: 24 × 24 pixels per tile, 48 columns, `index = row × 48 + column` from 0. Lossless; it has too many colours for a PNG with a palette |
 | `src/assets/data/maps/*.tilemap.json` | the maps in the engine's format, their light in the field `lighting` |
 | `src/assets/data/tilesets/vigilans-24.animations.json` | which tiles move: their frames, their pace, and whether each starts at a frame of its own (`SCATTER` in `export_tiles.py`, for fires) |
-| `tools/art-generator/tileset/tiled/` | the tileset for Tiled with autotiles, animations and terrain ids, the list of names with their indices, the same maps as `.tmx` |
+| `tools/art-generator/tileset/tiled/` | the tileset for Tiled with a copy of the atlas as PNG, autotiles, animations and terrain ids, the list of names with their indices, the same maps as `.tmx` |
 | `tools/art-generator/tileset/output/` | previews and the entry for the asset manifest. Not versioned, recreated by every run |
 
 **Existing maps are kept**, in `src/assets/data/maps` as well as in `tiled/maps`, so an export never destroys work done by hand. A map that has no field `lighting` yet gets it added, everything else in the file stays. `--overwrite-maps` generates all of them anew. To redraw a single map, delete its two files and run the export.

@@ -1,7 +1,21 @@
 import { AssetStorage } from "@/core/assets/AssetStorage";
 import { Graphics } from "@/core/graphics/rendering/Graphics";
 import { UnitData, UnitFaction } from "@/game/units/components/UnitComponent";
-import { drain, FIGURE_FOOT, FIGURE_FRAME, isFigure, recolour, SPRITE_ROWS, SPRITE_STEPS, SpriteAssets, spriteColors, SpriteLayers, SpritePart, spriteParts } from "@/game/units/content/SpriteLayers";
+import {
+	bodyOf,
+	drain,
+	FIGURE_FOOT,
+	FIGURE_FRAME,
+	isFigure,
+	recolour,
+	SPRITE_ROWS,
+	SPRITE_STEPS,
+	SpriteAssets,
+	spriteColors,
+	SpriteLayers,
+	SpritePart,
+	spriteParts
+} from "@/game/units/content/SpriteLayers";
 import { MIRRORED_ROWS, POSE_ROWS, PoseRow, UnitPose } from "@/game/units/view/UnitPose";
 
 /** A unit's figure, put together once: every pose in a grid of [[SPRITE_STEPS]] by [[POSE_ROWS]] frames. */
@@ -38,7 +52,7 @@ type Appearance = Pick<UnitData, "sprite" | "className" | "faction" | "weapon">;
 
 /**
  * The figure of a unit: the finished one its sheet names, or its own head on
- * the body of its class with the readied weapon in hand. Null when there is no
+ * the body of its class, or a body of its own there, with the readied weapon in hand. Null when there is no
  * figure to show - the sheet names none, the class has no body on foot, or the
  * pictures are not loaded - and the unit is drawn as a token.
  */
@@ -81,11 +95,13 @@ function composedFigure(assets: AssetStorage, unit: Appearance): UnitSprite | nu
 	const layers = assets.hasSpritesheet(SpriteAssets.shadow) ? assets.getJson<SpriteLayers>(SpriteAssets.layers) : null;
 	const worn = layers?.classes[unit.className];
 
-	if (layers === null || worn === undefined || worn.mount !== null) {
+	const body = layers && bodyOf(layers, unit.sprite, unit.className);
+
+	if (layers === null || body === null || worn === undefined || worn.mount !== null) {
 		return null;
 	}
 
-	const outfit = { body: worn.body, head: unit.sprite, weapon: unit.weapon?.type ?? null };
+	const outfit = { body, head: unit.sprite, weapon: unit.weapon?.type ?? null };
 	const needed = [SpriteAssets.body(outfit.body), SpriteAssets.head(outfit.head), ...(outfit.weapon === null ? [] : [SpriteAssets.weapon(outfit.weapon)])];
 
 	if (!needed.every((sheet) => assets.hasSpritesheet(sheet))) {

@@ -5,7 +5,7 @@ import math
 import numpy as np
 
 from colors import OUTLINE
-from figure import layer_look
+from figure import layer_look, make_look
 from lib import COLORS, fill, line, pixel
 from shapes import bar, blade_wing, lay, polygon, tube
 from traits import BEHIND, trait
@@ -385,7 +385,33 @@ BETWEEN = {
         layer_look(top="team", arm="iron", pads="team", pants="team2", cape="team2", traits=("coat_skirt:team",)),
         dict(rank="advanced", weapon="sword", mount="horse"),
     ),
+    "lance-cavalier": (
+        layer_look(top="team", arm="iron", pads="team"),
+        dict(rank="intermediate", weapon="lance", mount="horse"),
+    ),
+    "armored-knight": (
+        layer_look(top="team", arm="iron", pads="team", pants="iron", boots="iron", broad=1, trim="team", shield="team"),
+        dict(rank="advanced", weapon="lance", mount=None),
+    ),
+    "pegasus-knight": (
+        layer_look(top="team", arm="team", pads="silver"),
+        dict(rank="advanced", weapon="lance", mount="pegasus"),
+    ),
+    "griffon-knight": (
+        layer_look(top="team", arm="iron", pads="team"),
+        dict(rank="advanced", weapon="sword", mount="griffon"),
+    ),
+    "wyvern-knight": (
+        layer_look(top="team", arm="iron", pads="team"),
+        dict(rank="advanced", weapon="axe", mount="wyvern"),
+    ),
 }
+
+# Figures whose class clothes have colours of their own, whatever side they are on.
+RED_SOLDIER = dict(
+    arm="bloodred", top="blackarm", pads="bloodred", pants="bloodred", boots="bloodred", broad=1, trim="blackarm", shield="bloodred"
+)
+OWN_HEADS = {"red_soldier": make_look(head="great_helm", **RED_SOLDIER)}
 
 
 def worn_by(figure, entry):
@@ -448,6 +474,7 @@ UNIQUES = {
     "tifa": {"divine-monk": "tifa_divine-monk"},
     "aylin": {"celestial-valkyrie": "aylin_celestial-valkyrie"},
 }
+OWN_BODIES = {"red-soldier": {"armored-knight": layer_look(**RED_SOLDIER)}}
 PATHS = {"tifa": ["martial-monk", "martial-saint", "divine-monk"], "aylin": ["valkyrie", "celestial-valkyrie"]}
 
 # Every body beyond the base classes, and what the classes need to be listed.
@@ -455,6 +482,9 @@ BODIES = {name: look for name, (look, _) in BETWEEN.items()} | MASTER_BODIES
 for figure, variants in UNIQUES.items():
     for name, torso in variants.items():
         BODIES[torso] = worn_by(f"{figure}_", MASTERS[name])
+for figure, looks in OWN_BODIES.items():
+    UNIQUES[figure] = {name: f"{figure}_{name}" for name in looks}
+    BODIES |= {f"{figure}_{name}": look for name, look in looks.items()}
 CLASS_LIST = {name: dict(entry, body=name) for name, (_, entry) in BETWEEN.items()} | {
     name: dict(rank="master", body=name, mount=master["mount"], weapon=master["weapon"], title=master["title"])
     for name, master in MASTERS.items()
