@@ -17,6 +17,26 @@ python tools/art-generator/tileset/export_tiles.py
 
 **Existing maps are kept**, in `src/assets/data/maps` as well as in `tiled/maps`, so an export never destroys work done by hand. A map that has no field `lighting` yet gets it added, everything else in the file stays. `--overwrite-maps` generates all of them anew. To redraw a single map, delete its two files and run the export.
 
+## Files
+
+| File | Content |
+|---|---|
+| `textures.py`, `autotile.py` | textures without a seam, and how the edges of an autotile find themselves |
+| `registry.py` | the list of all tiles; every module below adds its own |
+| `grounds.py`, `transitions.py`, `nature.py`, `ways.py`, `houses.py`, `interiors.py`, `monuments.py`, `objects.py`, `ships.py`, `mechanisms.py`, `effects.py`, `nexus.py`, `interface.py`, `additions.py` | the tiles by subject |
+| `atlas.py` | puts all tiles into one picture, in the order it imports the modules: the order decides the indices |
+| `maps.py` | `Map`: lays tiles, houses and light on a map |
+| `chapters.py`, `demos.py` | the maps of the chapters, the samples |
+| `export_tiles.py` | writes everything |
+
+To add an object of one tile, draw it in `additions.py`:
+
+```python
+@SINGLE_TILE.prop("example", "wall")
+def example(a):
+    fill(a, 4, 8, 19, 20, COLORS["wood"][3])
+```
+
 ## In Tiled
 
 Open the `.tmx` files in `tiled/maps/` directly. Paint paths, water, cliffs, forest, walls and carpets with the terrain tool, the transitions set themselves. There is no converter from `.tmx` to the engine's `.tilemap.json` yet: a map changed in Tiled does not reach the game by itself.
@@ -33,9 +53,9 @@ A map names the first frame of an animated tile; the game does the rest (`src/ga
 
 ## Rules
 
-- Bright gold (`gold` in `lib.py`) is reserved for Nexus symbols and the threads of the bond. Crests and flags use `ochre`.
+- Bright gold (`gold` in `../lib.py`) is reserved for Nexus symbols and the threads of the bond. Crests and flags use `ochre`.
 - New tiles always go to the end of the atlas (`additions.py`), so existing indices stay valid.
-- `rng(...)` seeds from the names it is given: renaming one changes the art. `SEEDS` in `lib.py` keeps the seeds of names that were translated.
+- `rng(...)` seeds from the names it is given: renaming one changes the art. `SEEDS` in `../lib.py` keeps the seeds of names that were translated.
 
 ## Notes on single tiles
 
