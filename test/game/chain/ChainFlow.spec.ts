@@ -198,7 +198,7 @@ suite("Chain Flow Test Suite", () => {
 	});
 
 	test("The sheet gives the soldier his bar, his floor and the battle its objective", () => {
-		expect(chain()).toMatchObject({ targetId: "red-soldier", shield: 9, maxShield: 9 });
+		expect(chain()).toMatchObject({ targetId: "red-soldier", shield: 7, maxShield: 7 });
 		expect(sheet("red-soldier").hpFloor).toBe(1);
 		expect(objective()).toMatchObject({ win: WinCondition.CHAIN, target: "red-soldier", atLeast: 3 });
 	});
@@ -212,16 +212,16 @@ suite("Chain Flow Test Suite", () => {
 
 		eventBus.dispatch("combat:fought", { attackerId: "hasan-eyletmez", defenderId: "red-soldier", attackerHits: 1, defenderHits: 1, ...fought });
 		settle();
-		expect(chain()).toMatchObject({ shield: 8, struck: ["hasan-eyletmez"] });
+		expect(chain()).toMatchObject({ shield: 6, struck: ["hasan-eyletmez"] });
 
 		eventBus.dispatch("combat:fought", { attackerId: "dardan-niveli", defenderId: "red-soldier", attackerHits: 0, defenderHits: 1, ...fought });
 		settle();
-		expect(chain().shield).toBe(8);
+		expect(chain().shield).toBe(6);
 
 		// His own blow on the enemy phase: the child's counter is what lands on him.
 		eventBus.dispatch("combat:fought", { attackerId: "red-soldier", defenderId: "leona-kaori", attackerHits: 1, defenderHits: 1, ...fought });
 		settle();
-		expect(chain()).toMatchObject({ shield: 7, struck: ["hasan-eyletmez", "dardan-niveli"] });
+		expect(chain()).toMatchObject({ shield: 5, struck: ["hasan-eyletmez", "dardan-niveli"] });
 	});
 
 	test("A new turn forgets who attacked", () => {
@@ -373,7 +373,7 @@ suite("Chain Flow Test Suite", () => {
 		});
 
 		test("The bar runs over the soldier's head, as wide as his tile, one segment per point, the worn ones dark", () => {
-			wear({ shield: 3 });
+			wear({ shield: 3, maxShield: 9 });
 			render();
 
 			// The soldier stands on 15,12 of a 24px grid at the origin: his tile starts at 360,288, and his figure rises 18px above it.

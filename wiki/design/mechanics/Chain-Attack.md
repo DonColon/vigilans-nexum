@@ -185,7 +185,7 @@ This section holds the chain attack's values. Created on 2026-09-29; **almost ev
 | --------- | ----- |
 | Units in a chain | 3 – a rule, not a tuning value (it is in *Core Rules*) |
 | Shield phases per boss | 2–3; the number for each boss is set in its level document. The Ch 01 red soldier is written with 1 (*Introduction*) |
-| Shield bar size per phase | **9** for the Ch 01 red soldier (decided by Dardan, 2026-11-07; checked in automated runs, see [Level 01](../levels/Level-01-Every-End.md)); *not yet set* for every other boss |
+| Shield bar size per phase | **7** for the Ch 01 red soldier (decided by Dardan, 2026-12-30; 9 before, when more children could strike without a counter; checked in simulated fights, see [Level 01](../levels/Level-01-Every-End.md)); *not yet set* for every other boss |
 | Reduction per elemental reaction | *not yet set* – must be the highest |
 | Reduction per critical hit | *not yet set* – medium |
 | Reduction per qualifying combat art | *not yet set* – medium |
@@ -244,5 +244,5 @@ Everything below is written into the rules above in its **cautious form**. Each 
 
 **Version:** 2.2
 **Created:** 2026-06-09
-**Last updated:** 2026-11-07 – Ch 01 bar size and ordinary reduction set; bows join a formation by their own reach, and a unit that only walked and waited may still chain (all Dardan's decisions). Earlier, 2026-10-22 – Ch 01 prologue exception (Dardan's decision: the chain breaks the red soldier's shield; its form is a proposal, *Open Decisions → 7*); the tutorial box's new wording (*Kettenangriff*) quoted; Level 01 linked. Earlier, 2026-09-29 – converted to English on the mechanic template and renamed *Chain Attack*. Cost, Design Pillars (proposal), Introduction (Ch 01, fight 3 – decided by Dardan), Balancing (values not yet set) and Open Decisions added; ordinary attacks now always wear the shield down.
+**Last updated:** 2026-12-30 – Ch 01 bar size 7 instead of 9 (Dardan's decision). Earlier, 2026-11-07 – Ch 01 bar size and ordinary reduction set; bows join a formation by their own reach, and a unit that only walked and waited may still chain (all Dardan's decisions). Earlier, 2026-10-22 – Ch 01 prologue exception (Dardan's decision: the chain breaks the red soldier's shield; its form is a proposal, *Open Decisions → 7*); the tutorial box's new wording (*Kettenangriff*) quoted; Level 01 linked. Earlier, 2026-09-29 – converted to English on the mechanic template and renamed *Chain Attack*. Cost, Design Pillars (proposal), Introduction (Ch 01, fight 3 – decided by Dardan), Balancing (values not yet set) and Open Decisions added; ordinary attacks now always wear the shield down.
 **Cross-references:** [Magic System](Magic-System.md) · [Combat Arts](Combat-Arts.md) · [Affinity](Affinity.md) · [The Nexus](Nexus.md) · [Biorhythm](Biorythm.md) · [Beast Summon](Beast-Summon.md) · [Levels](../levels/README.md)

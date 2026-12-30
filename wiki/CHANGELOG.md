@@ -14,7 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Hasan an axe, Ivan a lance, Maksimo a bow, Lina a battle staff, Leona a healing staff;** Dardan keeps the sword. Six children with three weapon types played alike; now each has a job, and healing is seen in the first chapter. On screen they stay improvised: old pan, stick, stones, broomstick, a stick with a salve cloth. Chapter 01 names the same things in the two places where it named the old ones.
 - **The battle staff appears before its stage in Ch 04,** like the rusty dagger: the staging holds from Ch 02 on, and nothing from the prologue carries over.
 - **The children keep their packs from one prologue fight to the next.** Handing out new weapons each time made no sense to the player: Leona heals in one fight and holds a lance in the next. Only Dardan finds something new, the rusty dagger. Into Ch 02 still nothing carries over.
-- **The brawl is fairer for it.** Played 100 times with the orphans led by the enemy's own simple AI, they win 62 fights instead of 14 when they charge at once, and 53 instead of 11 when they wait two turns.
+- **The red soldier's shield has 7 points instead of 9.** With the carried packs only Maksimo throws stones without a counter; in 40 simulated fights careful play took 5.8 turns at 9 points and 4.3 at 7, and the fight is planned for three to four.
+- **The brawl is fairer with the new weapons.** Played 100 times with the orphans led by the enemy's own simple AI, they win 62 fights instead of 14 when they charge at once, and 53 instead of 11 when they wait two turns.
 
 **The duel of Level 01 teaches items and rewards tactics** (decided by Dardan, 2026-12-30)
 - **Dardan carries a remedy with one use.** The chapter's box names items as a mechanic of this fight, but there was nothing to use. It also makes the fight fair: striking with the piece of wood alone wins 6 % of the time, healing in time wins it.

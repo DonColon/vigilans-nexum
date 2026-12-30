@@ -132,7 +132,7 @@
 				"en": "Red Soldier"
 			},
 			"behaviour": "charge",
-			"shield": 9,
+			"shield": 7,
 			"hpFloor": 1
 		}
 	]
