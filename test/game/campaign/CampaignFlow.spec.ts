@@ -1,4 +1,4 @@
-import { test, expect, suite, beforeEach, afterEach } from "vitest";
+import { test, expect, suite, beforeEach, afterEach, vi } from "vitest";
 import { AssetStorage } from "@/core/assets/AssetStorage";
 import { Entity } from "@/core/ecs/Entity";
 import { World } from "@/core/ecs/World";
@@ -23,6 +23,10 @@ import { ChapterCardState } from "@/game/campaign/states/ChapterCardState";
 import { SaveSlotState } from "@/game/campaign/states/SaveSlotState";
 import { TitleState } from "@/game/campaign/states/TitleState";
 import { CampaignSystem } from "@/game/campaign/systems/CampaignSystem";
+import { SUSPEND_MENU_ID, SuspendRow } from "@/game/campaign/view/SuspendMenu";
+import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
+import { TurnComponent } from "@/game/turn/components/TurnComponent";
+import { GLOBAL_MENU, UnitMenuRow } from "@/game/movement/view/UnitMenus";
 import { TITLE_MENU_ID, TitleRow } from "@/game/campaign/view/TitleScreen";
 import { CombatFeature } from "@/game/combat/CombatFeature";
 import { ConvoyComponent } from "@/game/convoy/components/ConvoyComponent";
@@ -664,6 +668,146 @@ suite("Campaign Flow Test Suite", () => {
 		expect(stateManager.peek()).toBeInstanceOf(MenuState);
 		expect(menu()?.read().ids).toStrictEqual([TitleRow.CONTINUE, TitleRow.NEW_GAME]);
 		expect(slots.get(CAMPAIGN_SLOT)?.chapter).toBe("chapter-two");
+	});
+
+	/** "Suspend" chosen off the map's global menu: the question goes up. */
+	const askToSuspend = () => {
+		eventBus.dispatch("ui:menuConfirmed", { menu: GLOBAL_MENU, row: UnitMenuRow.SUSPEND, index: 3, item: "" });
+		frame(); // suspend:requested
+		frame(); // the question
+		expect(menu()?.read()).toMatchObject({ id: SUSPEND_MENU_ID, ids: [SuspendRow.SAVE, SuspendRow.STAY] });
+	};
+
+	const answer = (given: { confirmedIndex: number } | { cancelled: true }) => {
+		const component = menu() as MenuComponent;
+		component.update({ ...component.read(), ...given });
+		frame(); // MenuSystem reports the row
+		frame(); // the answer is taken
+		frame(); // suspend:confirmed - written, the question gone from the screen
+	};
+
+	/** The battle written and left, and the title's menu back up. */
+	const suspend = async () => {
+		askToSuspend();
+		answer({ confirmedIndex: 0 });
+		await tick();
+		frame(); // suspend:saved - the battle comes down
+		frame(); // map:closed, title:opened
+		await tick();
+		frame(); // campaign:slotRead - the menu goes up
+	};
+
+	/** "Continue" on a suspended battle: no card, straight onto the map. */
+	const resume = async () => {
+		chooseRow(TitleRow.CONTINUE);
+		expect(slotList()?.read().slots[0].suspendedTurn).toBeGreaterThan(0);
+		pickSlot(CAMPAIGN_SLOT);
+		frame(); // whatever the fresh battle dispatched
+		await tick();
+	};
+
+	const turn = () => (world.entityWith(TurnComponent) as Entity).getComponent(TurnComponent);
+
+	test("A suspended battle goes back to the title and is resumed exactly where it was left", async () => {
+		await beginRun();
+		await tick();
+
+		fell("hasan-eyletmez");
+		fell("bandit-1");
+		const dardan = sheet("dardan-niveli");
+		dardan.update({ ...dardan.read(), currentHP: 5, hasMoved: true });
+		(unit("dardan-niveli") as Entity).getComponent(GridPositionComponent).update({ column: 3, row: 4 });
+		turn().update({ ...turn().read(), number: 3 });
+		convoy().update({ items: [...dardan.read().inventory.slice(0, 1)] });
+		const before = unitsInWorld(world).map((entity) => entity.getComponent(UnitComponent).toObject());
+		const stored = convoy().toObject();
+		seedRandom(99);
+		const dice = getRandomState();
+
+		await suspend();
+
+		expect(stateManager.getCurrentStates()).toStrictEqual([stateManager.getState(TitleState), stateManager.getState(MenuState)]);
+		expect(unitsInWorld(world)).toStrictEqual([]);
+		expect(world.entityWith(CampaignComponent)).toBeNull();
+		expect(slots.get(CAMPAIGN_SLOT)).toMatchObject({ chapter: "chapter-one", fallen: [], casualties: [] });
+
+		seedRandom(1);
+		await resume();
+
+		// No card, no banner: the map as it was.
+		expect(topType()).toBe(MapState.type);
+		expect(unitsInWorld(world).map((entity) => entity.getComponent(UnitComponent).toObject())).toStrictEqual(before);
+		expect(unit("dardan-niveli")?.getComponent(GridPositionComponent).read()).toStrictEqual({ column: 3, row: 4 });
+		expect(unit("dardan-niveli")?.getComponent(TransformComponent).read().parent).toBe(stateManager.getState(MapState).getMap()?.getID());
+		expect(turn().read()).toMatchObject({ number: 3, phase: UnitFaction.PLAYER });
+		expect(convoy().toObject()).toStrictEqual(stored);
+		expect(campaign().casualties).toStrictEqual(["hasan-eyletmez"]);
+		expect(getRandomState()).toBe(dice);
+
+		// The next turn opens the usual way.
+		eventBus.dispatch("turn:changed", { number: 4, phase: UnitFaction.PLAYER });
+		frame();
+		expect(stateManager.peek()).toBeInstanceOf(PhaseBannerState);
+	});
+
+	test("A suspended battle is good for one time: resumed and quit, the run starts at the top of the chapter", async () => {
+		await beginRun();
+		await tick();
+		const written = structuredClone(slots.get(CAMPAIGN_SLOT)) as Savegame;
+
+		fell("hasan-eyletmez");
+		await suspend();
+		expect(slots.get(CAMPAIGN_SLOT)?.suspended).toBeDefined();
+		await resume();
+
+		const left = slots.get(CAMPAIGN_SLOT);
+		expect(left).not.toHaveProperty("suspended");
+		expect(left).toMatchObject({ chapter: written.chapter, roster: written.roster, fallen: written.fallen, convoy: written.convoy, casualties: [], randomState: written.randomState });
+
+		// The browser is closed and opened again.
+		stateManager.peek()?.onExit();
+		stateManager.getCurrentStates().length = 0;
+		await openTitle();
+		choose(TitleRow.CONTINUE);
+		expect(card()?.read()).toMatchObject({ chapter: "chapter-one" });
+		enterBattle();
+		expect(unit("hasan-eyletmez")).not.toBeNull();
+	});
+
+	test("A battle the store refuses is not left", async () => {
+		await beginRun();
+		await tick();
+		const save = repository.save;
+		const error = vi.spyOn(console, "error").mockImplementation(() => {});
+		repository.save = () => Promise.reject(new Error("full"));
+
+		askToSuspend();
+		answer({ confirmedIndex: 0 });
+		await tick();
+		frame();
+		frame();
+		repository.save = save;
+
+		expect(error).toHaveBeenCalled();
+		error.mockRestore();
+		expect(topType()).toBe(MapState.type);
+		expect(world.entityWith(CampaignComponent)).not.toBeNull();
+	});
+
+	test.each([
+		["Keep Playing", { confirmedIndex: 1 }],
+		["cancel", { cancelled: true as const }]
+	])("Asked whether to suspend, %s hands the battle back untouched", async (_, given) => {
+		await beginRun();
+		const before = unitsInWorld(world).length;
+
+		askToSuspend();
+		answer(given);
+		frame();
+
+		expect(topType()).toBe(MapState.type);
+		expect(unitsInWorld(world)).toHaveLength(before);
+		expect(slots.get(CAMPAIGN_SLOT)).not.toHaveProperty("suspended");
 	});
 
 	test("Without a run under way a decided battle is the objective feature's to start over", () => {

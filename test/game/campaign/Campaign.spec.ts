@@ -211,7 +211,7 @@ suite("Campaign Test Suite", () => {
 	});
 
 	suite("The save slot list", () => {
-		const empty = { slot: 1, empty: true, chapter: "", number: 0, title: "", playtime: 0, savedOn: "", snapshot: "" };
+		const empty = { slot: 1, empty: true, chapter: "", number: 0, title: "", playtime: 0, savedOn: "", snapshot: "", suspendedTurn: 0 };
 		const held = { ...empty, slot: 2, empty: false, chapter: "chapter-two", number: 2, title: "River", playtime: 60_000 };
 
 		test("Playtime reads as a clock, and the date in the player's format - or not at all for a run never written", () => {

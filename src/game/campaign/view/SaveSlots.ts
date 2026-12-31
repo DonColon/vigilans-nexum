@@ -22,6 +22,7 @@ export const SLOT_KEY = "campaign.slot";
 export const SLOT_EMPTY_KEY = "campaign.emptySlot";
 export const SLOT_PLAYTIME_KEY = "campaign.playtime";
 export const SLOT_SAVED_KEY = "campaign.savedOn";
+export const SLOT_SUSPENDED_KEY = "campaign.suspended";
 export const SLOT_CHAPTER_KEY = "campaign.chapter";
 
 /** Width of a slot panel, when the screen has room for it. */

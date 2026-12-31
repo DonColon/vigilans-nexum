@@ -22,6 +22,7 @@ import {
 	SLOT_KEY,
 	SLOT_PLAYTIME_KEY,
 	SLOT_SAVED_KEY,
+	SLOT_SUSPENDED_KEY,
 	slotHeadingY,
 	slotPanels,
 	slotThumbnailBox
@@ -127,7 +128,8 @@ export class CampaignRenderSystem extends RenderSystem {
 		const line = (index: number) => top + index * UITheme.lineHeight + UITheme.lineHeight / 2;
 		const color = menuRowColor(selected, disabled);
 
-		drawText(graphics, i18n(SLOT_KEY, { number: slot.slot }), textX, line(0), { font: UITheme.name, color: UITheme.menuTitle });
+		const battle = slot.suspendedTurn > 0 ? ` - ${i18n(SLOT_SUSPENDED_KEY, { turn: slot.suspendedTurn })}` : "";
+		drawText(graphics, i18n(SLOT_KEY, { number: slot.slot }) + battle, textX, line(0), { font: UITheme.name, color: UITheme.menuTitle });
 
 		if (slot.empty) {
 			drawText(graphics, i18n(SLOT_EMPTY_KEY), textX, line(1), { font: UITheme.menu, color });
