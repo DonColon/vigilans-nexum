@@ -150,7 +150,7 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | `status` | the hover card and the unit sheet screen |
 | `ai` | the enemy phase: enemies moving and fighting on their turn |
 | `objective` | what the battle is won and lost by, the "Objective" readout, the seize marker on the map, the victory / defeat banner, the restart of a lost battle |
-| `campaign` | the title screen and its menu, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
+| `campaign` | the title screen and its menu, suspending a battle and resuming it, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
 | `prepare` | battle preparations over the map before the first turn of a run's chapter: who deploys (the deployment's capacity, deploy tiles and required units), where each stands, what each carries and the convoy |
 | `sound` | the sound effects: which sound answers which event, swing, step and cursor move, and the takes played in turn; the music: which song is heard when |
 
@@ -373,7 +373,7 @@ declare module "@/core/model/Savegame" {
 
 `Game.save(slot, extension)` writes the framework's snapshot with the game's part laid over it; `Game.load(slot)` restores the timer, re-registers every entity through `Entity.parse` (each component by its `type`), pushes each saved state and hands the record back for the game to take up its part. Three consequences for feature code: component data must stay JSON-serialisable; components **and** states need a stable `static type`; state that only lives between two events and is not worth persisting belongs on the system, not on a component.
 
-The campaign feature is what writes saves today: at the top of every chapter it lays its run into `snapshotWorld()` (`CampaignComponent.toSave`) and, on "Continue", takes it back out (`fromSave`) and rebuilds the chapter rather than restoring the world snapshot - a run resumes at the top of its chapter. The store is configured in `src/game.config.ts`; a store's key is fixed when it is created, so changing one (`key` in the repository settings, IndexedDB's `keyPath`) is a database `version` bump, and `LocalDatabase` recreates a store whose key no longer matches - and drops one no longer listed - on upgrade.
+The campaign feature is what writes saves today: at the top of every chapter it lays its run into `snapshotWorld()` (`CampaignComponent.toSave`) and, on "Continue", takes it back out (`fromSave`) and rebuilds the chapter rather than restoring the world snapshot - a run resumes at the top of its chapter. A **suspended** battle is the exception: the record then also carries `suspended`, and its `entities` are laid over the rebuilt battle once, by `src/game/campaign/rules/Suspension.ts`. A feature that keeps a new record per battle adds its component to the list there. The store is configured in `src/game.config.ts`; a store's key is fixed when it is created, so changing one (`key` in the repository settings, IndexedDB's `keyPath`) is a database `version` bump, and `LocalDatabase` recreates a store whose key no longer matches - and drops one no longer listed - on upgrade.
 
 ## Systems
 
@@ -651,7 +651,7 @@ The module augmentation is what makes `dispatch("objective:decided", { outcome }
 - `event.stopPropagation()` stops the remaining handlers of that delivery.
 - The bus keeps a history (100 events in the game's configuration) with per-event statistics; `printEventStatistics()` dumps it to the console.
 
-Names are `<feature>:<what happened>`. The game currently declares 95 of them under these prefixes: `map`, `ui`, `unit`, `combat`, `experience`, `staff`, `door` / `chest` / `lock`, `trade`, `talk`, `positional`, `threat`, `convoy`, `visit`, `options`, `roster`, `status`, `turn`, `seize`, `objective`. Two conventions carry the whole game:
+Names are `<feature>:<what happened>`. The game currently declares 99 of them under these prefixes: `map`, `ui`, `unit`, `combat`, `experience`, `staff`, `door` / `chest` / `lock`, `trade`, `talk`, `positional`, `threat`, `convoy`, `visit`, `options`, `roster`, `status`, `turn`, `seize`, `objective`, `prepare`, `title`, `campaign`, `suspend`. Two conventions carry the whole game:
 
 **Request, flow, result.** A command or a menu row asks for something (`combat:requested`, `trade:requested`, `seize:requested`); the owning feature's flow system does it and reports how it ended in the past tense (`combat:fought` then `combat:resolved`, `trade:swapped` then `trade:closed`, `objective:decided` then `objective:acknowledged`), with a `...:cancelled` when the player backed out. Whoever asked listens for the result; the feature that did the work never knows who asked.
 

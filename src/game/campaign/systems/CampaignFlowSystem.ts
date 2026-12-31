@@ -2,27 +2,31 @@ import { AssetStorage } from "@/core/assets/AssetStorage";
 import { LocalDatabase } from "@/core/database/LocalDatabase";
 import { Repository } from "@/core/database/Repository";
 import { ReactiveSystem } from "@/core/ecs/ReactiveSystem";
+import { GameState } from "@/core/GameState";
 import { Display } from "@/core/graphics/Display";
 import { i18n, I18nService } from "@/core/i18n/I18n";
 import { localizedText } from "@/core/i18n/LocalizedText";
 import { getRandomState, setRandomState } from "@/core/math/generation/Randomizer";
 import { Savegame, snapshotWorld } from "@/core/model/Savegame";
 import { GameCoreService } from "@/core/service/GameCoreService";
-import { CampaignSlotChosenEvent, MenuCancelledEvent, MenuConfirmedEvent, ObjectiveAcknowledgedEvent, UnitDiedEvent } from "@/game.events";
+import { CampaignSlotChosenEvent, MenuCancelledEvent, MenuConfirmedEvent, ObjectiveAcknowledgedEvent, TurnChangedEvent, UnitDiedEvent } from "@/game.events";
 import { CampaignComponent, CampaignData, SAVE_SLOTS } from "@/game/campaign/components/CampaignComponent";
 import { SaveSlotSummary, SlotPurpose } from "@/game/campaign/components/SaveSlotComponent";
 import { TitleComponent } from "@/game/campaign/components/TitleComponent";
 import { CAMPAIGN_ASSET, CampaignChapter, CampaignDocument, chapterAfter, chapterById, chapterNumber, parseCampaign } from "@/game/campaign/content/Campaigns";
 import { rested, rosterOf } from "@/game/campaign/rules/Roster";
+import { restoreBattle, suspendedTurn, wasPreparing } from "@/game/campaign/rules/Suspension";
 import { deploymentAsset, parseDeployment, placementId } from "@/game/units/content/Deployments";
 import { withAdded } from "@/game/units/content/UnitSheets";
 import { ChapterCardState } from "@/game/campaign/states/ChapterCardState";
 import { SaveSlotState } from "@/game/campaign/states/SaveSlotState";
 import { TitleState } from "@/game/campaign/states/TitleState";
 import { formatSavedOn } from "@/game/campaign/view/SaveSlots";
+import { SUSPEND_MENU_ID, suspendMenuRequest, SuspendRow } from "@/game/campaign/view/SuspendMenu";
 import { TITLE_MENU_ID, TITLE_ROW_KEY, titleMenuPosition, TitleRow, titleRows } from "@/game/campaign/view/TitleScreen";
 import { ConvoyComponent } from "@/game/convoy/components/ConvoyComponent";
 import { mapAsset } from "@/game/map/content/Scenario";
+import { MapState } from "@/game/map/states/MapState";
 import { Outcome } from "@/game/objective/components/ObjectiveComponent";
 import { InventoryEntry, UnitComponent, UnitData, UnitFaction } from "@/game/units/components/UnitComponent";
 import { unitById, unitsInWorld, unitsOfFaction } from "@/game/units/rules/UnitLookup";
@@ -57,6 +61,13 @@ import { MenuState } from "@/game/ui/states/MenuState";
  *    `campaign:finished` and returns to the title. A defeat is left to the
  *    objective feature, which starts the chapter over. A `prologue` chapter
  *    lets nobody fall for good and carries nothing past its last battle.
+ *  - `suspend:requested` is Fire Emblem's suspend: once the player has
+ *    confirmed it, the battle is written into the slot as it stands and, when
+ *    the store has taken it (`suspend:saved`), left for the title screen.
+ *    "Continue" then skips the chapter card, builds the battle and lays the
+ *    saved one over it (`rules/Suspension`). The suspended battle is struck
+ *    from the slot as it is resumed, so it is good for one time: whoever quits
+ *    without suspending again starts at the top of the chapter.
  *
  * A save is the framework's [[Savegame]] - the slot's header with the run's
  * playtime (which `CampaignSystem` keeps) and a thumbnail of the screen, and
@@ -81,11 +92,27 @@ export class CampaignFlowSystem extends ReactiveSystem {
 	/** What the slots held when they were last read, by slot - the saves "Continue" offers. */
 	private stored = new Map<number, Savegame>();
 
+	/** The suspended battle being resumed, until its map stands. */
+	private resuming: Savegame | null = null;
+
+	/** The opening `turn:changed` of a resumed battle is still to come, and to be kept quiet. */
+	private skippingOpening = false;
+
+	/** A suspended battle is on its way to the store. */
+	private suspending = false;
+
 	public initialize(): this {
 		this.subscribe("title:opened", () => this.readSlots());
 		this.subscribe("campaign:slotRead", (event) => this.offerMenu(event.found));
 		this.subscribe("ui:menuConfirmed", (event) => this.onTitleChoice(event));
 		this.subscribe("ui:menuCancelled", (event) => this.onTitleCancelled(event));
+		this.subscribe("suspend:requested", () => this.askToSuspend());
+		this.subscribe("ui:menuConfirmed", (event) => this.onSuspendChoice(event));
+		this.subscribe("ui:menuCancelled", (event) => this.onSuspendCancelled(event));
+		this.subscribe("suspend:confirmed", () => this.suspend());
+		this.subscribe("suspend:saved", () => this.leaveBattle());
+		// Ahead of the turn feature (0) and the preparations (10): a resumed turn is not a new one.
+		this.subscribe("turn:changed", (event) => this.skipOpening(event), 11);
 		this.subscribe("campaign:slotChosen", (event) => this.onSlotChosen(event));
 		this.subscribe("campaign:slotsClosed", () => this.offerMenu(this.stored.size > 0));
 		// After every feature has put its part of the battle up (the enemy tags at -1).
@@ -156,6 +183,84 @@ export class CampaignFlowSystem extends ReactiveSystem {
 		}
 	}
 
+	/** Suspending leaves the battle, so the player is asked first. Without a run there is no slot to write to. */
+	private askToSuspend(): void {
+		if (this.suspending || this.world.entityWith(CampaignComponent) === null || !this.stateManager.getCurrentStates().some(isMap)) {
+			this.events.dispatch("ui:refused", {});
+			this.events.dispatch("suspend:cancelled", {});
+			return;
+		}
+
+		this.stateManager.getState(MenuState).request(suspendMenuRequest(this.display.getViewportDimension()));
+		this.stateManager.push(MenuState);
+	}
+
+	private onSuspendChoice(event: MenuConfirmedEvent): void {
+		if (event.menu !== SUSPEND_MENU_ID) {
+			return;
+		}
+
+		if (event.row === SuspendRow.SAVE) {
+			this.events.dispatch("suspend:confirmed", {});
+		} else {
+			this.events.dispatch("suspend:cancelled", {});
+		}
+	}
+
+	private onSuspendCancelled(event: MenuCancelledEvent): void {
+		if (event.menu === SUSPEND_MENU_ID) {
+			this.events.dispatch("suspend:cancelled", {});
+		}
+	}
+
+	/**
+	 * Writes the battle into the run's slot, beside the run as it stood when the
+	 * chapter began. The battle is only left once the store has it - a write
+	 * that fails costs the player nothing.
+	 */
+	private suspend(): void {
+		const entity = this.world.entityWith(CampaignComponent);
+
+		if (entity === null || this.suspending) {
+			return;
+		}
+
+		const data = entity.getComponent(CampaignComponent).read();
+		const snapshot = snapshotWorld(this.world, this.stateManager, this.display, data.slot, data.playtime);
+		const chapterStart = this.stored.get(data.slot) ?? CampaignComponent.toSave(data, snapshot, getRandomState());
+
+		this.suspending = true;
+		this.store({ ...chapterStart, ...snapshot, suspended: { run: data, randomState: getRandomState() } })
+			.then(() => this.events.dispatch("suspend:saved", {}))
+			.catch((error: unknown) => {
+				console.error("The battle could not be suspended:", error);
+				this.events.dispatch("ui:refused", {});
+				this.events.dispatch("suspend:cancelled", {});
+			})
+			.finally(() => (this.suspending = false));
+	}
+
+	/** Takes the battle and the run down and puts the title screen up. */
+	private leaveBattle(): void {
+		if (!this.stateManager.getCurrentStates().some(isMap)) {
+			return;
+		}
+
+		// Down to the map first: a switch exits only the state on top, and the
+		// map has to close for the features to clear the battle away.
+		for (let top = this.stateManager.peek(); top !== null && !isMap(top); top = this.stateManager.peek()) {
+			this.stateManager.pop();
+		}
+
+		const run = this.world.entityWith(CampaignComponent);
+
+		if (run !== null) {
+			this.world.unregisterEntity(run);
+		}
+
+		this.stateManager.switch(TitleState);
+	}
+
 	/** The save slot list over the title screen, every slot put into words. */
 	private openSlots(purpose: SlotPurpose): void {
 		const slots = Array.from({ length: SAVE_SLOTS }, (_, index) => this.summarize(index + 1));
@@ -170,7 +275,7 @@ export class CampaignFlowSystem extends ReactiveSystem {
 		const stored = this.stored.get(slot);
 
 		if (stored === undefined) {
-			return { slot, empty: true, chapter: "", number: 0, title: "", playtime: 0, savedOn: "", snapshot: "" };
+			return { slot, empty: true, chapter: "", number: 0, title: "", playtime: 0, savedOn: "", snapshot: "", suspendedTurn: 0 };
 		}
 
 		const campaign = this.campaign();
@@ -184,7 +289,8 @@ export class CampaignFlowSystem extends ReactiveSystem {
 			title: chapter === null ? stored.chapter : localizedText(chapter.title, this.i18n.getLocale(), this.i18n.getFallbackLocale()),
 			playtime: stored.playtime,
 			savedOn: formatSavedOn(stored.modifiedOn, this.i18n.getLocale()),
-			snapshot: stored.screenshot
+			snapshot: stored.screenshot,
+			suspendedTurn: stored.suspended === undefined ? 0 : suspendedTurn(stored.entities)
 		};
 	}
 
@@ -231,9 +337,33 @@ export class CampaignFlowSystem extends ReactiveSystem {
 			return;
 		}
 
+		if (stored.suspended !== undefined) {
+			this.resume(stored, stored.suspended.run, campaign, chapter);
+			return;
+		}
+
 		this.install(CampaignComponent.fromSave(stored));
 		setRandomState(stored.randomState);
 		this.startChapter(campaign, chapter);
+	}
+
+	/** Goes straight back into the suspended battle, and strikes it from the slot: what is left there is the top of the chapter. */
+	private resume(stored: Savegame, run: CampaignData, campaign: CampaignDocument, chapter: CampaignChapter): void {
+		const chapterStart = { ...stored };
+		delete chapterStart.suspended;
+		this.store(chapterStart).catch((error: unknown) => console.error("The suspended battle could not be struck from its slot:", error));
+
+		this.install(structuredClone(run));
+		this.resuming = stored;
+		this.events.dispatch("campaign:chapterStarted", { chapter: chapter.id, number: chapterNumber(campaign, chapter.id) });
+
+		const map = this.stateManager.getState(MapState.type);
+
+		if (map instanceof MapState) {
+			map.request({ scenario: chapter.id, map: mapAsset(chapter.map) });
+		}
+
+		this.stateManager.switch(MapState.type);
 	}
 
 	/** Puts the chapter's card up; the battle follows from there. */
@@ -256,6 +386,16 @@ export class CampaignFlowSystem extends ReactiveSystem {
 		const entity = this.world.entityWith(CampaignComponent);
 
 		if (entity === null) {
+			return;
+		}
+
+		if (this.resuming !== null) {
+			const { entities, suspended } = this.resuming;
+			this.resuming = null;
+			this.skippingOpening = !wasPreparing(entities);
+
+			restoreBattle(this.world, entities);
+			setRandomState(suspended?.randomState ?? getRandomState());
 			return;
 		}
 
@@ -292,6 +432,14 @@ export class CampaignFlowSystem extends ReactiveSystem {
 
 		// New joiners are part of the army from here on - benched later, they are still carried.
 		component.update(CampaignComponent.enrolled(component.read(), rosterOf(unitsInWorld(this.world))));
+	}
+
+	/** The turn feature opens every battle on turn one; a resumed one is already under way and gets no banner. */
+	private skipOpening(event: TurnChangedEvent): void {
+		if (this.skippingOpening) {
+			this.skippingOpening = false;
+			event.stopPropagation();
+		}
 	}
 
 	private noteCasualty(event: UnitDiedEvent): void {
@@ -366,15 +514,19 @@ export class CampaignFlowSystem extends ReactiveSystem {
 	 */
 	private write(data: CampaignData): void {
 		const snapshot = snapshotWorld(this.world, this.stateManager, this.display, data.slot, data.playtime);
-		const record = JSON.parse(JSON.stringify(CampaignComponent.toSave(data, snapshot, getRandomState()))) as Savegame;
 
-		this.repository()
-			.then((repository) => repository.save(record))
-			.then(() => {
-				this.stored.set(record.id, record);
-				this.events.dispatch("campaign:saved", { slot: record.id });
-			})
+		this.store(CampaignComponent.toSave(data, snapshot, getRandomState()))
+			.then(() => this.events.dispatch("campaign:saved", { slot: data.slot }))
 			.catch((error: unknown) => console.error("The run could not be saved:", error));
+	}
+
+	/** Writes a record to its slot; `stored` follows once the store has taken it. */
+	private async store(save: Savegame): Promise<void> {
+		const record = JSON.parse(JSON.stringify(save)) as Savegame;
+		const repository = await this.repository();
+
+		await repository.save(record);
+		this.stored.set(record.id, record);
 	}
 
 	/** The saves' repository, as a promise so a store that is not connected fails the same way a failed read does. */
@@ -386,6 +538,11 @@ export class CampaignFlowSystem extends ReactiveSystem {
 	private campaign(): CampaignDocument {
 		return parseCampaign(this.assets.getJson(CAMPAIGN_ASSET));
 	}
+}
+
+/** Whether the battle map is this state. Matched by type, so a spec can stand in a stub for the real map. */
+function isMap(state: GameState): boolean {
+	return (state.constructor as typeof GameState).type === MapState.type;
 }
 
 /** Whether what came out of the store is a save this build can take a run up from. */

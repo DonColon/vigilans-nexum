@@ -27,6 +27,8 @@ export interface SaveSlotSummary extends JsonSchema {
 	savedOn: string;
 	/** The screen it was written from, as a JPEG data URL, or "" for none. */
 	snapshot: string;
+	/** The turn of the battle the run was suspended in, or 0 when it continues at the top of its chapter. */
+	suspendedTurn: number;
 }
 
 export interface SaveSlotData extends JsonSchema {

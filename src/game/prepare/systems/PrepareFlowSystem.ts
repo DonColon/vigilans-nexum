@@ -33,6 +33,7 @@ import {
 	PREPARE_MENU,
 	prepareMenuRequest,
 	PrepareRow,
+	prepareRowIndex,
 	USE_MENU,
 	useMenuRequest
 } from "@/game/prepare/view/PrepareMenus";
@@ -75,6 +76,8 @@ import { unitById, unitsInWorld } from "@/game/units/rules/UnitLookup";
  *    use. Radiant Dawn's preparations.
  *  - **Begin** takes the screen down and sends the held `turn:changed` on,
  *    which opens the first phase the way it always has.
+ *  - **Suspend** asks the campaign to save and leave (`suspend:requested`); when the
+ *    player stays after all (`suspend:cancelled`), this menu comes back.
  */
 export class PrepareFlowSystem extends ReactiveSystem {
 	@GameCoreService(AssetStorage)
@@ -96,6 +99,7 @@ export class PrepareFlowSystem extends ReactiveSystem {
 		this.subscribe("prepare:exchangeClosed", (event) => this.onExchangeClosed(event));
 		this.subscribe("roster:confirmed", (event) => this.onRosterConfirmed(event));
 		this.subscribe("roster:closed", () => this.onRosterClosed());
+		this.subscribe("suspend:cancelled", () => this.onSuspendCancelled());
 
 		return this;
 	}
@@ -108,6 +112,12 @@ export class PrepareFlowSystem extends ReactiveSystem {
 	// --- opening and closing --------------------------------------------------
 
 	private open(scenario: string): void {
+		// A record already there is a suspended battle's, laid down by the campaign:
+		// its preparations were over when it was saved.
+		if (this.record()?.mode === PrepareMode.DONE) {
+			return;
+		}
+
 		this.close();
 
 		if (this.world.entityWith(CampaignComponent) === null) {
@@ -255,8 +265,18 @@ export class PrepareFlowSystem extends ReactiveSystem {
 			case PrepareRow.BEGIN:
 				this.begin();
 				return;
+			case PrepareRow.SUSPEND:
+				this.events.dispatch("suspend:requested", {});
+				return;
 			default:
 				return;
+		}
+	}
+
+	/** The player stays: back to the preparations menu, on the row they came from. Once the battle has begun there is no menu to return to. */
+	private onSuspendCancelled(): void {
+		if (this.record()?.mode === PrepareMode.MENU) {
+			this.offerMenu(prepareRowIndex(PrepareRow.SUSPEND));
 		}
 	}
 

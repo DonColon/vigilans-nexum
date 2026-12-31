@@ -27,6 +27,8 @@ import { CampaignSystem } from "@/game/campaign/systems/CampaignSystem";
  * The feature is the wiring; [[CampaignFlowSystem]] is the flow.
  * [[CampaignSystem]] runs the screens, keeps the run's playtime and enters
  * the battle from the chapter card; [[CampaignRenderSystem]] draws them.
+ *
+ * @see wiki/design/mechanics/Saving.md
  */
 export class CampaignFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {

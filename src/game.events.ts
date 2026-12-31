@@ -527,6 +527,18 @@ export type ObjectiveClosedEvent = GameEvent;
 /** The title screen went up. The campaign feature reads the save slot in answer, and puts the title menu up once it knows what to offer. */
 export type TitleOpenedEvent = GameEvent;
 
+/** A request to suspend the battle (from the global command menu or the preparations menu): write it down as it stands and go back to the title. The campaign feature asks the player first. */
+export type SuspendRequestedEvent = GameEvent;
+
+/** The player said yes to suspending. Written a frame later, so the slot's picture is of the map and not of the question. */
+export type SuspendConfirmedEvent = GameEvent;
+
+/** The battle was not suspended - the player stays, or the store refused it. Whoever asked can put its own menu back up. */
+export type SuspendCancelledEvent = GameEvent;
+
+/** The store took the suspended battle; the title screen follows. */
+export type SuspendSavedEvent = GameEvent;
+
 /** The save slots were read: `found` says whether any holds a run to continue. Lands after `title:opened`, once the store has answered. */
 export interface CampaignSlotReadEvent extends GameEvent {
 	found: boolean;
@@ -701,6 +713,10 @@ declare module "@/core/events/GameEvents" {
 		"objective:requested": ObjectiveRequestedEvent;
 		"objective:closed": ObjectiveClosedEvent;
 		"title:opened": TitleOpenedEvent;
+		"suspend:requested": SuspendRequestedEvent;
+		"suspend:confirmed": SuspendConfirmedEvent;
+		"suspend:cancelled": SuspendCancelledEvent;
+		"suspend:saved": SuspendSavedEvent;
 		"campaign:slotRead": CampaignSlotReadEvent;
 		"campaign:slotChosen": CampaignSlotChosenEvent;
 		"campaign:slotsClosed": CampaignSlotsClosedEvent;
