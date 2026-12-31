@@ -75,7 +75,7 @@ A tile card is a family; a name in the note, such as `thysia_floor2: ...`, means
 
 9. **Follow it into the game.**
    - A changed picture the game already loads is there at once.
-   - A new one is **not** built in on its own. Offer it: a tile needs a place on a map, a figure an entry in the lists at the top of `src/asset.manifest.ts` and the field `sprite` of a unit sheet (`add-content`).
+   - A new one is **not** built in on its own. Offer it: a tile needs a place on a map, a figure an entry in `src/asset.manifest.ts` (a head or body in the lists at the top, a finished figure as the comment at the sprites says) and the field `sprite` of a unit sheet (`add-content`).
    - A new map drawn with the tileset goes into `SCENES` in `tools/artboard/scenes.ts`.
    - Renamed or removed: the export deletes nothing. Remove the old PNG by hand, and search `src`, `tools/artboard/scenes.ts` and the maps for the old name or index first. A tile is never taken out of the atlas, since every index behind it would move; draw something else in its place or leave it.
 

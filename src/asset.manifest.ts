@@ -1,7 +1,7 @@
 import { AssetType } from "@/core/assets/Asset";
 import { AssetManifest } from "@/core/assets/AssetManifest";
 import { soundAsset, soundFiles, SoundId } from "@/game/sound/content/Sounds";
-import { FIGURE_FRAME, SPRITE_ROWS, SPRITE_STEPS, SpriteAssets } from "@/game/units/content/SpriteLayers";
+import { SPRITE_STEPS, SpriteAssets } from "@/game/units/content/SpriteLayers";
 
 /** A picture of the unit sprites, cut into frames of `frame` pixels. */
 function sprite(id: string, file: string, columns: number, rows: number, frame = 48): AssetType {
@@ -13,11 +13,10 @@ const sounds = Object.values(SoundId)
 	.flatMap(soundFiles)
 	.map((file): AssetType => ({ id: soundAsset(file), type: "audio", subtype: "sound", url: `/audio/${file}.mp3` }));
 
-/** Bodies of the classes, heads and finished figures the units and placements name, and a weapon for each weapon type. */
+/** Bodies of the classes and heads the units and placements name, and a weapon for each weapon type. */
 const bodies = ["citizen", "red-soldier_armored-knight"];
 const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "red-soldier", "generic-man", "generic-man-blond", "generic-woman"];
 const weapons = ["sword", "lance", "axe", "bow", "knife", "gauntlet", "battle-staff", "staff"];
-const figures: string[] = [];
 
 const assetManifest: AssetManifest = {
 	bundles: {
@@ -104,13 +103,14 @@ const assetManifest: AssetManifest = {
 			// How the units look, drawn by tools/art-generator/sprites: layers that are
 			// put together per unit, and figures that come finished - see
 			// src/game/units/content/SpriteLayers.ts. Only what the game's units wear is
-			// loaded; test/tools/GeneratedAssets.spec.ts finds what is missing.
+			// loaded; test/tools/GeneratedAssets.spec.ts finds what is missing. No unit wears
+			// a finished figure yet: the first one is a `sprite` under the id
+			// SpriteAssets.figure, SPRITE_STEPS by SPRITE_ROWS frames of FIGURE_FRAME pixels.
 			{ id: SpriteAssets.layers, type: "json", url: "/sprites/modular/modular.json" },
 			sprite(SpriteAssets.shadow, "modular/shadow-small", 1, 1),
 			...bodies.map((id) => sprite(SpriteAssets.body(id), `modular/bodies/${id}`, SPRITE_STEPS, 10)),
 			...heads.map((id) => sprite(SpriteAssets.head(id), `modular/heads/${id}`, 3, 1)),
 			...weapons.map((id) => sprite(SpriteAssets.weapon(id), `modular/weapons/${id}`, 4, 1)),
-			...figures.map((id) => sprite(SpriteAssets.figure(id), id, SPRITE_STEPS, SPRITE_ROWS, FIGURE_FRAME)),
 			// Made by tools/sound-generator; which ones, and when they are heard, is
 			// src/game/sound.
 			...sounds,
