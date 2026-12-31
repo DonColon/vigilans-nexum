@@ -1,0 +1,10 @@
+{
+ "songs": [
+  {
+   "id": "title-screen",
+   "title": "Title screen",
+   "loopStart": 18.3333,
+   "loopEnd": 98.3333
+  }
+ ]
+}

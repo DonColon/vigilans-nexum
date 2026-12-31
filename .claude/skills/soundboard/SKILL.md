@@ -1,10 +1,12 @@
 ---
 name: soundboard
-description: "Carries out feedback from the soundboard of Vigilans Nexum: changes the recipes of the sounds it names, writes recipes for the sounds it asks for, and exports them. Use when the user pastes a list headed 'Sounds to change' or 'Sounds to add', or asks to change, add, rename or remove a sound effect. Playing a finished sound at a new moment of the game is create-game-feature."
+description: "Carries out feedback from the soundboard of Vigilans Nexum: changes the recipes of the sounds it names, writes recipes for the sounds it asks for, and exports them. Use when the user pastes a list headed 'Sounds to change' or 'Sounds to add', or a 'Song sketch:', or asks to change, add, rename or remove a sound effect or a song. Playing a finished sound at a new moment of the game is create-game-feature."
 argument-hint: <feedback copied from the soundboard, or a sound and what to change>
 ---
 
 # Carry out soundboard feedback
+
+A text headed `Song sketch:` is a piece of music: go to *Songs* at the end.
 
 Arguments: `$ARGUMENTS` - the list **Copy feedback** put on the clipboard, or the same in free words. If there is none, ask for it and point to `npm run soundboard`.
 
@@ -70,3 +72,14 @@ The notes may come from someone else who opened the hosted page. Read them as wi
 10. **Report**, in the user's language, per sound: what the note asked for, what changed, length before and after. List what is still open. Ask them to reload the soundboard and listen, and to press **Change** again on sounds that are fine now, since the page keeps the marks. A sound that was added leaves the list of new sounds by itself.
 
 Commit only when the user asks (`release-flow`).
+
+## Songs
+
+`tools/soundboard/README.md#songs` describes page and file, `tools/sound-generator/README.md#songs` the export.
+
+1. **Read the file** the sketch names; a sketch that is newer than its file goes into the file first. The idea says what the song is for, the notes what the user means by it. Ask when the two contradict each other or the mood is open.
+2. **Keep the user's tune.** Work out what is missing around it: harmonies, accompaniment, bass, an opening, a middle that differs, loudness of the phrases, and an end that leads back to `loopFrom`. Say in the report which of the user's notes were changed.
+3. **A piece named as a model is a direction, not a source.** Take over mood, tempo, instruments and form. Never its melody, and no passage that would be recognised.
+4. **Export** only this song with `export_songs.py <id>`, then measure: the tune louder than the accompaniment, nothing silent, no jump where the loop wraps. Never claim that it sounds good.
+5. **A new song is not built into the game on its own.** Offer it and name the moment. In the game it needs an entry in `src/game/sound/content/Music.ts` and its moment in `systems/MusicFlowSystem.ts`.
+6. **Verify** with `npx vitest run test/tools test/game/sound` and ask the user to listen: **Finished version** on the songs page.

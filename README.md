@@ -152,7 +152,7 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | `objective` | what the battle is won and lost by, the "Objective" readout, the seize marker on the map, the victory / defeat banner, the restart of a lost battle |
 | `campaign` | the title screen and its menu, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
 | `prepare` | battle preparations over the map before the first turn of a run's chapter: who deploys (the deployment's capacity, deploy tiles and required units), where each stands, what each carries and the convoy |
-| `sound` | the sound effects: which sound answers which event, swing, step and cursor move, and the takes played in turn |
+| `sound` | the sound effects: which sound answers which event, swing, step and cursor move, and the takes played in turn; the music: which song is heard when |
 
 A new feature is added to this table at its install position - the [Building a feature](#building-a-feature) section says how one is built.
 

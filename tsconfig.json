@@ -44,6 +44,7 @@
 	"exclude": [
 		"tools/**/vite.config.ts",
 		"tools/level-editor/store.ts",
+		"tools/soundboard/store.ts",
 		"test/tools/**/*"
 	]
 }
