@@ -34,11 +34,16 @@
 	},
 	"include": [
 		"src/**/*",
-		"test/**/*"
+		"test/**/*",
+		"tools/artboard/**/*",
+		"tools/level-editor/**/*",
+		"tools/soundboard/**/*"
 	],
 	/* Build tooling runs in Node (tools/offline.ts, compiled by Vite); this
 	   project is typed for the browser and has no Node types. */
 	"exclude": [
+		"tools/**/vite.config.ts",
+		"tools/level-editor/store.ts",
 		"test/tools/**/*"
 	]
 }

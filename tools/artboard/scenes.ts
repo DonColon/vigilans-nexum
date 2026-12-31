@@ -17,7 +17,7 @@ export const SCENES = [
 ];
 
 /** The tile that can lie under units and see-through tiles, by the name shown. */
-export const GROUNDS = { Grass: "grass0", Sand: "sand0", Snow: "snow0", Cobble: "cobble0", "Dark floor": "darkfloor0", "Wood floor": "woodfloor0" };
+export const GROUNDS: Record<string, string> = { Grass: "grass0", Sand: "sand0", Snow: "snow0", Cobble: "cobble0", "Dark floor": "darkfloor0", "Wood floor": "woodfloor0" };
 
 /** Finished sprites that stand on the maps, in the order they are placed. */
 export const CAST = [

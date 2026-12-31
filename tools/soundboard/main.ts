@@ -1,25 +1,40 @@
-import { createRequests } from "./requests.js";
-import { PACES, SEQUENCES } from "./sequences.js";
+import { byId, contextOf, element, messageOf } from "./page";
+import { createRequests } from "./requests";
+import { type Cue, PACES, SEQUENCES } from "./sequences";
+
+/** An entry of src/assets/audio/sounds.json. */
+interface Sound {
+	id: string;
+	files: string[];
+	duration: number;
+	peak: number;
+	description: string;
+}
+
+interface Note {
+	change: boolean;
+	text: string;
+}
 
 const STORAGE = "vigilans-soundboard";
 const WAVE_BARS = 60;
 
-const byId = (id) => document.getElementById(id);
-const element = (tag, properties = {}, ...children) => {
-	const node = Object.assign(document.createElement(tag), properties);
-	node.append(...children);
-	return node;
-};
-const title = (text) => text[0].toUpperCase() + text.slice(1);
+const title = (text: string) => text[0].toUpperCase() + text.slice(1);
 
-const { sounds } = await (await fetch("./audio/sounds.json")).json();
+const { sounds }: { sounds: Sound[] } = await (await fetch("./audio/sounds.json")).json();
 const soundById = new Map(sounds.map((sound) => [sound.id, sound]));
+
+function soundOf(id: string): Sound {
+	const sound = soundById.get(id);
+	if (!sound) throw new Error(`There is no sound "${id}"`);
+	return sound;
+}
 
 // --- Notes, kept in this browser ---
 
-function readNotes() {
+function readNotes(): Record<string, Note> {
 	try {
-		return JSON.parse(localStorage.getItem(STORAGE)) ?? {};
+		return JSON.parse(localStorage.getItem(STORAGE) ?? "{}");
 	} catch {
 		return {};
 	}
@@ -41,67 +56,69 @@ function saveNotes() {
 
 // --- Playback ---
 
-let audio;
-let output;
-const buffers = new Map();
-const turns = new Map();
+let playback: { audio: AudioContext; output: GainNode } | null = null;
+const buffers = new Map<string, Promise<AudioBuffer>>();
+const turns = new Map<string, number>();
 
 /** Browsers allow sound only after a click, so the context starts with the first one. */
-function startAudio() {
-	if (!audio) {
-		audio = new AudioContext();
-		output = new GainNode(audio, { gain: byId("volume").value / 100 });
-		output.connect(audio.destination);
+async function startAudio(): Promise<AudioContext> {
+	if (!playback) {
+		const audio = new AudioContext();
+		playback = { audio, output: new GainNode(audio, { gain: Number(byId<HTMLInputElement>("volume").value) / 100 }) };
+		playback.output.connect(audio.destination);
 	}
 
-	return audio.resume();
+	const { audio } = playback;
+	await audio.resume();
+	return audio;
 }
 
-function load(file) {
-	if (!buffers.has(file)) {
-		const decoder = new OfflineAudioContext(2, 1, 44100);
-		const loading = fetch(`./audio/${file}.mp3`)
-			.then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(`Could not load ${file}`))))
-			.then((data) => decoder.decodeAudioData(data));
-		loading.catch(() => buffers.delete(file));
-		buffers.set(file, loading);
-	}
+function load(file: string): Promise<AudioBuffer> {
+	const known = buffers.get(file);
+	if (known) return known;
 
-	return buffers.get(file);
+	const decoder = new OfflineAudioContext(2, 1, 44100);
+	const loading = fetch(`./audio/${file}.mp3`)
+		.then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(`Could not load ${file}`))))
+		.then((data) => decoder.decodeAudioData(data));
+	loading.catch(() => buffers.delete(file));
+	buffers.set(file, loading);
+	return loading;
 }
 
 /** The files of a set take turns, as in the game. */
-function nextFile(id) {
-	const { files } = soundById.get(id);
+function nextFile(id: string): string {
+	const { files } = soundOf(id);
 	const turn = turns.get(id) ?? 0;
 	turns.set(id, turn + 1);
 	return files[turn % files.length];
 }
 
-function play(buffer, time = 0) {
-	const source = new AudioBufferSourceNode(audio, { buffer });
-	source.connect(output);
+function play(buffer: AudioBuffer, time: number): AudioBufferSourceNode {
+	if (!playback) throw new Error("The audio has not started");
+	const source = new AudioBufferSourceNode(playback.audio, { buffer });
+	source.connect(playback.output);
 	source.start(time);
 	return source;
 }
 
-function fail(error) {
-	byId("now").textContent = error.message;
+function fail(error: unknown) {
+	byId("now").textContent = messageOf(error);
 }
 
 // --- Sequences ---
 
 let chosen = Object.keys(SEQUENCES)[0];
-let run = null;
+let run: { sources: AudioBufferSourceNode[]; frame: number } | null = null;
 let request = 0;
 
-const lengthOf = ([, id]) => soundById.get(id).duration;
-const endOf = (sequence) => Math.max(...sequence.map((entry) => entry[0] + lengthOf(entry)));
+const lengthOf = ([, id]: Cue) => soundOf(id).duration;
+const endOf = (sequence: Cue[]) => Math.max(...sequence.map((entry) => entry[0] + lengthOf(entry)));
 
 function drawTimeline() {
 	const sequence = SEQUENCES[chosen];
 	const end = endOf(sequence);
-	const rows = [];
+	const rows: number[] = [];
 	const bars = sequence.map((entry) => {
 		const [start, id] = entry;
 		const free = rows.findIndex((until) => until <= start);
@@ -120,7 +137,7 @@ function drawTimeline() {
 function stop() {
 	request++;
 	run?.sources.forEach((source) => source.stop());
-	cancelAnimationFrame(run?.frame);
+	if (run) cancelAnimationFrame(run.frame);
 	run = null;
 	byId("play").textContent = "Play";
 	byId("now").textContent = "";
@@ -130,18 +147,19 @@ function stop() {
 
 async function start() {
 	stop();
-	const current = request;
+	const mine = request;
 	const sequence = SEQUENCES[chosen];
 	byId("play").textContent = "Loading";
 
 	try {
-		const [loaded] = await Promise.all([Promise.all(sequence.map(([, id]) => load(nextFile(id)))), startAudio()]);
-		if (current !== request) return;
+		const [loaded, audio] = await Promise.all([Promise.all(sequence.map(([, id]) => load(nextFile(id)))), startAudio()]);
+		if (mine !== request) return;
 
 		const begin = audio.currentTime + 0.08;
 		const end = endOf(sequence);
 		const bars = [...byId("timeline").querySelectorAll("i")];
-		run = { sources: loaded.map((buffer, i) => play(buffer, begin + sequence[i][0])), frame: 0 };
+		const current = { sources: loaded.map((buffer, i) => play(buffer, begin + sequence[i][0])), frame: 0 };
+		run = current;
 		byId("play").textContent = "Stop";
 
 		const tick = () => {
@@ -151,11 +169,11 @@ async function start() {
 			byId("playhead").style.left = `${Math.max(0, time / end) * 100}%`;
 			sequence.forEach((entry, i) => bars[i].classList.toggle("playing", time >= entry[0] && time < entry[0] + Math.max(lengthOf(entry), 0.12)));
 			byId("now").textContent = sequence.findLast(([second]) => second <= time)?.[1] ?? "";
-			run.frame = requestAnimationFrame(tick);
+			current.frame = requestAnimationFrame(tick);
 		};
 		tick();
 	} catch (error) {
-		if (current !== request) return;
+		if (mine !== request) return;
 		stop();
 		fail(error);
 	}
@@ -163,12 +181,12 @@ async function start() {
 
 // --- Single sounds ---
 
-function drawWave(canvas, buffer) {
+function drawWave(canvas: HTMLCanvasElement, buffer: AudioBuffer) {
 	const samples = buffer.getChannelData(0);
 	const size = samples.length / WAVE_BARS;
 	const peaks = Array.from({ length: WAVE_BARS }, (_, i) => samples.subarray(Math.floor(i * size), Math.floor((i + 1) * size)).reduce((peak, value) => Math.max(peak, Math.abs(value)), 0));
 	const loudest = Math.max(...peaks) || 1;
-	const context = canvas.getContext("2d");
+	const context = contextOf(canvas);
 	context.fillStyle = "#5b86d8";
 	peaks.forEach((peak, i) => {
 		const height = Math.max(2, (peak / loudest) * canvas.height);
@@ -176,7 +194,7 @@ function drawWave(canvas, buffer) {
 	});
 }
 
-function soundCard(sound) {
+function soundCard(sound: Sound): HTMLLIElement {
 	const note = (notes[sound.id] ??= { change: false, text: "" });
 	const canvas = element("canvas", { width: WAVE_BARS * 4, height: 38 });
 	const field = element("input", { type: "text", value: note.text, placeholder: "What should sound different?", ariaLabel: `Note on ${sound.id}`, hidden: !note.change });
@@ -185,18 +203,18 @@ function soundCard(sound) {
 	card.dataset.search = `${sound.id} ${sound.description}`.toLowerCase();
 
 	const button = element("button", { textContent: "▶ Play", ariaLabel: `Play ${sound.id}` });
-	let sources = [];
+	let sources: AudioBufferSourceNode[] = [];
 
 	// A set is heard whole, one file after the other. A second click starts it over.
 	button.onclick = async () => {
 		try {
-			const [loaded] = await Promise.all([Promise.all(sound.files.map(load)), startAudio()]);
+			const [loaded, audio] = await Promise.all([Promise.all(sound.files.map(load)), startAudio()]);
 			for (const source of sources) source.stop();
 			const begin = audio.currentTime;
 			const current = loaded.map((buffer, i) => play(buffer, begin + i * (PACES[sound.id] ?? sound.duration)));
 			sources = current;
 			card.classList.add("playing");
-			current.at(-1).onended = () => sources === current && card.classList.remove("playing");
+			current[current.length - 1].onended = () => sources === current && card.classList.remove("playing");
 		} catch (error) {
 			fail(error);
 		}
@@ -230,10 +248,10 @@ function soundCard(sound) {
 }
 
 function filterSounds() {
-	const wanted = byId("search").value.toLowerCase().trim();
+	const wanted = byId<HTMLInputElement>("search").value.toLowerCase().trim();
 
-	for (const section of byId("groups").children) {
-		for (const card of section.querySelectorAll("li")) card.hidden = !card.dataset.search.includes(wanted);
+	for (const section of byId("groups").querySelectorAll("section")) {
+		for (const card of section.querySelectorAll("li")) card.hidden = !card.dataset.search?.includes(wanted);
 		section.hidden = !section.querySelector("li:not([hidden])");
 	}
 
@@ -242,14 +260,14 @@ function filterSounds() {
 
 async function copyFeedback() {
 	const marked = sounds.filter(({ id }) => notes[id].change).map(({ id }) => `- ${id}: ${notes[id].text || "no note"}`);
-	const list = (heading, lines) => [heading, "", ...(lines.length ? lines : ["- none"])];
+	const list = (heading: string, lines: string[]) => [heading, "", ...(lines.length ? lines : ["- none"])];
 	const text = [...list("Sounds to change", marked), "", ...list("Sounds to add", requests.lines())].join("\n");
 
 	try {
 		await navigator.clipboard.writeText(text);
 		byId("copy").textContent = "Copied";
 	} catch {
-		Object.assign(byId("feedback"), { value: text, hidden: false }).select();
+		Object.assign(byId<HTMLTextAreaElement>("feedback"), { value: text, hidden: false }).select();
 		byId("copy").textContent = "Selected below";
 	}
 
@@ -280,7 +298,7 @@ byId("sequences").replaceChildren(
 	})
 );
 byId("play").onclick = () => (byId("play").textContent === "Play" ? start() : stop());
-byId("volume").oninput = ({ target }) => output && (output.gain.value = target.value / 100);
+byId("volume").oninput = () => playback && (playback.output.gain.value = Number(byId<HTMLInputElement>("volume").value) / 100);
 byId("search").oninput = filterSounds;
 byId("copy").onclick = copyFeedback;
 drawTimeline();

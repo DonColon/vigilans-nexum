@@ -1,0 +1,44 @@
+/* The look the soundboard, the artboard and the level editor share. */
+:root {
+	color-scheme: dark;
+	--background: #14264a;
+	--deep: #0d1a35;
+	--void: #0a1429;
+	--field: #1c3160;
+	--button: #2a4580;
+	--hover: #35559b;
+	--ink: #eef3ff;
+	--dim: #a9bbe0;
+	--accent: #7cc4ff;
+	--change: #ff8674;
+}
+
+::-webkit-scrollbar {
+	width: 14px;
+	height: 14px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+	background: var(--deep);
+}
+/* The border in the colour of the track leaves room around the thumb. */
+::-webkit-scrollbar-thumb {
+	min-height: 40px;
+	min-width: 40px;
+	border: 3px solid var(--deep);
+	border-radius: 7px;
+	background: var(--hover);
+}
+::-webkit-scrollbar-thumb:hover {
+	background: #5279c9;
+}
+::-webkit-scrollbar-thumb:active {
+	background: var(--accent);
+}
+
+/* Firefox knows only these; where they are set, Chrome ignores the rules above. */
+@supports not selector(::-webkit-scrollbar) {
+	* {
+		scrollbar-color: var(--hover) var(--deep);
+	}
+}

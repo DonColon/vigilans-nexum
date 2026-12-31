@@ -6,22 +6,22 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:dark;--background:#14264a;--deep:#0d1a35;--field:#1c3160;--button:#2a4580;--ink:#eef3ff;--dim:#a9bbe0;--accent:#7cc4ff;--change:#ff8674}
+@import "./theme.css";
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
 body{margin:0;background:var(--background);color:var(--ink);font:500 17px/1.5 system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-weight:600;line-height:1.05;margin:0}h1{font-size:34px}h2{font-size:23px}
 [hidden]{display:none!important}
 .inner{max-width:1240px;margin:auto;padding-inline:16px}
 button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border:0;border-radius:4px;background:var(--button);padding:6px 14px}button:hover{background:#35559b}
+button{cursor:pointer;min-height:44px;border:0;border-radius:4px;background:var(--button);padding:6px 14px}button:hover{background:var(--hover)}
 button[aria-pressed=true],.primary{background:var(--accent);color:var(--deep);font-weight:700}
-input[type=search],input[type=text],textarea{background:var(--deep);border:2px solid #35559b;border-radius:4px;min-height:44px;padding:6px 12px;font-size:16px;width:100%}
+input[type=search],input[type=text],textarea{background:var(--deep);border:2px solid var(--hover);border-radius:4px;min-height:44px;padding:6px 12px;font-size:16px;width:100%}
 input[type=range],input[type=checkbox]{accent-color:var(--accent);vertical-align:middle}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 header{background:var(--deep);padding-block:22px}header p{margin:8px 0 16px;color:var(--dim);max-width:68ch}
 .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 #sequences{margin-bottom:14px}
-#timeline{position:relative;background:#0a1429;border-radius:4px;overflow:hidden;min-height:100px;margin-bottom:12px}
+#timeline{position:relative;background:var(--void);border-radius:4px;overflow:hidden;min-height:100px;margin-bottom:12px}
 #timeline i{position:absolute;height:13px;min-width:4px;background:#3c66b8;border-radius:2px}#timeline i.playing{background:var(--accent)}
 #playhead{position:absolute;inset-block:0;left:0;width:2px;background:var(--ink)}
 #play{min-width:110px}#now{color:var(--dim)}
@@ -58,6 +58,6 @@ section{padding-block:24px 4px}
 <section id="requests" hidden><h2>New sounds</h2><ul class="sounds"></ul></section>
 <div id="groups"></div><p id="none" hidden>No sound matches the search.</p></main>
 <div style="height:60px"></div>
-<script type="module" src="./main.js"></script>
+<script type="module" src="./main.ts"></script>
 </body>
 </html>
