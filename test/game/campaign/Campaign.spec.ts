@@ -1,5 +1,5 @@
 import { test, expect, suite, afterEach } from "vitest";
-import { AssetStorage } from "@/core/assets/AssetStorage";
+import { assetManifest } from "@/asset.manifest";
 import { Entity } from "@/core/ecs/Entity";
 import { World } from "@/core/ecs/World";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
@@ -22,7 +22,6 @@ import hasanDocument from "../../support/units/hasan.unit.json";
 /** The campaign sheet, the run's record and what a chapter hands the next one - all pure. */
 suite("Campaign Test Suite", () => {
 	const world = ServiceRegistry.get<World>(World);
-	const assets = ServiceRegistry.get<AssetStorage>(AssetStorage);
 
 	world.registerComponent(UnitComponent);
 	world.registerComponent(GridPositionComponent);
@@ -46,15 +45,16 @@ suite("Campaign Test Suite", () => {
 	suite("The campaign sheet", () => {
 		test("The shipped sheet parses and every chapter's scenario documents and map are in the bundle", () => {
 			const campaign = parseCampaign(campaignDocument);
+			const loaded = new Set(Object.values(assetManifest.bundles).flatMap((assets) => assets.map(({ id }) => id)));
 
 			expect(campaign.chapters.length).toBeGreaterThanOrEqual(2);
 
 			for (const chapter of campaign.chapters) {
 				for (const kind of ["deployment", "houses", "locks", "conversations"]) {
-					expect(() => assets.getJson(scenarioAsset(kind, chapter.id)), `${kind} of "${chapter.id}"`).not.toThrow();
+					expect(loaded, `${kind} of "${chapter.id}"`).toContain(scenarioAsset(kind, chapter.id));
 				}
 
-				expect(() => assets.getJson(mapAsset(chapter.map)), `map of "${chapter.id}"`).not.toThrow();
+				expect(loaded, `map of "${chapter.id}"`).toContain(mapAsset(chapter.map));
 				expect(Object.keys(chapter.title).sort()).toStrictEqual(["de", "en"]);
 			}
 		});

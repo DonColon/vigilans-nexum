@@ -294,10 +294,11 @@ suite("Campaign Flow Test Suite", () => {
 
 	suite("The prologue, on the shipped campaign", () => {
 		const fixture = assets.getJson(CAMPAIGN_ASSET);
+		const prologue = campaignDocument.chapters.filter((chapter) => chapter.prologue);
 
 		beforeEach(() => {
 			// With a chapter after it, to see what the prologue lets through.
-			assets.setJson(CAMPAIGN_ASSET, { ...campaignDocument, chapters: [...campaignDocument.chapters, specCampaign.chapters[1]] });
+			assets.setJson(CAMPAIGN_ASSET, { ...campaignDocument, chapters: [...prologue, specCampaign.chapters[1]] });
 		});
 
 		afterEach(() => {
@@ -367,8 +368,8 @@ suite("Campaign Flow Test Suite", () => {
 			expect(campaign()).toMatchObject({ chapter: "chapter-two", slot: CAMPAIGN_SLOT, roster: [], fallen: [], convoy: [], casualties: [] });
 		});
 
-		test("The shipped campaign ends with the soldier: won, it returns to the title", async () => {
-			assets.setJson(CAMPAIGN_ASSET, campaignDocument);
+		test("A campaign that ends with the soldier returns to the title once he is beaten", async () => {
+			assets.setJson(CAMPAIGN_ASSET, { ...campaignDocument, chapters: prologue });
 			stash(CampaignComponent.begin(CAMPAIGN_SLOT, "bellum-soldier"));
 			await openTitle();
 			choose(TitleRow.CONTINUE);

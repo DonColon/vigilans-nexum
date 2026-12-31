@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Level editor</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import "../soundboard/theme.css";
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100vh;display:grid;grid-template:auto minmax(0,1fr) / 210px minmax(0,1fr) 7px var(--panels,560px);background:var(--background);color:var(--ink);font:500 15px/1.4 system-ui,sans-serif}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0}h1{font-size:20px}h2{font-size:15px}h3{font-size:14px;color:var(--dim);margin-block:14px 6px}
+[hidden]{display:none!important}
+canvas{image-rendering:pixelated;display:block}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:34px;border:0;border-radius:4px;background:var(--button);padding:4px 11px}button:hover:enabled{background:var(--hover)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],button[aria-selected=true],.primary:enabled{background:var(--accent)!important;color:var(--deep);font-weight:700}
+input:not([type=checkbox],[type=color]),textarea,select{background:var(--deep);border:2px solid var(--hover);border-radius:4px;min-height:34px;padding:3px 8px;width:100%}
+input[type=color]{width:100%;height:34px;padding:2px;background:var(--deep);border:2px solid var(--hover);border-radius:4px}
+input[type=checkbox]{accent-color:var(--accent);vertical-align:middle}
+textarea{resize:vertical;height:170px;font:13px/1.4 ui-monospace,monospace;tab-size:2}
+:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.row select{width:auto}
+header{grid-column:1/-1;background:var(--deep);padding:10px 14px}.group{border-left:2px solid var(--button);padding-left:12px}
+.section{background:var(--field);border-radius:6px;margin-bottom:10px;flex:none}.section h2 button{width:100%;text-align:left;background:none;font-weight:600;min-height:38px;padding:4px 12px}.section h2 button:hover{background:var(--button)}
+.section h2 button::before{content:"▾";display:inline-block;width:18px;color:var(--accent)}.section.closed h2 button::before{content:"▸"}.section.closed .body{display:none}
+.body{padding:2px 12px 12px}.body>:first-child{margin-top:0}
+.list{display:grid;gap:3px}.list button{display:flex;justify-content:space-between;gap:10px;min-height:30px;padding-block:3px;text-align:left}.list small{color:var(--dim)}.list [aria-pressed=true] small{color:inherit}
+dialog{background:var(--background);color:inherit;border:2px solid var(--hover);border-radius:8px;padding:18px;width:min(460px,92vw)}dialog::backdrop{background:#060c1ab0}dialog h2{font-size:20px}#new-problem{color:var(--change);margin:0 0 10px}#new-problem:empty{display:none}
+#saving{color:var(--dim)}#saving.problem{color:var(--change)}
+nav,aside{overflow:auto;padding:4px 12px 20px}nav{padding:12px}#edge{cursor:col-resize;background:var(--button);touch-action:none}#edge:hover{background:var(--accent)}
+aside{display:flex;flex-direction:column}#tiles{flex:1;display:flex;flex-direction:column;min-height:760px}nav{border-right:2px solid var(--button)}
+nav h3{margin:16px 0 6px}nav .list button{display:grid;gap:0}nav .list small{font-size:12px;line-height:1.25}#new{width:100%}
+main{display:grid;grid-template-rows:minmax(0,1fr) auto auto;background:var(--void)}
+#viewport{overflow:auto;display:grid}#map{margin:auto;touch-action:none;cursor:crosshair}
+#under{background:var(--deep);padding:7px 12px;min-height:36px}
+#problems{margin:0;padding:8px 12px 8px 30px;background:var(--deep);max-height:120px;overflow:auto;color:var(--change)}#problems:empty{display:none}
+#tabs{position:sticky;top:-4px;z-index:1;background:var(--background);padding-block:10px;display:flex;gap:6px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-block:8px}.fields label{display:grid;gap:2px;color:var(--dim);font-size:13px}.fields label.check{display:flex;gap:7px;align-items:center;min-height:34px;align-self:end}.fields .wide{grid-column:1/-1}
+.note{color:var(--dim);margin:6px 0;font-size:13px}
+#brushes button,#pens button{min-height:32px}#idea{height:90px;font:inherit}#note-text{height:70px;font:inherit;margin-top:8px}#notes{margin-top:8px}#copied{height:150px;margin-top:8px}
+#layers{list-style:none;margin:0;padding:0;max-height:190px;overflow:auto;flex:none}#layers li{display:flex;gap:8px;align-items:center;margin-bottom:3px}#layers button{flex:1;text-align:left;min-height:28px;padding-block:2px}
+#layer-name{width:130px}#search{flex:1}#layers+.row{margin-top:8px}
+.body>.row+.row{margin-top:8px}.body>button+button{margin-left:6px}
+.section.grow:not(.closed){flex:1;display:flex;flex-direction:column;min-height:320px}.grow .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#tileset-view{flex:1;overflow:auto;border-radius:4px;background:#59616b;min-height:220px}#tileset{cursor:crosshair;touch-action:none}
+.samples{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;align-content:start;grid-auto-rows:max-content}.samples button{display:grid;gap:4px;justify-items:center;padding:8px;font-size:13px}
+.legend{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header class="row">
+<h1 id="title">Level editor</h1>
+<span class="row group"><button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Y">Redo</button><button id="save" class="primary" title="Ctrl+S">Save</button></span>
+<span class="row group">
+<label>Size <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2" selected>2× as in the game</option><option value="3">3×</option></select></label>
+<label><input id="light" type="checkbox" checked> Light</label>
+<label><input id="units" type="checkbox" checked> Units</label>
+<label><input id="sketched" type="checkbox" checked> Sketch</label>
+<label><input id="terrain" type="checkbox"> Terrain</label>
+<label><input id="grid" type="checkbox"> Grid</label>
+<label><input id="moving" type="checkbox" checked> Animate</label></span>
+<span id="saving" role="status"></span><button id="overwrite" hidden>Overwrite</button>
+</header>
+<nav aria-label="Levels"><button id="new" class="primary">New level</button><div id="battles"></div></nav>
+<main><div id="viewport"><canvas id="map"></canvas></div><ul id="problems" aria-label="Problems"></ul><div id="under"></div></main>
+<div id="edge" title="Drag to change the width"></div>
+<aside>
+<div id="tabs" role="tablist"><button role="tab" data-tab="sketch">Sketch</button><button role="tab" data-tab="level">Level</button><button role="tab" data-tab="tiles">Tiles</button><button role="tab" data-tab="things">Units and things</button><button role="tab" data-tab="lights">Lights</button></div>
+<div id="sketch" role="tabpanel">
+<section class="section" data-section="idea"><h2>Idea</h2><div class="body"><textarea id="idea" aria-label="Idea" placeholder="What happens here, who fights whom, what makes it special?"></textarea></div></section>
+<section class="section" data-section="draw"><h2>Draw</h2><div class="body">
+<div id="brushes" class="row" role="group" aria-label="What to draw"></div>
+<div id="pens" class="row" role="group" aria-label="How to draw"><button data-pen="1">Thin</button><button data-pen="3">Medium</button><button data-pen="5">Thick</button><button data-pen="0">Rectangle</button></div>
+<p class="note">Only what you mean, not which tiles. The right mouse button erases.</p>
+</div></section>
+<section class="section" data-section="notes"><h2>Notes</h2><div class="body">
+<button id="note-add">Write a note</button>
+<div id="note" hidden><textarea id="note-text" aria-label="Text of the note" placeholder="A river with a bridge, or: ambush from turn 3"></textarea><button id="note-delete">Delete note</button></div>
+<div id="notes" class="list"></div>
+</div></section>
+<section class="section" data-section="handover"><h2>For Claude</h2><div class="body">
+<button id="copy" class="primary">Copy for Claude</button>
+<p class="note">Copies the idea, the notes, the units and the drawing as text. Paste it in Claude Code.</p>
+<textarea id="copied" aria-label="Sketch to copy" readonly hidden></textarea>
+</div></section>
+</div>
+<div id="level" role="tabpanel"></div>
+<div id="tiles" role="tabpanel">
+<section class="section" data-section="layers"><h2>Layers</h2><div class="body">
+<ul id="layers"></ul>
+<div class="row"><input id="layer-name" type="text" aria-label="Name of the layer" autocomplete="off"><button id="layer-add">Add layer</button><button id="layer-up">Up</button><button id="layer-down">Down</button><button id="layer-delete">Delete</button><label><input id="highlight" type="checkbox"> Highlight</label></div>
+</div></section>
+<section class="section" data-section="tools"><h2>Tools</h2><div class="body">
+<div id="tools" class="row" role="group" aria-label="Tool"><button data-tool="stamp" title="B">Stamp</button><button data-tool="rectangle" title="R">Rectangle</button><button data-tool="fill" title="F">Fill</button><button data-tool="erase" title="E">Erase</button><label title="Each tile is any one of the chosen tiles"><input id="random" type="checkbox"> Random</label></div>
+</div></section>
+<section class="section grow" data-section="palette"><h2>What to paint with</h2><div class="body">
+<div class="row"><div id="sources" class="row" role="tablist"><button role="tab" data-source="tileset">Tileset</button><button role="tab" data-source="terrains">Terrains</button><button role="tab" data-source="houses">Houses</button></div>
+<input id="search" type="search" list="tile-names" placeholder="Find a tile" aria-label="Find a tile"><select id="tileset-zoom" aria-label="Size of the tileset"><option value="1">1×</option><option value="1.5" selected>1.5×</option><option value="2">2×</option></select></div>
+<p id="chosen" class="note" role="status"></p>
+<div id="tileset-view"><canvas id="tileset"></canvas></div><div id="terrains-view" class="samples"></div><div id="houses-view" class="samples"></div>
+</div></section>
+</div>
+<div id="things" role="tabpanel"></div>
+<div id="lights" role="tabpanel"></div>
+</aside>
+<dialog id="new-level" aria-labelledby="new-title"><form id="new-form" novalidate>
+<h2 id="new-title">New level</h2>
+<div class="fields">
+<label class="wide">Name, also of its files <input id="new-id" type="text" placeholder="sarvand-gate" autocomplete="off" spellcheck="false"></label>
+<label class="wide">Map <select id="new-kind"><option value="empty">A new, empty map</option><option value="copy">A copy of another map</option><option value="shared">A map that exists; changes show in every level on it</option></select></label>
+<label data-for="empty">Columns <input id="new-columns" type="number" min="1" max="200" value="30"></label>
+<label data-for="empty">Rows <input id="new-rows" type="number" min="1" max="200" value="20"></label>
+<label data-for="empty" class="wide">Ground <select id="new-ground"></select></label>
+<label data-for="copy shared" class="wide">Which one <select id="new-map"></select></label>
+</div>
+<p id="new-problem" role="alert"></p>
+<div class="row"><button class="primary">Create</button><button id="new-cancel" type="button">Cancel</button></div>
+</form></dialog>
+<datalist id="tile-names"></datalist><datalist id="rewards"></datalist>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

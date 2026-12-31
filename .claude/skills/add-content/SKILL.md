@@ -68,6 +68,17 @@ Everything a document refers to by id must exist where the loader looks it up - 
 
 7. **Report**: the files written, every id introduced, the matchup numbers from step 5, and anything left open (art frames chosen by eye, German text to check).
 
+To make a level, move units or change tiles and lights by hand, the user has `npm run level-editor` ([README](../../../tools/level-editor/README.md)); it saves into the same documents.
+
+## A sketch from the level editor
+
+A message that begins with `Level sketch: <level>` was copied from there. It is what the user means, not a finished level: the drawing says where forest or water is, not which tiles; units stand about where they should.
+
+1. Read the text; where it says that not everything is saved, it is newer than the files.
+2. The level is design, so its page in `wiki/design/levels/` comes first, with `levelcraft`: ask what the sketch leaves open, then write the page.
+3. Build the level from the page by the procedure above. Keep the places and the shape of the sketch; say where you left it and why.
+4. The sketch in `tools/level-editor/sketches/` stays until the user has seen the level.
+
 ## Definition of done
 
 - [ ] Document parses: `format` and `version` right, every required field present, ids unique
