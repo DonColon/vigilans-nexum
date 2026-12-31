@@ -49,6 +49,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+**A battle can be suspended, as in Fire Emblem** (decided by Dardan, 2026-12-31)
+- **Saving in a battle returns to the main menu, and the save is discarded when it is resumed.** The player can stop at any time without losing the battle, but cannot use the save to take a decision back. Whoever resumes and quits without saving again starts at the beginning of the battle. New page: *Saving* in the mechanics.
+- **Proposed with it, not yet confirmed: the dice are saved with the battle.** Otherwise leaving and coming back would reroll a bad attack.
+
 **The sound effect list names every sound that exists** (decided by Dardan, 2026-12-30)
 - **37 sounds the generator already makes were missing from *Sound Effects*** and are listed now: seven Nexus abilities, the eight triple reactions, the start of six field effects, eight status effects (a table of their own), teleporting, and single cues for combat, experience, bond and staves. Text and length describe the finished sound.
 

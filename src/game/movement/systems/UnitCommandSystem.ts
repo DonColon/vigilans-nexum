@@ -400,6 +400,9 @@ export class UnitCommandSystem extends ReactiveSystem {
 			} else if (event.row === UnitMenuRow.OPTIONS) {
 				// Likewise the options feature, which owns the settings screen.
 				this.events.dispatch("options:requested", {});
+			} else if (event.row === UnitMenuRow.SUSPEND) {
+				// The campaign feature asks first, then saves the battle and leaves it.
+				this.events.dispatch("suspend:requested", {});
 			} else if (event.row === UnitMenuRow.END_TURN) {
 				this.events.dispatch("turn:end", {});
 			}

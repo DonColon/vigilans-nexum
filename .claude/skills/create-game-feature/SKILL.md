@@ -77,6 +77,7 @@ The comment on the feature class ends with `@see wiki/design/<page>.md`, one lin
 - [ ] `<Name>Feature.ts` is wiring only; every system, state and command it registers exists
 - [ ] Reactive systems registered without a priority; scheduled ones with a priority from the bands
 - [ ] Map-lifetime entities created on `map:ready`, removed on `map:closed`
+- [ ] A record kept for the length of a battle is named in `BATTLE_RECORDS` (`src/game/campaign/rules/Suspension.ts`), or a resumed battle forgets it
 - [ ] Every event declared in `src/game.events.ts` with a doc comment
 - [ ] Every `static type` (components, states) is a stable, unique string
 - [ ] i18n keys in both locales

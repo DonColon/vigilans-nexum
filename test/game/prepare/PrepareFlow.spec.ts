@@ -251,7 +251,7 @@ suite("Prepare Flow Test Suite", () => {
 
 		expect(opened).toBe(1);
 		expect(types()).toStrictEqual([MapState.type, PrepareState.type, MenuState.type]);
-		expect(menu()?.read()).toMatchObject({ id: PREPARE_MENU, ids: [PrepareRow.UNITS, PrepareRow.FORMATION, PrepareRow.ITEMS, PrepareRow.BEGIN] });
+		expect(menu()?.read()).toMatchObject({ id: PREPARE_MENU, ids: [PrepareRow.UNITS, PrepareRow.FORMATION, PrepareRow.ITEMS, PrepareRow.BEGIN, PrepareRow.SUSPEND] });
 		expect(record()).toMatchObject({ mode: PrepareMode.MENU, capacity: 4, required: ["dardan-niveli", "hasan-eyletmez"], holding: true, turnNumber: 1, turnPhase: "player" });
 		expect(record().slots).toHaveLength(4);
 
@@ -274,6 +274,16 @@ suite("Prepare Flow Test Suite", () => {
 		expect(turns).toHaveLength(1);
 	});
 
+	test("A resumed battle whose preparations were over does not open them again", () => {
+		// The campaign lays a suspended battle's record down before this feature looks.
+		world.createEntity().addComponent(PrepareComponent, PrepareComponent.finished(PrepareComponent.open(4, [], [])));
+		open();
+
+		expect(opened).toBe(0);
+		expect(types()).not.toContain(PrepareState.type);
+		expect(record().mode).toBe(PrepareMode.DONE);
+	});
+
 	test("Without a run the map opens the way it always has", () => {
 		stateManager.switch(MapState);
 		frame();
@@ -294,6 +304,27 @@ suite("Prepare Flow Test Suite", () => {
 		// The held turn went on, and the banner went up on it.
 		expect(turns).toStrictEqual([expect.objectContaining({ number: 1, phase: "player" })]);
 		expect(types()).toStrictEqual([MapState.type, PhaseBannerState.type]);
+	});
+
+	test("Suspend asks to leave, and staying brings the preparations menu back on that row", () => {
+		let requested = 0;
+		const unsubscribe = eventBus.subscribe("suspend:requested", () => requested++);
+
+		open();
+		choose(PrepareRow.SUSPEND);
+		eventBus.processQueue();
+		unsubscribe();
+		expect(requested).toBe(1);
+
+		// The campaign feature is what asks; this is its answer when the player stays.
+		if (stateManager.peek() instanceof MenuState) {
+			stateManager.pop();
+		}
+		eventBus.dispatch("suspend:cancelled", {});
+		eventBus.processQueue();
+
+		expect(types()).toStrictEqual([MapState.type, PrepareState.type, MenuState.type]);
+		expect(menu()?.read()).toMatchObject({ id: PREPARE_MENU, selectedIndex: 4 });
 	});
 
 	test("Backing out of the preparations menu puts it straight back up", () => {

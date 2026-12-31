@@ -34,8 +34,8 @@ suite("Global Menu Test Suite", () => {
 		const request = globalCommandRequest();
 
 		expect(request.id).toBe(GLOBAL_MENU);
-		expect(request.ids).toStrictEqual([UnitMenuRow.OBJECTIVE, UnitMenuRow.UNITS, UnitMenuRow.OPTIONS, UnitMenuRow.END_TURN]);
-		expect(request.items).toStrictEqual([i18n("menu.objective"), i18n("menu.units"), i18n("menu.options"), i18n("menu.endTurn")]);
+		expect(request.ids).toStrictEqual([UnitMenuRow.OBJECTIVE, UnitMenuRow.UNITS, UnitMenuRow.OPTIONS, UnitMenuRow.SUSPEND, UnitMenuRow.END_TURN]);
+		expect(request.items).toStrictEqual([i18n("menu.objective"), i18n("menu.units"), i18n("menu.options"), i18n("menu.suspend"), i18n("menu.endTurn")]);
 
 		// Ending the turn is the one row here that cannot be taken back, so it is last.
 		expect(request.ids?.[request.ids.length - 1]).toBe(UnitMenuRow.END_TURN);
