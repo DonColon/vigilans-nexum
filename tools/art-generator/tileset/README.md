@@ -3,8 +3,9 @@
 Python scripts that draw the tileset and lay out the maps of the chapters and twelve sample maps.
 
 ```bash
-pip install -r tools/art-generator/requirements.txt
-python tools/art-generator/tileset/export_tiles.py
+py -3.13 -m venv tools/art-generator/.venv   # once, on Windows
+tools/art-generator/.venv/Scripts/python -m pip install -r tools/art-generator/requirements.txt
+tools/art-generator/.venv/Scripts/python tools/art-generator/tileset/export_tiles.py
 ```
 
 | Output | Content |

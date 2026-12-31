@@ -118,3 +118,6 @@ playwright-report/
 tools/art-generator/*/output/
 tools/sound-generator/output/
 __pycache__/
+
+# Python environments of the generators
+.venv/

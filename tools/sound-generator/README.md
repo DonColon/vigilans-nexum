@@ -3,8 +3,9 @@
 Python scripts that compute the sound effects of the game and write them into `src/assets/audio`.
 
 ```bash
-pip install -r tools/sound-generator/requirements.txt
-python tools/sound-generator/export_sounds.py
+py -3.13 -m venv tools/sound-generator/.venv   # once, on Windows
+tools/sound-generator/.venv/Scripts/python -m pip install -r tools/sound-generator/requirements.txt
+tools/sound-generator/.venv/Scripts/python tools/sound-generator/export_sounds.py
 ```
 
 With ids behind it, the script exports only those sounds: `export_sounds.py hit/normal ui/confirm`.

@@ -60,8 +60,8 @@ A tile card is a family; a name in the note, such as `thysia_floor2: ...`, means
 6. **Export** what changed:
 
    ```bash
-   python tools/art-generator/sprites/export_sprites.py
-   python tools/art-generator/tileset/export_tiles.py
+   tools/art-generator/.venv/Scripts/python tools/art-generator/sprites/export_sprites.py
+   tools/art-generator/.venv/Scripts/python tools/art-generator/tileset/export_tiles.py
    ```
 
    Each writes everything of its kind, but unchanged art comes out byte for byte the same. The packages are in `tools/art-generator/requirements.txt`; where `python` is missing or lacks them, make a virtual environment outside the repository. Never use `--overwrite-maps`: it destroys maps edited by hand. To redraw one sample map, delete its two files first, and only after checking that nobody edited them.
@@ -76,8 +76,8 @@ A tile card is a family; a name in the note, such as `thysia_floor2: ...`, means
 9. **Follow it into the game.**
    - A changed picture the game already loads is there at once.
    - A new one is **not** built in on its own. Offer it: a tile needs a place on a map, a figure an entry in the lists at the top of `src/asset.manifest.ts` and the field `sprite` of a unit sheet (`add-content`).
-   - A new map drawn with the tileset goes into `SCENES` in `tools/artboard/scenes.js`.
-   - Renamed or removed: the export deletes nothing. Remove the old PNG by hand, and search `src`, `tools/artboard/scenes.js` and the maps for the old name or index first. A tile is never taken out of the atlas, since every index behind it would move; draw something else in its place or leave it.
+   - A new map drawn with the tileset goes into `SCENES` in `tools/artboard/scenes.ts`.
+   - Renamed or removed: the export deletes nothing. Remove the old PNG by hand, and search `src`, `tools/artboard/scenes.ts` and the maps for the old name or index first. A tile is never taken out of the atlas, since every index behind it would move; draw something else in its place or leave it.
 
 10. **Verify**: `npx vitest run test/tools test/game/campaign`, and `npm run lint` if TypeScript changed. Delete the `__pycache__` folders and `output/` if you made them.
 
