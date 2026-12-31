@@ -10,19 +10,20 @@ It loads the pictures straight from `src/assets/`, where the scripts of the [art
 
 | File | Content |
 |---|---|
-| `scenes.js` | the maps, the units that stand on them, the grounds to choose from |
-| `catalog.js` | the cards: which tiles belong together and how they are laid out, which layers make a unit |
-| `main.js` | the page: drawing, animation, notes |
+| `scenes.ts` | the maps, the units that stand on them, the grounds to choose from |
+| `catalog.ts` | the cards: which tiles belong together and how they are laid out, which layers make a unit |
+| `drawing.ts` | loading pictures, putting units together, light; the level editor uses it too |
+| `main.ts` | the page: drawing, animation, notes |
 
 - **Change** marks a card and takes a note. **Add art** asks for something that is missing, by `category/name` and a description. **Copy feedback** copies both as a list. Everything stays in the browser until then.
 - A click on a tile in a card adds its name to the note.
 - A click on a map names everything that lies there; each name leads to its card.
 
-Units made of layers are put together by `compose.js` of the [unit builder](../unit-builder/README.md), which is also the page to try out combinations.
+Units made of layers are put together by `compose.ts` of the [unit builder](../unit-builder/README.md), which is also the page to try out combinations.
 
 To have the feedback carried out, paste the list behind `/artboard` in Claude Code: the [skill](../../.claude/skills/artboard/SKILL.md) changes and adds the drawings in the art generator and exports them.
 
-The form for missing art is `requests.js` of the soundboard.
+The form for missing art is `requests.ts` of the soundboard.
 
 ## Hosting
 

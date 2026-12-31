@@ -1,16 +1,19 @@
+/** A sound at a second: [second, sound id]. */
+export type Cue = [number, string];
+
 /** Repeats a sound, for steps and bars. */
-const repeat = (start, id, count, gap) => Array.from({ length: count }, (_, i) => [start + i * gap, id]);
+const repeat = (start: number, id: string, count: number, gap: number) => Array.from({ length: count }, (_, i): Cue => [start + i * gap, id]);
 
 /** Plays sounds one after the other. */
-const inTurn = (gap, folder, names) => names.map((name, i) => [i * gap, `${folder}/${name}`]);
+const inTurn = (gap: number, folder: string, names: string[]) => names.map((name, i): Cue => [i * gap, `${folder}/${name}`]);
 
 const ELEMENTS = ["pyro", "hydro", "cryo", "electro", "aero", "geo", "dendro", "lux", "umbra"];
 
 /** Seconds from one file of a set to the next: steps and ticks as fast as in the game, the others with room to hear them. Any other set plays end to end. */
-export const PACES = { "step/grass": 0.11, "step/armor": 0.11, "step/hooves": 0.34, "step/wings": 0.5, "weapon/sword": 0.8, "hit/normal": 0.8, "exp/tick": 0.06 };
+export const PACES: Record<string, number> = { "step/grass": 0.11, "step/armor": 0.11, "step/hooves": 0.34, "step/wings": 0.5, "weapon/sword": 0.8, "hit/normal": 0.8, "exp/tick": 0.06 };
 
-/** The sounds the way they follow each other in the game, as [second, sound id]. */
-export const SEQUENCES = {
+/** The sounds the way they follow each other in the game, as cues. */
+export const SEQUENCES: Record<string, Cue[]> = {
 	"Full turn": [
 		[0, "phase/player"],
 		...repeat(2.4, "ui/cursor-move", 4, 0.14),
@@ -92,7 +95,7 @@ export const SEQUENCES = {
 		[24.2, "nexus/bloodoath"],
 		[28, "nexus/dawnbreak"]
 	],
-	Elements: ELEMENTS.flatMap((element, i) => [
+	Elements: ELEMENTS.flatMap((element, i): Cue[] => [
 		[i * 2.8, `magic/${element}-cast`],
 		[i * 2.8 + 1.05, `magic/${element}-hit`]
 	]),

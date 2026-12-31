@@ -10,9 +10,11 @@ It loads the sounds and `sounds.json` straight from `src/assets/audio/`, where `
 
 | File | Content |
 |---|---|
-| `sequences.js` | the sequences, as seconds and sound ids, and the pace of the sets |
-| `main.js` | the page: playback, timeline, notes |
-| `requests.js` | the form and the list of what is missing, shared with the artboard |
+| `sequences.ts` | the sequences, as seconds and sound ids, and the pace of the sets |
+| `main.ts` | the page: playback, timeline, notes |
+| `requests.ts` | the form and the list of what is missing, shared with the artboard |
+| `page.ts` | small helpers for elements and canvases, shared with the artboard and the level editor |
+| `theme.css` | colours and scrollbars, shared with both too |
 
 A sound that repeats a lot, such as a step, is a set of files the game plays in turn. **Play** plays the whole set, so a note is about all of it.
 

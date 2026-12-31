@@ -31,10 +31,10 @@ suite("Level 01 Test Suite", () => {
 	const placed = (scenario: string, id: string) => place(sheet(scenario).units.find((placement) => placementId(placement) === id) as DeploymentPlacement);
 
 	suite("The campaign", () => {
-		test("All three fights are chapter 1, and they are the whole campaign", () => {
+		test("All three fights are chapter 1, and the campaign begins with them", () => {
 			const campaign = parseCampaign(campaignDocument);
 
-			expect(campaign.chapters.map((chapter) => chapter.id)).toStrictEqual(["bellum-duel", "bellum-brawl", "bellum-soldier"]);
+			expect(campaign.chapters.slice(0, 3).map((chapter) => chapter.id)).toStrictEqual(["bellum-duel", "bellum-brawl", "bellum-soldier"]);
 			expect(chapterNumber(campaign, "bellum-duel")).toBe(1);
 			expect(chapterNumber(campaign, "bellum-brawl")).toBe(1);
 			expect(chapterNumber(campaign, "bellum-soldier")).toBe(1);

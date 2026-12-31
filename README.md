@@ -115,7 +115,7 @@ vigilans-nexum
 │   ├── core                      # one spec per framework class
 │   ├── game                      # one folder per feature
 │   └── tools                     # specs that run in Node: build tooling, generated assets, wiki references
-├── tools                         # shippedAssets.ts, offline.ts (build steps); art-generator: Python scripts for sprites and tileset; unit-builder: page to try out the sprite layers (npm run unit-builder); sound-generator: Python scripts for sound effects; soundboard: page to listen to them (npm run soundboard); artboard: page to look at maps, units and tiles (npm run artboard)
+├── tools                         # shippedAssets.ts, offline.ts (build steps); art-generator: Python scripts for sprites and tileset; unit-builder: page to try out the sprite layers (npm run unit-builder); sound-generator: Python scripts for sound effects; soundboard: page to listen to them (npm run soundboard); artboard: page to look at maps, units and tiles (npm run artboard); level-editor: page to view and change the levels (npm run level-editor)
 ├── wiki                          # the design document: design, story, notes (see wiki/README.md)
 ├── eslint.config.js              # includes the import-direction rules
 ├── tsconfig.json, vite.config.ts, vitest.config.ts, vitest.setup.ts

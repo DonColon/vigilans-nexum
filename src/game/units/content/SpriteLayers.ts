@@ -2,7 +2,7 @@
  * The layers a unit's figure is put together from, as
  * `tools/art-generator/sprites` writes them to `sprites/modular/modular.json`.
  * Only what a unit on foot needs is described here: no class of the game rides
- * yet. `tools/unit-builder/compose.js` puts the same layers together, mounts
+ * yet. `tools/unit-builder/compose.ts` puts the same layers together, mounts
  * included.
  */
 export interface SpriteLayers {

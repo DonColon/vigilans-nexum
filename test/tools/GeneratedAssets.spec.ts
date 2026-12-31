@@ -5,9 +5,9 @@ import { assetManifest } from "../../src/asset.manifest";
 import { parseTileAnimations, tileAnimationsAsset } from "../../src/game/map/content/TileAnimations";
 import { parseTileMapDocument } from "../../src/game/map/content/TileMapFormat";
 import { WeaponType } from "../../src/game/units/content/UnitCatalog";
-import { tileCards, unitCards } from "../../tools/artboard/catalog.js";
-import { CAST, GROUNDS, SCENES } from "../../tools/artboard/scenes.js";
-import { SEQUENCES } from "../../tools/soundboard/sequences.js";
+import { tileCards, unitCards } from "../../tools/artboard/catalog";
+import { CAST, GROUNDS, SCENES } from "../../tools/artboard/scenes";
+import { SEQUENCES } from "../../tools/soundboard/sequences";
 import { soundAsset, soundFiles, SoundId } from "../../src/game/sound/content/Sounds";
 import { bodyOf, isFigure, SpriteAssets } from "../../src/game/units/content/SpriteLayers";
 import { MapTheme } from "../../src/game/map/view/MapTheme";
@@ -94,7 +94,11 @@ suite("Generated Assets Test Suite", () => {
 		expect([...new Set(tiles.flatMap(({ pieces }) => pieces.map(({ name }) => name)))].sort()).toEqual(Object.keys(index).sort());
 		expect(ids).toEqual(expect.arrayContaining([...finished, ...Object.keys(modular.heads).map((id) => `head/${id}`)]));
 		expect(units.filter(({ unit }) => unit && !(unit.body in modular.bodies))).toEqual([]);
-		expect(drawn.sort()).toEqual(SCENES.map((name) => `${name}.tilemap.json`).sort());
+		// The maps of levels made by hand are in the level editor.
+		const played = readdirSync("src/assets/data/deployments").map((file) => `${read(join("src/assets/data/deployments", file)).map}.tilemap.json`);
+		const scenes = SCENES.map((name) => `${name}.tilemap.json`);
+		expect(scenes.filter((file) => !drawn.includes(file))).toEqual([]);
+		expect(drawn.filter((file) => !scenes.includes(file) && !played.includes(file))).toEqual([]);
 		expect(CAST.filter((id) => !finished.includes(id))).toEqual([]);
 		expect(Object.values(GROUNDS).filter((name) => !(name in index))).toEqual([]);
 	});

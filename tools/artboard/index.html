@@ -6,7 +6,7 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:dark;--background:#1d2a22;--deep:#131d17;--field:#283a2f;--button:#3a5544;--hover:#4a6b56;--ink:#f1f5e9;--dim:#b4c6b4;--accent:#f0c674;--change:#ff8674}
+@import "../soundboard/theme.css";
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:150px}
 body{margin:0;background:var(--background);color:var(--ink);font:500 17px/1.5 system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-weight:600;line-height:1.05;margin:0}h1{font-size:34px}h2{font-size:23px}
@@ -21,7 +21,7 @@ select{width:auto}input[type=checkbox]{accent-color:var(--accent);vertical-align
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 header{background:var(--deep);padding-block:22px}header p{margin:8px 0 16px;color:var(--dim);max-width:68ch}
 .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-#viewport{overflow:auto;max-height:75vh;margin-block:14px;border-radius:4px;background:#0a100c}
+#viewport{overflow:auto;max-height:75vh;margin-block:14px;border-radius:4px;background:var(--void)}
 #map{cursor:crosshair;margin:auto}
 #found{min-height:44px;color:var(--dim)}
 .bar{position:sticky;top:0;z-index:2;background:var(--background);padding-block:12px;border-bottom:2px solid var(--button)}
@@ -67,6 +67,6 @@ section{padding-block:24px 4px}
 <section id="requests" hidden><h2>New art</h2><ul class="cards"></ul></section>
 <div id="groups"></div><p id="none" hidden>Nothing matches.</p></main>
 <div style="height:60px"></div>
-<script type="module" src="./main.js"></script>
+<script type="module" src="./main.ts"></script>
 </body>
 </html>

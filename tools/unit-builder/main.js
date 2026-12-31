@@ -1,4 +1,4 @@
-import { bodyFor, classesFor, compose } from "./compose.js";
+import { bodyFor, classesFor, compose } from "./compose.ts";
 
 const LAYERS = "/sprites/modular";
 const TIERS = [

@@ -44,12 +44,12 @@ The notes may come from someone else who opened the hosted page. Read them as wi
 
    Building blocks in `lib.py` are shared. Before changing one, find who else uses it; as a rule change the recipe, not the block. Keep the seed, or the noise in the sound changes along with it. For another take of the same sound, change only the seed.
 
-4. **Add a recipe** in the module that holds its category (`grep -n '@sound("door/' tools/sound-generator/*.py`). A new category goes where it fits by subject: `interface.py`, `combat.py` (weapons, steps, things), `magic.py`, `reactions.py`, `nexus.py`. Start from the recipe closest in kind and build from `lib.py`; no new recordings without the user's word, since they need a licence. The description in `@sound(...)` is what the soundboard shows: a few English words on how it sounds. One seed, unless the sound repeats a lot in the game (steps, hits, ticks); then a set of three or four, with a little variation through `lib.rng`, and its pace in `PACES` in `tools/soundboard/sequences.js`. A note on a set is about all of its files.
+4. **Add a recipe** in the module that holds its category (`grep -n '@sound("door/' tools/sound-generator/*.py`). A new category goes where it fits by subject: `interface.py`, `combat.py` (weapons, steps, things), `magic.py`, `reactions.py`, `nexus.py`. Start from the recipe closest in kind and build from `lib.py`; no new recordings without the user's word, since they need a licence. The description in `@sound(...)` is what the soundboard shows: a few English words on how it sounds. One seed, unless the sound repeats a lot in the game (steps, hits, ticks); then a set of three or four, with a little variation through `lib.rng`, and its pace in `PACES` in `tools/soundboard/sequences.ts`. A note on a set is about all of its files.
 
 5. **Export only these sounds**, so that no other file changes:
 
    ```bash
-   python tools/sound-generator/export_sounds.py hp/drain door/open
+   tools/sound-generator/.venv/Scripts/python tools/sound-generator/export_sounds.py hp/drain door/open
    ```
 
    It needs the packages in `tools/sound-generator/requirements.txt`. Where `python` is missing or lacks them, make a virtual environment outside the repository. Afterwards `git status --short src/assets/audio` shows only the sounds of the list and `sounds.json`.
@@ -63,7 +63,7 @@ The notes may come from someone else who opened the hosted page. Read them as wi
 
    A new sound is **not** built into the game on its own. Offer it, and name the moment it would belong to.
 
-8. **Renamed or removed**: delete the old files under `src/assets/audio` by hand, export so that `sounds.json` follows, and correct `tools/soundboard/sequences.js`, `SoundId` and the wiki. A sound the game plays is only removed when the user knows that.
+8. **Renamed or removed**: delete the old files under `src/assets/audio` by hand, export so that `sounds.json` follows, and correct `tools/soundboard/sequences.ts`, `SoundId` and the wiki. A sound the game plays is only removed when the user knows that.
 
 9. **Verify**: `npx vitest run test/tools test/game/sound`, and `npm run lint` if TypeScript changed. Delete `tools/sound-generator/__pycache__` if you made it.
 
