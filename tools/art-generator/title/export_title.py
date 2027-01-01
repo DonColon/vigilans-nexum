@@ -165,20 +165,12 @@ def add_ledge(parts):
     title.draw_tree(a)
     parts.add("ledge", [a])
     for number, (name, look) in enumerate(title.CAST[title.STAGE]):
-        cells, order = [], []
-        side = 1 if look["turn"] > 0 else -1
-        for turn in (0, 1, 2):
-            for wind in range(WINDS):
-                title.WIND = wind / WINDS
-                a = canvas()
-                title.knight(a, **look, look=turn * side)
-                cells.append(a)
-        # Most of the time everyone looks at the city. Each in their own rhythm they turn to their neighbour for a moment.
-        swings = (7, 11, 9, 13, 8, 12, 10, 14)[number]
-        for step in range(swings * WINDS):
-            turned = step - (swings - 3 - number % 3) * WINDS
-            order.append(step % WINDS + WINDS * (2 if 1 <= turned < 10 else 1 if 0 <= turned < 11 else 0))
-        parts.add(name, cells, play=order, pace=190, offset=190 * WINDS * (number * 5 % 7))
+        cells = []
+        for wind in range(WINDS):
+            title.WIND = wind / WINDS
+            cells.append(drawn(lambda a: title.knight(a, **look)))
+        # The wind reaches one after the other, so that they do not move as one.
+        parts.add(name, cells, pace=190, offset=190 * (number * 5 % WINDS))
     blades = []
     for wind in range(WINDS):
         title.WIND = wind / WINDS

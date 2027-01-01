@@ -604,11 +604,9 @@ HAIR = {"brown": [rgb("4a2f2b"), rgb("6d4636"), rgb("8f6044")], "black": tones("
 SKIN = {"light": tones("skin", 1), "tan": tones("skin", 0)}
 
 
-def knight(picture, x, sitting, top, hair, style, skin="light", legs="dark", size=1.0, turn=0, extra=(), tall=(12, 14), look=0):
+def knight(picture, x, sitting, top, hair, style, skin="light", legs="dark", size=1.0, turn=0, extra=(), tall=(12, 14)):
     """One of the eight from behind. turn moves the head a little to one side, as if looking at a friend; tall is the
-    length of legs and trunk, which is what tells an adult from a child. look turns it further to a side, until a cheek
-    and the nose are seen."""
-    turn += look * 0.8
+    length of legs and trunk, which is what tells an adult from a child."""
     f = Figure(x, round(ground(x)) + (2 if sitting else 1))
     k, (leg, trunk) = size, tall
     shirt, trousers, flesh = top if isinstance(top, list) else tones(top, 1), tones(legs, 0), SKIN[skin]
@@ -639,11 +637,6 @@ def knight(picture, x, sitting, top, hair, style, skin="light", legs="dark", siz
     locks, blow = HAIR[hair], sway()
     f.part(flesh, (turn - 7, head - 1.5), (turn + 7, head + 2.5), ellipse=True)
     f.part(flesh, (turn - 5, head - 5), (turn + 5, head + 5), ellipse=True)
-    if look:
-        side = math.copysign(1, look)
-        f.part(flesh, (turn + look * 1.5 - 5, head - 4.4), (turn + look * 1.5 + 5, head + 5), ellipse=True)
-        if abs(look) > 1:
-            f.part(flesh, *((turn + side * x, head + y) for x, y in ((7, -1.6), (9.6, 1.2), (7, 2))), seam=False)
     f.part(locks, (turn - 5.9, head - 7), (turn + 5.9, head + 2.6), ellipse=True)
     if style == "long":
         f.part(locks, (turn - 5.8, head - 1), (turn + 5.8, head - 1), (turn + 6.6 + blow, head + 8), (turn + 3 + blow * 1.5, head + 11), (turn - 3 + blow * 1.5, head + 10), (turn - 6.6 + blow, head + 8))
