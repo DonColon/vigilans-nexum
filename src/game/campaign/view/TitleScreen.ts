@@ -55,8 +55,8 @@ export const TitleTheme = {
 	taglineSince: 3300,
 	/** Room between the menu and the right and lower edge of the screen. */
 	menuMargin: 56,
-	/** Darkens the roofs behind the menu, so that its rows can be read. */
-	menuShade: Color.hex("#0d1120"),
+	/** Darkens the roofs behind the menu, so that its rows can be read: the blue of the panels (`UITheme.panelFill`), which lets the city through. */
+	menuShade: Color.hex("#1b2138"),
 	menuShadeAlpha: 0.62,
 	menuShadePadding: 20,
 	/** How much of the picture is left behind the save slots. */
