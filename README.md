@@ -871,7 +871,7 @@ Interface strings are separate from content: flat `[locale].json` tables under `
 - **ESLint 10** flat config: `@eslint/js` and `typescript-eslint` recommended rules, Prettier as a rule, `no-console` except `warn` / `error` / `info` / `table`, and the three layering rules above.
 - **Prettier**: tabs, print width 200, no trailing commas; `.editorconfig` fixes CRLF line endings.
 - **Vitest 4** under jsdom with `vitest-canvas-mock`; coverage through Istanbul.
-- **CI** (`.github/workflows/ci-build.yml`), on pushes to `main`, `dev` and `feature**` and on pull requests: version check, format check, lint, the test suite with coverage (Codecov, SonarCloud), a build and a smoke test of it in a browser; then, on `main` and `dev`, a GitHub release and a Netlify deployment. A change to the wiki, the art generators, `.claude/`, `README.md` or `CLAUDE.md` alone only has its wiki references checked - it needs no new version and releases nothing.
+- **CI** (`.github/workflows/ci-build.yml`), on pushes to `main`, `dev` and `feature**` and on pull requests: version check, format check, lint, the test suite with coverage (Codecov, SonarCloud), a build and a smoke test of it in a browser; then, on `main` and `dev`, a GitHub release and a Netlify deployment: `main` to https://vigilans-nexum.netlify.app, `dev` to the preview at https://dev--vigilans-nexum.netlify.app. A change to the wiki, the art generators, `.claude/`, `README.md` or `CLAUDE.md` alone only has its wiki references checked - it needs no new version and releases nothing.
 
 ## License
 

@@ -310,9 +310,11 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE }}
-          PROD_FLAG: ${{ github.ref_name == 'main' && '--prod' || '' }}
+          # The preview keeps one address, https://dev--vigilans-nexum.netlify.app:
+          # saves belong to the address, so a new one each time would lose them.
+          TARGET_FLAG: ${{ github.ref_name == 'main' && '--prod' || '--alias=dev' }}
         run: |
-          npx --yes "netlify-cli@${netlify_version}" deploy --json --dir dist $PROD_FLAG > "$RUNNER_TEMP/deploy.json"
+          npx --yes "netlify-cli@${netlify_version}" deploy --json --dir dist $TARGET_FLAG > "$RUNNER_TEMP/deploy.json"
           url="$(jq -r '.url // .deploy_url' "$RUNNER_TEMP/deploy.json")"
           echo "Deployed app at url: $url"
           echo "url=$url" >> "$GITHUB_OUTPUT"

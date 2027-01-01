@@ -68,7 +68,7 @@ One line: the branch, and the version (raised or already prepared). Then begin w
 
 ## Pull request into dev
 
-A merge into `dev` publishes a **pre-release** and deploys the Netlify **preview**.
+A merge into `dev` publishes a **pre-release** and deploys the Netlify **preview**, always at https://dev--vigilans-nexum.netlify.app.
 
 ### 1. Branch
 
