@@ -5,13 +5,24 @@ import { AudioMixer } from "@/core/audio/AudioMixer";
 import { EventBus } from "@/core/events/EventBus";
 import { GameStateManager } from "@/core/GameStateManager";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
-import { MUSIC_LIST_ASSET, musicAsset, MusicId, musicLoop } from "@/game/sound/content/Music";
+import { battleSong, MUSIC_LIST_ASSET, musicAsset, MusicId, musicLoop } from "@/game/sound/content/Music";
 import { MusicFlowSystem } from "@/game/sound/systems/MusicFlowSystem";
 import { FakeAudioContext } from "../../core/audio/FakeAudioContext";
 
-/** Which song is heard when: the title's own, until a chapter begins. */
+/** Which song is heard when: the title's own until a chapter begins, then the battle's. */
 suite("Music Flow Test Suite", () => {
-	const list = { songs: [{ id: MusicId.TITLE, title: "Title", loopStart: 18, loopEnd: 98 }] };
+	const list = {
+		songs: [
+			{ id: MusicId.TITLE, title: "Title", loopStart: 18, loopEnd: 98 },
+			{ id: MusicId.FRIENDLY_DUEL, title: "Duel", loopStart: 13, loopEnd: 120 },
+			{ id: MusicId.MARKET_BRAWL, title: "Brawl", loopStart: 11, loopEnd: 102 },
+			{ id: MusicId.BATTLE_MAP, title: "Battle", loopStart: 19, loopEnd: 121 }
+		]
+	};
+	const mapReady = (scenario: string) => {
+		events.dispatch("map:ready", { mapId: "map", columns: 1, rows: 1, scenario });
+		events.processQueue();
+	};
 	const events = ServiceRegistry.get<EventBus>(EventBus);
 	new GameStateManager();
 	const audio = new AudioDevice({ channels: ["sound", "music"] }, new AudioMixer(new FakeAudioContext().asContext()));
@@ -45,6 +56,39 @@ suite("Music Flow Test Suite", () => {
 
 		expect(stop).toHaveBeenCalledOnce();
 		expect(stop.mock.calls[0][0]).toBeGreaterThan(0);
+	});
+
+	test.each([
+		["bellum-duel", MusicId.FRIENDLY_DUEL, { loopStart: 13, loopEnd: 120 }],
+		["bellum-brawl", MusicId.MARKET_BRAWL, { loopStart: 11, loopEnd: 102 }],
+		["bellum-soldier", MusicId.BATTLE_MAP, { loopStart: 19, loopEnd: 121 }]
+	])("the battle %s plays its song once the map stands", (scenario, song, loop) => {
+		const play = vi.spyOn(audio, "playMusic").mockReturnValue(null as never);
+
+		mapReady(scenario);
+
+		expect(play).toHaveBeenCalledExactlyOnceWith(musicAsset(song), loop);
+	});
+
+	test("a battle without a song stays silent", () => {
+		const play = vi.spyOn(audio, "playMusic").mockReturnValue(null as never);
+
+		mapReady("no-song");
+
+		expect(battleSong("no-song")).toBeNull();
+		expect(play).not.toHaveBeenCalled();
+	});
+
+	test("the end of the campaign fades the last battle's song out before the title's begins", () => {
+		const stop = vi.spyOn(audio, "stopMusic").mockReturnValue();
+		const play = vi.spyOn(audio, "playMusic").mockReturnValue(null as never);
+
+		events.dispatch("campaign:finished", {});
+		events.dispatch("title:opened", {});
+		events.processQueue();
+
+		expect(stop.mock.calls[0][0]).toBeGreaterThan(0);
+		expect(stop.mock.invocationCallOrder[0]).toBeLessThan(play.mock.invocationCallOrder[0]);
 	});
 
 	test("a song the list does not have is an error", () => {

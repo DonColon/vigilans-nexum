@@ -2,8 +2,23 @@
 export type MusicId = (typeof MusicId)[keyof typeof MusicId];
 
 export const MusicId = {
-	TITLE: "title-screen"
+	TITLE: "title-screen",
+	FRIENDLY_DUEL: "friendly-duel",
+	MARKET_BRAWL: "market-brawl",
+	BATTLE_MAP: "battle-map"
 } as const;
+
+/** The song of each battle, by its scenario. One that is not listed is fought without music. */
+const BATTLE_SONGS: ReadonlyMap<string, MusicId> = new Map([
+	["bellum-duel", MusicId.FRIENDLY_DUEL],
+	["bellum-brawl", MusicId.MARKET_BRAWL],
+	["bellum-soldier", MusicId.BATTLE_MAP]
+]);
+
+/** The song a battle is fought to, or null when it has none. */
+export function battleSong(scenario: string): MusicId | null {
+	return BATTLE_SONGS.get(scenario) ?? null;
+}
 
 /** The asset id of `src/assets/audio/music.json`, the list the sound generator writes. */
 export const MUSIC_LIST_ASSET = "music-list";

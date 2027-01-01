@@ -1,6 +1,24 @@
 {
  "songs": [
   {
+   "id": "battle-map",
+   "title": "Battle map",
+   "loopStart": 19.5455,
+   "loopEnd": 121.3636
+  },
+  {
+   "id": "friendly-duel",
+   "title": "Friendly duel",
+   "loopStart": 13.2759,
+   "loopEnd": 120.8621
+  },
+  {
+   "id": "market-brawl",
+   "title": "Market brawl",
+   "loopStart": 11.9565,
+   "loopEnd": 102.3913
+  },
+  {
    "id": "title-screen",
    "title": "Title screen",
    "loopStart": 18.3333,
