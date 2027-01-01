@@ -1,9 +1,11 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "story/characters/playable/Mikael-Flaco.md",
 	"id": "mikael-flaco",
 	"name": "Mikael Flaco",
 	"faction": "player",
+	"sprite": "mikael",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-bow",

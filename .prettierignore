@@ -1,3 +1,9 @@
 # Tile map data is authored as compact JSON (one row of frame indices per line).
 # Letting Prettier reflow it to one number per line makes the diffs unreadable.
 src/assets/data/maps/
+
+# Written by the generators under tools/, in the form they give it.
+src/assets/sprites/
+src/assets/audio/
+src/assets/data/tilesets/
+src/assets/data/title/

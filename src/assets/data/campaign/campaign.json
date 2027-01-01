@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-campaign",
 	"version": 1,
+	"wiki": "story/README.md",
 	"chapters": [
 		{
 			"id": "bellum-duel",

@@ -109,3 +109,15 @@ dist
 
 # graphify knowledge graph
 graphify-out/
+
+# Playwright smoke test output
+test-results/
+playwright-report/
+
+# Output of the sprite, tileset and sound generators
+tools/art-generator/*/output/
+tools/sound-generator/output/
+__pycache__/
+
+# Python environments of the generators
+.venv/

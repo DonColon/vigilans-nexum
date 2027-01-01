@@ -1,0 +1,232 @@
+{
+ "rows": [
+  "idle_diagonal",
+  "walk_down",
+  "walk_diagonal_left",
+  "walk_up"
+ ],
+ "frames": 4,
+ "right": "mirror walk_diagonal_left",
+ "footY": {
+  "32": 29,
+  "48": 44
+ },
+ "sprites": [
+  {
+   "id": "playable/dardan",
+   "frame": 32
+  },
+  {
+   "id": "playable/hasan",
+   "frame": 32
+  },
+  {
+   "id": "playable/tifa",
+   "frame": 32
+  },
+  {
+   "id": "playable/claude",
+   "frame": 32
+  },
+  {
+   "id": "playable/leona",
+   "frame": 32
+  },
+  {
+   "id": "playable/lina",
+   "frame": 32
+  },
+  {
+   "id": "playable/ivan",
+   "frame": 32
+  },
+  {
+   "id": "playable/maksimo",
+   "frame": 32
+  },
+  {
+   "id": "playable/marven",
+   "frame": 32
+  },
+  {
+   "id": "playable/mikael",
+   "frame": 32
+  },
+  {
+   "id": "playable/elena",
+   "frame": 32
+  },
+  {
+   "id": "playable/fabius",
+   "frame": 32
+  },
+  {
+   "id": "playable/asta",
+   "frame": 32
+  },
+  {
+   "id": "playable/vector",
+   "frame": 32
+  },
+  {
+   "id": "playable/kassandra",
+   "frame": 32
+  },
+  {
+   "id": "playable/rohan",
+   "frame": 32
+  },
+  {
+   "id": "playable/shira",
+   "frame": 32
+  },
+  {
+   "id": "playable/rael",
+   "frame": 32
+  },
+  {
+   "id": "playable/matteo",
+   "frame": 32
+  },
+  {
+   "id": "playable/luca",
+   "frame": 32
+  },
+  {
+   "id": "playable/jessy",
+   "frame": 32
+  },
+  {
+   "id": "playable/aldric",
+   "frame": 32
+  },
+  {
+   "id": "playable/corvan",
+   "frame": 32
+  },
+  {
+   "id": "playable/maike",
+   "frame": 32
+  },
+  {
+   "id": "playable/edric",
+   "frame": 48
+  },
+  {
+   "id": "playable/maluna",
+   "frame": 48
+  },
+  {
+   "id": "playable/rijona",
+   "frame": 48
+  },
+  {
+   "id": "playable/aylin",
+   "frame": 48
+  },
+  {
+   "id": "story/riku",
+   "frame": 32
+  },
+  {
+   "id": "story/soran",
+   "frame": 32
+  },
+  {
+   "id": "story/bashkim",
+   "frame": 32
+  },
+  {
+   "id": "story/rayloth",
+   "frame": 32
+  },
+  {
+   "id": "story/kallias",
+   "frame": 32
+  },
+  {
+   "id": "story/oswin",
+   "frame": 32
+  },
+  {
+   "id": "story/laurent",
+   "frame": 32
+  },
+  {
+   "id": "story/general-black",
+   "frame": 32
+  },
+  {
+   "id": "story/silver-knight",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/cultist",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/cult-warrior",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/pirate",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/pirate-captain",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/bandit",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/mercenary-iron-claw",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/soldier-adolla",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/soldier-vaestrall",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/guard-thysia",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/rebel",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/citizen-man",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/citizen-woman",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/merchant",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/monk",
+   "frame": 32
+  },
+  {
+   "id": "enemies-npcs/beast",
+   "frame": 48
+  },
+  {
+   "id": "enemies-npcs/golem",
+   "frame": 48
+  },
+  {
+   "id": "enemies-npcs/light-guardian",
+   "frame": 32
+  }
+ ]
+}

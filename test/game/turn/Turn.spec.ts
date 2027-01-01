@@ -18,8 +18,8 @@ import { TurnFeature } from "@/game/turn/TurnFeature";
 import { buildUnit } from "@/game/units/content/UnitSheets";
 import { CommanderComponent } from "@/game/units/components/CommanderComponent";
 import { UnitComponent, UnitData, UnitFaction } from "@/game/units/components/UnitComponent";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 suite("Turn Test Suite", () => {
 	test("turnDigits pads to two digits and maps to the sheet", () => {
@@ -48,8 +48,8 @@ suite("Turn Test Suite", () => {
 			onResume() {}
 		}
 
-		const world = ServiceRegistry.get<World>(World.name);
-		const eventBus = ServiceRegistry.get<EventBus>(EventBus.name);
+		const world = ServiceRegistry.get<World>(World);
+		const eventBus = ServiceRegistry.get<EventBus>(EventBus);
 
 		world.registerComponent(UnitComponent);
 		world.registerComponent(CommanderComponent);

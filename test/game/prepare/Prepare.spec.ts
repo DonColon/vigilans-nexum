@@ -39,12 +39,12 @@ import { chapterOneDeployment as bellumDocument } from "../../support/SpecConten
 import dardanDocument from "@/assets/data/units/dardan-niveli.unit.json";
 import hasanDocument from "@/assets/data/units/hasan-eyletmez.unit.json";
 import leonaDocument from "@/assets/data/units/leona-kaori.unit.json";
-import banditDocument from "@/assets/data/units/bandit.unit.json";
+import banditDocument from "../../support/units/bandit.unit.json";
 
 /** What the preparations may change, read off a deployment sheet and the units on the map - all pure. */
 suite("Prepare Test Suite", () => {
-	const world = ServiceRegistry.get<World>(World.name);
-	const assets = ServiceRegistry.get<AssetStorage>(AssetStorage.name);
+	const world = ServiceRegistry.get<World>(World);
+	const assets = ServiceRegistry.get<AssetStorage>(AssetStorage);
 
 	world.registerComponent(UnitComponent);
 	world.registerComponent(GridPositionComponent);

@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-deployment",
 	"version": 1,
+	"wiki": "design/levels/Level-01-Every-End.md",
 	"map": "market-square",
 	"preparations": false,
 	"objective": {
@@ -26,8 +27,8 @@
 				{
 					"item": "bronze-sword",
 					"name": {
-						"de": "Holzstück",
-						"en": "Piece of Wood"
+						"de": "Holzschwert",
+						"en": "Wooden Sword"
 					}
 				}
 			]
@@ -38,6 +39,13 @@
 			"row": 19,
 			"required": true,
 			"pack": [
+				{
+					"item": "bronze-axe",
+					"name": {
+						"de": "Alte Pfanne",
+						"en": "Old Pan"
+					}
+				},
 				{
 					"item": "bronze-sword",
 					"name": {
@@ -54,10 +62,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-lance",
+					"item": "bronze-bow",
 					"name": {
-						"de": "Stock",
-						"en": "Stick"
+						"de": "Steine",
+						"en": "Stones"
 					}
 				}
 			]
@@ -69,10 +77,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-lance",
+					"item": "soothe",
 					"name": {
-						"de": "Stock",
-						"en": "Stick"
+						"de": "Stock mit Salbentuch",
+						"en": "Stick with Salve Cloth"
 					}
 				}
 			]
@@ -84,10 +92,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-axe",
+					"item": "bronze-lance",
 					"name": {
-						"de": "Alte Pfanne",
-						"en": "Old Pan"
+						"de": "Stock",
+						"en": "Stick"
 					}
 				}
 			]
@@ -99,10 +107,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-axe",
+					"item": "bronze-battle-staff",
 					"name": {
-						"de": "Alte Pfanne",
-						"en": "Old Pan"
+						"de": "Besenstiel",
+						"en": "Broomstick"
 					}
 				}
 			]
@@ -131,6 +139,7 @@
 		{
 			"unit": "older-child",
 			"id": "stone-girl",
+			"sprite": "generic-woman",
 			"column": 15,
 			"row": 8,
 			"name": {

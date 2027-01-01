@@ -6,8 +6,8 @@ import { GameCoreService } from "@/core/service/GameCoreService";
 import { TitleComponent } from "@/game/campaign/components/TitleComponent";
 
 /**
- * The title screen - where the game starts, and where a finished run comes
- * back to. There is no map under it and it allows no commands of its own: the
+ * The title screen - where the game starts, and where a finished run or a
+ * suspended battle comes back to. There is no map under it and it allows no commands of its own: the
  * one thing to do here is choose from the title menu, which is a MenuState
  * pushed over this one by [[CampaignFlowSystem]] once the store has said
  * whether there is a run to continue.

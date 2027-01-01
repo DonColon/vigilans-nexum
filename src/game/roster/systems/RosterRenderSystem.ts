@@ -8,9 +8,11 @@ import { FontStyleSettings } from "@/core/graphics/styles/text/FontStyle";
 import { TextAlign, TextAlignType } from "@/core/graphics/styles/text/TextAlign";
 import { i18n } from "@/core/i18n/I18n";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
+import { GameStateManager } from "@/core/GameStateManager";
 import { GameCoreService } from "@/core/service/GameCoreService";
 import { RosterComponent, RosterData } from "@/game/roster/components/RosterComponent";
-import { ROSTER_PLATE, ROSTER_RULE, rosterCellX, rosterColumnLayout, rosterHeading, rosterPanel } from "@/game/roster/view/RosterScreen";
+import { RosterState } from "@/game/roster/states/RosterState";
+import { ROSTER_RULE, rosterCellX, rosterColumnLayout, rosterHeading, rosterPanel } from "@/game/roster/view/RosterScreen";
 import { drawMenuHighlight, drawPanel, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
 import { UITheme } from "@/game/ui/view/UITheme";
 import { menuRowColor } from "@/game/ui/view/UIMenuPanel";
@@ -40,6 +42,12 @@ export class RosterRenderSystem extends RenderSystem {
 	@GameCoreService(AssetStorage)
 	private assetStorage!: AssetStorage;
 
+	@GameCoreService(GameStateManager)
+	private stateManager!: GameStateManager;
+
+	/** Whether the list was the top screen a frame ago. */
+	private wasOnTop = true;
+
 	public initialize(): this {
 		this.queries = {
 			rosters: new Query({ allowlist: [RosterComponent] }),
@@ -53,6 +61,17 @@ export class RosterRenderSystem extends RenderSystem {
 		const entity = this.queries.rosters.getSingleResult();
 
 		if (entity === null || !uiAssetsReady(this.assetStorage)) {
+			this.wasOnTop = true;
+			return;
+		}
+
+		// A unit sheet over the list takes its place. What was just pushed is drawn
+		// from the next frame on, so the list stays for that one more.
+		const onTop = this.stateManager.peek() instanceof RosterState;
+		const visible = onTop || this.wasOnTop;
+		this.wasOnTop = onTop;
+
+		if (!visible) {
 			return;
 		}
 
@@ -63,8 +82,6 @@ export class RosterRenderSystem extends RenderSystem {
 		const graphics = this.display.getLayer("ui");
 		const panel = rosterPanel(this.display.getViewportDimension(), units.length, withStatus);
 
-		// Solid plate first, the ornate frame over it - see ROSTER_PLATE.
-		graphics.fillColor(ROSTER_PLATE).fillRectangle(panel);
 		drawPanel(graphics, this.assetStorage, panel);
 
 		const { x, y } = panel.getPosition();

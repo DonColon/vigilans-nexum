@@ -9,11 +9,11 @@ import { PositionalAbility, isPositionalAbility, POSITIONAL_ABILITIES } from "@/
 import { availablePositionalAbilities, canPush, isOpenTile, positionalAbilitiesOf, positionalOption, positionalOptions } from "@/game/positional/rules/Positioning";
 import { UnitComponent, UnitData } from "@/game/units/components/UnitComponent";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import eliraDocument from "@/assets/data/units/elira.unit.json";
-import teutaDocument from "@/assets/data/units/teuta.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
-import besnikDocument from "@/assets/data/units/besnik.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import eliraDocument from "../../support/units/elira.unit.json";
+import teutaDocument from "../../support/units/teuta.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
+import besnikDocument from "../../support/units/besnik.unit.json";
 
 /**
  * Where the six positional abilities put people, worked out on a small board:
@@ -21,7 +21,7 @@ import besnikDocument from "@/assets/data/units/besnik.unit.json";
  * wall in the last column so a push can run into something.
  */
 suite("Positioning Test Suite", () => {
-	const world = ServiceRegistry.get<World>(World.name);
+	const world = ServiceRegistry.get<World>(World);
 
 	world.registerComponent(UnitComponent);
 	world.registerComponent(GridPositionComponent);

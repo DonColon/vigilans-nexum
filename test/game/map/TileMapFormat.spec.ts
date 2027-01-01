@@ -83,11 +83,11 @@ suite("Tile Map Format Test Suite", () => {
 		expect(() => parseTileMapDocument(baseDocument({ layers: [{ name: "ground", tiles: [0, -2, 0, 0] }] }))).toThrowError(GameError);
 	});
 
-	test("The shipped market square is a valid document with orientation data", () => {
+	test("The shipped market square is a valid document, every layer covering the whole map", () => {
 		const map = parseTileMapDocument(marketSquareDocument as TileMapDocument);
 
-		expect(map.tileset).toBe("kenney-1bit");
-		expect(map.background).toBe("#472d3c");
+		expect(map.tileset).toBe("vigilans-24");
+		expect(map.background).toBe("#241b28");
 		expect([map.columns, map.rows]).toStrictEqual([31, 31]);
 		expect(map.terrain).toHaveLength(31 * 31);
 
@@ -95,9 +95,6 @@ suite("Tile Map Format Test Suite", () => {
 			expect(layer.tiles).toHaveLength(31 * 31);
 			expect(layer.flips).toHaveLength(31 * 31);
 		}
-
-		// the kerb around the plaza is drawn with rotated tiles
-		expect(map.layers[0].flips.some((flip) => flip !== 0)).toBe(true);
 	});
 
 	test("A background must be a hex colour when given", () => {

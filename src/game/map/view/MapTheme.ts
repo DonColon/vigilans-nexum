@@ -4,12 +4,12 @@ import { Terrain, TerrainType } from "@/game/map/content/Terrain";
 /**
  * Flat, high contrast palette modelled on the battle map minimaps of Fire
  * Emblem Fates and Three Houses: saturated terrain blocks, hairline grid on
- * top of them and a warm cursor that reads against every tile colour.
+ * top of them. The cursor is a tile of the tileset.
  */
 export const MapTheme = {
 	/**
-	 * Edge length of a tile on screen, in pixels. The tileset art is 16x16, so
-	 * this draws it at exactly 3x - a whole number of screen pixels per art
+	 * Edge length of a tile on screen, in pixels. The tileset art is 24x24, so
+	 * this draws it at exactly 2x - a whole number of screen pixels per art
 	 * pixel, which is what keeps it crisp. The screen shows about 27x15 of them
 	 * (see `game.config.ts`); a bigger map scrolls (`MapCameraSystem`) and a
 	 * smaller one is centred.
@@ -39,9 +39,10 @@ export const MapTheme = {
 	gridLine: Color.hex("#0d121b40"),
 	gridLineWidth: 1,
 
-	cursor: Color.hex("#ffe27a"),
-	cursorOutline: Color.hex("#3a2a06"),
-	cursorWidth: 3,
-	/** Length of a cursor bracket, as a fraction of the cell size. */
-	cursorBracket: 0.34
+	/** The tileset's `ui_cursor`; its frames and their pace are in the tileset's animations. */
+	cursor: {
+		sheet: "vigilans-24",
+		frame: 3413,
+		tileSize: 24
+	}
 } as const;

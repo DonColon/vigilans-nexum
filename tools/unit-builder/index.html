@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unit Builder</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--background:light-dark(#f4f1e6,#1b2620);--ink:light-dark(#22301f,#eef0e2);--field:light-dark(#ffffff,#26352b);--border:light-dark(#8ea07c,#4f6852);--accent:light-dark(#354d80,#a9c0ea)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--background);color:var(--ink);font:500 17px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.05;margin:0}
+h1{font-size:34px}h2{font-size:23px}
+canvas{image-rendering:pixelated;display:block}
+.inner{max-width:1240px;margin:auto;padding-inline:16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.meadow{background:#4d6d48 url(./grass.png);background-size:288px;image-rendering:pixelated;color:#fff}
+.meadow .inner{padding-block:20px 18px}.meadow h1{text-shadow:0 2px 0 #24352a}
+#stage{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin:-40px auto 0;max-width:1000px}
+#stage figure{margin:0;text-align:center}#stage canvas{width:100%;height:auto}
+#stage figcaption,#title{text-shadow:0 1px 0 #24352a,0 0 6px #24352a}#title{margin:6px 0 0;font-size:19px;min-height:29px}
+.choices{padding-block:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+label{display:grid;gap:4px;font-weight:700}
+select{font:500 16px system-ui,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--border);border-radius:4px;min-height:46px;padding:0 10px;width:100%}
+#hint{margin:0 0 18px;max-width:68ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:4px;margin:12px 0 30px;padding:0;list-style:none}
+.tiles button{cursor:pointer;width:100%;background:#5d7f55;border:2px solid #5d7f55;border-radius:4px;color:#fff;padding:0 2px 6px;font:700 14px/1.15 system-ui,sans-serif;display:grid;justify-items:center;align-content:start}
+.tiles button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--accent)}.tiles canvas{width:80px;max-width:100%;margin-top:3px}
+@media(max-width:900px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#stage{margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))}#stage figure:first-child{grid-column:1/-1;width:70%;margin:auto}}
+</style>
+</head>
+<body>
+<header class="meadow"><div class="inner">
+<h1>Unit Builder</h1>
+<p id="title" aria-live="polite"></p>
+<div id="stage">
+<figure><canvas width="48" height="48"></canvas><figcaption>Idle</figcaption></figure>
+<figure><canvas width="48" height="48"></canvas><figcaption>Down</figcaption></figure>
+<figure><canvas width="48" height="48"></canvas><figcaption>Sideways</figcaption></figure>
+<figure><canvas width="48" height="48"></canvas><figcaption>Up</figcaption></figure>
+</div>
+</div></header>
+<main class="inner">
+<div class="choices">
+<label>Figure<select id="figure"></select></label>
+<label>Class<select id="class"></select></label>
+<label>Weapon<select id="weapon"></select></label>
+<label>Mount<select id="mount"></select></label>
+<label>Team colour<select id="team"></select></label>
+</div>
+<p id="hint"></p>
+<h2>Every figure in this class</h2>
+<ul class="tiles" id="figures"></ul>
+<h2 id="classes-heading"></h2>
+<ul class="tiles" id="classes"></ul>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

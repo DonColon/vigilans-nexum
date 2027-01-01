@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-deployment",
 	"version": 1,
+	"wiki": "design/levels/Level-01-Every-End.md",
 	"map": "bellum-orphanage-war",
 	"preparations": false,
 	"objective": {
@@ -30,6 +31,15 @@
 			"required": true,
 			"pack": [
 				{
+					"item": "bronze-sword",
+					"name": {
+						"de": "Holzschwert",
+						"en": "Wooden Sword"
+					}
+				}
+			],
+			"adds": [
+				{
 					"item": "bronze-knife",
 					"name": {
 						"de": "Rostiger Dolch",
@@ -44,6 +54,13 @@
 			"row": 9,
 			"required": true,
 			"pack": [
+				{
+					"item": "bronze-axe",
+					"name": {
+						"de": "Alte Pfanne",
+						"en": "Old Pan"
+					}
+				},
 				{
 					"item": "bronze-sword",
 					"name": {
@@ -60,10 +77,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-lance",
+					"item": "soothe",
 					"name": {
-						"de": "Stock",
-						"en": "Stick"
+						"de": "Stock mit Salbentuch",
+						"en": "Stick with Salve Cloth"
 					}
 				}
 			]
@@ -75,10 +92,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-lance",
+					"item": "bronze-bow",
 					"name": {
-						"de": "Stock",
-						"en": "Stick"
+						"de": "Steine",
+						"en": "Stones"
 					}
 				}
 			]
@@ -90,10 +107,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-bow",
+					"item": "bronze-lance",
 					"name": {
-						"de": "Steine",
-						"en": "Stones"
+						"de": "Stock",
+						"en": "Stick"
 					}
 				}
 			]
@@ -105,10 +122,10 @@
 			"required": true,
 			"pack": [
 				{
-					"item": "bronze-bow",
+					"item": "bronze-battle-staff",
 					"name": {
-						"de": "Steine",
-						"en": "Stones"
+						"de": "Besenstiel",
+						"en": "Broomstick"
 					}
 				}
 			]
@@ -122,7 +139,7 @@
 				"en": "Red Soldier"
 			},
 			"behaviour": "charge",
-			"shield": 9,
+			"shield": 7,
 			"hpFloor": 1
 		}
 	]

@@ -1,10 +1,10 @@
 import { test, expect, suite } from "vitest";
 import { AssetStorage } from "@/core/assets/AssetStorage";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
-import { attackSpeed, computeStrike, doublesAt } from "@/game/combat/rules/CombatMath";
+import { attackSpeed, computeStrike, doublesAt, weaponTriangle } from "@/game/combat/rules/CombatMath";
 import { chapterNumber, parseCampaign } from "@/game/campaign/content/Campaigns";
-import { GridComponent } from "@/game/map/components/GridComponent";
-import { isPassable, Terrain } from "@/game/map/content/Terrain";
+import { GridComponent, GridData } from "@/game/map/components/GridComponent";
+import { isPassable, Terrain, TerrainType } from "@/game/map/content/Terrain";
 import { parseTileMapDocument, TileMapDocument } from "@/game/map/content/TileMapFormat";
 import { attackableTiles, reachableTiles, tileKey } from "@/game/movement/rules/Pathfinding";
 import { behaviourOnTurn, EnemyBehaviour } from "@/game/ai/content/Behaviours";
@@ -21,7 +21,7 @@ import campaignDocument from "@/assets/data/campaign/campaign.json";
  * out the way the level is designed to play.
  */
 suite("Level 01 Test Suite", () => {
-	const assets = ServiceRegistry.get<AssetStorage>(AssetStorage.name);
+	const assets = ServiceRegistry.get<AssetStorage>(AssetStorage);
 	const map = parseTileMapDocument(assets.getJson<TileMapDocument>("map-market-square"));
 	const grid = GridComponent.fromTileMap(map, 32);
 	const terrain = (column: number, row: number) => GridComponent.terrainAt(grid, column, row);
@@ -31,10 +31,10 @@ suite("Level 01 Test Suite", () => {
 	const placed = (scenario: string, id: string) => place(sheet(scenario).units.find((placement) => placementId(placement) === id) as DeploymentPlacement);
 
 	suite("The campaign", () => {
-		test("All three fights are chapter 1, and they are the whole campaign", () => {
+		test("All three fights are chapter 1, and the campaign begins with them", () => {
 			const campaign = parseCampaign(campaignDocument);
 
-			expect(campaign.chapters.map((chapter) => chapter.id)).toStrictEqual(["bellum-duel", "bellum-brawl", "bellum-soldier"]);
+			expect(campaign.chapters.slice(0, 3).map((chapter) => chapter.id)).toStrictEqual(["bellum-duel", "bellum-brawl", "bellum-soldier"]);
 			expect(chapterNumber(campaign, "bellum-duel")).toBe(1);
 			expect(chapterNumber(campaign, "bellum-brawl")).toBe(1);
 			expect(chapterNumber(campaign, "bellum-soldier")).toBe(1);
@@ -46,14 +46,45 @@ suite("Level 01 Test Suite", () => {
 		});
 	});
 
+	/** A stretch of a map as text, one letter per tile - what a fight is balanced on. */
+	const sketch = (field: GridData, column: number, row: number, columns: number, rows: number) => {
+		const letters: Record<TerrainType, string> = { plain: ".", bush: "b", tree: "T", wall: "#", fort: "F", water: "w", fire: "f", forest: "o", mountain: "m" };
+
+		return Array.from({ length: rows }, (_, y) => Array.from({ length: columns }, (_, x) => letters[GridComponent.terrainAt(field, column + x, row + y) ?? Terrain.WALL]).join(""));
+	};
+
 	suite("The market square", () => {
-		test("Is the Tiled map at its full size, with the park, the crate and the town hall where they were drawn", () => {
+		test("The field of the brawl is laid out tile by tile as it was balanced", () => {
+			// prettier-ignore
+			expect(sketch(grid, 7, 7, 17, 17)).toStrictEqual([
+				".................",
+				".###.##...##.###.",
+				".###.##....F.###.",
+				".................",
+				".................",
+				".##....bTb....##.",
+				".##...T...T...##.",
+				".....b.....b.....",
+				".....T..b..T.....",
+				".....b.....b.....",
+				".##...T...T...##.",
+				".##....bTb....##.",
+				".................",
+				".................",
+				".###.##.....####.",
+				".###.##....#####.",
+				"................."
+			]);
+		});
+
+		test("Is the map at its full size, with the park, the crate and the town hall where they were drawn", () => {
 			expect(map).toMatchObject({ columns: 31, rows: 31 });
 			expect(terrain(15, 12)).toBe(Terrain.TREE); // a tree of the park
 			expect(terrain(14, 12)).toBe(Terrain.BUSH); // a bush
-			expect(terrain(15, 15)).toBe(Terrain.PLAIN); // the park's grass
-			expect(terrain(13, 11)).toBe(Terrain.PLAIN); // the plaza ring, drawn as empty cells
-			expect(terrain(15, 1)).toBe(Terrain.WALL); // an empty cell inside the town hall's roof
+			expect(terrain(15, 15)).toBe(Terrain.BUSH); // the bush in the middle of the park
+			expect(terrain(15, 14)).toBe(Terrain.PLAIN); // the park's grass
+			expect(terrain(13, 11)).toBe(Terrain.PLAIN); // the plaza around the park
+			expect(terrain(15, 1)).toBe(Terrain.WALL); // the town hall's roof
 			expect(terrain(15, 5)).toBe(Terrain.WALL); // the town hall
 			expect(terrain(9, 24)).toBe(Terrain.FORT); // the fruit crate
 		});
@@ -93,12 +124,13 @@ suite("Level 01 Test Suite", () => {
 		const dardan = placed("bellum-duel", "dardan-niveli");
 		const hasan = placed("bellum-duel", "hasan-duel");
 		const strike = (attacker: UnitData, weapon: UnitData["weapon"], defender: UnitData, ground: (typeof Terrain)[keyof typeof Terrain]) =>
-			computeStrike({ attacker, attackerWeapon: weapon as NonNullable<UnitData["weapon"]>, defender, defenderWeapon: defender.weapon, defenderTerrain: ground });
+			computeStrike({ attacker, attackerWeapon: weapon as NonNullable<UnitData["weapon"]>, defender, defenderWeapon: defender.weapon, defenderTerrain: ground, distance: weapon?.minRange ?? 1 });
 
-		test("Dardan carries the piece of wood readied and three stones, under their story names", () => {
+		test("Dardan carries the wooden sword readied, three stones and one remedy, under their story names", () => {
 			expect(dardan.inventory.map((entry) => [entry.id, entry.uses])).toStrictEqual([
 				["bronze-sword", 45],
-				["bronze-bow", 3]
+				["bronze-bow", 3],
+				["vulnerary", 1]
 			]);
 			expect(dardan.weapon?.id ?? dardan.inventory[0].id).toBe("bronze-sword");
 			expect(dardan.inventory[0].equipped).toBe(true);
@@ -120,7 +152,8 @@ suite("Level 01 Test Suite", () => {
 				expect(GridComponent.terrainAt(park, 13, 12)).toBe(Terrain.WALL);
 				expect(GridComponent.terrainAt(park, 15, 11)).toBe(Terrain.WALL);
 				expect(GridComponent.terrainAt(park, 14, 12)).toBe(Terrain.BUSH);
-				expect(GridComponent.terrainAt(park, 15, 15)).toBe(Terrain.PLAIN);
+				expect(GridComponent.terrainAt(park, 15, 15)).toBe(Terrain.BUSH);
+				expect(GridComponent.terrainAt(park, 15, 14)).toBe(Terrain.PLAIN);
 			});
 
 			test("Nobody can walk out of it, however far they go", () => {
@@ -146,12 +179,13 @@ suite("Level 01 Test Suite", () => {
 				const reach = reachableTiles(park, { column: 13, row: 15 }, dardan.stats.movement, new Set());
 
 				expect(reach.some((tile) => tile.column === 12 && tile.row === 14)).toBe(true);
+				expect(reach.some((tile) => tile.column === 15 && tile.row === 15)).toBe(true); // the one between the two
 				expect(dardan.inventory[1].weapon?.maxRange).toBe(3);
 			});
 		});
 
-		test("Hasan hits harder and has more HP; Dardan is quicker - and the fight can be won in a few turns", () => {
-			expect(hasan.stats.hp).toBeGreaterThan(dardan.stats.hp);
+		test("Hasan hits harder and takes as much; Dardan is quicker - and the fight can be won in a few turns", () => {
+			expect(hasan.stats.hp).toBeGreaterThanOrEqual(dardan.stats.hp);
 			expect(hasan.stats.strength).toBeGreaterThan(dardan.stats.strength);
 			expect(dardan.stats.speed).toBeGreaterThan(hasan.stats.speed);
 
@@ -165,9 +199,11 @@ suite("Level 01 Test Suite", () => {
 			expect(onGrass).toMatchObject({ damage: 5, hit: 91 });
 			expect(inBush).toMatchObject({ damage: 4, hit: 71 });
 
-			// Three stones and two taps fell him, and four of his hits in a bush do not fell Dardan.
-			expect(3 * stone.damage + 2 * wood.damage).toBeGreaterThanOrEqual(hasan.stats.hp - 1);
+			// Three stones and a tap fell him, and four of his hits in a bush do not fell Dardan.
+			expect(3 * stone.damage + wood.damage).toBeGreaterThanOrEqual(hasan.stats.hp);
 			expect(4 * inBush.damage).toBeLessThan(dardan.stats.hp);
+			// The remedy gives back more than two of his hits take in a bush, and as much as two on the grass.
+			expect(dardan.inventory[2].item?.heal).toBe(2 * onGrass.damage);
 		});
 	});
 
@@ -212,6 +248,39 @@ suite("Level 01 Test Suite", () => {
 			expect(placed("bellum-brawl", "blond-leader")).toMatchObject({ level: 2, stats: expect.objectContaining({ hp: 20, strength: 6, speed: 6, defense: 5 }) });
 		});
 
+		test("The orphans bring five kinds of weapon, and everyone who strikes up close has a target to go for", () => {
+			const orphan = (id: string) => placed("bellum-brawl", id);
+			const against = (id: string, enemy: string) => weaponTriangle(orphan(id).weapon!.type, orphan(enemy).weapon!.type);
+
+			expect(["dardan-niveli", "hasan-eyletmez", "maksimo-auditore", "ivan-grussinskin", "lina-yukari", "leona-kaori"].map((id) => orphan(id).weapon?.id)).toStrictEqual([
+				"bronze-sword",
+				"bronze-axe",
+				"bronze-bow",
+				"bronze-lance",
+				"bronze-battle-staff",
+				"soothe"
+			]);
+			expect(against("dardan-niveli", "blond-leader")).toBe("advantage");
+			expect(against("hasan-eyletmez", "older-child-1")).toBe("advantage");
+			expect(against("hasan-eyletmez", "older-child-3")).toBe("disadvantage");
+			expect(against("ivan-grussinskin", "older-child-3")).toBe("advantage");
+			expect(against("ivan-grussinskin", "blond-leader")).toBe("disadvantage");
+			expect(against("lina-yukari", "older-child-1")).toBe("advantage");
+		});
+
+		test("Hasan can choose: the pan he picked up against the sticks, the wooden sword of the duel against the plank", () => {
+			const hasan = placed("bellum-brawl", "hasan-eyletmez");
+			const [pan, sword] = hasan.inventory;
+			const against = (weapon: typeof pan, enemy: string) => weaponTriangle(weapon.weapon!.type, placed("bellum-brawl", enemy).weapon!.type);
+
+			expect(hasan.inventory).toHaveLength(2);
+			expect(pan.equipped).toBe(true);
+			expect(sword.name).toBe(placed("bellum-duel", "hasan-duel").weapon?.name);
+			expect([against(pan, "older-child-1"), against(sword, "older-child-1")]).toStrictEqual(["advantage", "disadvantage"]);
+			expect([against(pan, "older-child-3"), against(sword, "older-child-3")]).toStrictEqual(["disadvantage", "neutral"]);
+			expect([against(pan, "blond-leader"), against(sword, "blond-leader")]).toStrictEqual(["neutral", "advantage"]);
+		});
+
 		test("The leader holds his post through turn 2 and charges from turn 3", () => {
 			const leader = sheet("bellum-brawl").units.find((placement) => placement.id === "blond-leader") as DeploymentPlacement;
 
@@ -234,6 +303,23 @@ suite("Level 01 Test Suite", () => {
 		const yard = GridComponent.confinedTo(GridComponent.fromTileMap(orphanage, 32), sheet("bellum-soldier").area ?? []);
 		const inside = (column: number, row: number) => GridComponent.inPlay(yard, column, row);
 		const { units } = sheet("bellum-soldier");
+
+		test("The yard is laid out tile by tile as it was balanced", () => {
+			// prettier-ignore
+			expect(sketch(yard, 8, 2, 15, 11)).toStrictEqual([
+				"..f#f#f#f#f#f..",
+				"f............##",
+				"f..###f#f#.....",
+				".f#f###f####f.f",
+				".f#########f#..",
+				"f.#f###f#####..",
+				"f.......bf....f",
+				".fff.f....fffff",
+				".fffwff.f.bfff.",
+				"f.ffff.........",
+				".f...f...f....."
+			]);
+		});
 
 		test("The yard and its gate are in play, and the burning map around them is not", () => {
 			expect(orphanage).toMatchObject({ columns: 31, rows: 17 });
@@ -277,11 +363,13 @@ suite("Level 01 Test Suite", () => {
 			const weaponOf = (id: string) => placed("bellum-soldier", id).weapon;
 
 			expect(weaponOf("dardan-niveli")).toMatchObject({ id: "bronze-knife", type: "knife", might: 2, name: expect.stringMatching(/Rostiger Dolch|Rusty Dagger/) });
-			expect(weaponOf("hasan-eyletmez")?.type).toBe("sword");
-			expect(weaponOf("maksimo-auditore")?.type).toBe("lance");
-			expect(weaponOf("leona-kaori")?.type).toBe("lance");
-			expect(weaponOf("ivan-grussinskin")?.type).toBe("bow");
-			expect(weaponOf("lina-yukari")?.type).toBe("bow");
+
+			// A fight entered on its own hands out what the children carry over from the brawl.
+			const packOf = (scenario: string, id: string) => sheet(scenario).units.find((placement) => placementId(placement) === id)?.pack;
+
+			for (const { unit } of units.filter((placement) => placement.unit !== "red-soldier")) {
+				expect(packOf("bellum-soldier", unit), unit).toStrictEqual(packOf("bellum-brawl", unit));
+			}
 		});
 
 		test("He is a slow Armored Knight: no child is struck twice in one fight, and every child at full health survives one blow", () => {
@@ -296,7 +384,8 @@ suite("Level 01 Test Suite", () => {
 					attackerWeapon: soldier.weapon as NonNullable<UnitData["weapon"]>,
 					defender: child,
 					defenderWeapon: child.weapon,
-					defenderTerrain: Terrain.PLAIN
+					defenderTerrain: Terrain.PLAIN,
+					distance: 1
 				});
 
 				expect(doublesAt(soldier, soldier.weapon, attackSpeed(child, child.weapon)), child.id).toBe(false);
@@ -309,10 +398,10 @@ suite("Level 01 Test Suite", () => {
 			const hasan = placed("bellum-soldier", "hasan-eyletmez");
 			const lina = placed("bellum-soldier", "lina-yukari");
 			const onGround = (attacker: UnitData, defender: UnitData) =>
-				computeStrike({ attacker, attackerWeapon: attacker.weapon as NonNullable<UnitData["weapon"]>, defender, defenderWeapon: defender.weapon, defenderTerrain: Terrain.PLAIN });
+				computeStrike({ attacker, attackerWeapon: attacker.weapon as NonNullable<UnitData["weapon"]>, defender, defenderWeapon: defender.weapon, defenderTerrain: Terrain.PLAIN, distance: 1 });
 
 			expect(soldier).toMatchObject({ boss: true, level: 13, faction: UnitFaction.ENEMY, stats: expect.objectContaining({ hp: 27, strength: 11, defense: 9 }) });
-			expect(onGround(hasan, soldier).damage).toBeLessThanOrEqual(1);
+			expect(onGround(hasan, soldier).damage).toBe(4); // the pan is an axe, his weapon a lance
 			expect(onGround(lina, soldier).damage).toBe(0);
 			expect(2 * onGround(soldier, lina).damage).toBeGreaterThanOrEqual(lina.stats.hp);
 		});
@@ -335,5 +424,6 @@ suite("Level 01 Test Suite", () => {
 
 		expect(() => parseDeployment({ ...document, units: [{ unit: "bandit", column: 1, row: 1, pack: [] }] })).toThrow(/pack/);
 		expect(() => parseDeployment({ ...document, units: [{ unit: "bandit", column: 1, row: 1, pack: [{ item: "bronze-bow", uses: 0 }] }] })).toThrow(/uses/);
+		expect(() => parseDeployment({ ...document, units: [{ unit: "bandit", column: 1, row: 1, adds: [] }] })).toThrow(/pack/);
 	});
 });

@@ -1,1 +1,3 @@
 graphify-out/graph.json merge=graphify
+# Shell scripts break with CRLF line endings.
+*.sh text eol=lf

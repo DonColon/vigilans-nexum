@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soundboard</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import "./theme.css";
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--background);color:var(--ink);font:500 17px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.05;margin:0}h1{font-size:34px}h2{font-size:23px}
+[hidden]{display:none!important}
+.inner{max-width:1240px;margin:auto;padding-inline:16px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:4px;background:var(--button);padding:6px 14px}button:hover{background:var(--hover)}
+button[aria-pressed=true],.primary{background:var(--accent);color:var(--deep);font-weight:700}button[aria-pressed=true]:hover:enabled,.primary:hover:enabled{background:#a5d8ff}
+input[type=search],input[type=text],textarea{background:var(--deep);border:2px solid var(--hover);border-radius:4px;min-height:44px;padding:6px 12px;font-size:16px;width:100%}
+input[type=range],input[type=checkbox]{accent-color:var(--accent);vertical-align:middle}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--deep);padding-block:22px}header p{margin:8px 0 16px;color:var(--dim);max-width:68ch}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#sequences{margin-bottom:14px}
+#timeline{position:relative;background:var(--void);border-radius:4px;overflow:hidden;min-height:100px;margin-bottom:12px}
+#timeline i{position:absolute;height:13px;min-width:4px;background:#3c66b8;border-radius:2px}#timeline i.playing{background:var(--accent)}
+#playhead{position:absolute;inset-block:0;left:0;width:2px;background:var(--ink)}
+#play{min-width:110px}#now{color:var(--dim)}
+.bar{position:sticky;top:0;z-index:2;background:var(--background);padding-block:12px;border-bottom:2px solid var(--button)}.bar .row{flex-wrap:nowrap}#marked{color:var(--dim);flex:none}#open,#copy{flex:none}
+section{padding-block:24px 4px}
+.sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.sounds li{background:var(--field);border-radius:4px;padding:12px;display:grid;gap:8px;align-content:start}
+.sounds b{overflow-wrap:anywhere}.sounds small{float:right;color:var(--dim);font-size:14px;line-height:25px}.sounds p{margin:0;color:var(--dim);font-size:15px;line-height:1.35}
+.sounds canvas{width:100%;height:38px;display:block}.sounds li.playing{box-shadow:inset 0 0 0 2px var(--accent)}
+.sounds .change,.sounds .remove{margin-inline-start:auto}.sounds .change[aria-pressed=true]{background:var(--change);color:var(--deep)}
+#feedback{height:180px;margin-top:16px}
+#add{background:var(--field);border-radius:4px;padding:16px;margin-top:16px;display:grid;gap:12px;max-width:640px}#add label{display:grid;gap:4px}#add textarea{height:90px;resize:vertical}
+#problem{margin:0;color:var(--change)}#problem:empty{display:none}
+#pages{display:flex;gap:8px;margin-top:14px}#pages button{min-width:110px}
+select{font:inherit;color:inherit;background:var(--deep);border:2px solid var(--hover);border-radius:4px;min-height:44px;padding:6px 8px}
+button:disabled{opacity:.45;cursor:default}
+#songs-page{padding-block:16px 60px}#song-add{margin-left:auto}#song-list{flex:1}
+.panel{background:var(--field);border-radius:6px;padding:14px 16px 16px;margin-top:14px}.panel h2{font-size:19px;margin-bottom:12px}
+.tools{position:sticky;top:0;z-index:3;background:var(--background);padding-block:12px;border-bottom:2px solid var(--button);margin-top:14px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.columns .panel{align-self:stretch}
+#song-idea{height:150px;resize:vertical}.basics{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px 12px}.basics label{display:grid;gap:3px;color:var(--dim);font-size:15px}.basics .wide{grid-column:1/-1}.basics select,.basics input{width:100%;color:var(--ink)}
+input[type=number]{background:var(--deep);border:2px solid var(--hover);border-radius:4px;min-height:44px;padding:6px 10px;font-size:16px}
+#tracks{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}#tracks li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 8px;border-radius:4px}#tracks li.chosen{background:var(--button)}#tracks li.chosen button:not([aria-pressed=true]){background:var(--hover)}
+#tracks i{width:14px;height:26px;border-radius:3px;flex:none}#tracks input[type=text]{width:190px}#tracks label{color:var(--dim);font-size:15px}#tracks button,#tracks input,#tracks select{min-height:38px}
+#roll-view{overflow:auto;max-height:580px;background:var(--void);border-radius:4px;margin-top:12px}#roll-inner{position:relative;display:flex;width:max-content}
+#roll-keys{position:sticky;left:0;z-index:1;flex:none}#roll{flex:none;touch-action:none}#roll-head{position:absolute;top:0;left:0;width:2px;background:var(--ink);pointer-events:none}
+.hint{color:var(--dim);font-size:15px;margin:10px 0 0;max-width:90ch}#roll-place{color:var(--dim);margin-left:auto}
+#song-saving{color:var(--dim)}#song-saving.problem,#song-problem{color:var(--change)}#song-problem{margin:0}#song-problem:empty{display:none}
+#song-text{height:220px;margin-top:12px}#song-finished{width:100%;margin-top:12px;color-scheme:dark}
+dialog{background:var(--background);color:inherit;border:2px solid var(--hover);border-radius:8px;padding:20px;width:min(460px,92vw)}dialog::backdrop{background:#060c1ab0}dialog form{display:grid;gap:14px}dialog label{display:grid;gap:4px}
+@media(max-width:900px){.columns{grid-template-columns:1fr}}
+@media(max-width:600px){.bar .row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<h1>Soundboard</h1>
+<div id="pages" role="group" aria-label="What to work on"><button data-page="sounds">Sounds</button><button data-page="songs">Songs</button></div>
+<div id="sounds-head">
+<p>Sequences play the sounds the way they follow each other in the game. Below, every sound on its own.</p>
+<div id="sequences" class="row"></div>
+<div id="timeline"><div id="playhead"></div></div>
+<div class="row"><button id="play" class="primary">Play</button><label>Volume <input id="volume" type="range" min="0" max="100" value="80"></label><span id="now" role="status"></span></div>
+</div></div></header>
+<div id="sounds-page"><div class="bar"><div class="inner row"><input id="search" type="search" placeholder="Search" aria-label="Search sounds"><span id="marked"></span><button id="open" aria-expanded="false" aria-controls="add">Add sound</button><button id="copy">Copy feedback</button></div></div>
+<main class="inner"><textarea id="feedback" aria-label="Feedback to copy" readonly hidden></textarea>
+<form id="add" novalidate hidden>
+<label>Category and name <input id="new-id" type="text" list="categories" placeholder="door/open" autocomplete="off" spellcheck="false"></label>
+<datalist id="categories"></datalist>
+<label>Description <textarea id="new-description" placeholder="What does it sound like, and when is it heard?"></textarea></label>
+<p id="problem" role="alert"></p>
+<div class="row"><button class="primary">Add to feedback</button><button id="close" type="button">Close</button></div>
+</form>
+<section id="requests" hidden><h2>New sounds</h2><ul class="sounds"></ul></section>
+<div id="groups"></div><p id="none" hidden>No sound matches the search.</p></main>
+<div style="height:60px"></div></div>
+<main id="songs-page" hidden><div class="inner">
+<div class="row"><div id="song-list" class="row" role="group" aria-label="Songs"></div><button id="song-add">New song</button></div>
+<p id="song-none">There is no song yet.</p>
+<div id="song">
+<div class="tools row"><button id="song-play" class="primary" title="Space">Play</button><label><input id="song-loop" type="checkbox" checked> Repeat</label><button id="song-listen">Finished version</button>
+<button id="song-undo" title="Ctrl+Z">Undo</button><button id="song-redo" title="Ctrl+Y">Redo</button><button id="song-save" class="primary" title="Ctrl+S">Save</button><button id="song-copy">Copy for Claude</button><span id="song-saving" role="status"></span></div>
+<audio id="song-finished" controls hidden></audio>
+<textarea id="song-text" aria-label="Song to copy" readonly hidden></textarea>
+<div class="columns">
+<section class="panel"><h2>Idea</h2><textarea id="song-idea" aria-label="Idea" placeholder="Where is it heard, what mood is it in, what should it remind of?"></textarea></section>
+<section class="panel"><h2>Basics</h2><div class="basics">
+<label class="wide">Title <input id="song-title" type="text" autocomplete="off"></label>
+<label>Tempo <input id="song-tempo" type="number" min="30" max="240"></label><label>Beats per bar <input id="song-beats" type="number" min="2" max="7"></label><label>Bars <input id="song-bars" type="number" min="1"></label><label>Repeats from bar <input id="song-loopFrom" type="number" min="1"></label>
+<label>Key <select id="song-key"></select></label><label>Scale <select id="song-scale"></select></label>
+</div><p class="hint"><span id="song-length"></span>, <span id="song-file"></span></p></section>
+</div>
+<section class="panel"><h2>Tracks</h2><ul id="tracks"></ul><button id="track-add">Add track</button></section>
+<section class="panel"><h2>Notes</h2>
+<div class="row"><label>New notes <select id="note-length"><option value="1">¼ beat</option><option value="2">½ beat</option><option value="4" selected>1 beat</option><option value="8">2 beats</option><option value="16">4 beats</option></select></label>
+<label>Loudness <select id="note-level"><option value="0.45">Soft</option><option value="0.7" selected>Medium</option><option value="0.95">Loud</option></select></label>
+<label><input id="only-key" type="checkbox" checked> Only tones of the key</label><span id="roll-place"></span></div>
+<div id="roll-view"><div id="roll-inner"><canvas id="roll-keys"></canvas><canvas id="roll"></canvas><div id="roll-head"></div></div></div>
+<p class="hint">Click to place a note, pull it longer, or drag it elsewhere. The right mouse button deletes it. A click on the bar numbers plays from there. The other tracks lie behind the one you edit.</p></section>
+</div></div></main>
+<dialog id="song-new"><form id="song-form" novalidate><h2>New song</h2><label>Name <input id="song-name" type="text" autocomplete="off" placeholder="Orphanage, quiet"></label><p id="song-problem" role="alert"></p><div class="row"><button class="primary">Create</button><button id="song-cancel" type="button">Cancel</button></div></form></dialog>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

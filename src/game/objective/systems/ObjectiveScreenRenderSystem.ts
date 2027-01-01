@@ -8,7 +8,7 @@ import { i18n } from "@/core/i18n/I18n";
 import { GameCoreService } from "@/core/service/GameCoreService";
 import { ObjectiveComponent } from "@/game/objective/components/ObjectiveComponent";
 import { ObjectiveScreenComponent } from "@/game/objective/components/ObjectiveScreenComponent";
-import { OBJECTIVE_LABEL_WIDTH, OBJECTIVE_PLATE, objectiveLines, objectivePanel } from "@/game/objective/view/ObjectiveScreen";
+import { OBJECTIVE_LABEL_WIDTH, objectiveLines, objectivePanel } from "@/game/objective/view/ObjectiveScreen";
 import { TurnComponent } from "@/game/turn/components/TurnComponent";
 import { drawPanel, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
 import { UITheme } from "@/game/ui/view/UITheme";
@@ -57,8 +57,6 @@ export class ObjectiveScreenRenderSystem extends RenderSystem {
 		const graphics = this.display.getLayer("ui");
 		const panel = objectivePanel(this.display.getViewportDimension(), lines.length);
 
-		// Solid plate first, the ornate frame over it - see OBJECTIVE_PLATE.
-		graphics.fillColor(OBJECTIVE_PLATE).fillRectangle(panel);
 		drawPanel(graphics, this.assetStorage, panel);
 
 		const { x, y } = panel.getPosition();

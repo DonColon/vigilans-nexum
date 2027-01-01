@@ -7,9 +7,10 @@ import { ChainTheme } from "@/game/chain/view/ChainTheme";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
 import { tileOf, unitById, unitsInWorld } from "@/game/units/rules/UnitLookup";
+import { UnitTheme } from "@/game/units/view/UnitTheme";
 
 /**
- * Draws the shield bar across the top of the Special enemy's tile: one segment
+ * Draws the shield bar over the Special enemy's head: one segment
  * per point, the worn ones dark, so the player can count what is left. On the
  * "background" layer just above the unit tokens (18).
  */
@@ -35,7 +36,7 @@ export class ChainRenderSystem extends MapRenderSystem {
 		if (target !== null) {
 			const tile = tileOf(target);
 
-			this.renderBar(this.display.getLayer("background"), chain, view.origin.x + tile.column * view.cellSize, view.origin.y + tile.row * view.cellSize, view.cellSize);
+			this.renderBar(this.display.getLayer("background"), chain, view.origin.x + tile.column * view.cellSize, view.origin.y + tile.row * view.cellSize - UnitTheme.figureRise, view.cellSize);
 		}
 	}
 

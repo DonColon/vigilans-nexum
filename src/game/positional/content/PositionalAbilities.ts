@@ -1,6 +1,6 @@
 /**
  * The Base tier's mastery abilities, all of them movement tools - see
- * `design/catalog/Abilities.md`, *Mastery Abilities → Base - positional*. A
+ * `wiki/design/catalog/Abilities.md`, *Mastery Abilities → Base - positional*. A
  * unit sheet lists the ones its character has learned under `abilities`; this
  * is the vocabulary that list is read against. An id the sheet carries that is
  * not here belongs to another feature (or to none yet) and is left alone.

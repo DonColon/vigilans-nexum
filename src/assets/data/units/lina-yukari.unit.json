@@ -1,9 +1,11 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "story/characters/playable/Lina-Yukari.md",
 	"id": "lina-yukari",
 	"name": "Lina Yukari",
 	"faction": "player",
+	"sprite": "lina",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-lance",

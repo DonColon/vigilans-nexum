@@ -21,7 +21,9 @@ import { UnitCardRenderSystem } from "@/game/status/systems/UnitCardRenderSystem
  *    combat numbers they come to, the whole pack. Left and right page through
  *    every unit on the map, moving the cursor with them; confirm, cancel or
  *    the info button again closes it and reports `status:closed`. It is a
- *    readout: nothing about the unit changes.
+ *    readout: nothing about the unit changes. The army list opens the same
+ *    sheet on the unit chosen there (`status:requested`), paging through the
+ *    units of the list.
  *
  * Every unit type gets the same treatment. An enemy's sheet is as open as your
  * own - Fire Emblem lets you read the other side, and planning a fight depends

@@ -1,5 +1,5 @@
 import { test, expect, suite, afterEach } from "vitest";
-import { AssetStorage } from "@/core/assets/AssetStorage";
+import { assetManifest } from "@/asset.manifest";
 import { Entity } from "@/core/ecs/Entity";
 import { World } from "@/core/ecs/World";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
@@ -15,14 +15,13 @@ import { mapAsset, scenarioAsset } from "@/game/map/content/Scenario";
 import { UnitComponent, UnitData } from "@/game/units/components/UnitComponent";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import campaignDocument from "@/assets/data/campaign/campaign.json";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import eliraDocument from "@/assets/data/units/elira.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import eliraDocument from "../../support/units/elira.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 /** The campaign sheet, the run's record and what a chapter hands the next one - all pure. */
 suite("Campaign Test Suite", () => {
-	const world = ServiceRegistry.get<World>(World.name);
-	const assets = ServiceRegistry.get<AssetStorage>(AssetStorage.name);
+	const world = ServiceRegistry.get<World>(World);
 
 	world.registerComponent(UnitComponent);
 	world.registerComponent(GridPositionComponent);
@@ -46,15 +45,16 @@ suite("Campaign Test Suite", () => {
 	suite("The campaign sheet", () => {
 		test("The shipped sheet parses and every chapter's scenario documents and map are in the bundle", () => {
 			const campaign = parseCampaign(campaignDocument);
+			const loaded = new Set(Object.values(assetManifest.bundles).flatMap((assets) => assets.map(({ id }) => id)));
 
 			expect(campaign.chapters.length).toBeGreaterThanOrEqual(2);
 
 			for (const chapter of campaign.chapters) {
 				for (const kind of ["deployment", "houses", "locks", "conversations"]) {
-					expect(() => assets.getJson(scenarioAsset(kind, chapter.id)), `${kind} of "${chapter.id}"`).not.toThrow();
+					expect(loaded, `${kind} of "${chapter.id}"`).toContain(scenarioAsset(kind, chapter.id));
 				}
 
-				expect(() => assets.getJson(mapAsset(chapter.map)), `map of "${chapter.id}"`).not.toThrow();
+				expect(loaded, `map of "${chapter.id}"`).toContain(mapAsset(chapter.map));
 				expect(Object.keys(chapter.title).sort()).toStrictEqual(["de", "en"]);
 			}
 		});
@@ -196,8 +196,8 @@ suite("Campaign Test Suite", () => {
 
 	suite("The screens' clocks", () => {
 		test("The title offers a fresh run always and the saved one first when there is one", () => {
-			expect(titleRows(false)).toStrictEqual([TitleRow.NEW_GAME]);
-			expect(titleRows(true)).toStrictEqual([TitleRow.CONTINUE, TitleRow.NEW_GAME]);
+			expect(titleRows(false)).toStrictEqual([TitleRow.NEW_GAME, TitleRow.OPTIONS]);
+			expect(titleRows(true)).toStrictEqual([TitleRow.CONTINUE, TitleRow.NEW_GAME, TitleRow.OPTIONS]);
 		});
 
 		test("The title and the card fade in over their first moments, and the card takes a press only once it has been read", () => {
@@ -211,7 +211,7 @@ suite("Campaign Test Suite", () => {
 	});
 
 	suite("The save slot list", () => {
-		const empty = { slot: 1, empty: true, chapter: "", number: 0, title: "", playtime: 0, savedOn: "", snapshot: "" };
+		const empty = { slot: 1, empty: true, chapter: "", number: 0, title: "", playtime: 0, savedOn: "", snapshot: "", suspendedTurn: 0 };
 		const held = { ...empty, slot: 2, empty: false, chapter: "chapter-two", number: 2, title: "River", playtime: 60_000 };
 
 		test("Playtime reads as a clock, and the date in the player's format - or not at all for a run never written", () => {

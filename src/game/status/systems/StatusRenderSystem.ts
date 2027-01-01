@@ -35,7 +35,6 @@ import {
 	STATUS_BAR_HEIGHT,
 	STATUS_BAR_TRACK,
 	STATUS_HP_FILL,
-	STATUS_PLATE,
 	STATUS_RULE,
 	STATUS_TOKEN_RADIUS
 } from "@/game/status/view/StatusScreen";
@@ -44,7 +43,7 @@ import { BADGE_DIAMETER, drawBadge, drawPanel, drawText, uiAssetsReady } from "@
 import { UITheme } from "@/game/ui/view/UITheme";
 import { menuRowColor } from "@/game/ui/view/UIMenuPanel";
 import { UnitComponent, InventoryEntry, UnitData } from "@/game/units/components/UnitComponent";
-import { drawUnitToken } from "@/game/units/view/UnitToken";
+import { drawUnitPortrait } from "@/game/units/view/UnitToken";
 import { unitById, tileOf } from "@/game/units/rules/UnitLookup";
 
 /** Room the stat column keeps for a label before its bar starts, and for the number after it. */
@@ -97,8 +96,6 @@ export class StatusRenderSystem extends RenderSystem {
 		const graphics = this.display.getLayer("ui");
 		const panel = statusPanel(this.display.getViewportDimension());
 
-		// Solid plate first, the ornate frame over it - see STATUS_PLATE.
-		graphics.fillColor(STATUS_PLATE).fillRectangle(panel);
 		drawPanel(graphics, this.assetStorage, panel);
 
 		const { x, y } = panel.getPosition();
@@ -119,7 +116,7 @@ export class StatusRenderSystem extends RenderSystem {
 		const height = statusHeaderHeight() - UITheme.padding / 2;
 		const centreY = top + height / 2;
 
-		drawUnitToken(graphics, unit.faction, unit.weapon?.type ?? null, new Vector2D(x + STATUS_TOKEN_RADIUS, centreY), STATUS_TOKEN_RADIUS);
+		drawUnitPortrait(graphics, this.assetStorage, unit, new Vector2D(x + STATUS_TOKEN_RADIUS, centreY), STATUS_TOKEN_RADIUS);
 
 		const textX = x + 2 * STATUS_TOKEN_RADIUS + UITheme.padding / 2;
 

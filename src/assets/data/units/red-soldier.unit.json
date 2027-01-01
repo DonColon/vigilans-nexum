@@ -1,9 +1,11 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "design/levels/Level-01-Every-End.md",
 	"id": "red-soldier",
 	"name": "Roter Soldat",
 	"faction": "enemy",
+	"sprite": "red-soldier",
 	"class": "armored-knight",
 	"level": 13,
 	"boss": true,

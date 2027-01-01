@@ -1,7 +1,11 @@
 import { InputBinding } from "@/core/input/commands/InputBinding";
+import { InputChannel } from "@/core/input/InputChannel";
+import { InputState } from "@/core/input/InputState";
 import { InputSet, pressed } from "@/core/input/commands/InputBindings";
 import { GamepadInput } from "@/core/input/gamepad/GamepadInput";
 import { KeyboardInput } from "@/core/input/keyboard/KeyboardInput";
+import { MouseInput } from "@/core/input/mouse/MouseInput";
+import { TouchInput } from "@/core/input/touchpad/TouchInput";
 
 /**
  * The buttons of the game, named once. Every command binds one of these sets
@@ -31,6 +35,18 @@ export const RIGHT: InputSet = { keys: [KeyboardInput.ARROW_RIGHT, KeyboardInput
 /** Keys and buttons that mean "yes, go on" across the whole game. */
 export function confirmBinding(): InputBinding {
 	return pressed(CONFIRM);
+}
+
+/** "Yes, go on", or a click or a tap anywhere on the game - what the start screen asks for. */
+export function startBinding(): InputBinding {
+	return new InputBinding({
+		and: false,
+		bindings: [
+			confirmBinding(),
+			new InputBinding({ channel: InputChannel.MOUSE, input: MouseInput.LEFT, state: InputState.JUST_PRESSED }),
+			new InputBinding({ channel: InputChannel.TOUCHPAD, input: TouchInput.TOUCH, state: InputState.JUST_PRESSED })
+		]
+	});
 }
 
 /** Keys and buttons that mean "back out" across the whole game. */

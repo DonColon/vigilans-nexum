@@ -17,10 +17,76 @@ concurrency:
   cancel-in-progress: ${{ github.ref_name != 'main' }}
 
 jobs:
+  # Did the game change, or only the design document in wiki/, the Claude Code
+  # setup or the root documents? Without the game there is nothing to version,
+  # build or release. The jobs below run unless this one says "false", so a
+  # failure here never lets them be skipped: a skipped job satisfies the ruleset.
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    outputs:
+      game: ${{ steps.detect.outputs.game }}
+
+    steps:
+      - name: Checkout Repository ${{ github.event.repository.name }}
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # A pull request is compared with its base, a feature branch with dev. dev
+      # and main are compared with what they released last, not with the previous
+      # push: its run may have been cancelled or failed, and a wiki change on top
+      # must not swallow that release.
+      - name: Detect Game Changes
+        id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            base="HEAD^1"
+          elif [ "$GITHUB_REF_NAME" = "main" ]; then
+            base="$(gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName,publishedAt --jq 'max_by(.publishedAt).tagName // ""')"
+          elif [ "$GITHUB_REF_NAME" = "dev" ]; then
+            base="$(gh release list --exclude-drafts --limit 100 --json tagName,publishedAt --jq 'max_by(.publishedAt).tagName // ""')"
+          else
+            base="$(git merge-base origin/dev HEAD)"
+          fi
+          game="$(sh .github/scripts/game-changed.sh "$base")"
+          echo "Compared with ${base:-nothing}: game changed = $game"
+          echo "game=$game" >> "$GITHUB_OUTPUT"
+
+  # On a pull request: would the version in package.json be releasable after
+  # the merge? The release job applies the same rule (version-rules.js), but
+  # only once the merge has happened.
+  version:
+    name: Check Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    needs: [changes]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.changes.outputs.game != 'false' }}
+
+    steps:
+      - name: Checkout Repository ${{ github.event.repository.name }}
+        uses: actions/checkout@v7
+
+      - name: Check Version Against Releases
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { default: checkVersion } = await import(`${process.env.GITHUB_WORKSPACE}/.github/scripts/check-version.js`);
+            await checkVersion({ core, context, github });
+
   code_quality:
     name: Check Code Quality
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
+    # Always runs: without the game it still checks the references to the wiki.
+    needs: [changes]
+    if: ${{ !cancelled() }}
 
     steps:
       - name: Checkout Repository ${{ github.event.repository.name }}
@@ -38,29 +104,39 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      - name: Check Wiki References
+        if: ${{ needs.changes.outputs.game == 'false' }}
+        run: npx vitest run test/tools/WikiReferences.spec.ts
+
       - name: Check Prettier Rules
+        if: ${{ needs.changes.outputs.game != 'false' }}
         run: npm run format:check --if-present
 
       - name: Check ESLint Rules
+        if: ${{ needs.changes.outputs.game != 'false' }}
         run: npm run lint --if-present
 
       - name: Test Application with Coverage Report
+        if: ${{ needs.changes.outputs.game != 'false' }}
         run: npm run test:coverage --if-present
 
       - name: Publish Coverage Report
+        if: ${{ needs.changes.outputs.game != 'false' }}
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage/lcov.info
 
       - name: Application Version
+        if: ${{ needs.changes.outputs.game != 'false' }}
         id: app_version
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
       # The version from package.json lets Sonar's "previous version" new-code
       # period on main start at each release instead of at the first analysis.
       - name: Check Sonarcloud Rules
-        uses: SonarSource/sonarqube-scan-action@v8
+        if: ${{ needs.changes.outputs.game != 'false' }}
+        uses: SonarSource/sonarqube-scan-action@v9
         with:
           args: -Dsonar.projectVersion=${{ steps.app_version.outputs.version }}
         env:
@@ -70,6 +146,9 @@ jobs:
     name: Build Application
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
+    needs: [changes]
+    if: ${{ !cancelled() && needs.changes.outputs.game != 'false' }}
 
     outputs:
       artifact: ${{ steps.app_version.outputs.artifact }}
@@ -103,13 +182,61 @@ jobs:
           name: ${{ steps.app_version.outputs.artifact }}
           path: dist
           if-no-files-found: error
+          # Only the release and deploy of this run need it; a release keeps its own copy.
+          retention-days: 7
+
+  # Opens the very build that release and deploy ship - minified - in a real
+  # browser and fails on any error or missing file on the way to the title
+  # screen. The unit specs never bundle, so this is what sees a broken build.
+  smoke:
+    name: Smoke Test Application
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    needs: [build]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+
+    steps:
+      - name: Checkout Repository ${{ github.event.repository.name }}
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Install Browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: dist
+
+      - name: Run Smoke Test
+        run: npm run test:smoke
+
+      - name: Upload Smoke Test Report
+        uses: actions/upload-artifact@v7
+        if: ${{ failure() }}
+        with:
+          name: smoke-test-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14
 
   release:
     name: Release Application
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
-    needs: [code_quality, build]
+    needs: [code_quality, build, smoke]
     if: github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'dev')
 
     permissions:
@@ -183,9 +310,11 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE }}
-          PROD_FLAG: ${{ github.ref_name == 'main' && '--prod' || '' }}
+          # The preview keeps one address, https://dev--vigilans-nexum.netlify.app:
+          # saves belong to the address, so a new one each time would lose them.
+          TARGET_FLAG: ${{ github.ref_name == 'main' && '--prod' || '--alias=dev' }}
         run: |
-          npx --yes "netlify-cli@${netlify_version}" deploy --json --dir dist $PROD_FLAG > "$RUNNER_TEMP/deploy.json"
+          npx --yes "netlify-cli@${netlify_version}" deploy --json --dir dist $TARGET_FLAG > "$RUNNER_TEMP/deploy.json"
           url="$(jq -r '.url // .deploy_url' "$RUNNER_TEMP/deploy.json")"
           echo "Deployed app at url: $url"
           echo "url=$url" >> "$GITHUB_OUTPUT"

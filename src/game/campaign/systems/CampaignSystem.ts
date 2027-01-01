@@ -4,13 +4,18 @@ import { EventBus } from "@/core/events/EventBus";
 import { GameStateManager } from "@/core/GameStateManager";
 import { GameCoreService } from "@/core/service/GameCoreService";
 import { ChapterCardCommand } from "@/game/campaign/commands/ChapterCardCommands";
+import { StartCommand } from "@/game/campaign/commands/StartCommands";
 import { SaveSlotCommand } from "@/game/campaign/commands/SaveSlotCommands";
 import { CampaignComponent } from "@/game/campaign/components/CampaignComponent";
 import { ChapterCardComponent } from "@/game/campaign/components/ChapterCardComponent";
 import { SaveSlotComponent } from "@/game/campaign/components/SaveSlotComponent";
+import { StartComponent } from "@/game/campaign/components/StartComponent";
 import { TitleComponent } from "@/game/campaign/components/TitleComponent";
+import { TITLE_BUNDLE } from "@/game/campaign/content/Bundles";
+import { missingBundle } from "@/game/campaign/rules/Loading";
 import { ChapterCardState } from "@/game/campaign/states/ChapterCardState";
 import { SaveSlotState } from "@/game/campaign/states/SaveSlotState";
+import { StartState } from "@/game/campaign/states/StartState";
 import { TitleState } from "@/game/campaign/states/TitleState";
 import { MapState } from "@/game/map/states/MapState";
 
@@ -18,6 +23,8 @@ import { MapState } from "@/game/map/states/MapState";
  * Runs the campaign's screens while one of them is on the stack, and the
  * run's clock:
  *
+ *  - The start screen's command: a press leads to the title once that has been
+ *    fetched, and has a fetch that failed tried again.
  *  - The title screen's clock, for its fade in. Its menu is the UI feature's
  *    and runs itself.
  *  - The save slot list's commands; a chosen slot is reported as
@@ -56,6 +63,11 @@ export class CampaignSystem extends UpdateSystem {
 			return;
 		}
 
+		if (state instanceof StartState) {
+			this.runStart(state, elapsed, frame);
+			return;
+		}
+
 		if (state instanceof SaveSlotState) {
 			this.runSlots(state, elapsed, frame);
 		}
@@ -82,6 +94,35 @@ export class CampaignSystem extends UpdateSystem {
 			const component = run.getComponent(CampaignComponent);
 			component.update(CampaignComponent.played(component.read(), elapsed));
 		}
+	}
+
+	private runStart(state: StartState, elapsed: number, frame: number): void {
+		const entity = state.getScreen();
+
+		if (entity === null) {
+			return;
+		}
+
+		for (const command of state.getCommands(StartCommand)) {
+			command.execute(elapsed, frame, { start: entity });
+		}
+
+		const component = entity.getComponent(StartComponent);
+		const data = component.read();
+		const missing = missingBundle(this.world, [TITLE_BUNDLE]);
+
+		if (data.pressed && missing === null) {
+			this.stateManager.switch(TitleState);
+			return;
+		}
+
+		if (data.pressed && missing?.failed === true) {
+			this.events.dispatch("loading:retried", {});
+		}
+
+		// A press during the fetching is not kept: the title waits until it is asked for.
+		// The request has a time of its own, so that it comes in at its brightest.
+		component.update({ pressed: false, clock: data.clock + elapsed, elapsed: missing === null ? data.elapsed + elapsed : 0 });
 	}
 
 	private runSlots(state: SaveSlotState, elapsed: number, frame: number): void {
@@ -111,6 +152,8 @@ export class CampaignSystem extends UpdateSystem {
 				if (slot !== null) {
 					this.events.dispatch("campaign:slotChosen", { purpose: data.purpose, slot: slot.slot });
 				}
+			} else {
+				this.events.dispatch("ui:refused", {});
 			}
 
 			return;

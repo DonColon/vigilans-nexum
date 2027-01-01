@@ -1,0 +1,1057 @@
+{
+ "sounds": [
+  {
+   "id": "step/grass",
+   "files": [
+    "step/grass-1",
+    "step/grass-2",
+    "step/grass-3",
+    "step/grass-4"
+   ],
+   "duration": 0.17,
+   "peak": 0.01,
+   "description": "Soft footstep on earth"
+  },
+  {
+   "id": "step/hooves",
+   "files": [
+    "step/hooves-1",
+    "step/hooves-2",
+    "step/hooves-3",
+    "step/hooves-4"
+   ],
+   "duration": 0.38,
+   "peak": 0.2,
+   "description": "Muffled gallop on a meadow"
+  },
+  {
+   "id": "step/wings",
+   "files": [
+    "step/wings-1",
+    "step/wings-2",
+    "step/wings-3"
+   ],
+   "duration": 0.45,
+   "peak": 0.11,
+   "description": "Single wingbeat"
+  },
+  {
+   "id": "weapon/sword",
+   "files": [
+    "weapon/sword-1",
+    "weapon/sword-2",
+    "weapon/sword-3"
+   ],
+   "duration": 0.42,
+   "peak": 0.12,
+   "description": "Swing of a blade"
+  },
+  {
+   "id": "hit/critical",
+   "files": [
+    "hit/critical"
+   ],
+   "duration": 1.67,
+   "peak": 0.01,
+   "description": "One mighty blow"
+  },
+  {
+   "id": "unit/death-sting",
+   "files": [
+    "unit/death-sting"
+   ],
+   "duration": 2.88,
+   "peak": 0.51,
+   "description": "Falling harp for the last words of a player unit"
+  },
+  {
+   "id": "hit/miss",
+   "files": [
+    "hit/miss"
+   ],
+   "duration": 0.32,
+   "peak": 0.1,
+   "description": "Low, quick rush of air"
+  },
+  {
+   "id": "combat/critical-cue",
+   "files": [
+    "combat/critical-cue"
+   ],
+   "duration": 1.87,
+   "peak": 0.65,
+   "description": "Suction, then a glint"
+  },
+  {
+   "id": "unit/defeated",
+   "files": [
+    "unit/defeated"
+   ],
+   "duration": 1.7,
+   "peak": 0.22,
+   "description": "Fading away on the wind"
+  },
+  {
+   "id": "hit/no-damage",
+   "files": [
+    "hit/no-damage"
+   ],
+   "duration": 0.3,
+   "peak": 0.01,
+   "description": "Ting, then a clank"
+  },
+  {
+   "id": "step/armor",
+   "files": [
+    "step/armor-1",
+    "step/armor-2",
+    "step/armor-3",
+    "step/armor-4"
+   ],
+   "duration": 0.24,
+   "peak": 0.01,
+   "description": "Heavy footstep with a dull plate"
+  },
+  {
+   "id": "weapon/bow-draw",
+   "files": [
+    "weapon/bow-draw"
+   ],
+   "duration": 0.7,
+   "peak": 0.35,
+   "description": "Creaking wood under tension"
+  },
+  {
+   "id": "weapon/bow",
+   "files": [
+    "weapon/bow"
+   ],
+   "duration": 0.35,
+   "peak": 0.1,
+   "description": "Arrow with fluttering feathers"
+  },
+  {
+   "id": "combat/shield-break",
+   "files": [
+    "combat/shield-break"
+   ],
+   "duration": 1.14,
+   "peak": 0.01,
+   "description": "Glass shatters"
+  },
+  {
+   "id": "position/teleport-out",
+   "files": [
+    "position/teleport-out"
+   ],
+   "duration": 1.31,
+   "peak": 0.45,
+   "description": "Pulled upwards and gone"
+  },
+  {
+   "id": "position/teleport-in",
+   "files": [
+    "position/teleport-in"
+   ],
+   "duration": 1.93,
+   "peak": 0.06,
+   "description": "Rushing down and arriving"
+  },
+  {
+   "id": "combat/shield-crack",
+   "files": [
+    "combat/shield-crack"
+   ],
+   "duration": 0.5,
+   "peak": 0.01,
+   "description": "Glass takes a crack"
+  },
+  {
+   "id": "combat/chain-cue",
+   "files": [
+    "combat/chain-cue"
+   ],
+   "duration": 1.63,
+   "peak": 0.87,
+   "description": "Three chains pull tight from left, right and centre"
+  },
+  {
+   "id": "hit/normal",
+   "files": [
+    "hit/normal-1",
+    "hit/normal-2",
+    "hit/normal-3",
+    "hit/normal-4"
+   ],
+   "duration": 0.46,
+   "peak": 0.06,
+   "description": "Short run-up, then the full blow"
+  },
+  {
+   "id": "ui/cursor-move",
+   "files": [
+    "ui/cursor-move"
+   ],
+   "duration": 0.15,
+   "peak": 0.01,
+   "description": "Bright bell tick"
+  },
+  {
+   "id": "ui/cancel",
+   "files": [
+    "ui/cancel"
+   ],
+   "duration": 0.77,
+   "peak": 0.08,
+   "description": "Two falling harp notes"
+  },
+  {
+   "id": "ui/invalid",
+   "files": [
+    "ui/invalid"
+   ],
+   "duration": 0.37,
+   "peak": 0.06,
+   "description": "Double low buzz"
+  },
+  {
+   "id": "ui/menu-open",
+   "files": [
+    "ui/menu-open"
+   ],
+   "duration": 0.33,
+   "peak": 0.12,
+   "description": "Rustling parchment"
+  },
+  {
+   "id": "exp/tick",
+   "files": [
+    "exp/tick-1",
+    "exp/tick-2",
+    "exp/tick-3"
+   ],
+   "duration": 0.26,
+   "peak": 0.01,
+   "description": "Plucked harp, one per step of the experience bar"
+  },
+  {
+   "id": "exp/level-up",
+   "files": [
+    "exp/level-up"
+   ],
+   "duration": 3.04,
+   "peak": 1.23,
+   "description": "Fanfare with a harp run"
+  },
+  {
+   "id": "ui/confirm",
+   "files": [
+    "ui/confirm"
+   ],
+   "duration": 1.09,
+   "peak": 0.08,
+   "description": "Two rising harp notes, the mirror of cancel"
+  },
+  {
+   "id": "phase/player",
+   "files": [
+    "phase/player"
+   ],
+   "duration": 2.81,
+   "peak": 0.72,
+   "description": "War call: low brass over drums climbs to a bare fifth, with choir and a drawn blade"
+  },
+  {
+   "id": "phase/enemy",
+   "files": [
+    "phase/enemy"
+   ],
+   "duration": 2.84,
+   "peak": 0.7,
+   "description": "The war call turned around: it sinks into a dark minor chord, with low choir and a bell"
+  },
+  {
+   "id": "hp/gain",
+   "files": [
+    "hp/gain"
+   ],
+   "duration": 0.96,
+   "peak": 0.43,
+   "description": "Harp run upwards"
+  },
+  {
+   "id": "hp/drain",
+   "files": [
+    "hp/drain"
+   ],
+   "duration": 0.45,
+   "peak": 0.15,
+   "description": "Harp run downwards"
+  },
+  {
+   "id": "bio/peak",
+   "files": [
+    "bio/peak"
+   ],
+   "duration": 1.88,
+   "peak": 0.03,
+   "description": "Heartbeat with a pure chord: resonance"
+  },
+  {
+   "id": "bio/low",
+   "files": [
+    "bio/low"
+   ],
+   "duration": 1.81,
+   "peak": 0.19,
+   "description": "Heartbeat with a clashing chord: dissonance"
+  },
+  {
+   "id": "bond/up",
+   "files": [
+    "bond/up"
+   ],
+   "duration": 1.1,
+   "peak": 0.09,
+   "description": "Two quiet harp notes"
+  },
+  {
+   "id": "bond/rank-up",
+   "files": [
+    "bond/rank-up"
+   ],
+   "duration": 2.57,
+   "peak": 0.41,
+   "description": "Rising harp with choir and sparkle"
+  },
+  {
+   "id": "magic/pyro-cast",
+   "files": [
+    "magic/pyro-cast"
+   ],
+   "duration": 1.52,
+   "peak": 0.06,
+   "description": "Flames gather"
+  },
+  {
+   "id": "magic/pyro-hit",
+   "files": [
+    "magic/pyro-hit"
+   ],
+   "duration": 1.59,
+   "peak": 0.04,
+   "description": "Flames burst"
+  },
+  {
+   "id": "magic/hydro-cast",
+   "files": [
+    "magic/hydro-cast"
+   ],
+   "duration": 1.55,
+   "peak": 0.99,
+   "description": "Bubbling water rises"
+  },
+  {
+   "id": "magic/hydro-hit",
+   "files": [
+    "magic/hydro-hit"
+   ],
+   "duration": 1.52,
+   "peak": 0.01,
+   "description": "Splash"
+  },
+  {
+   "id": "magic/cryo-cast",
+   "files": [
+    "magic/cryo-cast"
+   ],
+   "duration": 1.53,
+   "peak": 0.81,
+   "description": "Ice crackles together"
+  },
+  {
+   "id": "magic/cryo-hit",
+   "files": [
+    "magic/cryo-hit"
+   ],
+   "duration": 1.47,
+   "peak": 0.02,
+   "description": "Ice shatters"
+  },
+  {
+   "id": "magic/electro-cast",
+   "files": [
+    "magic/electro-cast"
+   ],
+   "duration": 1.36,
+   "peak": 0.79,
+   "description": "Humming current builds"
+  },
+  {
+   "id": "magic/electro-hit",
+   "files": [
+    "magic/electro-hit"
+   ],
+   "duration": 1.58,
+   "peak": 0.06,
+   "description": "Thunderclap"
+  },
+  {
+   "id": "magic/aero-cast",
+   "files": [
+    "magic/aero-cast"
+   ],
+   "duration": 1.62,
+   "peak": 1.03,
+   "description": "Whistling wind builds"
+  },
+  {
+   "id": "magic/aero-hit",
+   "files": [
+    "magic/aero-hit"
+   ],
+   "duration": 1.0,
+   "peak": 0.28,
+   "description": "Three gusts"
+  },
+  {
+   "id": "magic/lux-cast",
+   "files": [
+    "magic/lux-cast"
+   ],
+   "duration": 1.72,
+   "peak": 1.0,
+   "description": "Bright choir with rising bells"
+  },
+  {
+   "id": "magic/lux-hit",
+   "files": [
+    "magic/lux-hit"
+   ],
+   "duration": 1.8,
+   "peak": 0.07,
+   "description": "Bells in a burst of light"
+  },
+  {
+   "id": "magic/umbra-cast",
+   "files": [
+    "magic/umbra-cast"
+   ],
+   "duration": 1.64,
+   "peak": 1.13,
+   "description": "Whispers and dark strings"
+  },
+  {
+   "id": "magic/umbra-hit",
+   "files": [
+    "magic/umbra-hit"
+   ],
+   "duration": 1.76,
+   "peak": 0.18,
+   "description": "Dark implosion"
+  },
+  {
+   "id": "magic/geo-cast",
+   "files": [
+    "magic/geo-cast"
+   ],
+   "duration": 1.54,
+   "peak": 0.7,
+   "description": "Rock grinds on rock"
+  },
+  {
+   "id": "magic/geo-hit",
+   "files": [
+    "magic/geo-hit"
+   ],
+   "duration": 1.82,
+   "peak": 0.01,
+   "description": "Rockfall"
+  },
+  {
+   "id": "magic/dendro-cast",
+   "files": [
+    "magic/dendro-cast"
+   ],
+   "duration": 1.54,
+   "peak": 1.03,
+   "description": "Vines grow and stretch"
+  },
+  {
+   "id": "magic/dendro-hit",
+   "files": [
+    "magic/dendro-hit"
+   ],
+   "duration": 1.33,
+   "peak": 0.13,
+   "description": "A vine lashes, leaves scatter"
+  },
+  {
+   "id": "staff/cast",
+   "files": [
+    "staff/cast"
+   ],
+   "duration": 2.03,
+   "peak": 0.67,
+   "description": "Gentle choir with sparkle"
+  },
+  {
+   "id": "staff/heal",
+   "files": [
+    "staff/heal"
+   ],
+   "duration": 2.24,
+   "peak": 0.18,
+   "description": "Warm choir chord"
+  },
+  {
+   "id": "staff/heal-all",
+   "files": [
+    "staff/heal-all"
+   ],
+   "duration": 3.09,
+   "peak": 0.64,
+   "description": "Large choir with bells"
+  },
+  {
+   "id": "status/poison",
+   "files": [
+    "status/poison"
+   ],
+   "duration": 1.14,
+   "peak": 0.47,
+   "description": "Bubbling with a sinking tone"
+  },
+  {
+   "id": "status/poison-damage",
+   "files": [
+    "status/poison-damage"
+   ],
+   "duration": 0.68,
+   "peak": 0.01,
+   "description": "Heartbeat with bubbling"
+  },
+  {
+   "id": "status/freeze",
+   "files": [
+    "status/freeze"
+   ],
+   "duration": 1.44,
+   "peak": 0.65,
+   "description": "Ice creeps up and locks"
+  },
+  {
+   "id": "status/paralyze",
+   "files": [
+    "status/paralyze"
+   ],
+   "duration": 0.65,
+   "peak": 0.01,
+   "description": "Five twitching discharges"
+  },
+  {
+   "id": "status/blind",
+   "files": [
+    "status/blind"
+   ],
+   "duration": 1.28,
+   "peak": 0.02,
+   "description": "Flash of light, then ringing ears"
+  },
+  {
+   "id": "status/fear",
+   "files": [
+    "status/fear"
+   ],
+   "duration": 1.31,
+   "peak": 0.59,
+   "description": "Heartbeat that quickens"
+  },
+  {
+   "id": "status/root",
+   "files": [
+    "status/root"
+   ],
+   "duration": 1.01,
+   "peak": 0.67,
+   "description": "Vines grow and take hold"
+  },
+  {
+   "id": "status/sleep",
+   "files": [
+    "status/sleep"
+   ],
+   "duration": 2.45,
+   "peak": 0.81,
+   "description": "Bells like a music box"
+  },
+  {
+   "id": "field/burning-start",
+   "files": [
+    "field/burning-start"
+   ],
+   "duration": 1.24,
+   "peak": 0.36,
+   "description": "Fire spreads slowly"
+  },
+  {
+   "id": "field/flooded-start",
+   "files": [
+    "field/flooded-start"
+   ],
+   "duration": 1.44,
+   "peak": 0.54,
+   "description": "A wave rolls in"
+  },
+  {
+   "id": "field/frozen-start",
+   "files": [
+    "field/frozen-start"
+   ],
+   "duration": 1.44,
+   "peak": 0.31,
+   "description": "Frozen at a stroke"
+  },
+  {
+   "id": "field/electrified-start",
+   "files": [
+    "field/electrified-start"
+   ],
+   "duration": 1.21,
+   "peak": 0.01,
+   "description": "Buzzing current"
+  },
+  {
+   "id": "field/light-start",
+   "files": [
+    "field/light-start"
+   ],
+   "duration": 2.53,
+   "peak": 0.55,
+   "description": "Choir with sparkle"
+  },
+  {
+   "id": "field/shadow-start",
+   "files": [
+    "field/shadow-start"
+   ],
+   "duration": 2.48,
+   "peak": 0.23,
+   "description": "Dark choir"
+  },
+  {
+   "id": "field/stone-rise",
+   "files": [
+    "field/stone-rise"
+   ],
+   "duration": 2.0,
+   "peak": 0.87,
+   "description": "Rock grinds upwards and bursts"
+  },
+  {
+   "id": "nexus/soulcairn",
+   "files": [
+    "nexus/soulcairn"
+   ],
+   "duration": 3.08,
+   "peak": 0.58,
+   "description": "Distant choir with two harp notes"
+  },
+  {
+   "id": "nexus/lifeline",
+   "files": [
+    "nexus/lifeline"
+   ],
+   "duration": 2.34,
+   "peak": 0.62,
+   "description": "The thread tightens and holds"
+  },
+  {
+   "id": "nexus/earthbound",
+   "files": [
+    "nexus/earthbound"
+   ],
+   "duration": 6.36,
+   "peak": 2.42,
+   "description": "Three heavy locks, then the seal"
+  },
+  {
+   "id": "nexus/bloodoath",
+   "files": [
+    "nexus/bloodoath"
+   ],
+   "duration": 3.56,
+   "peak": 1.32,
+   "description": "Racing hearts, then only one is left"
+  },
+  {
+   "id": "nexus/dawnbreak",
+   "files": [
+    "nexus/dawnbreak"
+   ],
+   "duration": 4.79,
+   "peak": 1.96,
+   "description": "Friends gather, the blade charges, one great blow"
+  },
+  {
+   "id": "nexus/heartpulse",
+   "files": [
+    "nexus/heartpulse"
+   ],
+   "duration": 5.08,
+   "peak": 1.45,
+   "description": "Three waves, each larger than the last"
+  },
+  {
+   "id": "nexus/wavelength",
+   "files": [
+    "nexus/wavelength"
+   ],
+   "duration": 3.89,
+   "peak": 1.93,
+   "description": "Waves of a choir from left and right come together"
+  },
+  {
+   "id": "nexus/exchange",
+   "files": [
+    "nexus/exchange"
+   ],
+   "duration": 3.06,
+   "peak": 0.92,
+   "description": "Time runs backwards, then a blow on either side"
+  },
+  {
+   "id": "reaction/vaporize",
+   "files": [
+    "reaction/vaporize"
+   ],
+   "duration": 1.4,
+   "peak": 0.02,
+   "description": "Hissing steam"
+  },
+  {
+   "id": "reaction/melt",
+   "files": [
+    "reaction/melt"
+   ],
+   "duration": 1.67,
+   "peak": 0.05,
+   "description": "Ice cracks, flames break through"
+  },
+  {
+   "id": "reaction/burn",
+   "files": [
+    "reaction/burn"
+   ],
+   "duration": 1.87,
+   "peak": 0.24,
+   "description": "Leaves catch fire"
+  },
+  {
+   "id": "reaction/shock-charge",
+   "files": [
+    "reaction/shock-charge"
+   ],
+   "duration": 1.22,
+   "peak": 0.01,
+   "description": "Current races through water"
+  },
+  {
+   "id": "reaction/freeze",
+   "files": [
+    "reaction/freeze"
+   ],
+   "duration": 1.36,
+   "peak": 0.63,
+   "description": "Water sets and locks"
+  },
+  {
+   "id": "reaction/shock-frost",
+   "files": [
+    "reaction/shock-frost"
+   ],
+   "duration": 1.07,
+   "peak": 0.08,
+   "description": "Four quick bolts and splinters"
+  },
+  {
+   "id": "reaction/overgrow",
+   "files": [
+    "reaction/overgrow"
+   ],
+   "duration": 1.59,
+   "peak": 0.51,
+   "description": "Vines charge up and burst"
+  },
+  {
+   "id": "reaction/swirl",
+   "files": [
+    "reaction/swirl"
+   ],
+   "duration": 1.76,
+   "peak": 0.53,
+   "description": "Whirl, played over the hit of the element"
+  },
+  {
+   "id": "reaction/crystallize",
+   "files": [
+    "reaction/crystallize"
+   ],
+   "duration": 1.67,
+   "peak": 0.46,
+   "description": "Rock turns to crystal"
+  },
+  {
+   "id": "reaction/snow-shove",
+   "files": [
+    "reaction/snow-shove"
+   ],
+   "duration": 1.02,
+   "peak": 0.18,
+   "description": "Gust with a dull thump of snow"
+  },
+  {
+   "id": "reaction/mud",
+   "files": [
+    "reaction/mud"
+   ],
+   "duration": 1.49,
+   "peak": 0.65,
+   "description": "Thick, deep gurgling"
+  },
+  {
+   "id": "reaction/sandstorm",
+   "files": [
+    "reaction/sandstorm"
+   ],
+   "duration": 1.93,
+   "peak": 0.65,
+   "description": "Rattling sand in the wind"
+  },
+  {
+   "id": "reaction/chain-frost",
+   "files": [
+    "reaction/chain-frost"
+   ],
+   "duration": 1.28,
+   "peak": 0.43,
+   "description": "Lightning jumps five times"
+  },
+  {
+   "id": "reaction/vine-net",
+   "files": [
+    "reaction/vine-net"
+   ],
+   "duration": 1.22,
+   "peak": 0.55,
+   "description": "Three vines pull tight"
+  },
+  {
+   "id": "reaction/sunfire",
+   "files": [
+    "reaction/sunfire"
+   ],
+   "duration": 2.51,
+   "peak": 0.36,
+   "description": "Choir, then a vast flame"
+  },
+  {
+   "id": "reaction/rainbow",
+   "files": [
+    "reaction/rainbow"
+   ],
+   "duration": 1.63,
+   "peak": 0.13,
+   "description": "Seven bells, then a dazzling flash"
+  },
+  {
+   "id": "reaction/light-crystal",
+   "files": [
+    "reaction/light-crystal"
+   ],
+   "duration": 2.24,
+   "peak": 0.42,
+   "description": "Crystals grow and glow"
+  },
+  {
+   "id": "reaction/ray-shock",
+   "files": [
+    "reaction/ray-shock"
+   ],
+   "duration": 1.06,
+   "peak": 0.19,
+   "description": "Laser beam"
+  },
+  {
+   "id": "reaction/blinding-vortex",
+   "files": [
+    "reaction/blinding-vortex"
+   ],
+   "duration": 1.74,
+   "peak": 0.59,
+   "description": "Sparkling whirl with a flash"
+  },
+  {
+   "id": "reaction/light-pillar",
+   "files": [
+    "reaction/light-pillar"
+   ],
+   "duration": 2.91,
+   "peak": 0.6,
+   "description": "Rock rises, a choir sets in"
+  },
+  {
+   "id": "reaction/holy-bloom",
+   "files": [
+    "reaction/holy-bloom"
+   ],
+   "duration": 2.41,
+   "peak": 0.45,
+   "description": "Petals open, a harp rises"
+  },
+  {
+   "id": "reaction/shadow-burn",
+   "files": [
+    "reaction/shadow-burn"
+   ],
+   "duration": 2.0,
+   "peak": 0.07,
+   "description": "Muffled, dark flame"
+  },
+  {
+   "id": "reaction/dark-flood",
+   "files": [
+    "reaction/dark-flood"
+   ],
+   "duration": 2.16,
+   "peak": 0.47,
+   "description": "Black wave with a choir"
+  },
+  {
+   "id": "reaction/grave-frost",
+   "files": [
+    "reaction/grave-frost"
+   ],
+   "duration": 3.18,
+   "peak": 0.71,
+   "description": "Ice and a deep bell"
+  },
+  {
+   "id": "reaction/shadow-charge",
+   "files": [
+    "reaction/shadow-charge"
+   ],
+   "duration": 1.66,
+   "peak": 0.3,
+   "description": "Dark chain lightning"
+  },
+  {
+   "id": "reaction/nightmare-storm",
+   "files": [
+    "reaction/nightmare-storm"
+   ],
+   "duration": 2.57,
+   "peak": 0.8,
+   "description": "Howling wind and whispers"
+  },
+  {
+   "id": "reaction/shadow-monolith",
+   "files": [
+    "reaction/shadow-monolith"
+   ],
+   "duration": 3.02,
+   "peak": 0.67,
+   "description": "A pillar breaks out, dark choir"
+  },
+  {
+   "id": "reaction/soul-eater",
+   "files": [
+    "reaction/soul-eater"
+   ],
+   "duration": 1.87,
+   "peak": 0.7,
+   "description": "Suction, then a heavy heartbeat"
+  },
+  {
+   "id": "reaction/dissolution",
+   "files": [
+    "reaction/dissolution"
+   ],
+   "duration": 2.81,
+   "peak": 0.91,
+   "description": "Light rises, dark falls, silence, explosion"
+  },
+  {
+   "id": "reaction/conflagration",
+   "files": [
+    "reaction/conflagration"
+   ],
+   "duration": 2.92,
+   "peak": 0.43,
+   "description": "Wind, steam, a giant fire"
+  },
+  {
+   "id": "reaction/ice-storm",
+   "files": [
+    "reaction/ice-storm"
+   ],
+   "duration": 2.48,
+   "peak": 0.51,
+   "description": "Blizzard with lightning"
+  },
+  {
+   "id": "reaction/volcanic-eruption",
+   "files": [
+    "reaction/volcanic-eruption"
+   ],
+   "duration": 3.33,
+   "peak": 1.01,
+   "description": "Quake, eruption, falling lava"
+  },
+  {
+   "id": "reaction/biocontamination",
+   "files": [
+    "reaction/biocontamination"
+   ],
+   "duration": 2.15,
+   "peak": 0.75,
+   "description": "Bubbles, charges up, bursts"
+  },
+  {
+   "id": "reaction/holy-ice-field",
+   "files": [
+    "reaction/holy-ice-field"
+   ],
+   "duration": 3.02,
+   "peak": 0.85,
+   "description": "Ice spreads, choir and bells"
+  },
+  {
+   "id": "reaction/dark-firestorm",
+   "files": [
+    "reaction/dark-firestorm"
+   ],
+   "duration": 3.01,
+   "peak": 0.47,
+   "description": "Dark explosion with lightning"
+  },
+  {
+   "id": "reaction/whirl-of-life",
+   "files": [
+    "reaction/whirl-of-life"
+   ],
+   "duration": 2.98,
+   "peak": 0.85,
+   "description": "Wind of petals with harp and choir"
+  },
+  {
+   "id": "reaction/death-frost",
+   "files": [
+    "reaction/death-frost"
+   ],
+   "duration": 3.98,
+   "peak": 1.01,
+   "description": "Everything sets, a deep bell"
+  }
+ ]
+}

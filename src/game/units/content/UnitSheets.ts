@@ -24,6 +24,8 @@ const STAT_KEYS: (keyof UnitStats)[] = ["hp", "mp", "strength", "magic", "dexter
 export interface UnitDocument {
 	format: "vigilans-unit";
 	version: 1;
+	/** The wiki page the sheet follows, relative to `wiki/`. Not read by the game; test/tools/WikiReferences.spec.ts checks it exists. */
+	wiki?: string;
 	id: string;
 	name: string;
 	faction: UnitFaction;
@@ -38,6 +40,13 @@ export interface UnitDocument {
 	inventory?: string[];
 	/** Experience towards the next level, 0-99. Left out, the unit starts its level fresh. */
 	experience?: number;
+	/**
+	 * How the unit looks on the map: a head out of `sprites/modular/heads`, worn on
+	 * the body of its class, or a finished figure as `<group>/<name>` out of
+	 * `sprites`. The pictures need their entries in `src/asset.manifest.ts`. Left
+	 * out, the unit is a plain token.
+	 */
+	sprite?: string;
 	/** Marks the army's leader - the cursor starts on this unit at the top of a battle. */
 	commander?: boolean;
 	/** Marks a chapter's boss - felling one is worth a good deal more experience. */
@@ -132,6 +141,10 @@ export function buildUnit(document: UnitDocument): UnitData {
 		throw new GameError(`Unit "${document.id}" needs an experience of 0 to ${LEVEL_UP_EXPERIENCE - 1}, got ${document.experience}`);
 	}
 
+	if (document.sprite !== undefined && (typeof document.sprite !== "string" || document.sprite.length === 0)) {
+		throw new GameError(`Unit "${document.id}" has a sprite that is not a name`);
+	}
+
 	const unitClass = getUnitClass(document.class);
 	const weapon = getWeapon(document.weapon);
 
@@ -163,6 +176,7 @@ export function buildUnit(document: UnitDocument): UnitData {
 		id: document.id,
 		name: document.name,
 		faction: document.faction,
+		sprite: document.sprite ?? "",
 		className: unitClass.id,
 		classLabel: unitClass.name,
 		classTier: unitClass.tier,
@@ -213,11 +227,12 @@ export function placedUnit(unit: UnitData, placement: DeploymentPlacement): Unit
 		id: placementId(placement),
 		name: placement.name === undefined ? unit.name : localized(placement.name),
 		faction: placement.spectator === true ? UnitFaction.NEUTRAL : unit.faction,
+		sprite: placement.sprite ?? unit.sprite,
 		hpFloor: placement.hpFloor ?? unit.hpFloor
 	};
 
 	if (placement.pack === undefined) {
-		return placed;
+		return withAdded(placed, placement);
 	}
 
 	if (placement.pack.length > INVENTORY_SIZE) {
@@ -227,5 +242,30 @@ export function placedUnit(unit: UnitData, placement: DeploymentPlacement): Unit
 	const readied = placement.pack.find((entry) => isCatalogWeapon(entry.item))?.item ?? "";
 	const inventory = placement.pack.map((entry) => packEntry(entry, unit, readied));
 
-	return { ...placed, inventory, weapon: inventory.find((entry) => entry.equipped)?.weapon ?? null };
+	return withAdded({ ...placed, inventory, weapon: inventory.find((entry) => entry.equipped)?.weapon ?? null }, placement);
+}
+
+/**
+ * `unit` with what the placement `adds` to its pack: at the front, the first
+ * weapon among it readied, the rest of the pack behind it as it was.
+ */
+export function withAdded(unit: UnitData, placement: DeploymentPlacement): UnitData {
+	if (placement.adds === undefined) {
+		return unit;
+	}
+
+	if (placement.adds.length + unit.inventory.length > INVENTORY_SIZE) {
+		console.error(`"${unit.id}" has no room for what the battle adds to its pack`);
+		return unit;
+	}
+
+	const readied = placement.adds.find((entry) => isCatalogWeapon(entry.item))?.item ?? "";
+	const added = placement.adds.map((entry) => packEntry(entry, unit, readied));
+	const weapon = added.find((entry) => entry.equipped)?.weapon ?? null;
+
+	if (weapon === null) {
+		return { ...unit, inventory: [...unit.inventory, ...added] };
+	}
+
+	return { ...unit, inventory: [...added, ...unit.inventory.map((entry) => ({ ...entry, equipped: false }))], weapon };
 }

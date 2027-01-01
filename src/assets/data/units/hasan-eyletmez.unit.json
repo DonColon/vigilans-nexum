@@ -1,9 +1,11 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "story/characters/playable/Hasan-Eyletmez.md",
 	"id": "hasan-eyletmez",
 	"name": "Hasan Eyletmez",
 	"faction": "player",
+	"sprite": "hasan",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-axe",

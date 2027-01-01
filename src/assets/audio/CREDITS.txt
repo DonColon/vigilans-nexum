@@ -1,0 +1,7 @@
+Sounds of Vigilans Nexum, made by tools/sound-generator.
+
+hit/normal contains recordings from "Impact Sounds",
+created/distributed by Kenney (www.kenney.nl)
+
+License: (Creative Commons Zero, CC0)
+http://creativecommons.org/publicdomain/zero/1.0/

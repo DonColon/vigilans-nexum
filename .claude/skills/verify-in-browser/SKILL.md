@@ -1,6 +1,6 @@
 ---
 name: verify-in-browser
-description: Launches Vigilans Nexum in the dev server and drives it in Chrome to see a change working - moves the cursor, confirms, opens menus, walks a unit, fights, and screenshots or records the result - using the dev-only window.game handle to pump frames, since rAF is frozen in an automation tab. Use whenever the user asks to run, start, launch, screenshot, record or "check in the game / browser" that something works, or when a feature, content or UI change is done and needs to be seen live rather than only in the specs.
+description: "Runs Vigilans Nexum in the dev server and drives it in Chrome, frame by frame through window.game, to see a change working and to screenshot or record it. Use to run, start, launch or screenshot the game, to check something in it, and when a visible change is done but was not seen live yet."
 argument-hint: <what to see working, e.g. "the Seize row appears on the throne">
 ---
 
@@ -13,7 +13,7 @@ Arguments: `$ARGUMENTS` - what should be seen working. If empty, ask what to loo
 - **`npm start`** runs `vite --host` with `src` as root; the page is `http://localhost:5173/` (Vite prints the actual URL - read it, the port moves when 5173 is taken). No build step; edits hot-reload, content JSON is fetched fresh on reload.
 - **The loop is `requestAnimationFrame`-driven and Chrome pauses rAF in a tab that is not visible.** The automation tab usually reports `document.visibilityState === "hidden"`, so nothing moves on its own. That is not a bug in the game. `src/index.ts` exposes **`window.game`** in dev builds (`import.meta.env.DEV`) and `Game.step(elapsed)` runs one update + render without rAF. Drive every frame by hand with it.
 - **Input** is read from `window` `keydown` / `keyup` events by `KeyboardDevice`, buffered for 5 frames / 200 ms (`game.config.ts`), so a press must be followed by a few steps before the release, and the release by a few more before anything that reacts to it shows.
-- **The game opens on the title screen** (`TitleState`, then a save slot list): `Fortsetzen` is the first row when a save exists, so choose by id (`new`, `continue`) and read the slots before confirming, or you may take up the user's run. The chapter card comes next, then the map; the cursor starts on the commander. The canvas is 1280×720, about 27×15 tiles at 48 px; the market square is 31×31 and scrolls with the cursor.
+- **The game opens on the start screen** (`StartState`): it fetches the title behind it, and the first confirm after that leads on - pump `drive.frames(1)` between short waits until `game.world.entityWith({ type: "loading" })` is null, then `drive.confirm()`. **The title screen** follows (`TitleState`, then a save slot list): `Fortsetzen` is the first row when a save exists, so choose by id (`new`, `continue`) and read the slots before confirming, or you may take up the user's run. The chapter card comes next, then the map; the cursor starts on the commander. The canvas is 1280×720, about 27×15 tiles at 48 px; the market square is 31×31 and scrolls with the cursor.
 - The game logs through `console.warn` / `error` / `info`; a `GameError` from a loader or a system lands in the console - read it before concluding anything from a frozen screen.
 
 ## Controls (from `src/game/input/Controls.ts`)

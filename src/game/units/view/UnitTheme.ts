@@ -8,7 +8,8 @@ interface FactionColors {
 }
 
 /**
- * The look of a unit token, in the same flat, high-contrast key as `MapTheme`:
+ * The look of a unit on the map. Its figure brings its own colours (see
+ * `UnitSprite`); the token is for a unit without one, in the same flat, high-contrast key as `MapTheme`:
  * a saturated disc per unit with a dark outline pass so it reads on every
  * terrain colour. The move overlay has its own palette in `MovementTheme`.
  */
@@ -40,13 +41,27 @@ export const UnitTheme = {
 	/** Soft drop shadow under the token. */
 	shadow: Color.hex("#0d121b55"),
 
-	/** A unit that has already acted this turn is drawn washed out. */
+	/** Where on its tile a figure stands, from the tile's top: right above the HP bar. */
+	footLine: 21 / 24,
+	/** Pixels of a tile the figures are drawn for - they scale with the map's own art. */
+	spriteTile: 24,
+	/** Pixels a figure rises above its tile, which whatever is put over its head has to clear. */
+	figureRise: 18,
+	/** Height of the middle of a figure over its foot, as a fraction of the cell - where a critical's ring opens. */
+	figureMiddle: 0.5,
+
+	/** A token that has already acted this turn is drawn washed out; a figure is drained of colour instead. */
 	movedAlpha: 0.55,
 
 	/** White wash over a token the instant a hit lands, during a battle animation. */
 	hitFlash: Color.hex("#ffffff"),
 	/** Expanding ring on a critical hit. */
 	critRing: Color.hex("#ffe27a"),
+	/** The ring that closes in on a unit gathering itself. Keyed by [[ChargeKind]]. */
+	chargeRing: {
+		critical: Color.hex("#ffe27a"),
+		heal: Color.hex("#7fe3a0")
+	},
 
 	/**
 	 * The floating numbers that pop over a token - a damage number or "Miss"

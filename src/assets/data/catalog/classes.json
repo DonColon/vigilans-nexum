@@ -1,6 +1,7 @@
 {
 	"format": "vigilans-classes",
 	"version": 1,
+	"wiki": "design/catalog/Unit-Classes.md",
 	"classes": {
 		"swordsman": {
 			"name": "Swordsman",
@@ -29,7 +30,7 @@
 		"citizen": {
 			"name": "Citizen",
 			"tier": "base",
-			"weaponTypes": ["sword", "lance", "knife", "axe", "bow", "staff"],
+			"weaponTypes": ["sword", "lance", "knife", "axe", "bow", "battle-staff", "staff"],
 			"movement": 5,
 			"ability": "Aptitude",
 			"promotesTo": ["swordsman", "lancer", "axe-fighter", "archer", "cleric"]

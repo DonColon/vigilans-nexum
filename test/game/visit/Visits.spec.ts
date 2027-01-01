@@ -5,7 +5,7 @@ import { ServiceRegistry } from "@/core/service/ServiceRegistry";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { UnitComponent, UnitFaction } from "@/game/units/components/UnitComponent";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
 import { TileMapData, TileMapComponent } from "@/game/map/components/TileMapComponent";
 import { EMPTY_TILE } from "@/game/map/content/TileMapFormat";
 import { House } from "@/game/visit/content/Houses";
@@ -17,7 +17,7 @@ import { availableHouses, availableHouse, findDoor } from "@/game/visit/rules/Vi
  * what the player sees change: an open door means someone is still in.
  */
 suite("Visit System Test Suite", () => {
-	const world = ServiceRegistry.get<World>(World.name);
+	const world = ServiceRegistry.get<World>(World);
 
 	world.registerComponent(UnitComponent);
 	world.registerComponent(GridPositionComponent);
@@ -49,7 +49,8 @@ suite("Visit System Test Suite", () => {
 		columns: COLUMNS,
 		rows: ROWS,
 		background: "",
-		layers
+		layers,
+		lighting: null
 	});
 
 	const house = (column: number, row: number): House => ({ id: "cottage", column, row, openDoor: 447, reward: "", pages: [] });

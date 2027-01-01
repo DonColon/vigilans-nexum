@@ -1,9 +1,11 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "story/characters/playable/Ivan-Grussinskin.md",
 	"id": "ivan-grussinskin",
 	"name": "Ivan Grussinskin",
 	"faction": "player",
+	"sprite": "ivan",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-lance",

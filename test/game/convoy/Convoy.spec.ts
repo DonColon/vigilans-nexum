@@ -23,7 +23,7 @@ import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { UnitComponent, INVENTORY_SIZE } from "@/game/units/components/UnitComponent";
 import { unitsInWorld, unitById } from "@/game/units/rules/UnitLookup";
 import { UnitsFeature } from "@/game/units/UnitsFeature";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
 
 suite("Convoy Menu Test Suite", () => {
 	const dardan = () => buildUnit(dardanDocument as UnitDocument);
@@ -92,8 +92,8 @@ suite("Convoy System Test Suite", () => {
  * player says what goes on the baggage train.
  */
 suite("Convoy Test Suite", () => {
-	const world = ServiceRegistry.get<World>(World.name);
-	const eventBus = ServiceRegistry.get<EventBus>(EventBus.name);
+	const world = ServiceRegistry.get<World>(World);
+	const eventBus = ServiceRegistry.get<EventBus>(EventBus);
 
 	world.registerComponent(TransformComponent);
 	world.registerComponent(GridComponent);

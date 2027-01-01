@@ -1,4 +1,5 @@
 import { GameError } from "@/core/GameError";
+import { MapLight, MapLighting, parseMapLighting } from "@/game/map/content/MapLighting";
 import { Terrain, TerrainType } from "@/game/map/content/Terrain";
 
 /**
@@ -32,6 +33,8 @@ export interface TileMapDocument {
 	tileTerrain?: Record<string, TerrainType>;
 	/** Terrain for any tile not listed in `tileTerrain`. Defaults to `plain`. */
 	defaultTerrain?: TerrainType;
+	/** The light the map is seen in. Left out, it is drawn the way it is painted. */
+	lighting?: { ambient: string; lights: (Pick<MapLight, "column" | "row" | "radius" | "color" | "strength"> & { flicker?: number })[] };
 }
 
 export interface TileMapLayer {
@@ -79,6 +82,8 @@ export interface ParsedTileMap {
 	layers: Required<TileMapLayer>[];
 	/** Terrain of every tile in row major order, `columns * rows` entries. */
 	terrain: TerrainType[];
+	/** The map's light, or `null` when the document left it out. */
+	lighting: MapLighting | null;
 }
 
 const HEX_COLOUR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
@@ -174,7 +179,7 @@ export function parseTileMapDocument(document: TileMapDocument): ParsedTileMap {
 
 	const terrain = deriveTerrain(layers, cellCount, tileTerrain, defaultTerrain);
 
-	return { columns, rows, tileWidth, tileHeight, tileset, background: document.background ?? null, layers, terrain };
+	return { columns, rows, tileWidth, tileHeight, tileset, background: document.background ?? null, layers, terrain, lighting: parseMapLighting(document.lighting) };
 }
 
 /**

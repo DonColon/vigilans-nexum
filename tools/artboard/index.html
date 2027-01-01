@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Artboard</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import "../soundboard/theme.css";
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:150px}
+body{margin:0;background:var(--background);color:var(--ink);font:500 17px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.05;margin:0}h1{font-size:34px}h2{font-size:23px}
+[hidden]{display:none!important}
+canvas{image-rendering:pixelated;display:block}
+.inner{max-width:1320px;margin:auto;padding-inline:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:4px;background:var(--button);padding:6px 14px}button:hover{background:var(--hover)}
+button[aria-pressed=true],.primary{background:var(--accent);color:var(--deep);font-weight:700}
+input[type=search],input[type=text],textarea,select{background:var(--deep);border:2px solid var(--hover);border-radius:4px;min-height:44px;padding:6px 12px;font-size:16px;width:100%}
+select{width:auto}input[type=checkbox]{accent-color:var(--accent);vertical-align:middle}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--deep);padding-block:22px}header p{margin:8px 0 16px;color:var(--dim);max-width:68ch}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#viewport{overflow:auto;max-height:75vh;margin-block:14px;border-radius:4px;background:var(--void)}
+#map{cursor:crosshair;margin:auto}
+#found{min-height:44px;color:var(--dim)}
+.bar{position:sticky;top:0;z-index:2;background:var(--background);padding-block:12px;border-bottom:2px solid var(--button)}
+#search{flex:1 1 200px;width:auto}#marked{color:var(--dim)}
+section{padding-block:24px 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,412px),1fr));gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.cards li{background:var(--field);border-radius:4px;padding:12px;display:grid;gap:8px;align-content:start}
+.cards li.found{box-shadow:inset 0 0 0 2px var(--accent)}
+.cards b{overflow-wrap:anywhere}.cards p{margin:0;color:var(--dim);font-size:15px;line-height:1.35}
+.art{overflow:auto}.cards [data-kind=tile] canvas{cursor:copy}
+.cards .change,.cards .remove{margin-inline-start:auto}.cards .change[aria-pressed=true]{background:var(--change);color:var(--deep)}
+#feedback{height:180px;margin-top:16px}
+#add{background:var(--field);border-radius:4px;padding:16px;margin-top:16px;display:grid;gap:12px;max-width:640px}#add label{display:grid;gap:4px}#add textarea{height:90px;resize:vertical}
+#problem{margin:0;color:var(--change)}#problem:empty{display:none}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<h1>Artboard</h1>
+<p>The maps show tiles and units the way the game draws them. Click on a map to see what lies there. Below, every unit and every tile on its own.</p>
+<div id="scenes" class="row"></div>
+<div id="viewport"><canvas id="map"></canvas></div>
+<div class="row"><label><input id="light" type="checkbox" checked> Light</label><label><input id="units" type="checkbox" checked> Units</label><label><input id="grid" type="checkbox"> Grid</label></div>
+<div id="found" class="row" role="status"></div>
+</div></header>
+<div class="bar"><div class="inner row">
+<input id="search" type="search" placeholder="Search" aria-label="Search units and tiles">
+<div id="kinds" class="row" role="group" aria-label="Show"><button data-kind="">All</button><button data-kind="unit">Units</button><button data-kind="tile">Tiles</button><button data-kind="marked">Marked</button></div>
+<label>Ground <select id="ground"></select></label>
+<label id="teams">Team <select id="team"></select></label>
+<label>Size <select id="zoom"><option value="1">1×</option><option value="2" selected>2× as in the game</option><option value="4">4×</option></select></label>
+<label><input id="moving" type="checkbox" checked> Animate</label>
+<span id="marked"></span><button id="open" aria-expanded="false" aria-controls="add">Add art</button><button id="copy">Copy feedback</button>
+</div></div>
+<main class="inner"><textarea id="feedback" aria-label="Feedback to copy" readonly hidden></textarea>
+<form id="add" novalidate hidden>
+<label>Category and name <input id="new-id" type="text" list="categories" placeholder="tile/beehive" autocomplete="off" spellcheck="false"></label>
+<datalist id="categories"></datalist>
+<label>Description <textarea id="new-description" placeholder="What does it look like, how large is it, and can one walk on it?"></textarea></label>
+<p id="problem" role="alert"></p>
+<div class="row"><button class="primary">Add to feedback</button><button id="close" type="button">Close</button></div>
+</form>
+<section id="requests" hidden><h2>New art</h2><ul class="cards"></ul></section>
+<div id="groups"></div><p id="none" hidden>Nothing matches.</p></main>
+<div style="height:60px"></div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

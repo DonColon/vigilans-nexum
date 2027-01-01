@@ -5,8 +5,8 @@ import { ServiceRegistry } from "@/core/service/ServiceRegistry";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { InventoryKind, LEVEL_UP_EXPERIENCE, UnitFaction } from "@/game/units/components/UnitComponent";
 import { clearUnitCatalogs, hasUnitCatalogs, loadUnitCatalogs, ClassTier, getItem, getUnitClass, getWeapon, MOVEMENT_CAP, WeaponType } from "@/game/units/content/UnitCatalog";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 suite("Unit Data Test Suite", () => {
 	test("Dardan resolves to a player swordsman with a bronze sword", () => {
@@ -155,7 +155,7 @@ suite("Unit Data Test Suite", () => {
  * to say so rather than failing somewhere further down on `undefined`.
  */
 suite("Unit Catalog Test Suite", () => {
-	const assetStorage = ServiceRegistry.get<AssetStorage>(AssetStorage.name);
+	const assetStorage = ServiceRegistry.get<AssetStorage>(AssetStorage);
 
 	// vitest.setup.ts seeds them for every other spec; put them back.
 	afterEach(() => loadUnitCatalogs(assetStorage));

@@ -4,7 +4,7 @@ import { Spritesheet } from "@/core/graphics/components/Spritesheet";
 import { GameError } from "@/core/GameError";
 import { GameCoreService } from "@/core/service/GameCoreService";
 
-@GameCoreService()
+@GameCoreService("AssetStorage")
 export class AssetStorage {
 	private audio: Map<string, AudioClip>;
 	private images: Map<string, Sprite>;
@@ -130,6 +130,10 @@ export class AssetStorage {
 		}
 
 		return json as T;
+	}
+
+	public hasJson(id: string): boolean {
+		return this.jsons.has(id);
 	}
 
 	public setJson<T extends object>(id: string, json: T) {

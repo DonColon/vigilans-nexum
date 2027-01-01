@@ -1,37 +1,62 @@
+import { AssetStorage } from "@/core/assets/AssetStorage";
 import { Color } from "@/core/graphics/color/Color";
 import { Graphics } from "@/core/graphics/rendering/Graphics";
 import { Circle } from "@/core/math/geometry/Circle";
 import { Line } from "@/core/math/geometry/Line";
 import { Vector2D } from "@/core/math/geometry/Vector2D";
-import { UnitFaction } from "@/game/units/components/UnitComponent";
+import { UnitData, UnitFaction } from "@/game/units/components/UnitComponent";
 import { WeaponType } from "@/game/units/content/UnitCatalog";
+import { spritePortrait, unitSprite } from "@/game/units/view/UnitSprite";
 import { UnitTheme } from "@/game/units/view/UnitTheme";
 
 /**
  * The unit token itself - the faction-coloured disc, its dark-then-light ring
  * and the schematic weapon glyph on it - drawn at any size. The map draws one
- * per unit at tile size (UnitRenderSystem); the status screen and the hover
- * card draw the same disc bigger, so a unit looks like itself wherever it is
- * shown. The shadow, the HP bar and the hit flash stay with the map renderer:
+ * at tile size for a unit that has no figure (UnitRenderSystem), and the status
+ * screen and the hover card fall back to the same disc. The shadow, the HP bar and the hit flash stay with the map renderer:
  * they belong to a token standing on a tile.
  */
 export function drawUnitToken(graphics: Graphics, faction: UnitFaction, weapon: WeaponType | null, centre: Vector2D, radius: number): void {
-	const colors = UnitTheme.faction[faction];
+	drawDisc(graphics, faction, centre, radius);
+	drawRing(graphics, faction, centre, radius);
 
-	graphics.fillColor(colors.body).fillCircle(new Circle(centre.x, centre.y, radius));
+	if (weapon !== null) {
+		drawWeaponGlyph(graphics, weapon, centre, radius, UnitTheme.faction[faction].glyph);
+	}
+}
 
+/**
+ * The unit in the corner of a window: head and shoulders of its figure on a
+ * disc in the colour of its side, or the plain token when it has no figure.
+ */
+export function drawUnitPortrait(graphics: Graphics, assets: AssetStorage, unit: UnitData, centre: Vector2D, radius: number): void {
+	const sprite = unitSprite(assets, unit);
+
+	if (sprite === null) {
+		drawUnitToken(graphics, unit.faction, unit.weapon?.type ?? null, centre, radius);
+		return;
+	}
+
+	drawDisc(graphics, unit.faction, centre, radius);
+	graphics.imageSmoothing();
+	graphics.drawImage(spritePortrait(sprite, radius), Math.round(centre.x - radius), Math.round(centre.y - radius));
+	drawRing(graphics, unit.faction, centre, radius);
+}
+
+function drawDisc(graphics: Graphics, faction: UnitFaction, centre: Vector2D, radius: number): void {
+	graphics.fillColor(UnitTheme.faction[faction].body).fillCircle(new Circle(centre.x, centre.y, radius));
+}
+
+/** A dark pass under a light one, so the ring reads on any ground. */
+function drawRing(graphics: Graphics, faction: UnitFaction, centre: Vector2D, radius: number): void {
 	graphics
 		.strokeColor(UnitTheme.tokenOutline)
 		.lineStyle({ width: UnitTheme.ringWidth + 2 })
 		.strokeCircle(new Circle(centre.x, centre.y, radius));
 	graphics
-		.strokeColor(colors.ring)
+		.strokeColor(UnitTheme.faction[faction].ring)
 		.lineStyle({ width: UnitTheme.ringWidth })
 		.strokeCircle(new Circle(centre.x, centre.y, radius));
-
-	if (weapon !== null) {
-		drawWeaponGlyph(graphics, weapon, centre, radius, colors.glyph);
-	}
 }
 
 /** A schematic sword, axe or staff, drawn from a couple of strokes so no font is needed - a dark pass under a light one. */

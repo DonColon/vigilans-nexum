@@ -3,8 +3,8 @@ import { UnitComponent, INVENTORY_SIZE, UnitData } from "@/game/units/components
 import { tradeInventoryItems } from "@/game/trade/rules/Trading";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { getItem } from "@/game/units/content/UnitCatalog";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import eliraDocument from "@/assets/data/units/elira.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import eliraDocument from "../../support/units/elira.unit.json";
 
 /**
  * Dardan's sheet also carries the fort's keys; these suites are about pack

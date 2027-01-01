@@ -427,7 +427,8 @@ export class Graphics extends GraphicsContext {
 		this.rect(position.x, position.y, width, height);
 	}
 
-	public fillRoundRectangle(rectangle: Rectangle, radius: number): this {
+	/** One radius for all corners, or one each: top left, top right, bottom right, bottom left. */
+	public fillRoundRectangle(rectangle: Rectangle, radius: number | number[]): this {
 		this.drawRoundRectangle(rectangle, radius);
 		this.fill();
 		return this;
@@ -439,7 +440,7 @@ export class Graphics extends GraphicsContext {
 		return this;
 	}
 
-	private drawRoundRectangle(rectangle: Rectangle, radius: number) {
+	private drawRoundRectangle(rectangle: Rectangle, radius: number | number[]) {
 		this.beginPath();
 
 		const { width, height } = rectangle.getDimension();

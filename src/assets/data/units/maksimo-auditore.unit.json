@@ -1,9 +1,11 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "story/characters/playable/Maksimo-Auditore.md",
 	"id": "maksimo-auditore",
 	"name": "Maksimo Auditore",
 	"faction": "player",
+	"sprite": "maksimo",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-bow",

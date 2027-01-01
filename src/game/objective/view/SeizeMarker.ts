@@ -1,13 +1,16 @@
 /**
  * The look of the seize marker - the tile the battle is won on, flagged so the
- * player can see where to take the commander. It is the tileset's own red
- * flag, drawn over the tile at the map's scale, so it reads as part of the
- * map's art rather than a UI overlay; a slow bob is what says "marker, not
- * terrain".
+ * player can see where to take the commander. It is the red flag of the game's
+ * tileset, drawn as large as the tile, so it reads as part of the map's art
+ * rather than a UI overlay, whichever tileset the map itself uses; a slow
+ * bob is what says "marker, not terrain".
  */
 export const SeizeMarkerTheme = {
-	/** Frame of the flag in the map's tileset (kenney-1bit: the red banner on its pole). */
-	frame: 409,
+	/** Spritesheet the flag is on, and the edge length of its tiles in pixels. */
+	sheet: "vigilans-24",
+	tileSize: 24,
+	/** Frame of the flag: `ui_target` in the tileset's list of names. */
+	frame: 3414,
 	/** How far the flag rises and settles, in source tile pixels. */
 	bobAmplitude: 2,
 	/** Milliseconds for one full rise and settle. */

@@ -7,8 +7,9 @@ import { UITheme } from "@/game/ui/view/UITheme";
 
 /**
  * The save slot list's look: a heading naming what the list is for, then one
- * framed panel per slot stacked down the middle of the screen - the thumbnail
- * of the saved screen on the left, the words about the run beside it. Sizes
+ * plain blue panel per slot stacked down the middle of the screen - the thumbnail
+ * of the saved screen on the left, the words about the run beside it. The chosen one stands in the
+ * frame that marks a row of the title menu. Sizes
  * are read off the UI theme so the panels match every other one.
  */
 
@@ -22,13 +23,14 @@ export const SLOT_KEY = "campaign.slot";
 export const SLOT_EMPTY_KEY = "campaign.emptySlot";
 export const SLOT_PLAYTIME_KEY = "campaign.playtime";
 export const SLOT_SAVED_KEY = "campaign.savedOn";
+export const SLOT_SUSPENDED_KEY = "campaign.suspended";
 export const SLOT_CHAPTER_KEY = "campaign.chapter";
 
 /** Width of a slot panel, when the screen has room for it. */
-export const SLOT_PANEL_WIDTH = 900;
+export const SLOT_PANEL_WIDTH = 920;
 
 /** Air between two slot panels. */
-export const SLOT_GAP = 16;
+export const SLOT_GAP = 20;
 
 /** Where the heading's centre line sits, as a share of the screen's height. */
 export const SLOT_HEADING_Y = 0.12;
@@ -75,6 +77,14 @@ export function slotPanels(viewport: Dimension, count: number): Rectangle[] {
 /** Where the heading's centre line sits. */
 export function slotHeadingY(viewport: Dimension): number {
 	return Math.round(viewport.height * SLOT_HEADING_Y);
+}
+
+/** Where the line about a battle still being fetched sits: halfway between the last panel and the screen's lower edge. */
+export function slotLoadingY(viewport: Dimension, count: number): number {
+	const last = slotPanels(viewport, count).at(-1);
+	const bottom = last === undefined ? slotHeadingY(viewport) : last.getPosition().y + last.getHeight();
+
+	return Math.round((bottom + viewport.height) / 2);
 }
 
 /** Milliseconds of play as "h:mm:ss" - the clock a save slot shows. */

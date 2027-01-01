@@ -23,6 +23,8 @@ import { PrepareSystem } from "@/game/prepare/systems/PrepareSystem";
  * top, [[PrepareExchangeSystem]] the packs once one is open against the
  * convoy or another; [[PrepareRenderSystem]] washes the deploy tiles and
  * [[PrepareItemsRenderSystem]] draws the packs under the army list.
+ *
+ * @see wiki/design/Progression-System.md
  */
 export class PrepareFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {
@@ -39,7 +41,7 @@ export class PrepareFeature extends GameFeature {
 				// With the menus' own tick (MenuSystem, 10): the packs' cursor.
 				{ system: PrepareExchangeSystem, priority: 10 },
 				// On the background layer with the seize marker (15): between the
-				// terrain art (14) and the units (18).
+				// lit terrain art (14) and the units (18).
 				{ system: PrepareRenderSystem, priority: 15 },
 				// On the ui layer above the menus (50), under the army list.
 				{ system: PrepareItemsRenderSystem, priority: 56 }

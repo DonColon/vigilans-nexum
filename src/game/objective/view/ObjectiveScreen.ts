@@ -1,4 +1,3 @@
-import { Color } from "@/core/graphics/color/Color";
 import { i18n } from "@/core/i18n/I18n";
 import { Dimension } from "@/core/math/geometry/Dimension";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
@@ -18,13 +17,6 @@ export interface ObjectiveLine {
 	label: string;
 	value: string;
 }
-
-/**
- * Painted under the panel before its frame goes on, for the same reason the
- * army list has one: the Kenney panel body is slightly translucent, which a
- * busy map shows straight through.
- */
-export const OBJECTIVE_PLATE = Color.hex("#141a26fa");
 
 /** Width of the panel - room for the lose line, which names the commander in full, beside its heading. */
 export const OBJECTIVE_WIDTH = 860;

@@ -46,6 +46,7 @@ export const UnitMenuRow = {
 	OBJECTIVE: "objective",
 	UNITS: "units",
 	OPTIONS: "options",
+	SUSPEND: "suspend",
 	END_TURN: "end-turn",
 	USE: "use",
 	EQUIP: "equip",
@@ -83,6 +84,7 @@ const LABELS: Record<UnitMenuRow, () => string> = {
 	[UnitMenuRow.OBJECTIVE]: () => i18n("menu.objective"),
 	[UnitMenuRow.UNITS]: () => i18n("menu.units"),
 	[UnitMenuRow.OPTIONS]: () => i18n("menu.options"),
+	[UnitMenuRow.SUSPEND]: () => i18n("menu.suspend"),
 	[UnitMenuRow.END_TURN]: () => i18n("menu.endTurn"),
 	[UnitMenuRow.USE]: () => i18n("menu.use"),
 	[UnitMenuRow.EQUIP]: () => i18n("menu.equip"),
@@ -194,11 +196,14 @@ export function unitCommandRows(unit: UnitData, commands: UnitCommands = {}): Un
 /**
  * The menu opened on a tile with nothing to pick up: the army-wide commands.
  * "Units" opens the army list and "Options" the settings, neither of which
- * changes anything on the board; "End Turn" comes last, because it is the one
+ * changes anything on the board; "Suspend" asks before it saves the battle and leaves it;
+ * "End Turn" comes last, because it is the one
  * row here that cannot be taken back.
  */
 export function globalCommandRequest(): Omit<MenuRequest, "anchor"> {
-	return { id: GLOBAL_MENU, ...toRequestRows([row(UnitMenuRow.OBJECTIVE), row(UnitMenuRow.UNITS), row(UnitMenuRow.OPTIONS), row(UnitMenuRow.END_TURN)]), width: GLOBAL_MENU_WIDTH };
+	const rows = [UnitMenuRow.OBJECTIVE, UnitMenuRow.UNITS, UnitMenuRow.OPTIONS, UnitMenuRow.SUSPEND, UnitMenuRow.END_TURN];
+
+	return { id: GLOBAL_MENU, ...toRequestRows(rows.map(row)), width: GLOBAL_MENU_WIDTH };
 }
 
 /** The unit command menu, tucked against the tile the unit stands on. */

@@ -19,7 +19,8 @@ export function deploymentAsset(scenario: string): string {
  * and a placement that leaves it out gets that feature's default.
  * `chargeFromTurn` is the turn a holding unit breaks its position and charges.
  * `spectator` puts the unit on the map as a bystander: it holds its tile and
- * takes no part. `name` and `pack` replace what the sheet says for this battle.
+ * takes no part. `name`, `sprite` and `pack` replace what the sheet says for this battle.
+ * A unit the run already carries keeps its own pack instead; `adds` is what it finds for this battle on top of either.
  * `shield` makes the unit the battle's Special enemy, with a bar of that many
  * points (see src/game/chain). `hpFloor` is the HP it cannot be brought below.
  */
@@ -33,7 +34,9 @@ export interface DeploymentPlacement {
 	chargeFromTurn?: number;
 	spectator?: boolean;
 	name?: LocalizedText;
+	sprite?: string;
 	pack?: PackEntry[];
+	adds?: PackEntry[];
 	shield?: number;
 	hpFloor?: number;
 }
@@ -156,8 +159,16 @@ export function parseDeployment(document: unknown): DeploymentDocument {
 			throw new GameError(`Deployment of "${placement.unit}" needs an hpFloor of at least 1, got ${placement.hpFloor}`);
 		}
 
+		if (placement.sprite !== undefined && (typeof placement.sprite !== "string" || placement.sprite.length === 0)) {
+			throw new GameError(`Deployment of "${placement.unit}" has a sprite that is not a name`);
+		}
+
 		if (placement.pack !== undefined) {
 			assertPack(placement.pack, placement.unit as string);
+		}
+
+		if (placement.adds !== undefined) {
+			assertPack(placement.adds, placement.unit as string);
 		}
 	}
 

@@ -33,6 +33,9 @@ import { ExperienceFlowSystem } from "@/game/experience/systems/ExperienceFlowSy
  * `experience:shown` once the player has seen them.
  *
  * The feature is the wiring; [[ExperienceFlowSystem]] is the flow.
+ *
+ * @see wiki/design/mechanics/Growth-Modifiers.md
+ * @see wiki/design/Balancing-Guide.md
  */
 export class ExperienceFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {

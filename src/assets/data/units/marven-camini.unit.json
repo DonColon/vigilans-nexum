@@ -1,9 +1,11 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "story/characters/playable/Marven-Camini.md",
 	"id": "marven-camini",
 	"name": "Marven Camini",
 	"faction": "player",
+	"sprite": "marven",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-axe",

@@ -2,6 +2,7 @@ import { GameEvent } from "@/core/events/GameEvent";
 import type { StatBoost } from "@/game/units/content/UnitCatalog";
 import type { UnitFaction } from "@/game/units/components/UnitComponent";
 import type { Outcome } from "@/game/objective/components/ObjectiveComponent";
+import type { SoundId } from "@/game/sound/content/Sounds";
 
 /** The player pressed confirm on a battle map tile. */
 export interface TileConfirmedEvent extends GameEvent {
@@ -38,6 +39,14 @@ export interface DialogClosedEvent extends GameEvent {
 /** A notice was acknowledged and closed. */
 export interface PopupClosedEvent extends GameEvent {
 	popup: string;
+}
+
+/** The player chose something that cannot be had - an empty slot to continue, a tile nobody deploys on. Nothing happened. */
+export type RefusedEvent = GameEvent;
+
+/** A sound is to be heard now. Which take of it, and whether another sound stands for it already, is the sound feature's. */
+export interface SoundRequestedEvent extends GameEvent {
+	sound: SoundId;
 }
 
 /** The player pressed the cancel button on a battle map (Fire Emblem's B). */
@@ -129,11 +138,12 @@ export interface CombatRequestedEvent extends GameEvent {
 	defenderId: string;
 }
 
-/** The player confirmed the forecast - fight with `weaponId`. */
+/** The player confirmed the forecast - fight with `weaponId`. `sure` makes it a single strike that lands and is not countered. */
 export interface CombatConfirmedEvent extends GameEvent {
 	attackerId: string;
 	defenderId: string;
 	weaponId: string;
+	sure?: boolean;
 }
 
 /** The player backed out of the forecast without fighting. */
@@ -184,6 +194,20 @@ export interface StaffRequestedEvent extends GameEvent {
 
 /** The player settled on a staff and an ally to use it on. */
 export interface StaffConfirmedEvent extends GameEvent {
+	unitId: string;
+	targetId: string;
+	staffId: string;
+}
+
+/** The healer raises the staff: the cast is on show from here to `staff:landed`. Not reported when battle animations are off. */
+export interface StaffRaisedEvent extends GameEvent {
+	unitId: string;
+	targetId: string;
+	staffId: string;
+}
+
+/** The cast has run its course; the staff takes effect now. */
+export interface StaffLandedEvent extends GameEvent {
 	unitId: string;
 	targetId: string;
 	staffId: string;
@@ -388,7 +412,7 @@ export interface MapInfoRequestedEvent extends GameEvent {
 	row: number;
 }
 
-/** A request to open the options screen (from the global command menu). */
+/** A request to open the options screen (from the global command menu or the title menu). */
 export type OptionsRequestedEvent = GameEvent;
 
 /**
@@ -399,6 +423,12 @@ export type OptionsRequestedEvent = GameEvent;
  */
 export interface OptionsClosedEvent extends GameEvent {
 	selectedIndex: number;
+}
+
+/** A request to open the unit sheet on `unitId`, with left and right paging through `unitIds` (from the army list). */
+export interface StatusRequestedEvent extends GameEvent {
+	unitIds: string[];
+	unitId: string;
 }
 
 /** The unit sheet (status screen) went up for this unit. */
@@ -500,8 +530,34 @@ export type ObjectiveRequestedEvent = GameEvent;
 /** The objective screen was closed. It is a readout, so nothing changed and there is nothing to report. */
 export type ObjectiveClosedEvent = GameEvent;
 
+/** The start screen went up, the first thing the game shows. The campaign feature begins to fetch the title and then the battles. */
+export type StartOpenedEvent = GameEvent;
+
+/** A bundle of assets could not be fetched. The screen waiting for it asks the player to try again. */
+export interface LoadingFailedEvent extends GameEvent {
+	bundle: string;
+}
+
+/** The player wants the bundle that failed fetched once more. */
+export type LoadingRetriedEvent = GameEvent;
+
+/** Every bundle is there; nothing is fetched from here on. */
+export type LoadingFinishedEvent = GameEvent;
+
 /** The title screen went up. The campaign feature reads the save slot in answer, and puts the title menu up once it knows what to offer. */
 export type TitleOpenedEvent = GameEvent;
+
+/** A request to suspend the battle (from the global command menu or the preparations menu): write it down as it stands and go back to the title. The campaign feature asks the player first. */
+export type SuspendRequestedEvent = GameEvent;
+
+/** The player said yes to suspending. Written a frame later, so the slot's picture is of the map and not of the question. */
+export type SuspendConfirmedEvent = GameEvent;
+
+/** The battle was not suspended - the player stays, or the store refused it. Whoever asked can put its own menu back up. */
+export type SuspendCancelledEvent = GameEvent;
+
+/** The store took the suspended battle; the title screen follows. */
+export type SuspendSavedEvent = GameEvent;
 
 /** The save slots were read: `found` says whether any holds a run to continue. Lands after `title:opened`, once the store has answered. */
 export interface CampaignSlotReadEvent extends GameEvent {
@@ -610,6 +666,8 @@ declare module "@/core/events/GameEvents" {
 		"ui:menuCancelled": MenuCancelledEvent;
 		"ui:dialogClosed": DialogClosedEvent;
 		"ui:popupClosed": PopupClosedEvent;
+		"ui:refused": RefusedEvent;
+		"sound:requested": SoundRequestedEvent;
 		"unit:selected": UnitSelectedEvent;
 		"unit:moved": UnitMovedEvent;
 		"unit:deselected": UnitDeselectedEvent;
@@ -633,6 +691,8 @@ declare module "@/core/events/GameEvents" {
 		"experience:shown": ExperienceShownEvent;
 		"staff:requested": StaffRequestedEvent;
 		"staff:confirmed": StaffConfirmedEvent;
+		"staff:raised": StaffRaisedEvent;
+		"staff:landed": StaffLandedEvent;
 		"staff:cancelled": StaffCancelledEvent;
 		"staff:resolved": StaffResolvedEvent;
 		"door:requested": DoorRequestedEvent;
@@ -663,6 +723,7 @@ declare module "@/core/events/GameEvents" {
 		"roster:requested": RosterRequestedEvent;
 		"roster:closed": RosterClosedEvent;
 		"roster:confirmed": RosterConfirmedEvent;
+		"status:requested": StatusRequestedEvent;
 		"status:opened": StatusOpenedEvent;
 		"status:closed": StatusClosedEvent;
 		"turn:end": TurnEndEvent;
@@ -672,7 +733,15 @@ declare module "@/core/events/GameEvents" {
 		"objective:acknowledged": ObjectiveAcknowledgedEvent;
 		"objective:requested": ObjectiveRequestedEvent;
 		"objective:closed": ObjectiveClosedEvent;
+		"start:opened": StartOpenedEvent;
+		"loading:failed": LoadingFailedEvent;
+		"loading:retried": LoadingRetriedEvent;
+		"loading:finished": LoadingFinishedEvent;
 		"title:opened": TitleOpenedEvent;
+		"suspend:requested": SuspendRequestedEvent;
+		"suspend:confirmed": SuspendConfirmedEvent;
+		"suspend:cancelled": SuspendCancelledEvent;
+		"suspend:saved": SuspendSavedEvent;
 		"campaign:slotRead": CampaignSlotReadEvent;
 		"campaign:slotChosen": CampaignSlotChosenEvent;
 		"campaign:slotsClosed": CampaignSlotsClosedEvent;

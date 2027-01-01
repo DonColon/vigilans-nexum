@@ -42,7 +42,8 @@ export const PrepareRow = {
 	UNITS: "units",
 	FORMATION: "formation",
 	ITEMS: "items",
-	BEGIN: "begin"
+	BEGIN: "begin",
+	SUSPEND: "suspend"
 } as const;
 
 export type PrepareRow = (typeof PrepareRow)[keyof typeof PrepareRow];
@@ -57,7 +58,7 @@ export const PackAction = {
 
 export type PackAction = (typeof PackAction)[keyof typeof PackAction];
 
-const PREPARE_ROWS: PrepareRow[] = [PrepareRow.UNITS, PrepareRow.FORMATION, PrepareRow.ITEMS, PrepareRow.BEGIN];
+const PREPARE_ROWS: PrepareRow[] = [PrepareRow.UNITS, PrepareRow.FORMATION, PrepareRow.ITEMS, PrepareRow.BEGIN, PrepareRow.SUSPEND];
 const PACK_ROWS: PackAction[] = [PackAction.CONVOY, PackAction.TRADE, PackAction.EQUIP, PackAction.USE];
 
 /** Where the preparations menu sits: dead centre of the screen. */
@@ -67,12 +68,17 @@ export function prepareMenuPosition(viewport: Dimension): { x: number; y: number
 	return { x: Math.round((viewport.width - PREPARE_MENU_WIDTH) / 2), y: Math.round((viewport.height - height) / 2) };
 }
 
-/** The preparations menu: what to adjust, and the row that starts the battle. */
+/** Where a row stands in the preparations menu. */
+export function prepareRowIndex(row: PrepareRow): number {
+	return PREPARE_ROWS.indexOf(row);
+}
+
+/** The preparations menu: what to adjust, the row that starts the battle, and the one that saves and leaves. */
 export function prepareMenuRequest(viewport: Dimension, selectedIndex = 0): MenuRequest {
 	return {
 		id: PREPARE_MENU,
 		title: i18n("prepare.title"),
-		items: PREPARE_ROWS.map((row) => i18n(`prepare.${row}`)),
+		items: PREPARE_ROWS.map((row) => (row === PrepareRow.SUSPEND ? i18n("menu.suspend") : i18n(`prepare.${row}`))),
 		ids: [...PREPARE_ROWS],
 		width: PREPARE_MENU_WIDTH,
 		selectedIndex,

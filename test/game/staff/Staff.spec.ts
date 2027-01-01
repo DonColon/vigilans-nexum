@@ -3,6 +3,7 @@ import { i18n } from "@/core/i18n/I18n";
 import { Entity } from "@/core/ecs/Entity";
 import { World } from "@/core/ecs/World";
 import { identityTransform, TransformComponent } from "@/core/ecs/components/TransformComponent";
+import { SwitchValue } from "@/core/options/Option";
 import { EventBus } from "@/core/events/EventBus";
 import { Display } from "@/core/graphics/Display";
 import { GameStateManager } from "@/core/GameStateManager";
@@ -11,10 +12,16 @@ import { ServiceRegistry } from "@/core/service/ServiceRegistry";
 import { StaffCancelledEvent, StaffConfirmedEvent, StaffResolvedEvent } from "@/game.events";
 import { buildForecast } from "@/game/combat/rules/BattleForecast";
 import { weaponsReaching } from "@/game/combat/rules/Targeting";
+import { ChargeKind, CombatAnimationComponent } from "@/game/combat/components/CombatAnimationComponent";
+import { OptionId } from "@/game/options/content/GameOptions";
+import { gameSettings, syncGameOptions } from "@/game/options/GameSettings";
 import { StaffChoiceComponent } from "@/game/staff/components/StaffChoiceComponent";
 import { StaffFeature } from "@/game/staff/StaffFeature";
 import { STAFF_MENU } from "@/game/staff/view/StaffMenus";
 import { StaffState } from "@/game/staff/states/StaffState";
+import { StaffCastState } from "@/game/staff/states/StaffCastState";
+import { StaffCastSystem } from "@/game/staff/systems/StaffCastSystem";
+import { STAFF_CAST_MS } from "@/game/staff/view/StaffCast";
 import { StaffChoiceSystem } from "@/game/staff/systems/StaffChoiceSystem";
 import { healingBy } from "@/game/staff/rules/Staves";
 import { CursorComponent } from "@/game/map/components/CursorComponent";
@@ -36,8 +43,8 @@ import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { getWeapon } from "@/game/units/content/UnitCatalog";
 import { unitsInWorld, unitById, tileOf } from "@/game/units/rules/UnitLookup";
 import { UnitsFeature } from "@/game/units/UnitsFeature";
-import teutaDocument from "@/assets/data/units/teuta.unit.json";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
+import teutaDocument from "../../support/units/teuta.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
 
 /** The pure reach and healing maths, off any world. */
 suite("Staff System Test Suite", () => {
@@ -91,17 +98,20 @@ suite("Staff System Test Suite", () => {
  * 4,10 (two tiles off - out of a Heal staff's reach).
  */
 suite("Unit Staff Test Suite", () => {
-	const world = ServiceRegistry.get<World>(World.name);
-	const eventBus = ServiceRegistry.get<EventBus>(EventBus.name);
+	const world = ServiceRegistry.get<World>(World);
+	const eventBus = ServiceRegistry.get<EventBus>(EventBus);
 
 	world.registerComponent(TransformComponent);
 	world.registerComponent(GridComponent);
 	world.registerComponent(GridPositionComponent);
 	world.registerComponent(CursorComponent);
+	// The combat feature's, which the cast borrows.
+	world.registerComponent(CombatAnimationComponent);
 
 	new Display("unit-staff-test", { dimension: { width: 1280, height: 720 }, layers: { 1: "background", 2: "gameplay", 3: "ui" } });
 	const stateManager = new GameStateManager();
 	new InputDevice({ gamepad: { axisThreshold: 0.5, deadZone: 0.1 } });
+	syncGameOptions(); // battle animations on, as the game starts
 
 	const sketch = new Array(16).fill(".".repeat(8));
 
@@ -129,7 +139,16 @@ suite("Unit Staff Test Suite", () => {
 		const system = new StaffChoiceSystem(10).initialize();
 		system.execute(16, 0);
 		eventBus.processQueue(); // staff:confirmed / staff:cancelled
-		eventBus.processQueue(); // staff:resolved / the menu coming back
+		eventBus.processQueue(); // the menu coming back
+		system.dispose();
+	};
+
+	/** Runs the clock of a raised staff, and lets what follows from its landing settle. */
+	const pumpCast = (elapsed: number) => {
+		const system = new StaffCastSystem(8).initialize();
+		system.execute(elapsed);
+		eventBus.processQueue(); // staff:landed
+		eventBus.processQueue(); // staff:resolved
 		eventBus.processQueue(); // unit:acted
 		system.dispose();
 	};
@@ -167,6 +186,7 @@ suite("Unit Staff Test Suite", () => {
 	const confirmTarget = () => {
 		choice().update({ ...choice().read(), confirmed: true });
 		pumpChoice();
+		pumpCast(STAFF_CAST_MS);
 	};
 
 	beforeEach(() => {
@@ -290,6 +310,51 @@ suite("Unit Staff Test Suite", () => {
 
 		// The cursor is back on the cleric.
 		expect(cursorTile()).toStrictEqual({ column: 5, row: 11 });
+	});
+
+	test("The cast holds the map: the cleric gathers itself, and nothing is healed until it lands", () => {
+		const raised: string[] = [];
+		const stop = eventBus.subscribe("staff:raised", (event) => raised.push(event.targetId));
+
+		wound("elira", 3);
+		openCommandMenu(5, 11);
+		chooseStaffCommand();
+		chooseStaff("heal");
+		choice().update({ ...choice().read(), confirmed: true });
+		pumpChoice();
+		pumpCast(STAFF_CAST_MS / 2);
+		stop();
+
+		expect(raised).toStrictEqual(["elira"]);
+		expect(stateManager.peek()).toBeInstanceOf(StaffCastState);
+		expect(unit("teuta").getComponent(CombatAnimationComponent).read()).toMatchObject({ facing: "up", charge: 0.5, chargeKind: ChargeKind.HEAL });
+		expect(sheet("elira").currentHP).toBe(3);
+
+		pumpCast(STAFF_CAST_MS / 2);
+
+		expect(stateManager.peek()).not.toBeInstanceOf(StaffCastState);
+		expect(unit("teuta").hasComponent(CombatAnimationComponent)).toBe(false);
+		expect(sheet("elira").currentHP).toBe(19);
+	});
+
+	test("With battle animations off the staff takes effect at once, without a cast to be heard", () => {
+		const raised: string[] = [];
+		const stop = eventBus.subscribe("staff:raised", (event) => raised.push(event.targetId));
+		const before = gameSettings().get(OptionId.BATTLE_ANIMATIONS);
+		gameSettings().set(OptionId.BATTLE_ANIMATIONS, SwitchValue.OFF);
+
+		wound("elira", 3);
+		openCommandMenu(5, 11);
+		chooseStaffCommand();
+		chooseStaff("heal");
+		choice().update({ ...choice().read(), confirmed: true });
+		pumpChoice();
+		pumpCast(16);
+		stop();
+		gameSettings().set(OptionId.BATTLE_ANIMATIONS, before);
+
+		expect(raised).toStrictEqual([]);
+		expect(sheet("elira").currentHP).toBe(19);
 	});
 
 	test("The heal never carries the ally past full health", () => {

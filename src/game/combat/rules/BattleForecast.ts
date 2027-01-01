@@ -61,7 +61,8 @@ export function buildForecast(input: ForecastInputs): BattleForecast {
 		attackerWeapon,
 		defender,
 		defenderWeapon,
-		defenderTerrain: input.defenderTerrain
+		defenderTerrain: input.defenderTerrain,
+		distance
 	});
 
 	const attackerSpeed = attackSpeed(attacker, attackerWeapon);
@@ -106,7 +107,8 @@ export function buildForecast(input: ForecastInputs): BattleForecast {
 		attackerWeapon: defenderWeapon,
 		defender: attacker,
 		defenderWeapon: attackerWeapon,
-		defenderTerrain: input.attackerTerrain
+		defenderTerrain: input.attackerTerrain,
+		distance
 	});
 
 	return {
@@ -126,6 +128,14 @@ export function buildForecast(input: ForecastInputs): BattleForecast {
 			minHp: defender.hpFloor
 		}
 	};
+}
+
+/**
+ * `forecast` as a strike nobody can answer: the attacker lands exactly one, the
+ * defender does not counter. A strike of a chain attack is fought this way.
+ */
+export function sureStrike(forecast: BattleForecast): BattleForecast {
+	return { ...forecast, attacker: { ...forecast.attacker, hit: 100, attacks: 1 }, defender: { ...forecast.defender, attacks: 0 } };
 }
 
 /** Which side swung. */

@@ -42,6 +42,7 @@ npm run lint            # ESLint, including the layering rules described below
 npm run format:check    # Prettier
 npm run build           # type-check, then bundle to dist/
 npm run build:preview   # serve the bundle
+npm run test:smoke      # open the built bundle in a headless browser (after build; first time: npx playwright install chromium)
 ```
 
 Tests run one file at a time (`fileParallelism: false` in `vitest.config.ts`): `vitest.setup.ts` seeds process-wide singletons - the `World`, the `EventBus`, the asset bundle - into the service registry, so files cannot share a process safely.
@@ -68,7 +69,7 @@ vigilans-nexum
 │   │   │   ├── deployments       # which units a battle starts with, where, and what it is won by
 │   │   │   ├── maps              # *.tilemap.json
 │   │   │   ├── houses, locks, conversations
-│   │   ├── fonts, icons, tilesets, ui
+│   │   ├── fonts, icons, sprites, tilesets, ui
 │   │   └── manifest.json         # the web app manifest (PWA), not the asset manifest
 │   ├── core                      # The framework - knows nothing about this game
 │   │   ├── assets                # AssetManifest, AssetLoader, AssetStorage
@@ -112,7 +113,10 @@ vigilans-nexum
 │   └── index.ts                  # new Game(), feature installation, start()
 ├── test
 │   ├── core                      # one spec per framework class
-│   └── game                      # one folder per feature
+│   ├── game                      # one folder per feature
+│   └── tools                     # specs that run in Node: build tooling, generated assets, wiki references
+├── tools                         # shippedAssets.ts, offline.ts (build steps); art-generator: Python scripts for sprites and tileset; unit-builder: page to try out the sprite layers (npm run unit-builder); sound-generator: Python scripts for sound effects; soundboard: page to listen to them (npm run soundboard); artboard: page to look at maps, units and tiles (npm run artboard); level-editor: page to view and change the levels (npm run level-editor)
+├── wiki                          # the design document: design, story, notes (see wiki/README.md)
 ├── eslint.config.js              # includes the import-direction rules
 ├── tsconfig.json, vite.config.ts, vitest.config.ts, vitest.setup.ts
 └── sonar-project.properties
@@ -125,11 +129,12 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | Feature | Owns |
 |---|---|
 | `map` | the grid, the cursor, the `MapState` the battle lives in, the terrain readout |
+| `lighting` | the light of a battle map: its ambient colour, the pools of lanterns and fires and their flicker, computed from the tile map's `lighting` field |
 | `ui` | textboxes (`DialogState`), menus (`MenuState`), notices (`PopupState`) and their rendering |
-| `units` | putting units on the map from the deployment sheet, their sheets, tokens and positions |
+| `units` | putting units on the map from the deployment sheet, their sheets, positions and figures: put together from the sprite layers once per look, standing, walking, fighting, drained of colour once they have acted |
 | `turn` | the turn counter, the phases, the phase banner |
-| `roster` | the "Units" army list screen |
-| `options` | the options screen; the settings themselves live on the core `OptionsService` |
+| `roster` | the "Units" army list screen; a unit chosen there opens its sheet |
+| `options` | the options screen, opened from the map's menu and the title menu; the settings themselves live on the core `OptionsService` |
 | `combat` | "Attack": the forecast, the fight resolution, the map animation, deaths |
 | `staff` | "Staff": healing an ally in reach |
 | `experience` | scoring fights and heals, level-ups, the experience bar |
@@ -145,16 +150,17 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | `status` | the hover card and the unit sheet screen |
 | `ai` | the enemy phase: enemies moving and fighting on their turn |
 | `objective` | what the battle is won and lost by, the "Objective" readout, the seize marker on the map, the victory / defeat banner, the restart of a lost battle |
-| `campaign` | the title screen and its menu, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
+| `campaign` | the start screen, which asks for the first press, and the fetching of the asset bundles behind it; the title screen - a moving picture that grows with the run written last - and its menu, suspending a battle and resuming it, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
 | `prepare` | battle preparations over the map before the first turn of a run's chapter: who deploys (the deployment's capacity, deploy tiles and required units), where each stands, what each carries and the convoy |
+| `sound` | the sound effects: which sound answers which event, swing, step and cursor move, and the takes played in turn; the music: which song is heard when |
 
 A new feature is added to this table at its install position - the [Building a feature](#building-a-feature) section says how one is built.
 
 ## Framework overview
 
-`Game` is the composition root. Its constructor builds every core service - in order: `I18nService`, `EventBus`, `PoolManager`, `LocalDatabase`, `AssetStorage`, `AssetLoader`, `GameStateManager`, `Display`, `InputDevice`, `AudioDevice`, `TimerManager`, `CooldownManager`, `World` - from one `GameConfiguration` (`src/game.config.ts`). Each of those classes is decorated with `@GameCoreService()`, so constructing it registers it as a singleton that anything else can inject. The engine registers exactly one piece of ECS infrastructure itself, the `TransformComponent` and its `TransformSystem` at sync priority 0; everything else is a feature.
+`Game` is the composition root. Its constructor builds every core service - in order: `I18nService`, `EventBus`, `PoolManager`, `LocalDatabase`, `AssetStorage`, `AssetLoader`, `GameStateManager`, `Display`, `InputDevice`, `AudioDevice`, `TimerManager`, `CooldownManager`, `World` - from one `GameConfiguration` (`src/game.config.ts`). Each of those classes is decorated with `@GameCoreService("<id>")`, so constructing it registers it as a singleton under that id that anything else can inject. The engine registers exactly one piece of ECS infrastructure itself, the `TransformComponent` and its `TransformSystem` at sync priority 0; everything else is a feature.
 
-Between `new Game(config)` and `game.start()` the caller installs features. `start()` loads the initial asset bundle, switches to the initial state and starts the loop:
+Between `new Game(config)` and `game.start()` the caller installs features. `start()` loads the initial asset bundle - a small one, so that the first screen is up at once - switches to the initial state and starts the loop:
 
 ```ts
 // src/core/Game.ts
@@ -283,7 +289,7 @@ The `systems` entries are typed so that the wrong shape does not compile:
 export type SystemEntry = { system: ScheduledSystemConstructor; priority: number } | { system: ReactiveSystemConstructor; priority?: never };
 ```
 
-`install()` checks the dependencies, then registers in the order **components → entity states → entities → commands → states → systems** and finally calls the `onInstall()` hook. `uninstall()` reverses that order, calls `onUninstall()`, and only then drops any event subscriptions the feature made through its own `subscribe()` - so a feature tearing its state down can still react to what that dispatches. The `Game` keeps installed features by class name.
+`install()` checks the dependencies, then registers in the order **components → entity states → entities → commands → states → systems** and finally calls the `onInstall()` hook. `uninstall()` reverses that order, calls `onUninstall()`, and only then drops any event subscriptions the feature made through its own `subscribe()` - so a feature tearing its state down can still react to what that dispatches. The `Game` keeps installed features keyed by their class.
 
 Installation order matters twice over: a feature's dependencies must be installed first, and for reactive systems that subscribe to the same event with the same priority, subscription order - install order - is delivery order. `src/index.ts` installs the game's nineteen features in that order and says why at every step:
 
@@ -367,7 +373,7 @@ declare module "@/core/model/Savegame" {
 
 `Game.save(slot, extension)` writes the framework's snapshot with the game's part laid over it; `Game.load(slot)` restores the timer, re-registers every entity through `Entity.parse` (each component by its `type`), pushes each saved state and hands the record back for the game to take up its part. Three consequences for feature code: component data must stay JSON-serialisable; components **and** states need a stable `static type`; state that only lives between two events and is not worth persisting belongs on the system, not on a component.
 
-The campaign feature is what writes saves today: at the top of every chapter it lays its run into `snapshotWorld()` (`CampaignComponent.toSave`) and, on "Continue", takes it back out (`fromSave`) and rebuilds the chapter rather than restoring the world snapshot - a run resumes at the top of its chapter. The store is configured in `src/game.config.ts`; a store's key is fixed when it is created, so changing one (`key` in the repository settings, IndexedDB's `keyPath`) is a database `version` bump, and `LocalDatabase` recreates a store whose key no longer matches - and drops one no longer listed - on upgrade.
+The campaign feature is what writes saves today: at the top of every chapter it lays its run into `snapshotWorld()` (`CampaignComponent.toSave`) and, on "Continue", takes it back out (`fromSave`) and rebuilds the chapter rather than restoring the world snapshot - a run resumes at the top of its chapter. A **suspended** battle is the exception: the record then also carries `suspended`, and its `entities` are laid over the rebuilt battle once, by `src/game/campaign/rules/Suspension.ts`. A feature that keeps a new record per battle adds its component to the list there. The store is configured in `src/game.config.ts`; a store's key is fixed when it is created, so changing one (`key` in the repository settings, IndexedDB's `keyPath`) is a database `version` bump, and `LocalDatabase` recreates a store whose key no longer matches - and drops one no longer listed - on upgrade.
 
 ## Systems
 
@@ -468,14 +474,16 @@ The `Display` creates one canvas per configured layer (`background`, `gameplay`,
 | Schedule | Priority | Systems |
 |---|---|---|
 | update | 6 | `ObjectiveSystem` - ahead of the two clocks it must beat to a quiet map |
-| update | 8 | the clocks: `TurnSystem`, `PhaseBannerSystem`, `BattleAnimationSystem`, `ExperienceSystem`, `EnemyPhaseSystem`, `ChainSystem`, `UnitWalkSystem`, `UnitPopSystem` |
+| update | 8 | the clocks: `TurnSystem`, `PhaseBannerSystem`, `BattleAnimationSystem`, `StaffCastSystem`, `ExperienceSystem`, `EnemyPhaseSystem`, `LightingSystem`, `ChainSystem`, `UnitWalkSystem`, `UnitPopSystem` |
 | update | 9 | `PrepareSystem` - runs the cursor commands for the preparations screen just ahead of `CursorSystem`, which syncs the cursor's transform |
 | update | 10 | the screens, polling their commands: `CursorSystem`, `MenuSystem`, `DialogSystem`, `PopupSystem`, `ForecastSystem`, `TradeSystem`, `StaffChoiceSystem`, `TalkChoiceSystem`, `PositionalChoiceSystem`, `OptionsSystem`, `RosterSystem`, `StatusSystem`, `ObjectiveScreenSystem`, `CampaignSystem`, `PrepareExchangeSystem` |
 | update | 12 | `PathPreviewSystem` - after the cursor has moved |
+| update | 13, 14 | `SoundCueSystem`, `SoundPlayerSystem` - hear what the frame did, then play it |
 | sync | 0 | `TransformSystem` |
 | render `background` | 10 | `GridRenderSystem` - **clears the layer** |
-| render `background` | 11 | `CampaignRenderSystem` - the title screen and the chapter card, which never share the screen with a map |
-| render `background` | 14, 15, 16, 17, 18, 19 | `TileMapRenderSystem`, `SeizeMarkerRenderSystem` and `PrepareRenderSystem` (15), `ThreatRenderSystem`, `MovementRenderSystem`, `UnitRenderSystem`, `PositionalRenderSystem` (the landing wash, over the tokens) and `ChainRenderSystem` (the shield bar, over the tokens) (19) |
+| render `background` | 11 | `CampaignRenderSystem` - the start screen, the title picture, the save slot list and the chapter card, which never share the screen with a map |
+| render `background` | 13, 14 | `TileMapRenderSystem`, `LightingRenderSystem` - the painted map and the light on it |
+| render `background` | 15, 16, 17, 18, 19 | `SeizeMarkerRenderSystem` and `PrepareRenderSystem` (15), `ThreatRenderSystem`, `MovementRenderSystem`, `UnitRenderSystem` (lights each token itself, `drawLit`: the markings of 15 to 17 lie between the map and the tokens and stay unlit), `PositionalRenderSystem` (the landing wash, over the tokens) and `ChainRenderSystem` (the shield bar, over the tokens) (19) |
 | render `gameplay` | 20 | `CursorRenderSystem` - **clears the layer** |
 | render `ui` | 50 | `UIRenderSystem` - **clears the layer**; menus, textboxes, popups |
 | render `ui` | 51-56 | `UnitCardRenderSystem` (51), `ForecastRenderSystem` and `ExperienceRenderSystem` (52), `TradeRenderSystem` (53), `TileInfoRenderSystem` (54), `TurnRenderSystem` (55), the options, roster, status and objective screens and the preparations' pack panels (56) |
@@ -610,7 +618,7 @@ export const CONFIRM: InputSet = {
 };
 ```
 
-Under the hood the `InputDevice` owns a keyboard device (listening on `window`, keyed by `event.code`), mouse and touch devices (on the display's viewport), a gamepad device (polled, with stick axes turned into virtual buttons) and one shared `InputBuffer` that keeps just-pressed and just-released edges for a few frames (configured to 5 frames / 200 ms), so a press one frame before a state opened is not lost. Commands are registered by class name. `GameCommand.bindInput()` exists for rebinding; the game has no rebinding screen yet.
+Under the hood the `InputDevice` owns a keyboard device (listening on `window`, keyed by `event.code`), mouse and touch devices (on the display's viewport), a gamepad device (polled, with stick axes turned into virtual buttons) and one shared `InputBuffer` that keeps just-pressed and just-released edges for a few frames (configured to 5 frames / 200 ms), so a press one frame before a state opened is not lost. A fifth source, the `VirtualPadDevice`, is the touch pad drawn over the game on a phone (`VirtualPadOverlay`, laid out by `src/game/input/TouchControls.ts`): it presses gamepad buttons and is merged into the gamepad channel, so every command bound to a gamepad button works by touch with no change of its own. Commands are registered keyed by their class. `GameCommand.bindInput()` exists for rebinding; the game has no rebinding screen yet.
 
 ## Events
 
@@ -643,7 +651,7 @@ The module augmentation is what makes `dispatch("objective:decided", { outcome }
 - `event.stopPropagation()` stops the remaining handlers of that delivery.
 - The bus keeps a history (100 events in the game's configuration) with per-event statistics; `printEventStatistics()` dumps it to the console.
 
-Names are `<feature>:<what happened>`. The game currently declares 67 of them under these prefixes: `map`, `ui`, `unit`, `combat`, `experience`, `staff`, `door` / `chest` / `lock`, `trade`, `talk`, `positional`, `threat`, `convoy`, `visit`, `options`, `roster`, `status`, `turn`, `seize`, `objective`. Two conventions carry the whole game:
+Names are `<feature>:<what happened>`. The game currently declares 104 of them under these prefixes: `map`, `ui`, `unit`, `combat`, `experience`, `staff`, `door` / `chest` / `lock`, `trade`, `talk`, `positional`, `threat`, `convoy`, `visit`, `options`, `roster`, `status`, `turn`, `seize`, `objective`, `prepare`, `start`, `loading`, `title`, `campaign`, `suspend`. Two conventions carry the whole game:
 
 **Request, flow, result.** A command or a menu row asks for something (`combat:requested`, `trade:requested`, `seize:requested`); the owning feature's flow system does it and reports how it ended in the past tense (`combat:fought` then `combat:resolved`, `trade:swapped` then `trade:closed`, `objective:decided` then `objective:acknowledged`), with a `...:cancelled` when the player backed out. Whoever asked listens for the result; the feature that did the work never knows who asked.
 
@@ -667,21 +675,21 @@ private decide(outcome: Outcome): void {
 
 ## Services and dependency injection
 
-Core services are singletons found by name in the `ServiceRegistry`, and `@GameCoreService` is the one decorator that both registers and injects them.
+Core services are singletons found by id in the `ServiceRegistry`, and `@GameCoreService` is the one decorator that both registers and injects them.
 
-As a **class decorator**, `@GameCoreService()` wraps the class in a `Proxy` whose `construct` trap registers the new instance under the class name. Constructing a service is registering it; the registry keeps the first instance and ignores later registrations under the same name. The `Game` constructor is where the thirteen core services are constructed - `World`, `EventBus`, `GameStateManager`, `InputDevice`, `Display`, `AssetStorage`, `AssetLoader`, `AudioDevice`, `LocalDatabase`, `I18nService`, `TimerManager`, `CooldownManager`, `PoolManager`; the `OptionsService` is the one exception, created on first use by `getOptions()` so that settings can be read before the game exists.
+As a **class decorator**, `@GameCoreService("World")` files the class under that id and wraps it in a `Proxy` whose `construct` trap registers the new instance under it. The id is spelled out, never taken from the class's `name`, because a minifier renames classes. Constructing a service is registering it; the registry keeps the first instance and ignores later registrations under the same id. The `Game` constructor is where the thirteen core services are constructed - `World`, `EventBus`, `GameStateManager`, `InputDevice`, `Display`, `AssetStorage`, `AssetLoader`, `AudioDevice`, `LocalDatabase`, `I18nService`, `TimerManager`, `CooldownManager`, `PoolManager`; the `OptionsService` is the one exception, created on first use by `getOptions()` so that settings can be read before the game exists.
 
-As a **property decorator**, `@GameCoreService(EventBus)` or `@GameCoreService("InputDevice")` defines a lazy getter on the class prototype that resolves the service from the registry on first access and caches it. A property may name the service by class or by string; the string form exists for modules that would otherwise import in a cycle:
+As a **property decorator**, `@GameCoreService(EventBus)` or `@GameCoreService("InputDevice")` defines a lazy getter on the class prototype that resolves the service from the registry on first access and caches it. A property may name the service by class or by its id; the id form exists for modules that would otherwise import in a cycle:
 
 ```ts
 // src/core/GameState.ts
-// Resolved by name rather than by class: states sit below the input layer
+// Resolved by service id rather than by class: states sit below the input layer
 // and pulling it in would put GameState into an import cycle with it.
 @GameCoreService("InputDevice")
 private inputDevice!: InputDevice;
 ```
 
-Two build settings exist because of this mechanism. `esbuild.keepNames: true` in `vite.config.ts` keeps class names through minification, because services, systems, features and commands are all looked up by class name. `useDefineForClassFields: false` in `tsconfig.json` keeps a decorated `private world!: World` from becoming an own property that would shadow the prototype getter.
+Nothing at runtime depends on a class's `name`, so the build may minify freely: services are found by the id their decorator declares, systems, features and commands by the class itself (the registries are keyed by the constructor), components and states by their static `type`. `npm run test:smoke` opens the minified build in a browser to prove it. One build setting does exist because of this mechanism: `useDefineForClassFields: false` in `tsconfig.json` keeps a decorated `private world!: World` from becoming an own property that would shadow the prototype getter.
 
 Tests construct the services they need directly and reach the shared ones through the registry; `vitest.setup.ts` creates the `World` and the `EventBus` once per file and seeds the asset bundle:
 
@@ -814,18 +822,20 @@ Features are constructed and installed in the same order as in `src/index.ts` an
 
 ## Content and assets
 
-The game's content - every unit, class, weapon, item, map, deployment, house, lock and conversation - is JSON under `src/assets/data`, not TypeScript. `src/assets` is Vite's `publicDir`: it is copied verbatim to the root of the build so that the `AssetLoader` can fetch it at runtime under stable, unhashed URLs. Two rules follow:
+The game's content - every unit, class, weapon, item, map, deployment, house, lock and conversation - is JSON under `src/assets/data`, not TypeScript. `src/assets` is Vite's `publicDir`. The dev server serves all of it; a build gets only what `src/asset.manifest.ts` names, with the credits beside it, the icons and `manifest.json` (`tools/shippedAssets.ts`). Those files are copied verbatim to the root of the build so that the `AssetLoader` can fetch them at runtime under stable, unhashed URLs. Two rules follow:
 
 - Application code never `import`s anything from `src/assets`. It reads a document out of `AssetStorage` by the id the manifest gave it: `this.assets.getJson<T>(id)`.
 - Tests may import the documents directly - `vitest.setup.ts` does, to seed `AssetStorage` under the same ids - because a test has no loader.
 
-`src/asset.manifest.ts` declares the bundles. The game has one, `BattleMap`, which `Game.start()` loads before the first state is entered. An asset is `{ id, url, type, ... }`; the kinds are `image` (a sprite, a grid or atlas spritesheet, or an animation), `audio` (its subtype is the mixer channel), `video`, `font` (registered as a `FontFace` named by the id), `json`, `xml`, `html`, `css` and `javascript`. The loader fetches everything first (through the Cache Storage when `useCache` is set), sorts by `dependencies`, and reports `bundleProgress` and `bundleLoaded`.
+`src/asset.manifest.ts` declares the bundles. The game has three (`src/game/campaign/content/Bundles.ts`): `Start`, the emblem and the fonts of the start screen, which `Game.start()` loads before the first state is entered; `Title`, what the title screen, its menus and the settings need, fetched behind the start screen; and `BattleMap`, everything else, fetched behind the title by the `LoadingFlowSystem`. A save slot chosen before `BattleMap` has arrived waits for it. An asset belongs in `BattleMap` unless the title already shows or plays it. An asset is `{ id, url, type, ... }`; the kinds are `image` (a sprite, a grid or atlas spritesheet, or an animation), `audio` (its subtype is the mixer channel), `video`, `font` (registered as a `FontFace` named by the id), `json`, `xml`, `html`, `css` and `javascript`. The loader fetches everything first (through the Cache Storage when `useCache` is set), sorts by `dependencies`, and reports `bundleProgress` (two steps per asset: fetched, set up) and `bundleLoaded`.
 
 ```ts
 // src/asset.manifest.ts (excerpt)
 { id: "deployment-bellum-duel", type: "json", url: "/data/deployments/bellum-duel.deployment.json" },
-{ id: "unit-dardan", type: "json", url: "/data/units/dardan.unit.json" },
+{ id: "unit-dardan-niveli", type: "json", url: "/data/units/dardan-niveli.unit.json" },
 ```
+
+A document that follows a page of the design document names it in `wiki`, relative to the `wiki/` folder (`"wiki": "design/catalog/Weapons.md"`), and a feature does so with `@see wiki/...` on its class. `test/tools/WikiReferences.spec.ts` fails when such a page does not exist.
 
 Every document carries a `format` and a `version`, and the feature that owns it has a parser in its `content/` folder that rejects anything else:
 
@@ -836,16 +846,18 @@ Every document carries a `format` and a `version`, and the feature that owns it 
 | `catalog/items.json` | `vigilans-items` | `units/content/UnitCatalog.ts` | consumables: healing, stat boosts, keys |
 | `units/*.unit.json` | `vigilans-unit` | `units/content/UnitSheets.ts` | a character: faction, class, level, pack, abilities, base stats, growths, caps |
 | `campaign/campaign.json` | `vigilans-campaign` | `campaign/content/Campaigns.ts` | the chapters in order: each a scenario id, a title per locale and the map it is fought on |
+| `title/title-*.json` | `vigilans-title` | `campaign/content/TitleScene.ts` | the parts of a stage of the title picture: where they lie on its sheet, where they stand and how they move; generated |
 | `deployments/*.deployment.json` | `vigilans-deployment` | `units/content/Deployments.ts` | the units and where they stand (a placement's `id` when one sheet stands there twice, `required` for a unit the preparations keep), each enemy's `behaviour`, the `objective`, the `capacity` and extra deploy `slots` |
-| `maps/*.tilemap.json` | `vigilans-tilemap` | `map/content/TileMaps.ts` | tile layers of frame indices into the tileset |
+| `tilesets/*.animations.json` | `vigilans-tile-animations` | `map/content/TileAnimations.ts` | which tiles of a tileset move and how; generated |
+| `maps/*.tilemap.json` | `vigilans-tilemap` | `map/content/TileMaps.ts` | tile layers of frame indices into the tileset, and the light the map is seen in |
 | `houses/*.houses.json` | `vigilans-houses` | `visit/content/Houses.ts` | who is in, what they say (per locale), what they hand over |
 | `locks/*.locks.json` | `vigilans-locks` | `locks/content/Locks.ts` | doors and chests, their open frames and rewards |
 | `conversations/*.conversations.json` | `vigilans-conversations` | `talk/content/Conversations.ts` | which pairs can talk, and the pages they say |
 
 Adding content is therefore a data change:
 
-- **A character** is a `*.unit.json` sheet plus a manifest entry with the id `unit-<id>`; a placement in the deployment puts it on the map. The eight Vigilant Knights are keyed by their wiki slug (`dardan-niveli`, ...); the short-id sheets (`dardan`, `hasan`, `elira`, `teuta`, `besnik`) are the fixtures of the `spec` scenario in `test/support/SpecContent.ts`, which the specs are written against.
-- **A generic enemy** (`bandit`, `ruffian`, `poacher`, `bandit-chief`) is one sheet placed as often as needed, each placement with an `id` of its own (`bandit-1`, `bandit-2`) that the unit goes by on the map.
+- **A character** is a `*.unit.json` sheet plus a manifest entry with the id `unit-<id>`; a placement in the deployment puts it on the map. The eight Vigilant Knights are keyed by their wiki slug (`dardan-niveli`, ...); the short-id sheets in `test/support/units` (`dardan`, `hasan`, `bandit`, ...) are not part of the game: the specs are written against them and the scenarios in `test/support/SpecContent.ts`.
+- **A generic enemy** (`older-child`) is one sheet placed as often as needed, each placement with an `id` of its own (`older-child-1`, `older-child-2`) that the unit goes by on the map.
 - **A unit's abilities** are the optional `abilities` list on its sheet - ids such as `swap` or `shove`; the positional feature reads its six off it, anything else is carried along for the features to come.
 - **An enemy's behaviour** is the optional `behaviour` on its placement (`charge` or `hold`; bosses hold by default).
 - **The objective** is the `objective` block of the deployment: `{ "win": "rout" }` or `{ "win": "seize", "column", "row" }`.
@@ -860,7 +872,7 @@ Interface strings are separate from content: flat `[locale].json` tables under `
 - **ESLint 10** flat config: `@eslint/js` and `typescript-eslint` recommended rules, Prettier as a rule, `no-console` except `warn` / `error` / `info` / `table`, and the three layering rules above.
 - **Prettier**: tabs, print width 200, no trailing commas; `.editorconfig` fixes CRLF line endings.
 - **Vitest 4** under jsdom with `vitest-canvas-mock`; coverage through Istanbul.
-- **CI** (`.github/workflows/ci-build.yml`), on pushes to `main`, `dev` and `feature**`: format check, lint and a SonarCloud scan; a build on Node 20, 22 and 24; the test suite with coverage uploaded to Codecov; then a GitHub release of the bundle and, on `main` and `dev`, a Netlify deployment.
+- **CI** (`.github/workflows/ci-build.yml`), on pushes to `main`, `dev` and `feature**` and on pull requests: version check, format check, lint, the test suite with coverage (Codecov, SonarCloud), a build and a smoke test of it in a browser; then, on `main` and `dev`, a GitHub release and a Netlify deployment: `main` to https://vigilans-nexum.netlify.app, `dev` to the preview at https://dev--vigilans-nexum.netlify.app. A change to the wiki, the art generators, `.claude/`, `README.md` or `CLAUDE.md` alone only has its wiki references checked - it needs no new version and releases nothing.
 
 ## License
 

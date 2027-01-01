@@ -2,9 +2,9 @@ import { test, expect, suite } from "vitest";
 import { Terrain } from "@/game/map/content/Terrain";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { UnitComponent } from "@/game/units/components/UnitComponent";
-import { buildForecast, CombatRolls, resolveCombat } from "@/game/combat/rules/BattleForecast";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import { buildForecast, CombatRolls, resolveCombat, sureStrike } from "@/game/combat/rules/BattleForecast";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 suite("Battle Forecast Test Suite", () => {
 	const dardan = () => buildUnit(dardanDocument as UnitDocument);
@@ -24,7 +24,7 @@ suite("Battle Forecast Test Suite", () => {
 		const forecast = meleeForecast();
 
 		expect(forecast.attacker).toMatchObject({ name: "Dardan Niveli", weaponName: "Bronze Sword", hp: 20, damage: 2, hit: 100, crit: 0, attacks: 2 });
-		expect(forecast.defender).toMatchObject({ name: "Hasan Eyletmez", weaponName: "Bronze Axe", hp: 26, damage: 7, hit: 57, crit: 0, attacks: 1 });
+		expect(forecast.defender).toMatchObject({ name: "Hasan Eyletmez", weaponName: "Bronze Axe", hp: 26, damage: 7, hit: 52, crit: 0, attacks: 1 });
 		expect(forecast.distance).toBe(1);
 	});
 
@@ -53,6 +53,15 @@ suite("Battle Forecast Test Suite", () => {
 	const always: CombatRolls = { hit: () => true, crit: () => false };
 	const never: CombatRolls = { hit: () => false, crit: () => false };
 	const crits: CombatRolls = { hit: () => true, crit: () => true };
+
+	test("A sure strike lands once, however bad the odds, and is not countered", () => {
+		const forecast = meleeForecast();
+		const outcome = resolveCombat(sureStrike({ ...forecast, attacker: { ...forecast.attacker, hit: 0 } }));
+
+		expect(outcome.strikes).toHaveLength(1);
+		expect(outcome.strikes[0]).toMatchObject({ side: "attacker", connected: true });
+		expect(outcome).toMatchObject({ attackerHp: forecast.attacker.hp, attackerSwings: 1, defenderSwings: 0 });
+	});
 
 	test("resolveCombat plays attacker, counter, follow-up in order", () => {
 		const outcome = resolveCombat(meleeForecast(), always);

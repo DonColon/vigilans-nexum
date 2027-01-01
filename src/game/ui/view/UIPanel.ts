@@ -7,7 +7,7 @@ import { TextBaseline } from "@/core/graphics/styles/text/TextBaseline";
 import { Circle } from "@/core/math/geometry/Circle";
 import { Line } from "@/core/math/geometry/Line";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
-import { drawNineSlice, NineSlice, tint } from "@/game/ui/view/NineSlice";
+import { drawNineSlice, NineSlice } from "@/game/ui/view/NineSlice";
 import { UITheme } from "@/game/ui/view/UITheme";
 
 export interface PanelTextStyle {
@@ -41,7 +41,7 @@ export function drawText(graphics: Graphics, value: string, x: number, centreY: 
  * the raw `HTMLImageElement` behind it stays reachable for nine-slicing.
  */
 export function uiAssetsReady(assets: AssetStorage): boolean {
-	return assets.hasSpritesheet(UITheme.assets.panel) && assets.hasSpritesheet(UITheme.assets.frame) && assets.hasSpritesheet(UITheme.assets.divider) && assets.hasSpritesheet(UITheme.assets.select);
+	return assets.hasSpritesheet(UITheme.assets.frame) && assets.hasSpritesheet(UITheme.assets.select);
 }
 
 function nineSlice(assets: AssetStorage, id: string): NineSlice {
@@ -49,21 +49,22 @@ function nineSlice(assets: AssetStorage, id: string): NineSlice {
 }
 
 /**
- * Draws a framed panel across `bounds`: the filled Kenney body tinted to the
- * theme fill, the ornate ring tinted to the theme edge over it and a hairline
- * just inside the ring so text has a clean edge to sit against.
+ * Draws a framed panel across `bounds`: a body in the theme's fill with
+ * slightly rounded corners, and around it the border that marks the chosen row
+ * of the title menu. Every window of the game is one of these, from the menus
+ * to the readouts in the corner. The border is left out while its art is not there.
  */
 export function drawPanel(graphics: Graphics, assets: AssetStorage, bounds: Rectangle): void {
-	graphics.imageSmoothing();
+	graphics.fillColor(UITheme.panelFill).fillRoundRectangle(bounds, UITheme.panelCorner);
+	drawPanelFrame(graphics, assets, bounds);
+}
 
-	drawNineSlice(graphics, nineSlice(assets, UITheme.assets.panel), bounds, UITheme.panelFill);
-	drawNineSlice(graphics, nineSlice(assets, UITheme.assets.frame), bounds, UITheme.panelEdge);
-
-	const inset = UITheme.nineSlice.corner / 2;
-	const { x, y } = bounds.getPosition();
-	const keyline = new Rectangle(x + inset, y + inset, bounds.getWidth() - 2 * inset, bounds.getHeight() - 2 * inset);
-
-	graphics.strokeColor(UITheme.panelInline).lineStyle({ width: 1 }).strokeRectangle(keyline);
+/** The border of a panel alone, for a window that paints its body itself. */
+export function drawPanelFrame(graphics: Graphics, assets: AssetStorage, bounds: Rectangle): void {
+	if (assets.hasSpritesheet(UITheme.assets.frame)) {
+		graphics.imageSmoothing();
+		drawNineSlice(graphics, nineSlice(assets, UITheme.assets.frame), bounds, UITheme.panelEdge);
+	}
 }
 
 /**
@@ -135,27 +136,4 @@ export function drawBadge(graphics: Graphics, letter: string, centreX: number, c
 		.strokeCircle(new Circle(cx, cy, radius - 1));
 
 	drawText(graphics, letter, cx, cy, { font: UITheme.badge, color: UITheme.menuBadgeText, align: TextAlign.CENTER });
-}
-
-/**
- * Draws the Kenney divider centred on `y`, stretched to `width`: the flourish
- * at its right end kept at its native size, the rule left of it stretched to
- * fill. Used between a menu title and its rows.
- */
-export function drawDivider(graphics: Graphics, assets: AssetStorage, x: number, y: number, width: number): void {
-	const sheet = assets.getSpritesheet(UITheme.assets.divider);
-	const source = sheet.getImage();
-	const image = tint(source, UITheme.panelEdge);
-	const top = Math.round(y - source.height / 2);
-
-	graphics.imageSmoothing();
-
-	const flourish = Math.min(UITheme.dividerFlourish, source.width, width);
-	const rule = source.width - flourish;
-
-	if (width > flourish) {
-		graphics.drawImage(image, 0, 0, rule, source.height, x, top, width - flourish, source.height);
-	}
-
-	graphics.drawImage(image, rule, 0, flourish, source.height, x + width - flourish, top, flourish, source.height);
 }

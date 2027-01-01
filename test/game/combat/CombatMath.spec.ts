@@ -1,10 +1,24 @@
 import { test, expect, suite } from "vitest";
 import { Terrain } from "@/game/map/content/Terrain";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
-import { WeaponType } from "@/game/units/content/UnitCatalog";
-import { attackSpeed, avoidRate, computeStrike, critRate, damagePerHit, doublesAt, hitRate, TRIANGLE_HIT, TRIANGLE_MIGHT, weaponReaches, weaponTriangle } from "@/game/combat/rules/CombatMath";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import hasanDocument from "@/assets/data/units/hasan.unit.json";
+import { getWeapon, WeaponType } from "@/game/units/content/UnitCatalog";
+import {
+	attackSpeed,
+	avoidRate,
+	computeStrike,
+	critRate,
+	GUARD_HIT,
+	guardPenalty,
+	damagePerHit,
+	doublesAt,
+	hitRate,
+	TRIANGLE_HIT,
+	TRIANGLE_MIGHT,
+	weaponReaches,
+	weaponTriangle
+} from "@/game/combat/rules/CombatMath";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import hasanDocument from "../../support/units/hasan.unit.json";
 
 /**
  * The Radiant Dawn combat formulas. Numbers are worked out by hand from the two
@@ -51,7 +65,8 @@ suite("Combat Math Test Suite", () => {
 			attackerWeapon: dardan().weapon!,
 			defender: hasan(),
 			defenderWeapon: hasan().weapon,
-			defenderTerrain: Terrain.PLAIN
+			defenderTerrain: Terrain.PLAIN,
+			distance: 1
 		});
 
 		expect(strike.relation).toBe("advantage");
@@ -66,12 +81,13 @@ suite("Combat Math Test Suite", () => {
 			attackerWeapon: hasan().weapon!,
 			defender: dardan(),
 			defenderWeapon: dardan().weapon,
-			defenderTerrain: Terrain.PLAIN
+			defenderTerrain: Terrain.PLAIN,
+			distance: 1
 		});
 
 		expect(counter.relation).toBe("disadvantage");
 		expect(counter.damage).toBe(7); // (9 + 5 - 1) - 6
-		expect(counter.hit).toBe(57); // (80 + 10 + 2 - 10) - 25
+		expect(counter.hit).toBe(52); // (80 + 10 + 2 - 15) - 25
 		expect(counter.crit).toBe(0);
 	});
 
@@ -81,11 +97,32 @@ suite("Combat Math Test Suite", () => {
 			attackerWeapon: hasan().weapon!,
 			defender: dardan(),
 			defenderWeapon: dardan().weapon,
-			defenderTerrain: Terrain.FOREST // +1 Def, +20 Avoid
+			defenderTerrain: Terrain.FOREST, // +1 Def, +20 Avoid
+			distance: 1
 		});
 
 		expect(onForest.damage).toBe(6); // one less than on plain
-		expect(onForest.hit).toBe(37); // 20 less than on plain
+		expect(onForest.hit).toBe(32); // 20 less than on plain
+	});
+
+	test("The battle staff parries the lance, and loses to knife and gauntlet inside its reach", () => {
+		expect(weaponTriangle(WeaponType.BATTLE_STAFF, WeaponType.LANCE)).toBe("advantage");
+		expect(weaponTriangle(WeaponType.LANCE, WeaponType.BATTLE_STAFF)).toBe("disadvantage");
+		expect(weaponTriangle(WeaponType.KNIFE, WeaponType.BATTLE_STAFF)).toBe("advantage");
+		expect(weaponTriangle(WeaponType.GAUNTLET, WeaponType.BATTLE_STAFF)).toBe("advantage");
+		expect(weaponTriangle(WeaponType.BATTLE_STAFF, WeaponType.SWORD)).toBe("neutral");
+	});
+
+	test("A readied battle staff guards against a blow from the next tile, not against a shot", () => {
+		const staff = getWeapon("bronze-battle-staff");
+		const hitAt = (distance: number) =>
+			computeStrike({ attacker: hasan(), attackerWeapon: hasan().weapon!, defender: dardan(), defenderWeapon: staff, defenderTerrain: Terrain.PLAIN, distance }).hit;
+
+		expect(guardPenalty(staff, 1)).toBe(GUARD_HIT);
+		expect(guardPenalty(dardan().weapon, 1)).toBe(0);
+		expect(guardPenalty(null, 1)).toBe(0);
+		expect(hitAt(2)).toBe(67); // (80 + 10 + 2) - 25, no triangle against an axe
+		expect(hitAt(1)).toBe(57);
 	});
 
 	test("A four-point Attack Speed lead lands a follow-up", () => {

@@ -3,6 +3,8 @@ updates:
   # Keeps the actions in .github/workflows on their current major versions.
   - package-ecosystem: github-actions
     directory: /
+    # Updates take the same way as all other work: through dev, never straight to main.
+    target-branch: dev
     schedule:
       interval: weekly
     groups:

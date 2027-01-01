@@ -1,15 +1,17 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "story/characters/playable/Hasan-Eyletmez.md",
 	"id": "hasan-duel",
 	"name": "Hasan Eyletmez",
 	"faction": "enemy",
+	"sprite": "hasan",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-sword",
 	"inventory": ["bronze-sword"],
 	"stats": {
-		"hp": 20,
+		"hp": 19,
 		"mp": 8,
 		"strength": 6,
 		"magic": 0,

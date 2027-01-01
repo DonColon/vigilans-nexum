@@ -27,6 +27,8 @@ export interface SaveSlotSummary extends JsonSchema {
 	savedOn: string;
 	/** The screen it was written from, as a JPEG data URL, or "" for none. */
 	snapshot: string;
+	/** The turn of the battle the run was suspended in, or 0 when it continues at the top of its chapter. */
+	suspendedTurn: number;
 }
 
 export interface SaveSlotData extends JsonSchema {
@@ -37,6 +39,8 @@ export interface SaveSlotData extends JsonSchema {
 	/** The player pressed confirm / cancel - written by the commands, acted on by CampaignSystem. */
 	confirmed: boolean;
 	cancelled: boolean;
+	/** A slot was chosen before the battles were fetched: it is taken once they are. Moving on to another slot takes the choice back. */
+	waiting: boolean;
 }
 
 /**
@@ -54,7 +58,8 @@ export class SaveSlotComponent extends Component<SaveSlotData> {
 			slots: slots.map((slot) => ({ ...slot })),
 			selectedIndex: Math.min(Math.max(selectedIndex, 0), Math.max(0, slots.length - 1)),
 			confirmed: false,
-			cancelled: false
+			cancelled: false,
+			waiting: false
 		};
 	}
 

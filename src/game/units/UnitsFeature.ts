@@ -14,6 +14,9 @@ import { UnitRenderSystem } from "@/game/units/systems/UnitRenderSystem";
  * The feature is the wiring: [[UnitDeploySystem]] deploys and withdraws the
  * units on `map:ready` / `map:closed`, [[UnitRenderSystem]] draws them and
  * [[UnitPopSystem]] runs the floating labels' clock.
+ *
+ * @see wiki/design/catalog/Unit-Classes.md
+ * @see wiki/design/catalog/Weapons.md
  */
 export class UnitsFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {

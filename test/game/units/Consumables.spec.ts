@@ -2,8 +2,8 @@ import { test, expect, suite } from "vitest";
 import { UnitComponent } from "@/game/units/components/UnitComponent";
 import { buildUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { getItem, getWeapon, isStaff, LockKind, NO_BOOST } from "@/game/units/content/UnitCatalog";
-import dardanDocument from "@/assets/data/units/dardan.unit.json";
-import teutaDocument from "@/assets/data/units/teuta.unit.json";
+import dardanDocument from "../../support/units/dardan.unit.json";
+import teutaDocument from "../../support/units/teuta.unit.json";
 
 /**
  * The consumables beyond a vulnerary: stat boosters that raise a stat for

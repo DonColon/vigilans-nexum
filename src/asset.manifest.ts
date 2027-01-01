@@ -1,11 +1,155 @@
+import { AssetType } from "@/core/assets/Asset";
 import { AssetManifest } from "@/core/assets/AssetManifest";
+import { BATTLE_BUNDLE, START_BUNDLE, TITLE_BUNDLE } from "@/game/campaign/content/Bundles";
+import { TITLE_STAGES, titleSceneAsset, titleSheetAsset } from "@/game/campaign/content/TitleScene";
+import { MUSIC_LIST_ASSET, musicAsset, MusicId } from "@/game/sound/content/Music";
+import { soundAsset, soundFiles, SoundId } from "@/game/sound/content/Sounds";
+import { SPRITE_STEPS, SpriteAssets } from "@/game/units/content/SpriteLayers";
+
+/** A picture of the unit sprites, cut into frames of `frame` pixels. */
+function sprite(id: string, file: string, columns: number, rows: number, frame = 48): AssetType {
+	return { id, type: "image", subtype: "spritesheet", url: `/sprites/${file}.png`, layout: { type: "grid", tileWidth: frame, tileHeight: frame, columns, rows } };
+}
+
+/** The sounds the game plays, every take of them, for the "sound" channel. */
+const sounds = Object.values(SoundId)
+	.flatMap(soundFiles)
+	.map((file): AssetType => ({ id: soundAsset(file), type: "audio", subtype: "sound", url: `/audio/${file}.mp3` }));
+
+/** The ones heard in a menu, which the title screen needs already. */
+const menuSounds = sounds.filter(({ url }) => url.startsWith("/audio/ui/"));
+
+/** A song of the game, for the "music" channel. */
+function song(id: MusicId): AssetType {
+	return { id: musicAsset(id), type: "audio", subtype: "music", url: `/audio/music/${id}.mp3` };
+}
+
+/** The title screen has its own, the battles share the rest. */
+const titleSong = song(MusicId.TITLE);
+const battleSongs = Object.values(MusicId)
+	.filter((id) => id !== MusicId.TITLE)
+	.map(song);
+
+/** Bodies of the classes and heads the units and placements name, and a weapon for each weapon type. */
+const bodies = ["citizen", "red-soldier_armored-knight"];
+const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "red-soldier", "generic-man", "generic-man-blond", "generic-woman"];
+const weapons = ["sword", "lance", "axe", "bow", "knife", "gauntlet", "battle-staff", "staff"];
+
+/** How high the sheet of each title picture is; all are 640 pixels wide. */
+const TITLE_SHEET_HEIGHTS: Record<(typeof TITLE_STAGES)[number], number> = { 1: 1174, 2: 1172 };
+
+const titlePictures = TITLE_STAGES.flatMap((stage): AssetType[] => [
+	{
+		id: titleSheetAsset(stage),
+		type: "image",
+		subtype: "spritesheet",
+		url: `/title/title-${stage}.png`,
+		layout: { type: "grid", tileWidth: 640, tileHeight: TITLE_SHEET_HEIGHTS[stage], columns: 1, rows: 1 }
+	},
+	{ id: titleSceneAsset(stage), type: "json", url: `/data/title/title-${stage}.json` }
+]);
 
 const assetManifest: AssetManifest = {
 	bundles: {
-		BattleMap: [
+		// What the start screen shows: its emblem and the fonts it writes with. The game waits for this one before its
+		// first frame, so nothing else belongs here.
+		[START_BUNDLE]: [
+			// Pixel fonts for the UI text. AssetLoader registers each as
+			// `new FontFace("<id>", ...)`, so the CSS family name is the asset id.
+			// UITheme picks which one is active - see src/game/ui/view/UITheme.ts.
+			{
+				id: "kenney-mini",
+				type: "font",
+				url: "/fonts/kenney-mini.ttf"
+			},
+			{
+				id: "kenney-pixel",
+				type: "font",
+				url: "/fonts/kenney-pixel.ttf"
+			},
+			// Light, unlit and gold, side by side - see src/game/campaign/view/StartScreen.ts.
+			{
+				id: "start-emblem",
+				type: "image",
+				subtype: "spritesheet",
+				url: "/title/emblem.png",
+				layout: { type: "grid", tileWidth: 256, tileHeight: 256, columns: 3, rows: 1 }
+			}
+		],
+		// The title screen, its menus and the settings - fetched behind the start
+		// screen, which asks for a press once it is there.
+		[TITLE_BUNDLE]: [
+			// Kenney "Fantasy UI Borders", 1-bit alpha masks the UI feature tints and
+			// nine-slices. Loaded as single-frame spritesheets so the raw image stays
+			// reachable - a plain sprite hides it. See src/game/ui/view/NineSlice.ts.
+			{
+				id: "ui-frame",
+				type: "image",
+				subtype: "spritesheet",
+				url: "/ui/default/border/panel-border-028.png",
+				layout: { type: "grid", tileWidth: 48, tileHeight: 48, columns: 1, rows: 1 }
+			},
+			// The border nine-sliced around the selected row of a bare menu (the
+			// title screen's) - see drawMenuFrame in src/game/ui/view/UIPanel.ts.
+			{
+				id: "ui-select",
+				type: "image",
+				subtype: "spritesheet",
+				url: "/ui/default/transparent-center/panel-transparent-center-028.png",
+				layout: { type: "grid", tileWidth: 48, tileHeight: 48, columns: 1, rows: 1 }
+			},
+			// The same flourish with its tail fading out - one on each side of the
+			// phase banner (see src/game/turn/view/PhaseBanner.ts). Not 1-bit: the
+			// fade is a real alpha ramp, which the tint keeps.
+			{
+				id: "ui-divider-fade",
+				type: "image",
+				subtype: "spritesheet",
+				url: "/ui/default/divider-fade/divider-fade-000.png",
+				layout: { type: "grid", tileWidth: 96, tileHeight: 22, columns: 1, rows: 1 }
+			},
+			// The chapters in order, each naming its scenario and map - see
+			// src/game/campaign.
+			{
+				id: "campaign",
+				type: "json",
+				url: "/data/campaign/campaign.json"
+			},
+			// The title picture, one sheet of parts and one list of them per stage,
+			// drawn by tools/art-generator/title - see src/game/campaign.
+			...titlePictures,
+			// What the menus sound like, the title's song, and the list that says where
+			// each song wraps.
+			...menuSounds,
+			{ id: MUSIC_LIST_ASSET, type: "json", url: "/audio/music.json" },
+			titleSong
+		],
+		// Everything a battle needs - fetched behind the title.
+		[BATTLE_BUNDLE]: [
+			{
+				// The tileset of the chapters' maps, drawn by tools/art-generator/tileset,
+				// which also writes this layout to its output/asset-manifest-entry.json.
+				id: "vigilans-24",
+				type: "image",
+				subtype: "spritesheet",
+				url: "/tilesets/vigilans-24.webp",
+				layout: {
+					type: "grid",
+					tileWidth: 24,
+					tileHeight: 24,
+					columns: 48,
+					rows: 103
+				}
+			},
+			// Which of its tiles move, and how - see src/game/map/content/TileAnimations.ts.
+			{
+				id: "animations-vigilans-24",
+				type: "json",
+				url: "/data/tilesets/vigilans-24.animations.json"
+			},
 			{
 				// Packed 1-bit tilesheet: 49 columns, no gutter, art on transparency.
-				// Both shipped maps are authored against this layout.
+				// The turn counter's digits and the unused Level-01 sketches.
 				id: "kenney-1bit",
 				type: "image",
 				subtype: "spritesheet",
@@ -18,49 +162,22 @@ const assetManifest: AssetManifest = {
 					rows: 22
 				}
 			},
-			// Kenney "Fantasy UI Borders", 1-bit alpha masks the UI feature tints and
-			// nine-slices. Loaded as single-frame spritesheets so the raw image stays
-			// reachable - a plain sprite hides it. See src/game/ui/view/NineSlice.ts.
-			{
-				id: "ui-panel",
-				type: "image",
-				subtype: "spritesheet",
-				url: "/ui/panel.png",
-				layout: { type: "grid", tileWidth: 48, tileHeight: 48, columns: 1, rows: 1 }
-			},
-			{
-				id: "ui-frame",
-				type: "image",
-				subtype: "spritesheet",
-				url: "/ui/frame.png",
-				layout: { type: "grid", tileWidth: 48, tileHeight: 48, columns: 1, rows: 1 }
-			},
-			{
-				id: "ui-divider",
-				type: "image",
-				subtype: "spritesheet",
-				url: "/ui/divider.png",
-				layout: { type: "grid", tileWidth: 96, tileHeight: 18, columns: 1, rows: 1 }
-			},
-			// The border nine-sliced around the selected row of a bare menu (the
-			// title screen's) - see drawMenuFrame in src/game/ui/view/UIPanel.ts.
-			{
-				id: "ui-select",
-				type: "image",
-				subtype: "spritesheet",
-				url: "/ui/select.png",
-				layout: { type: "grid", tileWidth: 48, tileHeight: 48, columns: 1, rows: 1 }
-			},
-			// The same flourish with its tail fading out - one on each side of the
-			// phase banner (see src/game/turn/view/PhaseBanner.ts). Not 1-bit: the
-			// fade is a real alpha ramp, which the tint keeps.
-			{
-				id: "ui-divider-fade",
-				type: "image",
-				subtype: "spritesheet",
-				url: "/ui/divider-fade.png",
-				layout: { type: "grid", tileWidth: 96, tileHeight: 22, columns: 1, rows: 1 }
-			},
+			// How the units look, drawn by tools/art-generator/sprites: layers that are
+			// put together per unit, and figures that come finished - see
+			// src/game/units/content/SpriteLayers.ts. Only what the game's units wear is
+			// loaded; test/tools/GeneratedAssets.spec.ts finds what is missing. No unit wears
+			// a finished figure yet: the first one is a `sprite` under the id
+			// SpriteAssets.figure, SPRITE_STEPS by SPRITE_ROWS frames of FIGURE_FRAME pixels.
+			{ id: SpriteAssets.layers, type: "json", url: "/sprites/modular/modular.json" },
+			sprite(SpriteAssets.shadow, "modular/shadow-small", 1, 1),
+			...bodies.map((id) => sprite(SpriteAssets.body(id), `modular/bodies/${id}`, SPRITE_STEPS, 10)),
+			...heads.map((id) => sprite(SpriteAssets.head(id), `modular/heads/${id}`, 3, 1)),
+			...weapons.map((id) => sprite(SpriteAssets.weapon(id), `modular/weapons/${id}`, 4, 1)),
+			// Made by tools/sound-generator; which ones, and when they are heard, is
+			// src/game/sound.
+			...sounds.filter((sound) => !menuSounds.includes(sound)),
+			// The battles' songs.
+			...battleSongs,
 			// The game's rulebook: the shared catalogs every unit sheet resolves
 			// against. Seeded into the catalog registry by the UnitsFeature - see
 			// src/game/units/content/UnitCatalog.ts.
@@ -78,13 +195,6 @@ const assetManifest: AssetManifest = {
 				id: "catalog-items",
 				type: "json",
 				url: "/data/catalog/items.json"
-			},
-			// The chapters in order, each naming its scenario and map - see
-			// src/game/campaign.
-			{
-				id: "campaign",
-				type: "json",
-				url: "/data/campaign/campaign.json"
 			},
 			// Scenario content, one document of each kind per scenario under
 			// `<kind>-<scenario>`. A deployment names the units it puts on the map, and
@@ -105,33 +215,8 @@ const assetManifest: AssetManifest = {
 				type: "json",
 				url: "/data/deployments/bellum-soldier.deployment.json"
 			},
-			{
-				id: "unit-dardan",
-				type: "json",
-				url: "/data/units/dardan.unit.json"
-			},
-			{
-				id: "unit-elira",
-				type: "json",
-				url: "/data/units/elira.unit.json"
-			},
-			{
-				id: "unit-hasan",
-				type: "json",
-				url: "/data/units/hasan.unit.json"
-			},
-			{
-				id: "unit-besnik",
-				type: "json",
-				url: "/data/units/besnik.unit.json"
-			},
-			{
-				id: "unit-teuta",
-				type: "json",
-				url: "/data/units/teuta.unit.json"
-			},
-			// The eight Vigilant Knights, keyed by their wiki slug, and the generic
-			// enemies a deployment places by instance (see the `id` on a placement).
+			// The eight Vigilant Knights, keyed by their wiki slug, and their enemies. A
+			// deployment can place one sheet several times (see the `id` on a placement).
 			{
 				id: "unit-dardan-niveli",
 				type: "json",
@@ -171,26 +256,6 @@ const assetManifest: AssetManifest = {
 				id: "unit-marven-camini",
 				type: "json",
 				url: "/data/units/marven-camini.unit.json"
-			},
-			{
-				id: "unit-bandit",
-				type: "json",
-				url: "/data/units/bandit.unit.json"
-			},
-			{
-				id: "unit-ruffian",
-				type: "json",
-				url: "/data/units/ruffian.unit.json"
-			},
-			{
-				id: "unit-poacher",
-				type: "json",
-				url: "/data/units/poacher.unit.json"
-			},
-			{
-				id: "unit-bandit-chief",
-				type: "json",
-				url: "/data/units/bandit-chief.unit.json"
 			},
 			{
 				id: "unit-hasan-duel",
@@ -265,13 +330,13 @@ const assetManifest: AssetManifest = {
 			// The tile maps the chapters are fought on, `map-<name>` as the campaign
 			// sheet names them; MapState builds whichever the chapter asks for.
 			// Chapter 01 "Every End...": fights 1 and 2 are fought on the market
-			// square drawn in Tiled.
+			// square. Both chapter maps come from tools/art-generator/tileset/chapters.py.
 			{
 				id: "map-market-square",
 				type: "json",
 				url: "/data/maps/market-square.tilemap.json"
 			},
-			// Fight 3 is fought in the burning orphanage's yard, drawn in Tiled.
+			// Fight 3 is fought in the burning orphanage's yard.
 			{
 				id: "map-bellum-orphanage-war",
 				type: "json",
@@ -287,19 +352,6 @@ const assetManifest: AssetManifest = {
 				id: "map-bellum-orphanage",
 				type: "json",
 				url: "/data/maps/bellum-orphanage.tilemap.json"
-			},
-			// Pixel fonts for the UI text. AssetLoader registers each as
-			// `new FontFace("<id>", ...)`, so the CSS family name is the asset id.
-			// UITheme picks which one is active - see src/game/ui/view/UITheme.ts.
-			{
-				id: "kenney-mini",
-				type: "font",
-				url: "/fonts/kenney-mini.ttf"
-			},
-			{
-				id: "kenney-pixel",
-				type: "font",
-				url: "/fonts/kenney-pixel.ttf"
 			}
 		]
 	}

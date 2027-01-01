@@ -1,4 +1,4 @@
-import { test, expect, suite, beforeEach, afterEach } from "vitest";
+import { test, expect, suite, beforeEach, afterEach, vi } from "vitest";
 import { AssetStorage } from "@/core/assets/AssetStorage";
 import { Entity } from "@/core/ecs/Entity";
 import { World } from "@/core/ecs/World";
@@ -21,8 +21,17 @@ import { SaveSlotComponent, SlotPurpose } from "@/game/campaign/components/SaveS
 import { TitleComponent } from "@/game/campaign/components/TitleComponent";
 import { ChapterCardState } from "@/game/campaign/states/ChapterCardState";
 import { SaveSlotState } from "@/game/campaign/states/SaveSlotState";
+import { OptionsComponent } from "@/game/options/components/OptionsComponent";
+import { OptionId } from "@/game/options/content/GameOptions";
+import { OptionsFeature } from "@/game/options/OptionsFeature";
+import { OptionsState } from "@/game/options/states/OptionsState";
+import { OptionsSystem } from "@/game/options/systems/OptionsSystem";
 import { TitleState } from "@/game/campaign/states/TitleState";
 import { CampaignSystem } from "@/game/campaign/systems/CampaignSystem";
+import { SUSPEND_MENU_ID, SuspendRow } from "@/game/campaign/view/SuspendMenu";
+import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
+import { TurnComponent } from "@/game/turn/components/TurnComponent";
+import { GLOBAL_MENU, UnitMenuRow } from "@/game/movement/view/UnitMenus";
 import { TITLE_MENU_ID, TitleRow } from "@/game/campaign/view/TitleScreen";
 import { CombatFeature } from "@/game/combat/CombatFeature";
 import { ConvoyComponent } from "@/game/convoy/components/ConvoyComponent";
@@ -60,9 +69,9 @@ import dardanDocument from "@/assets/data/units/dardan-niveli.unit.json";
  * title.
  */
 suite("Campaign Flow Test Suite", () => {
-	const world = ServiceRegistry.get<World>(World.name);
-	const eventBus = ServiceRegistry.get<EventBus>(EventBus.name);
-	const assets = ServiceRegistry.get<AssetStorage>(AssetStorage.name);
+	const world = ServiceRegistry.get<World>(World);
+	const eventBus = ServiceRegistry.get<EventBus>(EventBus);
+	const assets = ServiceRegistry.get<AssetStorage>(AssetStorage);
 
 	/**
 	 * Stands in for the database: the one store the campaign writes, in memory,
@@ -241,9 +250,10 @@ suite("Campaign Flow Test Suite", () => {
 		const movement = new MovementFeature({ dependencies: [units, ui] });
 		const ai = new AIFeature({ dependencies: [units, turn, combat, movement] });
 		const objective = new ObjectiveFeature({ dependencies: [units, turn, ai] });
-		const feature = new CampaignFeature({ dependencies: [ui, units, convoyFeature, objective] });
+		const options = new OptionsFeature();
+		const feature = new CampaignFeature({ dependencies: [ui, units, options, convoyFeature, objective] });
 
-		features = [map, ui, units, turn, combat, convoyFeature, movement, ai, objective, feature];
+		features = [map, ui, units, turn, options, combat, convoyFeature, movement, ai, objective, feature];
 
 		for (const installed of features) {
 			installed.install();
@@ -294,17 +304,18 @@ suite("Campaign Flow Test Suite", () => {
 
 	suite("The prologue, on the shipped campaign", () => {
 		const fixture = assets.getJson(CAMPAIGN_ASSET);
+		const prologue = campaignDocument.chapters.filter((chapter) => chapter.prologue);
 
 		beforeEach(() => {
 			// With a chapter after it, to see what the prologue lets through.
-			assets.setJson(CAMPAIGN_ASSET, { ...campaignDocument, chapters: [...campaignDocument.chapters, specCampaign.chapters[1]] });
+			assets.setJson(CAMPAIGN_ASSET, { ...campaignDocument, chapters: [...prologue, specCampaign.chapters[1]] });
 		});
 
 		afterEach(() => {
 			assets.setJson(CAMPAIGN_ASSET, fixture);
 		});
 
-		test("Winning the duel leads on to the brawl under the same chapter number, keeping levels but not packs or the fallen", async () => {
+		test("Winning the duel leads on to the brawl under the same chapter number, keeping levels and packs but not the fallen", async () => {
 			await beginRun();
 
 			expect(card()?.read()).toBeUndefined();
@@ -313,13 +324,15 @@ suite("Campaign Flow Test Suite", () => {
 				sheet("dardan-niveli")
 					.read()
 					.inventory.map((entry) => entry.id)
-			).toStrictEqual(["bronze-sword", "bronze-bow"]);
+			).toStrictEqual(["bronze-sword", "bronze-bow", "vulnerary"]);
 			expect(sheet("dardan-niveli").read().inventory[1].uses).toBe(3);
 			expect(sheet("leona-kaori").read().faction).toBe(UnitFaction.NEUTRAL);
 			expect(campaign().roster.map((member) => member.id)).toStrictEqual(["dardan-niveli"]);
 
 			const dardan = sheet("dardan-niveli");
-			dardan.update({ ...dardan.read(), level: 2, currentHP: 3 });
+			// He threw two of the three stones and used up the remedy.
+			const left = dardan.read().inventory.slice(0, 2);
+			dardan.update({ ...dardan.read(), level: 2, currentHP: 3, inventory: [left[0], { ...left[1], uses: 1 }] });
 			fell("hasan-duel");
 			acknowledge();
 
@@ -329,7 +342,10 @@ suite("Campaign Flow Test Suite", () => {
 
 			const veteran = sheet("dardan-niveli").read();
 			expect(veteran).toMatchObject({ level: 2, currentHP: veteran.stats.hp });
-			expect(veteran.inventory.map((entry) => entry.id)).toStrictEqual(["bronze-sword"]);
+			expect(veteran.inventory.map((entry) => [entry.id, entry.uses])).toStrictEqual([
+				["bronze-sword", 45],
+				["bronze-bow", 1]
+			]);
 			expect(sheet("leona-kaori").read().faction).toBe(UnitFaction.PLAYER);
 
 			fell("lina-yukari");
@@ -339,7 +355,7 @@ suite("Campaign Flow Test Suite", () => {
 			fell("blond-leader");
 			acknowledge();
 
-			// Fight 3 changes the map, not the chapter number, and hands out its own packs.
+			// Fight 3 changes the map, not the chapter number, and everyone still carries their own; Dardan finds the dagger.
 			expect(card()?.read()).toMatchObject({ chapter: "bellum-soldier", number: 1, map: "map-bellum-orphanage-war" });
 
 			enterBattle();
@@ -349,7 +365,10 @@ suite("Campaign Flow Test Suite", () => {
 				sheet("dardan-niveli")
 					.read()
 					.inventory.map((entry) => entry.id)
-			).toStrictEqual(["bronze-knife"]);
+			).toStrictEqual(["bronze-knife", "bronze-sword", "bronze-bow"]);
+			expect(sheet("dardan-niveli").read().weapon?.id).toBe("bronze-knife");
+			// Lina went down in the brawl and stands again, with her pack.
+			expect(sheet("lina-yukari").read().weapon?.id).toBe("bronze-battle-staff");
 
 			chainStarted();
 			acknowledge();
@@ -359,8 +378,8 @@ suite("Campaign Flow Test Suite", () => {
 			expect(campaign()).toMatchObject({ chapter: "chapter-two", slot: CAMPAIGN_SLOT, roster: [], fallen: [], convoy: [], casualties: [] });
 		});
 
-		test("The shipped campaign ends with the soldier: won, it returns to the title", async () => {
-			assets.setJson(CAMPAIGN_ASSET, campaignDocument);
+		test("A campaign that ends with the soldier returns to the title once he is beaten", async () => {
+			assets.setJson(CAMPAIGN_ASSET, { ...campaignDocument, chapters: prologue });
 			stash(CampaignComponent.begin(CAMPAIGN_SLOT, "bellum-soldier"));
 			await openTitle();
 			choose(TitleRow.CONTINUE);
@@ -392,10 +411,10 @@ suite("Campaign Flow Test Suite", () => {
 
 		expect(slotRead).toStrictEqual([expect.objectContaining({ found: false })]);
 		expect(stateManager.peek()).toBeInstanceOf(MenuState);
-		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.NEW_GAME] });
+		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.NEW_GAME, TitleRow.OPTIONS] });
 
 		const screen = stateManager.getState(TitleState).getScreen()?.getComponent(TitleComponent).read();
-		expect(screen).toMatchObject({ hasSave: false, menuOpened: true });
+		expect(screen).toMatchObject({ hasSave: false, menuOpened: true, stage: 1 });
 		expect(screen?.elapsed).toBeGreaterThan(0);
 	});
 
@@ -405,7 +424,9 @@ suite("Campaign Flow Test Suite", () => {
 		await openTitle();
 
 		expect(slotRead).toStrictEqual([expect.objectContaining({ found: true })]);
-		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.CONTINUE, TitleRow.NEW_GAME] });
+		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.CONTINUE, TitleRow.NEW_GAME, TitleRow.OPTIONS] });
+		// The run is past the first chapter, so the picture shows the knights as adults.
+		expect(stateManager.getState(TitleState).getScreen()?.getComponent(TitleComponent).read().stage).toBe(2);
 	});
 
 	test("Either title row opens the save slot list: every slot, the occupied ones put into words, and backing out returns to the menu", async () => {
@@ -437,7 +458,7 @@ suite("Campaign Flow Test Suite", () => {
 		frame(); // CampaignSystem reports the cancel and pops the list
 		frame(); // campaign:slotsClosed - the menu is offered again
 		expect(stateManager.peek()).toBeInstanceOf(MenuState);
-		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.CONTINUE, TitleRow.NEW_GAME] });
+		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.CONTINUE, TitleRow.NEW_GAME, TitleRow.OPTIONS] });
 
 		// "New Game" opens the same list on the first empty slot; any slot may be chosen.
 		chooseRow(TitleRow.NEW_GAME);
@@ -445,6 +466,27 @@ suite("Campaign Flow Test Suite", () => {
 		pickSlot(3);
 		expect(slotChosen).toStrictEqual([expect.objectContaining({ purpose: SlotPurpose.NEW_GAME, slot: 3 })]);
 		expect(campaign()).toMatchObject({ slot: 3, chapter: "chapter-one", playtime: expect.any(Number) });
+	});
+
+	test("The title menu opens the settings, and comes back on the same row once they are closed", async () => {
+		await openTitle();
+		chooseRow(TitleRow.OPTIONS);
+		frame(); // options:requested - the settings go up
+
+		const title = () => stateManager.getState(TitleState).getScreen()?.getComponent(TitleComponent).read();
+		expect(stateManager.peek()).toBeInstanceOf(OptionsState);
+		expect(title()?.menuOpened).toBe(false);
+
+		const settings = stateManager.getState(OptionsState).getOptions()?.getComponent(OptionsComponent) as OptionsComponent;
+		expect(settings.read().optionIds).toContain(OptionId.MASTER_VOLUME);
+
+		settings.update({ ...settings.read(), closed: true });
+		eventBus.processQueue();
+		run(new OptionsSystem(10).initialize(), 16); // reports the row and pops the screen
+		frame(); // options:closed - the menu is offered again
+
+		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, selectedIndex: 1 });
+		expect(title()?.menuOpened).toBe(true);
 	});
 
 	test("Backing out of the title menu puts it straight back up", async () => {
@@ -653,8 +695,148 @@ suite("Campaign Flow Test Suite", () => {
 		await tick();
 		frame();
 		expect(stateManager.peek()).toBeInstanceOf(MenuState);
-		expect(menu()?.read().ids).toStrictEqual([TitleRow.CONTINUE, TitleRow.NEW_GAME]);
+		expect(menu()?.read().ids).toStrictEqual([TitleRow.CONTINUE, TitleRow.NEW_GAME, TitleRow.OPTIONS]);
 		expect(slots.get(CAMPAIGN_SLOT)?.chapter).toBe("chapter-two");
+	});
+
+	/** "Suspend" chosen off the map's global menu: the question goes up. */
+	const askToSuspend = () => {
+		eventBus.dispatch("ui:menuConfirmed", { menu: GLOBAL_MENU, row: UnitMenuRow.SUSPEND, index: 3, item: "" });
+		frame(); // suspend:requested
+		frame(); // the question
+		expect(menu()?.read()).toMatchObject({ id: SUSPEND_MENU_ID, ids: [SuspendRow.SAVE, SuspendRow.STAY] });
+	};
+
+	const answer = (given: { confirmedIndex: number } | { cancelled: true }) => {
+		const component = menu() as MenuComponent;
+		component.update({ ...component.read(), ...given });
+		frame(); // MenuSystem reports the row
+		frame(); // the answer is taken
+		frame(); // suspend:confirmed - written, the question gone from the screen
+	};
+
+	/** The battle written and left, and the title's menu back up. */
+	const suspend = async () => {
+		askToSuspend();
+		answer({ confirmedIndex: 0 });
+		await tick();
+		frame(); // suspend:saved - the battle comes down
+		frame(); // map:closed, title:opened
+		await tick();
+		frame(); // campaign:slotRead - the menu goes up
+	};
+
+	/** "Continue" on a suspended battle: no card, straight onto the map. */
+	const resume = async () => {
+		chooseRow(TitleRow.CONTINUE);
+		expect(slotList()?.read().slots[0].suspendedTurn).toBeGreaterThan(0);
+		pickSlot(CAMPAIGN_SLOT);
+		frame(); // whatever the fresh battle dispatched
+		await tick();
+	};
+
+	const turn = () => (world.entityWith(TurnComponent) as Entity).getComponent(TurnComponent);
+
+	test("A suspended battle goes back to the title and is resumed exactly where it was left", async () => {
+		await beginRun();
+		await tick();
+
+		fell("hasan-eyletmez");
+		fell("bandit-1");
+		const dardan = sheet("dardan-niveli");
+		dardan.update({ ...dardan.read(), currentHP: 5, hasMoved: true });
+		(unit("dardan-niveli") as Entity).getComponent(GridPositionComponent).update({ column: 3, row: 4 });
+		turn().update({ ...turn().read(), number: 3 });
+		convoy().update({ items: [...dardan.read().inventory.slice(0, 1)] });
+		const before = unitsInWorld(world).map((entity) => entity.getComponent(UnitComponent).toObject());
+		const stored = convoy().toObject();
+		seedRandom(99);
+		const dice = getRandomState();
+
+		await suspend();
+
+		expect(stateManager.getCurrentStates()).toStrictEqual([stateManager.getState(TitleState), stateManager.getState(MenuState)]);
+		expect(unitsInWorld(world)).toStrictEqual([]);
+		expect(world.entityWith(CampaignComponent)).toBeNull();
+		expect(slots.get(CAMPAIGN_SLOT)).toMatchObject({ chapter: "chapter-one", fallen: [], casualties: [] });
+
+		seedRandom(1);
+		await resume();
+
+		// No card, no banner: the map as it was.
+		expect(topType()).toBe(MapState.type);
+		expect(unitsInWorld(world).map((entity) => entity.getComponent(UnitComponent).toObject())).toStrictEqual(before);
+		expect(unit("dardan-niveli")?.getComponent(GridPositionComponent).read()).toStrictEqual({ column: 3, row: 4 });
+		expect(unit("dardan-niveli")?.getComponent(TransformComponent).read().parent).toBe(stateManager.getState(MapState).getMap()?.getID());
+		expect(turn().read()).toMatchObject({ number: 3, phase: UnitFaction.PLAYER });
+		expect(convoy().toObject()).toStrictEqual(stored);
+		expect(campaign().casualties).toStrictEqual(["hasan-eyletmez"]);
+		expect(getRandomState()).toBe(dice);
+
+		// The next turn opens the usual way.
+		eventBus.dispatch("turn:changed", { number: 4, phase: UnitFaction.PLAYER });
+		frame();
+		expect(stateManager.peek()).toBeInstanceOf(PhaseBannerState);
+	});
+
+	test("A suspended battle is good for one time: resumed and quit, the run starts at the top of the chapter", async () => {
+		await beginRun();
+		await tick();
+		const written = structuredClone(slots.get(CAMPAIGN_SLOT)) as Savegame;
+
+		fell("hasan-eyletmez");
+		await suspend();
+		expect(slots.get(CAMPAIGN_SLOT)?.suspended).toBeDefined();
+		await resume();
+
+		const left = slots.get(CAMPAIGN_SLOT);
+		expect(left).not.toHaveProperty("suspended");
+		expect(left).toMatchObject({ chapter: written.chapter, roster: written.roster, fallen: written.fallen, convoy: written.convoy, casualties: [], randomState: written.randomState });
+
+		// The browser is closed and opened again.
+		stateManager.peek()?.onExit();
+		stateManager.getCurrentStates().length = 0;
+		await openTitle();
+		choose(TitleRow.CONTINUE);
+		expect(card()?.read()).toMatchObject({ chapter: "chapter-one" });
+		enterBattle();
+		expect(unit("hasan-eyletmez")).not.toBeNull();
+	});
+
+	test("A battle the store refuses is not left", async () => {
+		await beginRun();
+		await tick();
+		const save = repository.save;
+		const error = vi.spyOn(console, "error").mockImplementation(() => {});
+		repository.save = () => Promise.reject(new Error("full"));
+
+		askToSuspend();
+		answer({ confirmedIndex: 0 });
+		await tick();
+		frame();
+		frame();
+		repository.save = save;
+
+		expect(error).toHaveBeenCalled();
+		error.mockRestore();
+		expect(topType()).toBe(MapState.type);
+		expect(world.entityWith(CampaignComponent)).not.toBeNull();
+	});
+
+	test.each([
+		["Keep Playing", { confirmedIndex: 1 }],
+		["cancel", { cancelled: true as const }]
+	])("Asked whether to suspend, %s hands the battle back untouched", async (_, given) => {
+		await beginRun();
+		const before = unitsInWorld(world).length;
+
+		askToSuspend();
+		answer(given);
+		frame();
+
+		expect(topType()).toBe(MapState.type);
+		expect(unitsInWorld(world)).toHaveLength(before);
+		expect(slots.get(CAMPAIGN_SLOT)).not.toHaveProperty("suspended");
 	});
 
 	test("Without a run under way a decided battle is the objective feature's to start over", () => {

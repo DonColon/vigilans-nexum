@@ -16,7 +16,7 @@ import { JsonSchema } from "@/core/ecs/JsonSchema";
  * shapes) so that [[UnitData]] can depend on it and not the other way round.
  */
 
-/** The weapon categories a class may be trained in - see `design/catalog/Unit-Classes.md`. */
+/** The weapon categories a class may be trained in - see `wiki/design/catalog/Unit-Classes.md`. */
 export type WeaponType = (typeof WeaponType)[keyof typeof WeaponType];
 
 export const WeaponType = {
@@ -26,6 +26,8 @@ export const WeaponType = {
 	BOW: "bow",
 	KNIFE: "knife",
 	GAUNTLET: "gauntlet",
+	/** A staff to fight with: it parries what strikes from beside it, see `GUARD_HIT` in the combat rules. */
+	BATTLE_STAFF: "battle-staff",
 	/** A healing staff: carried and readied like a weapon, but it never strikes - see {@link isStaff}. */
 	STAFF: "staff"
 } as const;

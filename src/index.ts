@@ -6,8 +6,10 @@ import { ChainFeature } from "@/game/chain";
 import { CombatFeature } from "@/game/combat";
 import { ExperienceFeature } from "@/game/experience";
 import { ConvoyFeature } from "@/game/convoy";
+import { SoundFeature } from "@/game/sound";
 import { StaffFeature } from "@/game/staff";
 import { LocksFeature } from "@/game/locks";
+import { LightingFeature } from "@/game/lighting";
 import { MapFeature } from "@/game/map";
 import { MovementFeature } from "@/game/movement";
 import { ObjectiveFeature } from "@/game/objective";
@@ -23,8 +25,21 @@ import { TurnFeature } from "@/game/turn";
 import { UIFeature } from "@/game/ui";
 import { UnitsFeature } from "@/game/units";
 import { VisitFeature } from "@/game/visit";
+import { EventBus } from "@/core/events/EventBus";
+import { Display } from "@/core/graphics/Display";
+import { InputDevice } from "@/core/input/InputDevice";
+import { VirtualPadOverlay } from "@/core/input/virtualpad/VirtualPadOverlay";
+import { ServiceRegistry } from "@/core/service/ServiceRegistry";
+import { setUpMobileScreen } from "@/game/input/MobileScreen";
+import { touchControls } from "@/game/input/TouchControls";
 
 const game = new Game(gameConfiguration);
+
+// On a phone: the touch pad over the game - pressing the same gamepad buttons
+// every command already listens to - a note to turn the device sideways, and
+// fullscreen on the first touch.
+const touchPad = new VirtualPadOverlay(ServiceRegistry.get(InputDevice).getVirtualPad(), touchControls());
+setUpMobileScreen(ServiceRegistry.get(Display));
 
 const ui = new UIFeature({ demo: false });
 const units = new UnitsFeature();
@@ -34,6 +49,9 @@ const movement = new MovementFeature({ dependencies: [units, ui] });
 const ai = new AIFeature({ dependencies: [units, turn, combat, movement] });
 
 game.install(new MapFeature());
+// The light over the map, computed from its tile map; the units feature draws
+// its tokens in it. It only needs the map.
+game.install(new LightingFeature());
 game.install(ui);
 game.install(units);
 game.install(turn);
@@ -41,9 +59,10 @@ game.install(turn);
 // deploy list; needs the units on the map.
 const roster = new RosterFeature({ dependencies: [units] });
 game.install(roster);
-// The settings screen its "Options" row opens. It owns no map state of its own -
+// The settings screen its "Options" row opens, and the title menu's. It owns no map state of its own -
 // the settings live on the OptionsService, which everything else reads.
-game.install(new OptionsFeature());
+const options = new OptionsFeature();
+game.install(options);
 // The battle forecast the "Attack" command opens; needs the units on the map.
 game.install(combat);
 // The staff list and target choice the "Staff" command opens; needs the units
@@ -101,10 +120,10 @@ const objective = new ObjectiveFeature({ dependencies: [units, turn, ai] });
 game.install(objective);
 // The game around the battles: the title screen, the chapter cards, and the
 // save that carries the army from one chapter to the next. It puts the title
-// menu up through the UI feature, lays the saved roster over the units and
+// menu up through the UI feature, opens the settings from it, lays the saved roster over the units and
 // the convoy once a battle is set up, and takes a won battle off the
 // objective feature's hands, so it is installed after all of them.
-const campaign = new CampaignFeature({ dependencies: [ui, units, convoy, objective] });
+const campaign = new CampaignFeature({ dependencies: [ui, units, options, convoy, objective] });
 game.install(campaign);
 // Battle preparations: the screen over the map before the first turn, where
 // the run's army is picked, placed and equipped. It reads the run off the
@@ -112,12 +131,27 @@ game.install(campaign);
 // through the UI feature and holds the turn feature's opening banner back, so
 // it is installed after all of them.
 game.install(new PrepareFeature({ dependencies: [ui, units, convoy, turn, campaign, roster] }));
+// What all of it sounds like. It listens to every feature above and watches
+// their screens and animations, so it is installed last.
+game.install(new SoundFeature({ dependencies: [ui, units, turn, combat, movement, campaign] }));
 // A bundle that fails to load or a database that will not open stops the game
 // before the first frame - say why rather than leave a blank canvas.
 game.start().catch((error: unknown) => console.error("The game could not be started:", error));
 
-// Dev-only handle so the loop can be driven by hand when rAF is throttled
-// (browser automation, a backgrounded tab). Stripped from production builds.
+// Dev-only handles so the loop can be driven by hand when rAF is throttled
+// (browser automation, a backgrounded tab) and the touch pad shown or hidden
+// at will. Stripped from production builds.
 if (import.meta.env.DEV) {
-	(window as unknown as { game: Game }).game = game;
+	Object.assign(window, { game, touchPad });
+}
+
+// Offline play: the service worker (written by tools/offline.ts at build time)
+// stores the whole game on the first visit and serves it from then on. Only once
+// the game has fetched everything itself: on a first visit the worker asks for
+// every file too, and would take the line from the title screen. Builds only -
+// the dev server has no sw.js and must not have its files cached.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+	ServiceRegistry.get<EventBus>(EventBus).subscribeOnce("loading:finished", () => {
+		navigator.serviceWorker.register("/sw.js").catch((error: unknown) => console.warn("Offline play is unavailable:", error));
+	});
 }

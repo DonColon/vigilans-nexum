@@ -1,9 +1,11 @@
 {
 	"format": "vigilans-unit",
 	"version": 1,
+	"wiki": "story/characters/playable/Leona-Kaori.md",
 	"id": "leona-kaori",
 	"name": "Leona Kaori",
 	"faction": "player",
+	"sprite": "leona",
 	"class": "citizen",
 	"level": 1,
 	"weapon": "bronze-sword",

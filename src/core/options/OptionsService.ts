@@ -1,6 +1,6 @@
 import { GameCoreService } from "@/core/service/GameCoreService";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
-import { choiceOf, cycleChoice, OptionDefinition, SwitchValue } from "@/core/options/Option";
+import { choiceOf, cycleChoice, OptionDefinition, SwitchValue, slideChoice } from "@/core/options/Option";
 import { clearOptions, loadOptions, saveOptions, StoredOptions } from "@/core/options/OptionsStore";
 
 /** Key the settings are written down under when a game does not name its own. */
@@ -23,7 +23,7 @@ export const DEFAULT_OPTIONS_KEY = "options";
  * Values are written down as they change and read back on the next visit - see
  * [[OptionsStore]] for why that is `localStorage`.
  */
-@GameCoreService()
+@GameCoreService("OptionsService")
 export class OptionsService {
 	private values = new Map<string, string>();
 	private definitions: OptionDefinition[] = [];
@@ -145,13 +145,29 @@ export class OptionsService {
 			return "";
 		}
 
-		const next = cycleChoice(definition, this.get(id), step);
+		return this.change(definition, cycleChoice(definition, this.get(id), step));
+	}
 
-		this.values.set(id, next);
-		definition.apply?.(next);
+	/** Moves a range on while its direction is held, stopping at either end. Any other setting stays as it is. */
+	public slide(id: string, step: number): string {
+		const definition = this.definitionOf(id);
+
+		if (definition === null) {
+			return "";
+		}
+
+		const current = this.get(id);
+		const next = slideChoice(definition, current, step);
+
+		return next === current ? current : this.change(definition, next);
+	}
+
+	private change(definition: OptionDefinition, value: string): string {
+		this.values.set(definition.id, value);
+		definition.apply?.(value);
 		this.save();
 
-		return next;
+		return value;
 	}
 
 	/**
