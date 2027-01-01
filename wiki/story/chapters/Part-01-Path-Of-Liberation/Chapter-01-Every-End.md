@@ -2,7 +2,7 @@
 
 Die Sonne hing hoch über Bellum und tauchte die Pflastersteine des Marktplatzes in goldenes Licht. Händler riefen ihre Waren aus, während fröhliches Stimmengewirr die Luft erfüllte. Zwischen den Ständen und Karren tobte eine wilde Schar von Kindern, die den Alltag für einen Moment vergessen hatten.
 
-Dardan hielt ein Stück Holz wie ein Schwert in der Hand und funkelte Hasan an, der ihm mit erhobenem "Schild" – einem alten Deckel – gegenüberstand. Ihre Freunde kreischten vor Aufregung und bildeten einen Kreis um sie, während sie lauthals anfeuerten.
+Dardan hielt ein Holzschwert in der Hand und funkelte Hasan an, der ihm mit erhobenem "Schild" – einem alten Deckel – gegenüberstand. Ihre Freunde kreischten vor Aufregung und bildeten einen Kreis um sie, während sie lauthals anfeuerten.
 
 "Ich werde heute König der Helden sein!" rief Hasan mit einem Grinsen.
 
@@ -19,11 +19,11 @@ Leona und Maksimo standen fest an Dardans Seite, während Lina und Ivan Hasan ih
 > - Attackieren
 > - Gegenstände
 
-Dardan wusste, dass Hasan körperlich stärker war. Das Holzschwert traf ihn an der Schulter, dann am Handgelenk, und beim zweiten Mal hätte er sein Stück Holz fast fallen lassen. Er wich hinter den Busch in der Mitte des kleinen Parks zurück. Hasan schlug nach ihm, Blätter flogen, mehr nicht.
+Dardan wusste, dass Hasan körperlich stärker war. Hasans Holzschwert traf ihn an der Schulter, dann am Handgelenk, und beim zweiten Mal hätte er sein eigenes fast fallen lassen. Er wich hinter den Busch in der Mitte des kleinen Parks zurück. Hasan schlug nach ihm, Blätter flogen, mehr nicht.
 
 Dardan zog eine zerbeulte Dose Salbe aus der Tasche und strich sich einen Klecks auf das pochende Handgelenk. „Du verarztest dich? Mitten im Kampf?“, rief Hasan. Er lachte so sehr, dass er den Stein erst sah, als der neben ihm ins Gras schlug. Er drehte den Kopf. Nur kurz.
 
-Es reichte. Dardan kam um den Busch herum, ein schneller Stoß, und die Spitze seines Holzes tippte Hasan an die Brust. Hasan stolperte zurück.
+Es reichte. Dardan kam um den Busch herum, ein schneller Stoß, und die Spitze seines Holzschwerts tippte Hasan an die Brust. Hasan stolperte zurück.
 
 Ein Aufschrei ging durch die Menge. Einige Kinder jubelten, andere protestierten lauthals.
 
@@ -73,7 +73,7 @@ Der blonde Junge trat noch einen Schritt näher. „Und wenn nicht? Was wollt ih
 
 Hasan spannte seine Muskeln an. „Dann bringen wir euch bei, dass man uns nicht einfach tritt.“
 
-Die Waisenkinder rückten zusammen. Jeder von ihnen griff nach improvisierten Waffen – ein Holzstück, ein Stock, ein Besenstiel, eine alte Pfanne, eine Handvoll Steine. Leona wickelte ihr Salbentuch um einen Stock. Ihre Gesichter waren entschlossen. Sie würden nicht einfach untergehen.
+Die Waisenkinder rückten zusammen. Dardan und Hasan hatten noch ihre Holzschwerter. Die anderen griffen nach dem, was herumlag – ein Stock, ein Besenstiel, eine Handvoll Steine. Hasan hob mit der freien Hand eine alte Pfanne auf. Leona wickelte ihr Salbentuch um einen Stock. Ihre Gesichter waren entschlossen. Sie würden nicht einfach untergehen.
 
 > **Tutorial – Teil 02 beginnt:** Die feindlichen Kinder
 >

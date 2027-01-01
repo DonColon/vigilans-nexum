@@ -30,7 +30,7 @@ Das Level-Design zu Kapitel 01: drei Kämpfe auf zwei Karten – das Duell auf d
 
 Ein sonniger Tag auf dem Marktplatz von Bellum. Die Waisenkinder spielen Helden; Dardan und Hasan tragen aus, wer heute „König der Helden“ ist – Hasans Kraft gegen Dardans Köpfchen. Dardan gewinnt mit einem Busch als Deckung, einer Dose Salbe und einem geworfenen Stein. Die Frage, ob rohe Kraft oder kluge Taktik einen Helden ausmacht, bleibt offen.
 
-Dann kommen die älteren Kinder: besser gekleidet, zwei Jahre älter, ein blonder Anführer und ein Mädchen mit kaltem Lächeln. Sie nennen die Waisen Ballast und Dreck. Die Waisen greifen zu Stöcken, Holzstücken und alten Pfannen und schlagen zurück – gemeinsam. Der Sieg kostet sie den Marktplatz: Die Erwachsenen jagen sie fort.
+Dann kommen die älteren Kinder: besser gekleidet, zwei Jahre älter, ein blonder Anführer und ein Mädchen mit kaltem Lächeln. Sie nennen die Waisen Ballast und Dreck. Die Waisen greifen zu Stöcken, Steinen und einer alten Pfanne und schlagen zurück – gemeinsam. Der Sieg kostet sie den Marktplatz: Die Erwachsenen jagen sie fort.
 
 Auf dem Rückweg schwören sie, stärker zu werden. Explosionen, Rauch, das Waisenhaus in Flammen. Aus dem Rauch tritt ein Soldat in blutroter Rüstung und hebt seine Lanze gegen Kinder. Sie haben keine Wahl.
 

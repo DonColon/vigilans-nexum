@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 **Dardan carries a wooden sword in Level 01, like Hasan** (decided by Dardan, 2027-01-01)
 - **Only the name on screen changes, from "piece of wood".** It was the Bronze Sword before and still is, so no number moves. It holds for all three fights.
+- **Chapter 01 follows.** Dardan holds a wooden sword from the first scene on, and before the brawl Hasan picks up the old pan with his free hand.
 
 **Hasan goes into the brawl of Level 01 with two weapons** (decided by Dardan, 2027-01-01)
 - **The old pan he picks up, and the wooden sword he fought the duel with.** The pan beats the sticks, the sword beats the leader's plank: he is the one child who can choose, so the weapon triangle is something the player does, not only something he reads. He keeps both for the red soldier.
