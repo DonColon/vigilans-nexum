@@ -21,6 +21,11 @@ import { SaveSlotComponent, SlotPurpose } from "@/game/campaign/components/SaveS
 import { TitleComponent } from "@/game/campaign/components/TitleComponent";
 import { ChapterCardState } from "@/game/campaign/states/ChapterCardState";
 import { SaveSlotState } from "@/game/campaign/states/SaveSlotState";
+import { OptionsComponent } from "@/game/options/components/OptionsComponent";
+import { OptionId } from "@/game/options/content/GameOptions";
+import { OptionsFeature } from "@/game/options/OptionsFeature";
+import { OptionsState } from "@/game/options/states/OptionsState";
+import { OptionsSystem } from "@/game/options/systems/OptionsSystem";
 import { TitleState } from "@/game/campaign/states/TitleState";
 import { CampaignSystem } from "@/game/campaign/systems/CampaignSystem";
 import { SUSPEND_MENU_ID, SuspendRow } from "@/game/campaign/view/SuspendMenu";
@@ -245,9 +250,10 @@ suite("Campaign Flow Test Suite", () => {
 		const movement = new MovementFeature({ dependencies: [units, ui] });
 		const ai = new AIFeature({ dependencies: [units, turn, combat, movement] });
 		const objective = new ObjectiveFeature({ dependencies: [units, turn, ai] });
-		const feature = new CampaignFeature({ dependencies: [ui, units, convoyFeature, objective] });
+		const options = new OptionsFeature();
+		const feature = new CampaignFeature({ dependencies: [ui, units, options, convoyFeature, objective] });
 
-		features = [map, ui, units, turn, combat, convoyFeature, movement, ai, objective, feature];
+		features = [map, ui, units, turn, options, combat, convoyFeature, movement, ai, objective, feature];
 
 		for (const installed of features) {
 			installed.install();
@@ -405,10 +411,10 @@ suite("Campaign Flow Test Suite", () => {
 
 		expect(slotRead).toStrictEqual([expect.objectContaining({ found: false })]);
 		expect(stateManager.peek()).toBeInstanceOf(MenuState);
-		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.NEW_GAME] });
+		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.NEW_GAME, TitleRow.OPTIONS] });
 
 		const screen = stateManager.getState(TitleState).getScreen()?.getComponent(TitleComponent).read();
-		expect(screen).toMatchObject({ hasSave: false, menuOpened: true });
+		expect(screen).toMatchObject({ hasSave: false, menuOpened: true, stage: 1 });
 		expect(screen?.elapsed).toBeGreaterThan(0);
 	});
 
@@ -418,7 +424,9 @@ suite("Campaign Flow Test Suite", () => {
 		await openTitle();
 
 		expect(slotRead).toStrictEqual([expect.objectContaining({ found: true })]);
-		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.CONTINUE, TitleRow.NEW_GAME] });
+		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.CONTINUE, TitleRow.NEW_GAME, TitleRow.OPTIONS] });
+		// The run is past the first chapter, so the picture shows the knights as adults.
+		expect(stateManager.getState(TitleState).getScreen()?.getComponent(TitleComponent).read().stage).toBe(2);
 	});
 
 	test("Either title row opens the save slot list: every slot, the occupied ones put into words, and backing out returns to the menu", async () => {
@@ -450,7 +458,7 @@ suite("Campaign Flow Test Suite", () => {
 		frame(); // CampaignSystem reports the cancel and pops the list
 		frame(); // campaign:slotsClosed - the menu is offered again
 		expect(stateManager.peek()).toBeInstanceOf(MenuState);
-		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.CONTINUE, TitleRow.NEW_GAME] });
+		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.CONTINUE, TitleRow.NEW_GAME, TitleRow.OPTIONS] });
 
 		// "New Game" opens the same list on the first empty slot; any slot may be chosen.
 		chooseRow(TitleRow.NEW_GAME);
@@ -458,6 +466,27 @@ suite("Campaign Flow Test Suite", () => {
 		pickSlot(3);
 		expect(slotChosen).toStrictEqual([expect.objectContaining({ purpose: SlotPurpose.NEW_GAME, slot: 3 })]);
 		expect(campaign()).toMatchObject({ slot: 3, chapter: "chapter-one", playtime: expect.any(Number) });
+	});
+
+	test("The title menu opens the settings, and comes back on the same row once they are closed", async () => {
+		await openTitle();
+		chooseRow(TitleRow.OPTIONS);
+		frame(); // options:requested - the settings go up
+
+		const title = () => stateManager.getState(TitleState).getScreen()?.getComponent(TitleComponent).read();
+		expect(stateManager.peek()).toBeInstanceOf(OptionsState);
+		expect(title()?.menuOpened).toBe(false);
+
+		const settings = stateManager.getState(OptionsState).getOptions()?.getComponent(OptionsComponent) as OptionsComponent;
+		expect(settings.read().optionIds).toContain(OptionId.MASTER_VOLUME);
+
+		settings.update({ ...settings.read(), closed: true });
+		eventBus.processQueue();
+		run(new OptionsSystem(10).initialize(), 16); // reports the row and pops the screen
+		frame(); // options:closed - the menu is offered again
+
+		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, selectedIndex: 1 });
+		expect(title()?.menuOpened).toBe(true);
 	});
 
 	test("Backing out of the title menu puts it straight back up", async () => {
@@ -666,7 +695,7 @@ suite("Campaign Flow Test Suite", () => {
 		await tick();
 		frame();
 		expect(stateManager.peek()).toBeInstanceOf(MenuState);
-		expect(menu()?.read().ids).toStrictEqual([TitleRow.CONTINUE, TitleRow.NEW_GAME]);
+		expect(menu()?.read().ids).toStrictEqual([TitleRow.CONTINUE, TitleRow.NEW_GAME, TitleRow.OPTIONS]);
 		expect(slots.get(CAMPAIGN_SLOT)?.chapter).toBe("chapter-two");
 	});
 

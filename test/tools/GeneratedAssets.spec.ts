@@ -2,6 +2,7 @@ import { expect, suite, test } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { assetManifest } from "../../src/asset.manifest";
+import { TITLE_STAGES, titleSceneAsset, titleSheetAsset } from "../../src/game/campaign/content/TitleScene";
 import { parseTileAnimations, tileAnimationsAsset } from "../../src/game/map/content/TileAnimations";
 import { parseTileMapDocument } from "../../src/game/map/content/TileMapFormat";
 import { WeaponType } from "../../src/game/units/content/UnitCatalog";
@@ -159,6 +160,18 @@ suite("Generated Assets Test Suite", () => {
 
 		expect(entry?.layout).toEqual({ type: "grid", tileWidth: 24, tileHeight: 24, columns: width / 24, rows: height / 24 });
 		expect(SeizeMarkerTheme.frame).toBe(read("tools/art-generator/tileset/tiled/vigilans-24.index.json").ui_target.index);
+	});
+
+	test("the manifest cuts each sheet of the title picture as large as it is drawn, and its list agrees", () => {
+		const files = Object.values(assetManifest.bundles).flat();
+
+		for (const stage of TITLE_STAGES) {
+			const sheet = files.find(({ id }) => id === titleSheetAsset(stage)) as { url: string; layout: { tileWidth: number; tileHeight: number } };
+			const size = sizeOf(join("src/assets", sheet.url));
+
+			expect([sheet.layout.tileWidth, sheet.layout.tileHeight]).toEqual(size);
+			expect(read(join("src/assets", files.find(({ id }) => id === titleSceneAsset(stage))!.url!)).sheet).toEqual(size);
+		}
 	});
 
 	test("the manifest loads what every unit and placement wears, cut the way it is drawn", () => {

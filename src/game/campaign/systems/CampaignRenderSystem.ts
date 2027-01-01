@@ -9,6 +9,7 @@ import { i18n } from "@/core/i18n/I18n";
 import { Dimension } from "@/core/math/geometry/Dimension";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { GameCoreService } from "@/core/service/GameCoreService";
+import { parseTitleScene, TitleSceneDocument, titleSceneAsset, titleSheetAsset } from "@/game/campaign/content/TitleScene";
 import { ChapterCardComponent, ChapterCardData } from "@/game/campaign/components/ChapterCardComponent";
 import { SaveSlotComponent, SaveSlotData, SaveSlotSummary } from "@/game/campaign/components/SaveSlotComponent";
 import { TitleComponent, TitleData } from "@/game/campaign/components/TitleComponent";
@@ -27,20 +28,21 @@ import {
 	slotPanels,
 	slotThumbnailBox
 } from "@/game/campaign/view/SaveSlots";
-import { TITLE_TAGLINE_KEY, titleAlpha, TitleTheme } from "@/game/campaign/view/TitleScreen";
+import { drawTitlePicture } from "@/game/campaign/view/TitlePicture";
+import { TITLE_TAGLINE_KEY, taglineAlpha, titleAlpha, titleMenuShade, titleRows, TitleTheme } from "@/game/campaign/view/TitleScreen";
 import { menuRowColor } from "@/game/ui/view/UIMenuPanel";
 import { drawMenuHighlight, drawPanel, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
+import { wrapText } from "@/game/ui/view/TextReveal";
 import { UITheme } from "@/game/ui/view/UITheme";
-
-/** The game's name, as the title screen shows it. Not a string to translate. */
-const GAME_NAME = "VIGILANS NEXUM";
 
 /**
  * Draws the title screen, the save slot list over it, and the chapter card -
- * whichever is up; none shares the screen with a map. All are a dark ground
- * with centred text, faded in by their clocks; the card adds "press to begin"
- * once it takes a press, and the slot list frames one panel per slot with
- * the saved screen's thumbnail beside the words about the run.
+ * whichever is up; none shares the screen with a map. The title is a moving
+ * picture with the logo ([[drawTitlePicture]]), and stays behind the slot list
+ * in the dark. The list frames one panel per slot with the saved screen's
+ * thumbnail beside the words about the run. The card is a dark ground with
+ * centred text, faded in by its clock; it adds "press to begin" once it takes
+ * a press.
  *
  * On the background layer above GridRenderSystem (10), which owns and clears
  * it: the ground is painted over the whole layer, and with no map up there is
@@ -57,6 +59,9 @@ export class CampaignRenderSystem extends RenderSystem {
 	/** The slots' thumbnails, decoded once per data URL; a save's picture never changes under the same URL. */
 	private thumbnails = new Map<string, HTMLImageElement>();
 
+	/** The title pictures' lists, parsed once per stage. */
+	private pictures = new Map<number, TitleSceneDocument>();
+
 	public initialize(): this {
 		this.queries = {
 			titles: new Query({ allowlist: [TitleComponent] }),
@@ -65,6 +70,7 @@ export class CampaignRenderSystem extends RenderSystem {
 		};
 
 		this.thumbnails = new Map();
+		this.pictures = new Map();
 
 		return this;
 	}
@@ -84,15 +90,21 @@ export class CampaignRenderSystem extends RenderSystem {
 		if (card !== null) {
 			this.renderCard(graphics, viewport, card.getComponent(ChapterCardComponent).read());
 		} else if (slots !== null) {
-			this.renderSlots(graphics, viewport, slots.getComponent(SaveSlotComponent).read());
+			this.renderSlots(graphics, viewport, slots.getComponent(SaveSlotComponent).read(), title?.getComponent(TitleComponent).read() ?? null);
 		} else if (title !== null) {
 			this.renderTitle(graphics, viewport, title.getComponent(TitleComponent).read());
 		}
 	}
 
 	/** The slot list: a heading for what it is for, then a panel per slot, the highlighted one bracketed. */
-	private renderSlots(graphics: Graphics, viewport: Dimension, data: SaveSlotData): void {
-		graphics.fillColor(TitleTheme.background).fillRectangle(new Rectangle(0, 0, viewport.width, viewport.height));
+	private renderSlots(graphics: Graphics, viewport: Dimension, data: SaveSlotData, title: TitleData | null): void {
+		const screen = new Rectangle(0, 0, viewport.width, viewport.height);
+		graphics.fillColor(TitleTheme.background).fillRectangle(screen);
+
+		if (title !== null) {
+			this.renderPicture(graphics, viewport, title, false);
+			graphics.alpha(TitleTheme.slotsShadeAlpha).fillColor(TitleTheme.background).fillRectangle(screen).alpha(1);
+		}
 
 		const centreX = Math.round(viewport.width / 2);
 		drawText(graphics, i18n(SLOT_HEADING_KEY[data.purpose]), centreX, slotHeadingY(viewport), { font: SaveSlotTheme.headingFont, color: SaveSlotTheme.heading, align: TextAlign.CENTER });
@@ -169,17 +181,71 @@ export class CampaignRenderSystem extends RenderSystem {
 		return image;
 	}
 
+	/** The title: its picture out of the dark, the tagline on the ledge, and a darker ground for the menu the UI feature draws. */
 	private renderTitle(graphics: Graphics, viewport: Dimension, data: TitleData): void {
-		graphics.fillColor(TitleTheme.background).fillRectangle(new Rectangle(0, 0, viewport.width, viewport.height));
+		const screen = new Rectangle(0, 0, viewport.width, viewport.height);
+		graphics.fillColor(TitleTheme.background).fillRectangle(screen);
+		// The settings stand in the middle of the picture and would cut the logo in half.
+		this.renderPicture(graphics, viewport, data, data.menuOpened);
 
-		const alpha = titleAlpha(data.elapsed);
-		const centreX = Math.round(viewport.width / 2);
-		const nameY = Math.round(viewport.height * TitleTheme.nameY);
+		if (data.menuOpened) {
+			graphics
+				.alpha(TitleTheme.menuShadeAlpha)
+				.fillColor(TitleTheme.menuShade)
+				.fillRoundRectangle(titleMenuShade(viewport, titleRows(data.hasSave).length), TitleTheme.menuShadePadding / 2);
+		}
 
-		graphics.alpha(alpha);
-		drawText(graphics, GAME_NAME, centreX, nameY, { font: TitleTheme.nameFont, color: TitleTheme.name, align: TextAlign.CENTER });
-		drawText(graphics, i18n(TITLE_TAGLINE_KEY), centreX, nameY + TitleTheme.taglineGap, { font: TitleTheme.taglineFont, color: TitleTheme.tagline, align: TextAlign.CENTER });
+		graphics.alpha(taglineAlpha(data.elapsed));
+		this.renderTagline(graphics, viewport);
 		graphics.alpha(1);
+	}
+
+	/** The tagline, in as many lines as the rock has room for in this language; the last one keeps its place. */
+	private renderTagline(graphics: Graphics, viewport: Dimension): void {
+		graphics.fontStyle(TitleTheme.taglineFont);
+
+		const lines = wrapText(i18n(TITLE_TAGLINE_KEY), viewport.width * TitleTheme.taglineWidth, (text) => graphics.measureText(text).width);
+		const last = Math.round(viewport.height * TitleTheme.taglineY);
+
+		for (const [index, line] of lines.entries()) {
+			drawText(graphics, line, Math.round(viewport.width * TitleTheme.taglineX), last - (lines.length - 1 - index) * TitleTheme.taglineLineHeight, {
+				font: TitleTheme.taglineFont,
+				color: TitleTheme.tagline
+			});
+		}
+	}
+
+	/** The picture of the title's stage, or nothing before the store has answered and where the art is missing. */
+	private renderPicture(graphics: Graphics, viewport: Dimension, data: TitleData, withLogo: boolean): void {
+		const sheet = titleSheetAsset(data.stage);
+
+		if (!this.assetStorage.hasSpritesheet(sheet)) {
+			return;
+		}
+
+		drawTitlePicture(graphics, this.assetStorage.getSpritesheet(sheet).getImage(), this.picture(data.stage), viewport, data.elapsed, withLogo);
+
+		// Out of the dark: what is left of it lies over the picture, so that the parts do not shine through one another.
+		const dark = 1 - titleAlpha(data.elapsed);
+
+		if (dark > 0) {
+			graphics
+				.alpha(dark)
+				.fillColor(TitleTheme.background)
+				.fillRectangle(new Rectangle(0, 0, viewport.width, viewport.height))
+				.alpha(1);
+		}
+	}
+
+	private picture(stage: number): TitleSceneDocument {
+		let picture = this.pictures.get(stage);
+
+		if (picture === undefined) {
+			picture = parseTitleScene(this.assetStorage.getJson(titleSceneAsset(stage)));
+			this.pictures.set(stage, picture);
+		}
+
+		return picture;
 	}
 
 	private renderCard(graphics: Graphics, viewport: Dimension, data: ChapterCardData): void {

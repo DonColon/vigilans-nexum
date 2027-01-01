@@ -58,9 +58,10 @@ game.install(turn);
 // deploy list; needs the units on the map.
 const roster = new RosterFeature({ dependencies: [units] });
 game.install(roster);
-// The settings screen its "Options" row opens. It owns no map state of its own -
+// The settings screen its "Options" row opens, and the title menu's. It owns no map state of its own -
 // the settings live on the OptionsService, which everything else reads.
-game.install(new OptionsFeature());
+const options = new OptionsFeature();
+game.install(options);
 // The battle forecast the "Attack" command opens; needs the units on the map.
 game.install(combat);
 // The staff list and target choice the "Staff" command opens; needs the units
@@ -118,10 +119,10 @@ const objective = new ObjectiveFeature({ dependencies: [units, turn, ai] });
 game.install(objective);
 // The game around the battles: the title screen, the chapter cards, and the
 // save that carries the army from one chapter to the next. It puts the title
-// menu up through the UI feature, lays the saved roster over the units and
+// menu up through the UI feature, opens the settings from it, lays the saved roster over the units and
 // the convoy once a battle is set up, and takes a won battle off the
 // objective feature's hands, so it is installed after all of them.
-const campaign = new CampaignFeature({ dependencies: [ui, units, convoy, objective] });
+const campaign = new CampaignFeature({ dependencies: [ui, units, options, convoy, objective] });
 game.install(campaign);
 // Battle preparations: the screen over the map before the first turn, where
 // the run's army is picked, placed and equipped. It reads the run off the
