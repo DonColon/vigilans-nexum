@@ -7,7 +7,7 @@ export const MAX_TRACKS = 8;
 /** How loud a note is when it does not say so. */
 export const USUAL_LEVEL = 0.7;
 
-export const INSTRUMENTS = ["piano", "harp", "bells", "strings", "choir", "brass", "bass", "drums"] as const;
+export const INSTRUMENTS = ["piano", "harp", "bells", "strings", "choir", "brass", "bass", "drums", "staccato", "snare"] as const;
 export type Instrument = (typeof INSTRUMENTS)[number];
 
 /** Written with flats only, as in tools/sound-generator/lib.py. */

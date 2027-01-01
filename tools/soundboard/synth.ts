@@ -20,7 +20,9 @@ const VOICES: Record<Instrument, Voice> = {
 	choir: { partials: [1, 0.7, 0.2, 0.06], attack: 0.35, release: 0.5, level: 0.24 },
 	brass: { partials: [1, 0.8, 0.6, 0.4, 0.25, 0.15], attack: 0.06, release: 0.15, level: 0.18 },
 	bass: { partials: [1, 0.45, 0.12], attack: 0.01, decay: 1.4, release: 0.12, level: 0.6 },
-	drums: { partials: [1, 0.6, 0.35, 0.2], attack: 0.002, decay: 0.28, release: 0.1, level: 0.9 }
+	drums: { partials: [1, 0.6, 0.35, 0.2], attack: 0.002, decay: 0.28, release: 0.1, level: 0.9 },
+	staccato: { partials: [1, 0.5, 0.33, 0.22, 0.14, 0.08], attack: 0.012, decay: 0.14, release: 0.08, level: 0.3 },
+	snare: { partials: [0.5, 0, 0.2, 0, 0.3, 0, 0.35, 0, 0.3, 0, 0.3, 0, 0.25], attack: 0.001, decay: 0.06, release: 0.05, level: 0.3 }
 };
 
 export interface Performance {

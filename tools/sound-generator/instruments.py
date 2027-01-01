@@ -61,6 +61,34 @@ def bass(f, d, level):
     return released(y * np.minimum(t / 0.008, 1), d, 0.09) * level * 0.8
 
 
+def staccato(f, d, level):
+    """String section with short, hard bows. A longer note rings only a little longer."""
+    d = min(d, 0.3) + 0.12
+    t = times(d)
+    return strings(f, d, 0.012, 0.1) * np.exp(-t / 0.16) * level * 1.9
+
+
+def snare_stroke(f, level):
+    """One stroke on a field drum: the skin, and the wires under it. Louder is brighter."""
+    d = 0.3
+    t = times(d)
+    skin = np.sin(2 * np.pi * f * 0.7 * t + 1.5 * np.exp(-t / 0.012)) * np.exp(-t / 0.05)
+    wires = filtered(white_noise(d), "band", [900, 4500 + 4500 * level]) * envelope(d, 0.001, 0.05 + 0.03 * level)
+    return (skin * 0.5 + wires * 0.8) * level
+
+
+def snare(f, d, level):
+    """Field drum. A note longer than half a second is a roll that swells up to its loudness."""
+    if d <= 0.5:
+        return snare_stroke(f, level)
+    y = np.zeros(int((d + 0.4) * SAMPLE_RATE))
+    for at in np.arange(0, d - 0.03, 0.062):
+        stroke = snare_stroke(f, level * (0.12 + 0.68 * (at / d) ** 1.6) * lib.rng.uniform(0.85, 1))
+        i = int(at * SAMPLE_RATE)
+        y[i : i + len(stroke)] += stroke
+    return y
+
+
 # With the side each of them sits on: -1 is left, 1 is right.
 INSTRUMENTS = dict(
     piano=(piano, 0.0),
@@ -71,4 +99,6 @@ INSTRUMENTS = dict(
     brass=(held(brass, 0.08, 0.3, 0.55), 0.3),
     bass=(bass, 0.1),
     drums=(plucked(lambda f, d: timpani(f, max(d, 1.4)), 0.9, 0.5), -0.1),
+    staccato=(staccato, 0.3),
+    snare=(snare, 0.1),
 )
