@@ -54,6 +54,18 @@ suite("Audio Mixer Test Suite", () => {
 			expect(context.resumes).toBe(1);
 		});
 
+		test("A gesture that stops at the game's viewport still counts", async () => {
+			const viewport = document.createElement("main");
+			viewport.addEventListener("touchend", (event) => event.stopImmediatePropagation());
+			document.body.append(viewport);
+
+			viewport.dispatchEvent(new Event("touchend", { bubbles: true }));
+			await Promise.resolve();
+			viewport.remove();
+
+			expect(mixer.isUnlocked()).toBe(true);
+		});
+
 		test("Once unlocked the gesture listeners are gone - a later gesture resumes nothing", async () => {
 			document.dispatchEvent(new Event("click"));
 			await Promise.resolve();

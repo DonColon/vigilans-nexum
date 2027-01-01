@@ -39,6 +39,8 @@ export interface SaveSlotData extends JsonSchema {
 	/** The player pressed confirm / cancel - written by the commands, acted on by CampaignSystem. */
 	confirmed: boolean;
 	cancelled: boolean;
+	/** A slot was chosen before the battles were fetched: it is taken once they are. Moving on to another slot takes the choice back. */
+	waiting: boolean;
 }
 
 /**
@@ -56,7 +58,8 @@ export class SaveSlotComponent extends Component<SaveSlotData> {
 			slots: slots.map((slot) => ({ ...slot })),
 			selectedIndex: Math.min(Math.max(selectedIndex, 0), Math.max(0, slots.length - 1)),
 			confirmed: false,
-			cancelled: false
+			cancelled: false,
+			waiting: false
 		};
 	}
 

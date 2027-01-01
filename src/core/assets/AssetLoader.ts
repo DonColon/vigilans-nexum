@@ -105,17 +105,20 @@ export class AssetLoader {
 			throw new GameError(`Bundle ${bundleName} does not exist in asset manifest`);
 		}
 
-		await this.loadBundle(bundle);
+		// Every asset is two steps, fetched and set up: on a slow line nearly all of
+		// the time goes into the first, and the progress has to move during it.
+		const steps = bundle.length * 2;
+		let done = 0;
+		const advance = () => this.dispatchBundleProgress(bundleName, ++done, steps);
+
+		await this.loadBundle(bundle, advance);
 
 		const assets = this.resolveDependencies(bundle);
-		let loadedCount = 0;
 
 		const assetPromises = assets.map(async (asset) => {
 			try {
 				await this.loadAsset(asset);
-				loadedCount++;
-
-				this.dispatchBundleProgress(bundleName, loadedCount, bundle.length);
+				advance();
 			} catch (error) {
 				throw new GameError(`Failed to load asset ${asset.id} of type ${asset.type}: ${error}`);
 			}
@@ -235,7 +238,7 @@ export class AssetLoader {
 		});
 	}
 
-	private async loadBundle(bundle: AssetType[]) {
+	private async loadBundle(bundle: AssetType[], onFetched: () => void) {
 		const urls = bundle.map((asset) => asset.url);
 
 		if (this.useCache) {
@@ -243,9 +246,9 @@ export class AssetLoader {
 				this.cache = await caches.open(this.id);
 			}
 
-			await this.cache.addAll(urls);
+			await Promise.all(urls.map((url) => this.cache.add(url).then(onFetched)));
 		} else {
-			const responses = await this.fetchAll(urls);
+			const responses = await this.fetchAll(urls, onFetched);
 
 			for (const [index, url] of urls.entries()) {
 				this.responses.set(url, responses[index]);
@@ -253,8 +256,15 @@ export class AssetLoader {
 		}
 	}
 
-	private async fetchAll(requests: RequestInfo[]): Promise<Response[]> {
-		return await Promise.all(requests.map((request) => fetch(request)));
+	private async fetchAll(requests: RequestInfo[], onFetched: () => void): Promise<Response[]> {
+		return await Promise.all(
+			requests.map(async (request) => {
+				const response = await fetch(request);
+				onFetched();
+
+				return response;
+			})
+		);
 	}
 
 	private async loadImage(asset: ImageAsset) {

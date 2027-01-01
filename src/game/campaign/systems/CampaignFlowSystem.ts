@@ -11,7 +11,7 @@ import { Savegame, snapshotWorld } from "@/core/model/Savegame";
 import { GameCoreService } from "@/core/service/GameCoreService";
 import { CampaignSlotChosenEvent, MenuCancelledEvent, MenuConfirmedEvent, ObjectiveAcknowledgedEvent, TurnChangedEvent, UnitDiedEvent } from "@/game.events";
 import { CampaignComponent, CampaignData, SAVE_SLOTS } from "@/game/campaign/components/CampaignComponent";
-import { SaveSlotSummary, SlotPurpose } from "@/game/campaign/components/SaveSlotComponent";
+import { SaveSlotComponent, SaveSlotSummary, SlotPurpose } from "@/game/campaign/components/SaveSlotComponent";
 import { TitleComponent } from "@/game/campaign/components/TitleComponent";
 import { CAMPAIGN_ASSET, CampaignChapter, CampaignDocument, chapterAfter, chapterById, chapterNumber, parseCampaign } from "@/game/campaign/content/Campaigns";
 import { rested, rosterOf } from "@/game/campaign/rules/Roster";
@@ -21,6 +21,8 @@ import { deploymentAsset, parseDeployment, placementId } from "@/game/units/cont
 import { withAdded } from "@/game/units/content/UnitSheets";
 import { ChapterCardState } from "@/game/campaign/states/ChapterCardState";
 import { SaveSlotState } from "@/game/campaign/states/SaveSlotState";
+import { BATTLE_BUNDLE, TITLE_BUNDLE } from "@/game/campaign/content/Bundles";
+import { missingBundle } from "@/game/campaign/rules/Loading";
 import { TitleState } from "@/game/campaign/states/TitleState";
 import { formatSavedOn } from "@/game/campaign/view/SaveSlots";
 import { SUSPEND_MENU_ID, suspendMenuRequest, SuspendRow } from "@/game/campaign/view/SuspendMenu";
@@ -50,7 +52,9 @@ import { MenuState } from "@/game/ui/states/MenuState";
  *    chapter in the chosen slot and writes it; "Continue" takes the chosen
  *    slot's run up again. Either way the chapter's card is switched to
  *    ([[ChapterCardState]]) - `CampaignSystem` enters the battle from there.
- *    Backing out of the list returns to the title menu.
+ *    Backing out of the list returns to the title menu. A slot chosen while the
+ *    battles are still being fetched ([[LoadingFlowSystem]]) waits on the list
+ *    and is taken on `loading:finished`.
  *  - On `map:ready`, after every feature has set the battle up, the run is
  *    laid over it: a veteran gets the sheet it ended the last chapter with, a
  *    unit that has fallen for good is taken off the map, the convoy is
@@ -118,6 +122,7 @@ export class CampaignFlowSystem extends ReactiveSystem {
 		// Ahead of the turn feature (0) and the preparations (10): a resumed turn is not a new one.
 		this.subscribe("turn:changed", (event) => this.skipOpening(event), 11);
 		this.subscribe("campaign:slotChosen", (event) => this.onSlotChosen(event));
+		this.subscribe("loading:finished", () => this.takeWaitingSlot());
 		this.subscribe("options:closed", () => this.offerMenu(this.stored.size > 0, TitleRow.OPTIONS));
 		this.subscribe("campaign:slotsClosed", () => this.offerMenu(this.stored.size > 0));
 		// After every feature has put its part of the battle up (the enemy tags at -1).
@@ -327,10 +332,14 @@ export class CampaignFlowSystem extends ReactiveSystem {
 	}
 
 	/** A slot was chosen: its run is taken up, or a new one begun in it. An empty slot cannot be continued - nothing happens. */
-	private onSlotChosen(event: CampaignSlotChosenEvent): void {
+	private onSlotChosen(event: Pick<CampaignSlotChosenEvent, "purpose" | "slot">): void {
 		const stored = this.stored.get(event.slot);
 
 		if (event.purpose === SlotPurpose.CONTINUE && stored === undefined) {
+			return;
+		}
+
+		if (this.waitsForBattles()) {
 			return;
 		}
 
@@ -344,6 +353,34 @@ export class CampaignFlowSystem extends ReactiveSystem {
 			this.continueRun(stored);
 		} else {
 			this.beginRun(event.slot);
+		}
+	}
+
+	/** Whether the battles are still being fetched. The list then keeps the choice and stays up; a fetch that failed is tried again. */
+	private waitsForBattles(): boolean {
+		const missing = missingBundle(this.world, [TITLE_BUNDLE, BATTLE_BUNDLE]);
+
+		if (missing === null) {
+			return false;
+		}
+
+		const component = this.world.entityWith(SaveSlotComponent)?.getComponent(SaveSlotComponent);
+		component?.update({ ...component.read(), waiting: true });
+
+		if (missing.failed) {
+			this.events.dispatch("loading:retried", {});
+		}
+
+		return true;
+	}
+
+	/** The battles are there: the slot chosen in the meantime is taken. */
+	private takeWaitingSlot(): void {
+		const data = this.world.entityWith(SaveSlotComponent)?.getComponent(SaveSlotComponent).read();
+		const slot = data === undefined ? null : SaveSlotComponent.selected(data);
+
+		if (data?.waiting === true && slot !== null) {
+			this.onSlotChosen({ purpose: data.purpose, slot: slot.slot });
 		}
 	}
 

@@ -1,5 +1,6 @@
 import { AssetStorage } from "@/core/assets/AssetStorage";
 import { Query } from "@/core/ecs/Query";
+import { World } from "@/core/ecs/World";
 import { RenderSystem } from "@/core/ecs/RenderSystem";
 import { Display } from "@/core/graphics/Display";
 import { Graphics } from "@/core/graphics/rendering/Graphics";
@@ -12,7 +13,11 @@ import { GameCoreService } from "@/core/service/GameCoreService";
 import { parseTitleScene, TitleSceneDocument, titleSceneAsset, titleSheetAsset } from "@/game/campaign/content/TitleScene";
 import { ChapterCardComponent, ChapterCardData } from "@/game/campaign/components/ChapterCardComponent";
 import { SaveSlotComponent, SaveSlotData, SaveSlotSummary } from "@/game/campaign/components/SaveSlotComponent";
+import { LoadingComponent, LoadingData } from "@/game/campaign/components/LoadingComponent";
+import { StartComponent, StartData } from "@/game/campaign/components/StartComponent";
 import { TitleComponent, TitleData } from "@/game/campaign/components/TitleComponent";
+import { BATTLE_BUNDLE, TITLE_BUNDLE } from "@/game/campaign/content/Bundles";
+import { missingBundle } from "@/game/campaign/rules/Loading";
 import { CHAPTER_BEGIN_KEY, CHAPTER_LABEL_KEY, chapterCardAcceptsPress, chapterCardAlpha, ChapterCardTheme } from "@/game/campaign/view/ChapterCard";
 import {
 	formatPlaytime,
@@ -25,21 +30,24 @@ import {
 	SLOT_SAVED_KEY,
 	SLOT_SUSPENDED_KEY,
 	slotHeadingY,
+	slotLoadingY,
 	slotPanels,
 	slotThumbnailBox
 } from "@/game/campaign/view/SaveSlots";
+import { drawStartPicture, LOADING_FAILED_KEY, LOADING_KEY, START_CLICK_KEY, START_EMBLEM_ASSET, START_TAP_KEY, startPromptAlpha, StartTheme } from "@/game/campaign/view/StartScreen";
 import { drawTitlePicture } from "@/game/campaign/view/TitlePicture";
 import { TITLE_TAGLINE_KEY, taglineAlpha, titleAlpha, titleMenuShade, titleRows, TitleTheme } from "@/game/campaign/view/TitleScreen";
+import { isTouchScreen } from "@/game/input/MobileScreen";
 import { menuRowColor } from "@/game/ui/view/UIMenuPanel";
-import { drawMenuHighlight, drawPanel, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
+import { drawMenuFrame, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
 import { wrapText } from "@/game/ui/view/TextReveal";
 import { UITheme } from "@/game/ui/view/UITheme";
 
 /**
- * Draws the title screen, the save slot list over it, and the chapter card -
+ * Draws the start screen, the title screen, the save slot list over it, and the chapter card -
  * whichever is up; none shares the screen with a map. The title is a moving
  * picture with the logo ([[drawTitlePicture]]), and stays behind the slot list
- * in the dark. The list frames one panel per slot with the saved screen's
+ * in the dark. The list has one plain blue panel per slot with the saved screen's
  * thumbnail beside the words about the run. The card is a dark ground with
  * centred text, faded in by its clock; it adds "press to begin" once it takes
  * a press.
@@ -56,6 +64,9 @@ export class CampaignRenderSystem extends RenderSystem {
 	@GameCoreService(AssetStorage)
 	private assetStorage!: AssetStorage;
 
+	@GameCoreService(World)
+	private world!: World;
+
 	/** The slots' thumbnails, decoded once per data URL; a save's picture never changes under the same URL. */
 	private thumbnails = new Map<string, HTMLImageElement>();
 
@@ -64,6 +75,7 @@ export class CampaignRenderSystem extends RenderSystem {
 
 	public initialize(): this {
 		this.queries = {
+			starts: new Query({ allowlist: [StartComponent] }),
 			titles: new Query({ allowlist: [TitleComponent] }),
 			cards: new Query({ allowlist: [ChapterCardComponent] }),
 			slots: new Query({ allowlist: [SaveSlotComponent] })
@@ -79,8 +91,9 @@ export class CampaignRenderSystem extends RenderSystem {
 		const title = this.queries.titles.getSingleResult();
 		const card = this.queries.cards.getSingleResult();
 		const slots = this.queries.slots.getSingleResult();
+		const start = this.queries.starts.getSingleResult();
 
-		if (title === null && card === null) {
+		if (start === null && title === null && card === null) {
 			return;
 		}
 
@@ -93,10 +106,41 @@ export class CampaignRenderSystem extends RenderSystem {
 			this.renderSlots(graphics, viewport, slots.getComponent(SaveSlotComponent).read(), title?.getComponent(TitleComponent).read() ?? null);
 		} else if (title !== null) {
 			this.renderTitle(graphics, viewport, title.getComponent(TitleComponent).read());
+		} else if (start !== null) {
+			this.renderStart(graphics, viewport, start.getComponent(StartComponent).read());
 		}
 	}
 
-	/** The slot list: a heading for what it is for, then a panel per slot, the highlighted one bracketed. */
+	/** The start screen: the emblem filling up while the title is fetched, then the request to press. */
+	private renderStart(graphics: Graphics, viewport: Dimension, data: StartData): void {
+		const missing = missingBundle(this.world, [TITLE_BUNDLE]);
+		const sheet = this.assetStorage.hasSpritesheet(START_EMBLEM_ASSET) ? this.assetStorage.getSpritesheet(START_EMBLEM_ASSET).getImage() : null;
+		const lineY = Math.round(viewport.height * StartTheme.lineY);
+
+		drawStartPicture(graphics, sheet, viewport, { clock: data.clock, progress: missing?.progress ?? 100, elapsed: data.elapsed });
+
+		if (missing !== null) {
+			this.renderLoading(graphics, viewport, lineY, missing);
+			return;
+		}
+
+		graphics.alpha(startPromptAlpha(data.elapsed));
+		drawText(graphics, i18n(isTouchScreen() ? START_TAP_KEY : START_CLICK_KEY), Math.round(viewport.width / 2), lineY, {
+			font: StartTheme.font,
+			color: StartTheme.prompt,
+			align: TextAlign.CENTER
+		});
+		graphics.alpha(1);
+	}
+
+	/** One centred line: how far the fetching is, or that it failed. */
+	private renderLoading(graphics: Graphics, viewport: Dimension, centreY: number, data: LoadingData): void {
+		const text = data.failed ? i18n(LOADING_FAILED_KEY) : i18n(LOADING_KEY, { progress: LoadingComponent.percent(data) });
+
+		drawText(graphics, text, Math.round(viewport.width / 2), centreY, { font: StartTheme.font, color: StartTheme.loading, align: TextAlign.CENTER });
+	}
+
+	/** The slot list: a heading for what it is for, then a panel per slot, the highlighted one in the frame of the title menu. */
 	private renderSlots(graphics: Graphics, viewport: Dimension, data: SaveSlotData, title: TitleData | null): void {
 		const screen = new Rectangle(0, 0, viewport.width, viewport.height);
 		graphics.fillColor(TitleTheme.background).fillRectangle(screen);
@@ -109,21 +153,23 @@ export class CampaignRenderSystem extends RenderSystem {
 		const centreX = Math.round(viewport.width / 2);
 		drawText(graphics, i18n(SLOT_HEADING_KEY[data.purpose]), centreX, slotHeadingY(viewport), { font: SaveSlotTheme.headingFont, color: SaveSlotTheme.heading, align: TextAlign.CENTER });
 
+		const missing = data.waiting ? missingBundle(this.world, [TITLE_BUNDLE, BATTLE_BUNDLE]) : null;
+
+		if (missing !== null) {
+			this.renderLoading(graphics, viewport, slotLoadingY(viewport, data.slots.length), missing);
+		}
+
 		const framed = uiAssetsReady(this.assetStorage);
 		const panels = slotPanels(viewport, data.slots.length);
 
 		for (const [index, slot] of data.slots.entries()) {
 			const panel = panels[index];
 
-			if (framed) {
-				drawPanel(graphics, this.assetStorage, panel);
-			} else {
-				graphics.fillColor(UITheme.panelFill).fillRectangle(panel);
-			}
+			graphics.fillColor(UITheme.panelFill).fillRoundRectangle(panel, UITheme.panelCorner);
 
-			if (index === data.selectedIndex) {
-				const inset = UITheme.nineSlice.corner / 2 + 2;
-				drawMenuHighlight(graphics, new Rectangle(panel.getPosition().x + inset, panel.getPosition().y + inset, panel.getWidth() - 2 * inset, panel.getHeight() - 2 * inset));
+			// Over the panel, as on the title: the frame's own half-transparent gold warms the blue.
+			if (framed && index === data.selectedIndex) {
+				drawMenuFrame(graphics, this.assetStorage, panel);
 			}
 
 			this.renderSlot(graphics, panel, slot, index === data.selectedIndex, data.purpose === "continue" && slot.empty);
@@ -141,7 +187,7 @@ export class CampaignRenderSystem extends RenderSystem {
 		const color = menuRowColor(selected, disabled);
 
 		const battle = slot.suspendedTurn > 0 ? ` - ${i18n(SLOT_SUSPENDED_KEY, { turn: slot.suspendedTurn })}` : "";
-		drawText(graphics, i18n(SLOT_KEY, { number: slot.slot }) + battle, textX, line(0), { font: UITheme.name, color: UITheme.menuTitle });
+		drawText(graphics, i18n(SLOT_KEY, { number: slot.slot }) + battle, textX, line(0), { font: UITheme.name, color: selected ? UITheme.menuItemSelected : UITheme.menuTitle });
 
 		if (slot.empty) {
 			drawText(graphics, i18n(SLOT_EMPTY_KEY), textX, line(1), { font: UITheme.menu, color });

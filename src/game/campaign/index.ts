@@ -8,10 +8,15 @@ export type { CampaignData } from "@/game/campaign/components/CampaignComponent"
 export { TitleComponent } from "@/game/campaign/components/TitleComponent";
 export { SaveSlotComponent, SlotPurpose } from "@/game/campaign/components/SaveSlotComponent";
 export type { SaveSlotData, SaveSlotSummary } from "@/game/campaign/components/SaveSlotComponent";
+export { LoadingComponent } from "@/game/campaign/components/LoadingComponent";
+export type { LoadingData } from "@/game/campaign/components/LoadingComponent";
+export { StartComponent } from "@/game/campaign/components/StartComponent";
+export type { StartData } from "@/game/campaign/components/StartComponent";
 export type { TitleData } from "@/game/campaign/components/TitleComponent";
 export { ChapterCardComponent } from "@/game/campaign/components/ChapterCardComponent";
 export type { ChapterCardData } from "@/game/campaign/components/ChapterCardComponent";
 
+export { StartState } from "@/game/campaign/states/StartState";
 export { TitleState } from "@/game/campaign/states/TitleState";
 export { SaveSlotState } from "@/game/campaign/states/SaveSlotState";
 export type { SaveSlotRequest } from "@/game/campaign/states/SaveSlotState";
@@ -25,6 +30,8 @@ export { CAMPAIGN_ASSET, parseCampaign, chapterById, chapterNumber, chapterAfter
 export type { CampaignChapter, CampaignDocument } from "@/game/campaign/content/Campaigns";
 export { parseTitleScene, TITLE_STAGES, titleSceneAsset, titleSheetAsset } from "@/game/campaign/content/TitleScene";
 export type { TitlePart, TitleSceneDocument } from "@/game/campaign/content/TitleScene";
+export { BATTLE_BUNDLE, START_BUNDLE, TITLE_BUNDLE } from "@/game/campaign/content/Bundles";
+export { missingBundle } from "@/game/campaign/rules/Loading";
 export { titleStage } from "@/game/campaign/rules/TitleStage";
 export { rosterOf, rested } from "@/game/campaign/rules/Roster";
 export { TITLE_MENU_ID, TitleRow, TITLE_ROW_KEY, titleRows, titleMenuPosition, titleMenuShade, titleAlpha, taglineAlpha, TITLE_FADE_IN, TitleTheme } from "@/game/campaign/view/TitleScreen";

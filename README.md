@@ -133,7 +133,7 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | `ui` | textboxes (`DialogState`), menus (`MenuState`), notices (`PopupState`) and their rendering |
 | `units` | putting units on the map from the deployment sheet, their sheets, positions and figures: put together from the sprite layers once per look, standing, walking, fighting, drained of colour once they have acted |
 | `turn` | the turn counter, the phases, the phase banner |
-| `roster` | the "Units" army list screen |
+| `roster` | the "Units" army list screen; a unit chosen there opens its sheet |
 | `options` | the options screen, opened from the map's menu and the title menu; the settings themselves live on the core `OptionsService` |
 | `combat` | "Attack": the forecast, the fight resolution, the map animation, deaths |
 | `staff` | "Staff": healing an ally in reach |
@@ -150,7 +150,7 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | `status` | the hover card and the unit sheet screen |
 | `ai` | the enemy phase: enemies moving and fighting on their turn |
 | `objective` | what the battle is won and lost by, the "Objective" readout, the seize marker on the map, the victory / defeat banner, the restart of a lost battle |
-| `campaign` | the title screen - a moving picture that grows with the run written last - and its menu, suspending a battle and resuming it, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
+| `campaign` | the start screen, which asks for the first press, and the fetching of the asset bundles behind it; the title screen - a moving picture that grows with the run written last - and its menu, suspending a battle and resuming it, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
 | `prepare` | battle preparations over the map before the first turn of a run's chapter: who deploys (the deployment's capacity, deploy tiles and required units), where each stands, what each carries and the convoy |
 | `sound` | the sound effects: which sound answers which event, swing, step and cursor move, and the takes played in turn; the music: which song is heard when |
 
@@ -160,7 +160,7 @@ A new feature is added to this table at its install position - the [Building a f
 
 `Game` is the composition root. Its constructor builds every core service - in order: `I18nService`, `EventBus`, `PoolManager`, `LocalDatabase`, `AssetStorage`, `AssetLoader`, `GameStateManager`, `Display`, `InputDevice`, `AudioDevice`, `TimerManager`, `CooldownManager`, `World` - from one `GameConfiguration` (`src/game.config.ts`). Each of those classes is decorated with `@GameCoreService("<id>")`, so constructing it registers it as a singleton under that id that anything else can inject. The engine registers exactly one piece of ECS infrastructure itself, the `TransformComponent` and its `TransformSystem` at sync priority 0; everything else is a feature.
 
-Between `new Game(config)` and `game.start()` the caller installs features. `start()` loads the initial asset bundle, switches to the initial state and starts the loop:
+Between `new Game(config)` and `game.start()` the caller installs features. `start()` loads the initial asset bundle - a small one, so that the first screen is up at once - switches to the initial state and starts the loop:
 
 ```ts
 // src/core/Game.ts
@@ -481,7 +481,7 @@ The `Display` creates one canvas per configured layer (`background`, `gameplay`,
 | update | 13, 14 | `SoundCueSystem`, `SoundPlayerSystem` - hear what the frame did, then play it |
 | sync | 0 | `TransformSystem` |
 | render `background` | 10 | `GridRenderSystem` - **clears the layer** |
-| render `background` | 11 | `CampaignRenderSystem` - the title picture, the save slot list and the chapter card, which never share the screen with a map |
+| render `background` | 11 | `CampaignRenderSystem` - the start screen, the title picture, the save slot list and the chapter card, which never share the screen with a map |
 | render `background` | 13, 14 | `TileMapRenderSystem`, `LightingRenderSystem` - the painted map and the light on it |
 | render `background` | 15, 16, 17, 18, 19 | `SeizeMarkerRenderSystem` and `PrepareRenderSystem` (15), `ThreatRenderSystem`, `MovementRenderSystem`, `UnitRenderSystem` (lights each token itself, `drawLit`: the markings of 15 to 17 lie between the map and the tokens and stay unlit), `PositionalRenderSystem` (the landing wash, over the tokens) and `ChainRenderSystem` (the shield bar, over the tokens) (19) |
 | render `gameplay` | 20 | `CursorRenderSystem` - **clears the layer** |
@@ -651,7 +651,7 @@ The module augmentation is what makes `dispatch("objective:decided", { outcome }
 - `event.stopPropagation()` stops the remaining handlers of that delivery.
 - The bus keeps a history (100 events in the game's configuration) with per-event statistics; `printEventStatistics()` dumps it to the console.
 
-Names are `<feature>:<what happened>`. The game currently declares 99 of them under these prefixes: `map`, `ui`, `unit`, `combat`, `experience`, `staff`, `door` / `chest` / `lock`, `trade`, `talk`, `positional`, `threat`, `convoy`, `visit`, `options`, `roster`, `status`, `turn`, `seize`, `objective`, `prepare`, `title`, `campaign`, `suspend`. Two conventions carry the whole game:
+Names are `<feature>:<what happened>`. The game currently declares 104 of them under these prefixes: `map`, `ui`, `unit`, `combat`, `experience`, `staff`, `door` / `chest` / `lock`, `trade`, `talk`, `positional`, `threat`, `convoy`, `visit`, `options`, `roster`, `status`, `turn`, `seize`, `objective`, `prepare`, `start`, `loading`, `title`, `campaign`, `suspend`. Two conventions carry the whole game:
 
 **Request, flow, result.** A command or a menu row asks for something (`combat:requested`, `trade:requested`, `seize:requested`); the owning feature's flow system does it and reports how it ended in the past tense (`combat:fought` then `combat:resolved`, `trade:swapped` then `trade:closed`, `objective:decided` then `objective:acknowledged`), with a `...:cancelled` when the player backed out. Whoever asked listens for the result; the feature that did the work never knows who asked.
 
@@ -827,7 +827,7 @@ The game's content - every unit, class, weapon, item, map, deployment, house, lo
 - Application code never `import`s anything from `src/assets`. It reads a document out of `AssetStorage` by the id the manifest gave it: `this.assets.getJson<T>(id)`.
 - Tests may import the documents directly - `vitest.setup.ts` does, to seed `AssetStorage` under the same ids - because a test has no loader.
 
-`src/asset.manifest.ts` declares the bundles. The game has one, `BattleMap`, which `Game.start()` loads before the first state is entered. An asset is `{ id, url, type, ... }`; the kinds are `image` (a sprite, a grid or atlas spritesheet, or an animation), `audio` (its subtype is the mixer channel), `video`, `font` (registered as a `FontFace` named by the id), `json`, `xml`, `html`, `css` and `javascript`. The loader fetches everything first (through the Cache Storage when `useCache` is set), sorts by `dependencies`, and reports `bundleProgress` and `bundleLoaded`.
+`src/asset.manifest.ts` declares the bundles. The game has three (`src/game/campaign/content/Bundles.ts`): `Start`, the emblem and the fonts of the start screen, which `Game.start()` loads before the first state is entered; `Title`, what the title screen, its menus and the settings need, fetched behind the start screen; and `BattleMap`, everything else, fetched behind the title by the `LoadingFlowSystem`. A save slot chosen before `BattleMap` has arrived waits for it. An asset belongs in `BattleMap` unless the title already shows or plays it. An asset is `{ id, url, type, ... }`; the kinds are `image` (a sprite, a grid or atlas spritesheet, or an animation), `audio` (its subtype is the mixer channel), `video`, `font` (registered as a `FontFace` named by the id), `json`, `xml`, `html`, `css` and `javascript`. The loader fetches everything first (through the Cache Storage when `useCache` is set), sorts by `dependencies`, and reports `bundleProgress` (two steps per asset: fetched, set up) and `bundleLoaded`.
 
 ```ts
 // src/asset.manifest.ts (excerpt)

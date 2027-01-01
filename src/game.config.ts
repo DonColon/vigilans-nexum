@@ -1,17 +1,19 @@
 import { GameConfiguration } from "@/core/Game";
 import { assetManifest } from "@/asset.manifest";
-import { TitleState } from "@/game/campaign";
+import { StartState } from "@/game/campaign";
+import { START_BUNDLE } from "@/game/campaign/content/Bundles";
 
 const gameConfiguration: GameConfiguration = {
 	id: "vigilans-nexum",
 	maxFPS: 60,
 	savegameSlots: 8,
-	// The title screen first: the campaign feature takes it from there to the
-	// chapter card and the battle map. The bundle carries every chapter's
-	// content, so nothing is fetched between them.
+	// The start screen first, with no more than the fonts it writes with, so that
+	// it is up at once. The campaign feature fetches the rest behind it - the title
+	// screen, then every chapter's content - and takes it from there to the title,
+	// the chapter card and the battle map.
 	initial: {
-		state: TitleState,
-		bundle: "BattleMap"
+		state: StartState,
+		bundle: START_BUNDLE
 	},
 	eventBus: {
 		history: {
@@ -46,6 +48,8 @@ const gameConfiguration: GameConfiguration = {
 		}
 	},
 	display: {
+		// The title's dark ground (TitleTheme.background), for the moment before the first frame.
+		background: "#0d1120",
 		// 16:9, about 27x15 tiles at MapTheme.cellSize (48) - the view a 3DS Fire
 		// Emblem has. A bigger map scrolls with the cursor, a smaller one is centred.
 		dimension: {

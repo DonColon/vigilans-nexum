@@ -29,6 +29,9 @@ export class AudioMixer {
 	 * kept on the instance because taking a listener off needs the very function
 	 * that was added - a fresh arrow removes nothing, and would leave one listener
 	 * per gesture behind for the life of the page.
+	 *
+	 * Listened for on the way down (capture): the mouse and the touchpad stop
+	 * their events at the viewport, so a tap on the game never comes back up here.
 	 */
 	private readonly unlockListener = () => this.unlock();
 
@@ -54,7 +57,7 @@ export class AudioMixer {
 		this.master.connect(context.destination);
 
 		for (const userGesture of UserGestures) {
-			document.addEventListener(userGesture, this.unlockListener);
+			document.addEventListener(userGesture, this.unlockListener, true);
 		}
 
 		if (suspendWhenHidden) {
@@ -80,7 +83,7 @@ export class AudioMixer {
 		this.unlocked = true;
 
 		for (const userGesture of UserGestures) {
-			document.removeEventListener(userGesture, this.unlockListener);
+			document.removeEventListener(userGesture, this.unlockListener, true);
 		}
 	}
 
@@ -206,7 +209,7 @@ export class AudioMixer {
 		this.disposed = true;
 
 		for (const userGesture of UserGestures) {
-			document.removeEventListener(userGesture, this.unlockListener);
+			document.removeEventListener(userGesture, this.unlockListener, true);
 		}
 
 		document.removeEventListener("visibilitychange", this.visibilityListener);

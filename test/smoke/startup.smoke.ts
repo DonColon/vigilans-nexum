@@ -3,12 +3,12 @@ import { test, expect, devices, Page } from "@playwright/test";
 /** The display's layers, one canvas each (see `display.layers` in game.config.ts). */
 const LAYERS = ["background", "gameplay", "ui"];
 
-/** How many pixels across every layer are not fully transparent - a blank screen has none. */
-function paintedPixels(page: Page): Promise<number> {
-	return page.evaluate(() => {
+/** How many pixels of the layer are not fully transparent - a blank screen has none. */
+function paintedPixels(page: Page, layer: string): Promise<number> {
+	return page.evaluate((id) => {
 		let painted = 0;
 
-		for (const canvas of Array.from(document.querySelectorAll("canvas"))) {
+		for (const canvas of Array.from(document.querySelectorAll<HTMLCanvasElement>(`canvas#${id}`))) {
 			const context = canvas.getContext("2d");
 
 			if (context === null) {
@@ -25,7 +25,7 @@ function paintedPixels(page: Page): Promise<number> {
 		}
 
 		return painted;
-	});
+	}, layer);
 }
 
 /** A fingerprint of what the ui layer shows - it changes when the screen does. */
@@ -46,7 +46,8 @@ function uiFingerprint(page: Page): Promise<number> {
 /**
  * Listens to a page for anything going wrong: an uncaught error, an error
  * logged to the console, or a file the game asked for and did not get.
- * `screen()` reads "drawn" once the title is up, or the first error.
+ * `titleDrawn()` takes the start screen's press the way the player does and
+ * waits for the title, or throws the first error.
  */
 function watch(page: Page) {
 	const errors: string[] = [];
@@ -66,15 +67,31 @@ function watch(page: Page) {
 	page.on("requestfailed", (request) => missing.push(`${request.failure()?.errorText ?? "failed"} ${request.url()}`));
 
 	// An error on the way ends the wait at once and is what the failure shows.
-	const screen = async () => {
+	const drawn = async (layer: string, pixels: number) => {
 		if (errors.length > 0) {
 			return `error: ${errors[0]}`;
 		}
 
-		return (await paintedPixels(page)) > 10_000 ? "drawn" : "blank";
+		return (await paintedPixels(page, layer)) > pixels ? "drawn" : "blank";
 	};
 
-	const titleDrawn = () => expect.poll(screen, { message: "the title screen is drawn", timeout: 15_000 }).toBe("drawn");
+	const titleDrawn = async (press: () => Promise<void> = () => page.click("main")) => {
+		await expect.poll(() => drawn("background", 10_000), { message: "the start screen is drawn", timeout: 15_000 }).toBe("drawn");
+
+		// Pressed until it is taken: not before the title has been fetched. The menu
+		// is the first thing on the ui layer, and a press on the title does nothing.
+		const title = async () => {
+			const state = await drawn("ui", 500);
+
+			if (state === "blank") {
+				await press();
+			}
+
+			return state;
+		};
+
+		await expect.poll(title, { message: "the title screen is drawn after a press", timeout: 15_000 }).toBe("drawn");
+	};
 
 	return { errors, missing, titleDrawn };
 }
@@ -132,7 +149,7 @@ test.describe("On a phone held sideways", () => {
 		const { errors, missing, titleDrawn } = watch(page);
 
 		await page.goto("/");
-		await titleDrawn();
+		await titleDrawn(() => page.tap("main"));
 
 		// Shrunk to fit, not cut off: the viewport lies inside the window.
 		const window = page.viewportSize() as { width: number; height: number };

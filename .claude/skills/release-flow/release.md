@@ -20,7 +20,7 @@ gh release list --repo DonColon/vigilans-nexum --limit 5
 ## 2. Is dev healthy?
 
 - The last CI run on dev is green, release and deploy included: `gh run list --branch dev --limit 3`.
-- Open the preview this run deployed (https://dev--vigilans-nexum.netlify.app) and reach the title screen and the first map without a console error. A 200 from `curl` proves nothing.
+- Open the preview this run deployed (https://dev--vigilans-nexum.netlify.app) press past the start screen, and reach the title screen and the first map without a console error. A 200 from `curl` proves nothing.
 - **Saves:** did the shape of the saved run, a store in `src/game.config.ts` or an id in `campaign.json` change since main? Then a player's existing save is at risk. Say so before the release and check that an old save still loads.
 
 ## 3. PR dev → main

@@ -18,6 +18,8 @@ export const MAX_RENDER_SCALE = 2;
 
 export interface DisplayConfiguration {
 	dimension?: Dimension;
+	/** CSS colour behind the layers, seen wherever nothing is drawn - before the first frame above all. Black when left out. */
+	background?: string;
 	layers?: {
 		[order: number]: string;
 	};
@@ -62,7 +64,7 @@ export class Display {
 		this.viewport.style.left = "50%";
 		this.viewport.style.top = "50%";
 		this.viewport.style.display = "block";
-		this.viewport.style.background = "#eee";
+		this.viewport.style.background = config?.background ?? "#000";
 
 		if (config?.dimension) {
 			this.viewport.style.width = `${config.dimension.width}px`;
