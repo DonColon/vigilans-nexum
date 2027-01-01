@@ -23,7 +23,11 @@ export type { SaveSlotCommandContext } from "@/game/campaign/commands/SaveSlotCo
 
 export { CAMPAIGN_ASSET, parseCampaign, chapterById, chapterNumber, chapterAfter } from "@/game/campaign/content/Campaigns";
 export type { CampaignChapter, CampaignDocument } from "@/game/campaign/content/Campaigns";
+export { parseTitleScene, TITLE_STAGES, titleSceneAsset, titleSheetAsset } from "@/game/campaign/content/TitleScene";
+export type { TitlePart, TitleSceneDocument } from "@/game/campaign/content/TitleScene";
+export { titleStage } from "@/game/campaign/rules/TitleStage";
 export { rosterOf, rested } from "@/game/campaign/rules/Roster";
-export { TITLE_MENU_ID, TitleRow, TITLE_ROW_KEY, titleRows, titleMenuPosition, titleAlpha, TITLE_FADE_IN, TitleTheme } from "@/game/campaign/view/TitleScreen";
+export { TITLE_MENU_ID, TitleRow, TITLE_ROW_KEY, titleRows, titleMenuPosition, titleMenuShade, titleAlpha, taglineAlpha, TITLE_FADE_IN, TitleTheme } from "@/game/campaign/view/TitleScreen";
+export { drawTitlePicture, titlePose } from "@/game/campaign/view/TitlePicture";
 export { SLOT_HEADING_KEY, SLOT_PANEL_WIDTH, slotPanels, slotPanelHeight, slotThumbnailBox, slotHeadingY, formatPlaytime, formatSavedOn, SaveSlotTheme } from "@/game/campaign/view/SaveSlots";
 export { CHAPTER_HOLD_MS, CHAPTER_FADE_IN, chapterCardAcceptsPress, chapterCardAlpha, ChapterCardTheme } from "@/game/campaign/view/ChapterCard";

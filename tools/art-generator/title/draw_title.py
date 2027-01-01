@@ -1,4 +1,4 @@
-"""Draws the title screen as still pictures, a draft: the knights above Bellum, and the logo.
+"""The parts of the title screen: the knights above Bellum, what moves around them, and the logo.
 
 The picture grows with the story. Stage 1 shows the children at dawn, stage 2 the same eight as adults on a bright
 morning, in the same places, above a city that is being rebuilt after the war.
@@ -6,7 +6,7 @@ morning, in the same places, above a city that is being rebuilt after the war.
 The picture is 640 by 360 pixels and is shown twice as large, so its pixels are as big as those of the maps. Everything
 is lit from behind by the sun, which stands right below the X of the logo. Gold belongs to the thread alone.
 
-Run: python tools/art-generator/title/draw_title.py  (needs numpy and Pillow, see ../README.md)
+What moves is drawn for a phase, which goes from 0 to 1 and then starts again. export_title.py puts the parts together.
 """
 
 import math
@@ -21,12 +21,14 @@ sys.path.insert(0, os.path.dirname(HERE))  # for lib.py, which all the art share
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "logo"))  # for the letters
 
 from letters import coarse, FINE, LETTERS, Pen  # noqa: E402
-from emblem import emblem  # noqa: E402
-from lib import around, COLORS, fill, line, over, pixel, ramp, rgb, rng, scale  # noqa: E402
+from emblem import BROAD, emblem, SLIM, smooth  # noqa: E402
+from lib import around, COLORS, fill, line, over, pixel, ramp, rgb, rng  # noqa: E402
 
-PREVIEW = os.path.join(HERE, "output")
 WIDTH, HEIGHT = 640, 360
 HORIZON, SUN = 198, 320  # the height of the water line, and where the sun stands
+WIND = 0.0  # where the wind is in its swing, from 0 to 1
+
+
 def mix(c, d, t):
     return tuple(round(p + (q - p) * t) for p, q in zip(c, d))
 
@@ -90,22 +92,35 @@ def polygon(points, ellipse=False):
 
 
 def draw_sky(a):
+    """The sky and its stars -> the bright stars, as (x, y, colour). They twinkle, so they are left to the caller."""
     y, x = np.mgrid[0:HORIZON, 0:WIDTH].astype(float)
     t = y / HORIZON
     far = np.hypot((x - SUN) * 0.62, y - SUN_Y - 1)
     field = 9.2 * t**1.45 - 1.9 * t * np.minimum(1, np.abs(x - SUN) / 330) + 3.4 * np.exp(-far / 42)
     a[:HORIZON] = dither(field, SKY)
     if STAGE > 1:
-        return
-    r = rng("title stars")
+        return []
+    r, bright = rng("title stars"), []
     for _ in range(95):
         sx, sy = r.randrange(WIDTH), int(r.random() ** 1.7 * 112)
-        pixel(a, sx, sy, mix(SKY[3], rgb("f4ecff"), r.choice((0.3, 0.45, 0.8)) * (1 - sy / 150)))
+        share = r.choice((0.3, 0.45, 0.8))
+        color = mix(SKY[3], rgb("f4ecff"), share * (1 - sy / 150))
+        if share > 0.7:
+            bright.append((sx, sy, color))
+        else:
+            pixel(a, sx, sy, color)
+    return bright
+
+
+CLOUDS = ((120, 156, 190, 11), (520, 148, 210, 13), (236, 176, 130, 6), (430, 178, 150, 7), (590, 100, 150, 10), (100, 74, 130, 8), (350, 187, 90, 4))
 
 
 def cloud(a, cx, cy, length, height, name):
-    """A long flat cloud: its belly lit by the sun, its back in the colour of the sky above."""
+    """A long flat cloud in the middle of a: its belly lit by the sun, its back in the colour of the sky above. cx is its
+    place in the picture, which decides how much light it gets."""
     r = rng("title cloud", name)
+    near = max(0, 1 - abs(cx - SUN) / 420)
+    cx = WIDTH // 2 + cx % 4  # whole, even where the picture cuts it off; the pattern of its colours stays
     mask = np.zeros((HEIGHT, WIDTH), bool)
     for _ in range(int(length / 7)):
         u = r.uniform(-1, 1)
@@ -113,7 +128,6 @@ def cloud(a, cx, cy, length, height, name):
         x, y = cx + u * length / 2, cy - h * 0.35 + r.uniform(-1, 1)
         mask |= polygon([(x - w / 2, y - h / 2), (x + w / 2, y + h / 2)], True)
     mask[cy + 2 :] = False
-    near = max(0, 1 - abs(cx - SUN) / 420)
     low = min(1, cy / 185)
     back, middle = mix(SKY[3], SKY[6], low), mix(SKY[5], SKY[8], low)
     belly = mix(SKY[6], SKY[10], low * (0.45 + 0.55 * near))
@@ -145,11 +159,21 @@ def draw_sea(a):
             for i in range(n):
                 if sx + i < WIDTH:
                     a[row, sx + i, :3] = mix(tuple(int(c) for c in a[row, sx + i, :3]), SEA[6] if r.random() < 0.9 else LIGHT, 0.22)
+
+
+def draw_glitter(a, phase):
+    """The path of light below the sun. Every streak grows and shrinks in its own time."""
+    r = rng("title glitter")
+    for row in range(HORIZON + 1, 262):
+        d = (row - HORIZON) / 62
         spread = 9 + 30 * d
-        for _ in range(int(9 + 5 * d)):
-            sx, n = int(r.gauss(SUN, spread * 0.55)), r.randint(2, 5 + int(6 * d))
+        for _ in range(int(13 + 7 * d)):
+            sx, n, start, white = int(r.gauss(SUN, spread * 0.55)), r.randint(2, 5 + int(6 * d)), r.random(), r.random()
             near = abs(sx - SUN) / spread
-            fill(a, sx, row, sx + n, row, rgb("fff3d2") if near < 0.35 and r.random() < 0.8 - 0.4 * d else LIGHT if near < 1 else SEA[6])
+            long = round(n * (0.55 + 0.6 * math.sin(2 * math.pi * (phase + start))))
+            if long > 0:
+                c = rgb("fff3d2") if near < 0.35 and white < 0.8 - 0.4 * d else LIGHT if near < 1 else SEA[6]
+                fill(a, sx - long // 2, row, sx - long // 2 + long, row, c)
 
 
 def ridge(a, points, color, rim=None, name="", foot=300):
@@ -175,6 +199,13 @@ def draw_coast(a):
 def draw_woods(a):
     """The wooded slope between the city and the ledge: calm ground behind the knights."""
     r = rng("title woods")
+
+    def leaf(y):
+        near = min(1, max(0, (y - 205) / 100))
+        return near, mix(LAND, mix(COLORS["pine"][1 if STAGE == 1 else 3], SHADE, 0.55 if STAGE == 1 else 0.25), near)
+
+    for y in range(226, 320):  # the ground of the wood, so that no street shows between the trees
+        fill(a, 0, y, round(min(216 - (y - 250) * 0.35, (y - 207) * 5)), y, mix(leaf(y)[1], NIGHT, 0.18))
     trees = []
     for _ in range(620):
         x = r.uniform(-5, 232)
@@ -182,9 +213,8 @@ def draw_woods(a):
         trees.append((r.uniform(top, 318), x))
     for y, x in sorted(trees):
         if y < 222 + x * 0.16 or x < 224 - (y - 250) * 0.35:
-            near = min(1, max(0, (y - 205) / 100))
+            near, back = leaf(y)
             size = 3 + 5 * near
-            back = mix(LAND, mix(COLORS["pine"][1 if STAGE == 1 else 3], SHADE, 0.55 if STAGE == 1 else 0.25), near)
             mask = polygon([(x - size, y - size), (x + size, y + size * 0.8)], True)
             for Y, X in np.argwhere(mask):
                 u = math.hypot(X - x + size * 0.5, Y - y - size * 0.7) / size
@@ -192,7 +222,7 @@ def draw_woods(a):
 
 
 def ship(a, x, y, size):
-    """A moored ship against the light: hull, masts and sails."""
+    """A ship against the light: hull, masts and sails. The higher it stands in the picture, the farther away it is."""
     far = max(0, 1 - (y - 215) / 35)
     color, sail = mix(mix(SHADE, NIGHT, 0.3), HAZE, far * 0.5), mix(rgb("d99a8c"), HAZE, far * 0.6)
     half = size // 2
@@ -213,6 +243,10 @@ def ship(a, x, y, size):
 
 # ---------------------------------------------------------------- the city
 
+LIT = []  # the lamps of the houses, as (x, y, width, height), for the one who lights them
+LAMP = rgb("ffc978")
+MOORED = ((432, 234, 13), (286, 237, 15), (378, 241, 19))  # the ships at the quay
+SMOKES = ((468, 268, 44), (348, 272, 30), (560, 262, 50), (286, 262, 30))  # chimneys, and how high their smoke rises
 ROOFS = [COLORS[name][2] for name in ("terra", "terra", "terra", "red", "slate", "slate", "wood", "ochre")]
 WALLS = [COLORS[name][3] for name in ("plaster", "cream", "stone", "plaster", "wood")]
 SQUARE = (392, 293, 56, 11)  # the market place: middle and half axes
@@ -276,7 +310,9 @@ def house(a, x, foot, w, far, r, big=False):
         tall = min(size + 1, wall_height - 2)
         if tall > 0:
             wy = foot - wall_height + max(1, wall_height // 3)
-            fill(a, wx, wy, wx + size - 1, wy + tall - 1, rgb("ffc978") if lit else mix(front_dark, NIGHT, 0.4))
+            fill(a, wx, wy, wx + size - 1, wy + tall - 1, mix(front_dark, NIGHT, 0.4))
+            if lit:
+                LIT.append((wx, wy, size, tall))
     return not gable
 
 
@@ -311,12 +347,22 @@ def town_hall(a):
     inset = round((eaves - ridge_line) * 0.42) - 2
     fill(a, x0 + inset, ridge_line, x1 - inset, ridge_line, BRIGHT)
     fill(a, x0 - 2, eaves + 1, x1 + 2, eaves + 1, stone[0])
-    for x in (x0 + inset + 2, cx, x1 - inset - 2):  # banners
-        tall = 15 if x == cx else 11
-        fill(a, x, ridge_line - tall, x, ridge_line, mix(COLORS["wood"][1], NIGHT, 0.3))
-        for i in range(8):
-            cloth = COLORS["red"][3 if i % 4 < 2 else 2]
-            fill(a, x + 1 + i, ridge_line - tall + (i // 3), x + 1 + i, ridge_line - tall + 4 + (i // 3) - (1 if i == 7 else 0), mix(cloth, LIGHT, 0.25))
+    for x, y, tall in banners():
+        fill(a, x, y, x, y + tall, mix(COLORS["wood"][1], NIGHT, 0.3))
+
+
+def banners():
+    """The three poles on the ridge of the town hall: x, top and height."""
+    cx, foot, w = HALL
+    return [(cx - w // 2 + 7, foot - 42, 11), (cx, foot - 46, 15), (cx + w // 2 - 7, foot - 42, 11)]
+
+
+def draw_banner(a, x, y, phase):
+    """The cloth of a banner. Its waves run from the pole to the free end, where they are highest."""
+    for i in range(9):
+        wave = math.sin(i * 0.85 - 2 * math.pi * phase)
+        top = y + i // 3 + round(wave * min(1, i / 4) * 1.1)
+        fill(a, x + 1 + i, top, x + 1 + i, top + 4 - (1 if i == 8 else 0), mix(COLORS["red"][3 if wave > -0.2 else 2], LIGHT, 0.25))
 
 
 TEMPLE = (586, 208)  # middle of its steps
@@ -400,8 +446,6 @@ def draw_city(a):
         fill(a, x, y, x, HEIGHT - 1, STREET)
         fill(a, x, y, x, y + 1, mix(LIGHT, HAZE, 0.4))
         fill(a, x, y + 2, x, y + 3, mix(SHADE, HAZE, 0.5))
-    for x, y, size in ((404, 221, 9), (268, 224, 9), (432, 234, 13), (286, 237, 15), (378, 241, 19)):
-        ship(a, x, y, size)
     for pier in (318, 392, 448):
         fill(a, pier, round(quay(pier)) - 7, pier + 2, round(quay(pier)), mix(SHADE, HAZE, 0.3))
 
@@ -448,16 +492,16 @@ def draw_city(a):
         w *= 1.15
 
 
-def draw_smoke(a):
-    r = rng("title smoke")
-    for x, y, tall in ((468, 268, 44), (348, 272, 30), (560, 262, 50), (286, 262, 30)):
-        for i in range(tall):
-            t = i / tall
-            cx = x + 5 * math.sin(i * 0.13 + x) + t * 7
-            for k in range(-2, 3):
-                X, Y = round(cx + k), y - i
-                if abs(k) <= 0.6 + 1.9 * t and r.random() < 0.95 - 0.6 * t:
-                    a[Y, X, :3] = mix(tuple(int(c) for c in a[Y, X, :3]), SMOKE, 0.42 * (1 - t))
+def draw_smoke(a, x, y, tall, step, steps):
+    """The smoke of a chimney. In each step it rises by a pixel, and after all steps it is where it was."""
+    r = rng("title smoke", x)
+    holes = [[r.random() for _ in range(5)] for _ in range(steps)]
+    for i in range(tall):
+        t = i / tall
+        cx = x + 3.5 * min(1, t * 3) * math.sin(2 * math.pi * (i - step) / steps) * 0.6 + t * t * 11
+        for k in range(-2, 3):
+            if abs(k) <= 0.6 + 1.9 * t and holes[(i - step) % steps][k + 2] < 0.95 - 0.6 * t:
+                pixel(a, round(cx + k), y - i, SMOKE, round(107 * (1 - t)))
 
 
 # ---------------------------------------------------------------- the ledge and the knights
@@ -501,8 +545,14 @@ def draw_grass(a):
         if r.random() < 0.5:
             y, tall, lean = round(ground(x)), r.choice((2, 2, 3, 3, 4, 6)), r.choice((0, 1, 1))
             c = mix(COLORS["leaf"][2], SHADE, 0.4)
+            bend = round(0.9 * math.sin(2 * math.pi * WIND - x * 0.09)) if tall > 2 else 0  # gusts run through it
             for i in range(tall):
-                pixel(a, x + (lean if i > tall // 2 else 0), y - i, mix(c, LIGHT, 0.65) if i >= tall - 1 else c)
+                pixel(a, x + (lean + bend if i > tall // 2 else 0), y - i, mix(c, LIGHT, 0.65) if i >= tall - 1 else c)
+
+
+def sway(behind=0.0):
+    """How far the wind blows something to the right. What hangs lower follows later."""
+    return 0.5 + math.sin(2 * math.pi * (WIND - behind))
 
 
 GROWN = 1.28  # how much larger the knights are than the numbers they are drawn with
@@ -554,9 +604,11 @@ HAIR = {"brown": [rgb("4a2f2b"), rgb("6d4636"), rgb("8f6044")], "black": tones("
 SKIN = {"light": tones("skin", 1), "tan": tones("skin", 0)}
 
 
-def knight(picture, x, sitting, top, hair, style, skin="light", legs="dark", size=1.0, turn=0, extra=(), tall=(12, 14)):
+def knight(picture, x, sitting, top, hair, style, skin="light", legs="dark", size=1.0, turn=0, extra=(), tall=(12, 14), look=0):
     """One of the eight from behind. turn moves the head a little to one side, as if looking at a friend; tall is the
-    length of legs and trunk, which is what tells an adult from a child."""
+    length of legs and trunk, which is what tells an adult from a child. look turns it further to a side, until a cheek
+    and the nose are seen."""
+    turn += look * 0.8
     f = Figure(x, round(ground(x)) + (2 if sitting else 1))
     k, (leg, trunk) = size, tall
     shirt, trousers, flesh = top if isinstance(top, list) else tones(top, 1), tones(legs, 0), SKIN[skin]
@@ -584,12 +636,17 @@ def knight(picture, x, sitting, top, hair, style, skin="light", legs="dark", siz
         f.part(shirt, (5 * k, shoulder), (8 * k, shoulder + 3), (8.4 * k, hip - 2), (5.4 * k, hip - 2), (4 * k, shoulder + 6))
     f.part(shirt, (-5 * k, shoulder), (5 * k, shoulder), (6.4 * k, shoulder + 4), (6 * k, hip), (-6 * k, hip), (-6.4 * k, shoulder + 4))
     f.part(flesh, (-2, head + 2), (2, head + 2), (2, shoulder + 1), (-2, shoulder + 1))
-    locks = HAIR[hair]
+    locks, blow = HAIR[hair], sway()
     f.part(flesh, (turn - 7, head - 1.5), (turn + 7, head + 2.5), ellipse=True)
     f.part(flesh, (turn - 5, head - 5), (turn + 5, head + 5), ellipse=True)
+    if look:
+        side = math.copysign(1, look)
+        f.part(flesh, (turn + look * 1.5 - 5, head - 4.4), (turn + look * 1.5 + 5, head + 5), ellipse=True)
+        if abs(look) > 1:
+            f.part(flesh, *((turn + side * x, head + y) for x, y in ((7, -1.6), (9.6, 1.2), (7, 2))), seam=False)
     f.part(locks, (turn - 5.9, head - 7), (turn + 5.9, head + 2.6), ellipse=True)
     if style == "long":
-        f.part(locks, (turn - 5.8, head - 1), (turn + 5.8, head - 1), (turn + 6.6, head + 8), (turn + 3, head + 11), (turn - 3, head + 10), (turn - 6.6, head + 8))
+        f.part(locks, (turn - 5.8, head - 1), (turn + 5.8, head - 1), (turn + 6.6 + blow, head + 8), (turn + 3 + blow * 1.5, head + 11), (turn - 3 + blow * 1.5, head + 10), (turn - 6.6 + blow, head + 8))
     elif style == "swept":  # full on top and laid to one side, short at the nape
         f.part(locks, (turn - 6.2, head - 0.6), (turn - 6.9, head - 3), (turn - 5, head - 7), (turn - 1, head - 9), (turn + 4, head - 8.4), (turn + 7, head - 5), (turn + 6.4, head - 0.6),
                (turn + 5.4, head + 3), (turn + 3.8, head + 5), (turn - 3.8, head + 5), (turn - 5.4, head + 3), seam=False)
@@ -600,13 +657,15 @@ def knight(picture, x, sitting, top, hair, style, skin="light", legs="dark", siz
         f.part(locks, (turn - 6.4, head - 1), (turn + 6.4, head - 1), (turn + 6.4, head + 5), (turn - 6.4, head + 5))
     elif style == "braid":
         for i in range(4):
-            f.part(locks, (turn - 2.2, head + 3 + i * 3), (turn + 2.2, head + 7 + i * 3), ellipse=True)
-        f.part(tones("red", 2), (turn - 1.5, head + 14.5), (turn + 1.5, head + 16.5), ellipse=True)
+            swing = sway(i * 0.06) * i * 0.34
+            f.part(locks, (turn - 2.2 + swing, head + 3 + i * 3), (turn + 2.2 + swing, head + 7 + i * 3), ellipse=True)
+        swing = sway(0.24) * 1.4
+        f.part(tones("red", 2), (turn - 1.5 + swing, head + 14.5), (turn + 1.5 + swing, head + 16.5), ellipse=True)
     elif style == "spiky":
         for sx, tall in ((-4.2, 6.6), (-1.4, 8.6), (1.8, 9.4), (4.6, 7)):
-            f.part(locks, (turn + sx - 2.4, head - 3), (turn + sx + 1, head - tall), (turn + sx + 2, head - 3), seam=False)
+            f.part(locks, (turn + sx - 2.4, head - 3), (turn + sx + 0.6 + blow * 0.8, head - tall), (turn + sx + 2, head - 3), seam=False)
     elif style == "parting":
-        f.part(locks, (turn - 4, head - 5), (turn + 2, head - 8.4), (turn + 7, head - 3), (turn + 6, head + 0.5), (turn + 2, head - 3), seam=False)
+        f.part(locks, (turn - 4, head - 5), (turn + 2 + blow * 0.8, head - 8.4), (turn + 7 + blow * 0.5, head - 3), (turn + 6, head + 0.5), (turn + 2, head - 3), seam=False)
     for part in extra:
         part(f, hip, shoulder, head, True)
     f.finish(picture)
@@ -630,7 +689,8 @@ def pot_lid(f, hip, shoulder, head, front):
 
 def cape(f, hip, shoulder, head, front):
     if front:
-        f.part(tones("void", 1), (-5, shoulder), (5, shoulder), (7.5, hip * 0.6), (10, hip * 0.34), (3, hip * 0.5), (-6.5, hip * 0.5))
+        near, far = sway() * 1.3, sway(0.15) * 2.6
+        f.part(tones("void", 1), (-5, shoulder), (5, shoulder), (7.5 + near, hip * 0.6), (8.5 + far, hip * 0.3), (5 + far, hip * 0.2), (0.5 + far * 0.7, hip * 0.32), (-3 + near, hip * 0.24), (-7 + near * 0.6, hip * 0.36))
 
 
 def satchel(f, hip, shoulder, head, front):
@@ -694,26 +754,29 @@ def knife(f, hip, shoulder, head, front):
         f.part(tones("wood", 2), (-5, hip - 3), (-1.6, hip - 3), (-1.6, hip + 1), (-5, hip + 1))
 
 
-def draw_knights(a):
-    """Everyone keeps their place, so that the children can be found again in the adults."""
-    if STAGE == 1:
-        knight(a, 42, False, "void", "brown", "spiky", legs="black", size=0.96, turn=1, extra=[cape])  # Mikael
-        knight(a, 76, False, "wood", "brown", "parting", legs="iron", turn=1, extra=[satchel])  # Maksimo
-        knight(a, 109, True, "green", "blond", "long", turn=1, extra=[skirt])  # Leona
-        knight(a, 142, True, "blue", "brown", "short", turn=1, extra=[wooden_sword])  # Dardan
-        knight(a, 181, True, "stone", "black", "spiky", skin="tan", size=1.14, turn=-1, extra=[pot_lid])  # Hasan
-        knight(a, 213, True, "red", "brown", "braid", skin="tan", turn=-1)  # Lina
-        knight(a, 244, False, "plank", "dark", "ears", legs="wood", size=1.08, turn=-1)  # Ivan
-        knight(a, 276, False, "green", "dark", "swept", legs="wood", turn=-1)  # Marven
-        return
-    knight(a, 42, False, "void", "brown", "spiky", legs="black", size=1.02, turn=1, extra=[cape], tall=(18, 17))
-    knight(a, 75, False, "wood", "brown", "parting", legs="iron", size=1.1, turn=1, extra=[satchel], tall=(18, 17))
-    knight(a, 109, True, "green", "blond", "long", turn=1, extra=[dress], tall=(0, 17))
-    knight(a, 142, True, tones("black", 1), "brown", "short", turn=1, extra=[sword, tunic, pauldrons], tall=(0, 18))
-    knight(a, 183, True, "ash", "black", "spiky", skin="tan", size=1.16, turn=-1, extra=[mail], tall=(0, 17))
-    knight(a, 214, True, "red", "brown", "braid", skin="tan", size=0.98, turn=-1, tall=(0, 17))
-    knight(a, 245, False, "plank", "dark", "ears", legs="wood", size=1.14, turn=-1, tall=(17, 16))
-    knight(a, 278, False, "green", "dark", "swept", legs="wood", size=1.06, turn=-1, extra=[knife], tall=(18, 17))
+# Everyone keeps their place, so that the children can be found again in the adults.
+CAST = {
+    1: [
+        ("mikael", dict(x=42, sitting=False, top="void", hair="brown", style="spiky", legs="black", size=0.96, turn=1, extra=[cape])),
+        ("maksimo", dict(x=76, sitting=False, top="wood", hair="brown", style="parting", legs="iron", turn=1, extra=[satchel])),
+        ("leona", dict(x=109, sitting=True, top="green", hair="blond", style="long", turn=1, extra=[skirt])),
+        ("dardan", dict(x=142, sitting=True, top="blue", hair="brown", style="short", turn=1, extra=[wooden_sword])),
+        ("hasan", dict(x=181, sitting=True, top="stone", hair="black", style="spiky", skin="tan", size=1.14, turn=-1, extra=[pot_lid])),
+        ("lina", dict(x=213, sitting=True, top="red", hair="brown", style="braid", skin="tan", turn=-1)),
+        ("ivan", dict(x=244, sitting=False, top="plank", hair="dark", style="ears", legs="wood", size=1.08, turn=-1)),
+        ("marven", dict(x=276, sitting=False, top="green", hair="dark", style="swept", legs="wood", turn=-1)),
+    ],
+    2: [
+        ("mikael", dict(x=42, sitting=False, top="void", hair="brown", style="spiky", legs="black", size=1.02, turn=1, extra=[cape], tall=(18, 17))),
+        ("maksimo", dict(x=75, sitting=False, top="wood", hair="brown", style="parting", legs="iron", size=1.1, turn=1, extra=[satchel], tall=(18, 17))),
+        ("leona", dict(x=109, sitting=True, top="green", hair="blond", style="long", turn=1, extra=[dress], tall=(0, 17))),
+        ("dardan", dict(x=142, sitting=True, top=tones("black", 1), hair="brown", style="short", turn=1, extra=[sword, tunic, pauldrons], tall=(0, 18))),
+        ("hasan", dict(x=183, sitting=True, top="ash", hair="black", style="spiky", skin="tan", size=1.16, turn=-1, extra=[mail], tall=(0, 17))),
+        ("lina", dict(x=214, sitting=True, top="red", hair="brown", style="braid", skin="tan", size=0.98, turn=-1, tall=(0, 17))),
+        ("ivan", dict(x=245, sitting=False, top="plank", hair="dark", style="ears", legs="wood", size=1.14, turn=-1, tall=(17, 16))),
+        ("marven", dict(x=278, sitting=False, top="green", hair="dark", style="swept", legs="wood", size=1.06, turn=-1, extra=[knife], tall=(18, 17))),
+    ],
+}
 
 
 def draw_tree(a):
@@ -751,12 +814,16 @@ def draw_tree(a):
             a[y, x] = (*mix(LIGHT, COLORS["leaf"][3], 0.35), 255)
 
 
-def draw_birds(a):
-    for x, y, size in ((402, 160, 3), (415, 154, 2), (424, 163, 2), (236, 172, 2), (246, 168, 2)):
+BIRDS = (((402, 160, 3), (415, 154, 2), (424, 163, 2)), ((236, 172, 2), (246, 168, 2)))  # two flocks
+
+
+def draw_birds(a, flock, wings):
+    """A flock. wings is 1 when they are up and -1 when they are down."""
+    for x, y, size in flock:
         for i in range(size + 1):
             lift = -1 if i == size else -(i + 1) // 2
-            pixel(a, x + i, y + lift, SKY[4])
-            pixel(a, x - i, y + lift, SKY[4])
+            for side in (-1, 1):
+                pixel(a, x + i * side, y + (lift if wings > 0 else 0 if wings == 0 else -lift - 1), SKY[4])
 
 
 # ---------------------------------------------------------------- the logo
@@ -803,7 +870,7 @@ def curve(points, n=4000):
 
 
 def strand(a, points):
-    """One thread of gold with its glow. Where it is thin it is a line of light."""
+    """One thread of gold with its glow. Where it is thin it is a line of light -> the points it runs along."""
     mask = np.zeros((HEIGHT, WIDTH), bool)
     big = Image.new("L", (WIDTH * 4, HEIGHT * 4), 0)
     pen = ImageDraw.Draw(big)
@@ -839,75 +906,45 @@ def strand(a, points):
     b[mask & ~upper & thick] = (*GOLD[5], 255)
     b[mask & ~lower & thick] = (*GOLD[1], 255)
     over(a, b)
+    return spots
 
 
-def draw_logo(a):
-    top, size, sign = 70, 62, 84
-    middle = top + size // 2 + 1
-    # The chi stands right above the sun; the other letters keep the same distance from it on both sides.
-    room = 45
-    _, width = write("NE", 0, 0, size, 3)
-    left = SUN - room - width
-    start, _ = write("NE", left, top, size, 3)
-    end, right = write("UM", SUN + room, top, size, 3)
-    _, small = write("VIGILANS", 0, 0, 24, 13)
-    first, _ = write("VIGILANS", (left + right - small) / 2, 26, 24, 13)
-    letters(a, first, 26, 24)
-    letters(a, start | end, top, size)
-    # The thread rises from the sun, swings below the first letters and runs into the foot of the chi.
-    foot = middle + sign * 0.42
-    strand(a, [(SUN, SUN_Y - 8, 1), (SUN - 22, SUN_Y - 15, 1), (SUN - 78, 167 if STAGE == 1 else 158, 1), (left + 6, 157, 1), (left - 10, 148, 1), (left + 14, 142, 1), (SUN - 64, 143, 1.6), (SUN - 33, foot + 1, 2)])
-    strand(a, [(SUN + 32, foot + 2, 2), (SUN + 62, 143, 1.6), (right - 30, 143, 1), (right + 16, 138, 1), (right + 34, 131, 1), (right + 30, 126, 1)])
-    sheet = emblem(sign, 8)
-    over(a, sheet, SUN - sheet.shape[1] // 2, middle - sheet.shape[0] // 2)
+class Logo:
+    """Where everything of the logo stands. Its parts are drawn one by one, because they appear one after the other."""
 
+    def __init__(self):
+        self.top, self.size, self.sign = 70, 62, 84
+        self.middle = self.top + self.size // 2 + 1
+        # The chi stands right above the sun; the other letters keep the same distance from it on both sides.
+        room = 45
+        _, width = write("NE", 0, 0, self.size, 3)
+        self.left = SUN - room - width
+        start, _ = write("NE", self.left, self.top, self.size, 3)
+        end, self.right = write("UM", SUN + room, self.top, self.size, 3)
+        self.large = start | end
 
-def draw(stage):
-    enter(stage)
-    a = np.zeros((HEIGHT, WIDTH, 4), np.uint8)
-    draw_sky(a)
-    for number, place in enumerate(((120, 156, 190, 11), (520, 148, 210, 13), (236, 176, 130, 6), (430, 178, 150, 7), (590, 100, 150, 10), (100, 74, 130, 8), (350, 187, 90, 4))):
-        cloud(a, *place, number)
-    draw_sun(a)
-    draw_sea(a)
-    draw_coast(a)
-    draw_temple(a)
-    draw_city(a)
-    draw_woods(a)
-    draw_smoke(a)
-    draw_birds(a)
-    draw_ledge(a)
-    draw_tree(a)
-    draw_knights(a)
-    draw_grass(a)
-    draw_logo(a)
-    return a
+    def draw_small(self, a):
+        _, width = write("VIGILANS", 0, 0, 24, 13)
+        mask, _ = write("VIGILANS", (self.left + self.right - width) / 2, 26, 24, 13)
+        letters(a, mask, 26, 24)
 
+    def draw_large(self, a):
+        letters(a, self.large, self.top, self.size)
 
-def show_emblem():
-    """The emblem alone, large and as small as in the tab of a browser, on light, dark and blue ground."""
-    b = np.zeros((176, 400, 4), np.uint8)
-    b[...] = (*rgb("171a3a"), 255)
-    over(b, emblem(144, 10), 6, 6)
-    for column, ground in enumerate((rgb("dfe1e8"), rgb("2b2c33"), SKY[2])):
-        x = 180 + column * 72
-        fill(b, x, 8, x + 67, 167, ground)
-        for size, middle in ((52, 42), (28, 98), (14, 138)):
-            sign = emblem(size, 2, 1)
-            over(b, sign, x + 34 - sign.shape[1] // 2, 8 + middle - sign.shape[0] // 2)
-    return b
+    def draw_rising(self, a):
+        """The thread rises from the sun, swings below the first letters and runs into the foot of the chi."""
+        left, foot = self.left, self.middle + self.sign * 0.42
+        return strand(a, [(SUN, SUN_Y - 8, 1), (SUN - 22, SUN_Y - 15, 1), (SUN - 78, 167 if STAGE == 1 else 158, 1), (left + 6, 157, 1), (left - 10, 148, 1), (left + 14, 142, 1), (SUN - 64, 143, 1.6), (SUN - 33, foot + 1, 2)])
 
+    def draw_leaving(self, a):
+        """From the other foot of the chi the thread goes on below the last letters."""
+        right, foot = self.right, self.middle + self.sign * 0.42
+        return strand(a, [(SUN + 32, foot + 2, 2), (SUN + 62, 143, 1.6), (right - 30, 143, 1), (right + 16, 138, 1), (right + 34, 131, 1), (right + 30, 126, 1)])
 
-def main():
-    """Draws the stages named on the command line, or all of them."""
-    os.makedirs(PREVIEW, exist_ok=True)
-    stages = [int(name) for name in sys.argv[1:]] or list(STAGES)
-    for stage in stages:
-        scale(draw(stage), 2).convert("RGB").save(os.path.join(PREVIEW, f"title-stage-{stage}.png"))
-    enter(1)
-    scale(show_emblem(), 4).convert("RGB").save(os.path.join(PREVIEW, "emblem.png"))
-    print(f"title of {WIDTH} by {HEIGHT} pixels, stages {stages}, and the emblem")
-
-
-if __name__ == "__main__":
-    main()
+    def draw_chi(self, a):
+        """The chi -> its slim and its broad stroke as lines of points, each in the direction it is written in."""
+        margin = 8
+        x, y = SUN - self.sign // 2 - margin, self.middle - self.sign // 2 - margin
+        over(a, emblem(self.sign, margin), x, y)
+        strokes = [[(x + margin + px * self.sign / 100, y + margin + py * self.sign / 100) for px, py, *_ in smooth(points)] for points in (SLIM, BROAD)]
+        return strokes[0][::-1], strokes[1]

@@ -16,6 +16,7 @@ import { TitleComponent } from "@/game/campaign/components/TitleComponent";
 import { CAMPAIGN_ASSET, CampaignChapter, CampaignDocument, chapterAfter, chapterById, chapterNumber, parseCampaign } from "@/game/campaign/content/Campaigns";
 import { rested, rosterOf } from "@/game/campaign/rules/Roster";
 import { restoreBattle, suspendedTurn, wasPreparing } from "@/game/campaign/rules/Suspension";
+import { titleStage } from "@/game/campaign/rules/TitleStage";
 import { deploymentAsset, parseDeployment, placementId } from "@/game/units/content/Deployments";
 import { withAdded } from "@/game/units/content/UnitSheets";
 import { ChapterCardState } from "@/game/campaign/states/ChapterCardState";
@@ -37,8 +38,9 @@ import { MenuState } from "@/game/ui/states/MenuState";
  * The run from the title screen to the last chapter:
  *
  *  - `title:opened` reads every save slot; `campaign:slotRead`, once the
- *    store has answered, puts the title menu up - "Continue" when any slot
- *    holds a run, "New Game" always. The menu cannot be backed out of:
+ *    store has answered, puts up the title picture that goes with the run
+ *    written last (`rules/TitleStage`) and the title menu over it -
+ *    "Continue" when any slot holds a run, "New Game" always. The menu cannot be backed out of:
  *    cancelled, it goes straight back up.
  *  - Either row opens the save slot list ([[SaveSlotState]]): every slot with
  *    the chapter its run is on, its playtime, its date and the screen it was
@@ -103,7 +105,7 @@ export class CampaignFlowSystem extends ReactiveSystem {
 
 	public initialize(): this {
 		this.subscribe("title:opened", () => this.readSlots());
-		this.subscribe("campaign:slotRead", (event) => this.offerMenu(event.found));
+		this.subscribe("campaign:slotRead", (event) => this.showTitle(event.found));
 		this.subscribe("ui:menuConfirmed", (event) => this.onTitleChoice(event));
 		this.subscribe("ui:menuCancelled", (event) => this.onTitleCancelled(event));
 		this.subscribe("suspend:requested", () => this.askToSuspend());
@@ -140,6 +142,19 @@ export class CampaignFlowSystem extends ReactiveSystem {
 			});
 	}
 
+	/** The store has answered: the picture that goes with the run written last goes up, and the menu over it. */
+	private showTitle(hasSave: boolean): void {
+		const state = this.stateManager.peek();
+		const screen = state instanceof TitleState ? state.getScreen() : null;
+
+		if (screen !== null) {
+			const component = screen.getComponent(TitleComponent);
+			component.update(TitleComponent.showing(component.read(), titleStage(this.campaign(), this.stored.values())));
+		}
+
+		this.offerMenu(hasSave);
+	}
+
 	/** Puts the title menu up over the title screen. */
 	private offerMenu(hasSave: boolean): void {
 		const state = this.stateManager.peek();
@@ -162,7 +177,7 @@ export class CampaignFlowSystem extends ReactiveSystem {
 			items: rows.map((row) => i18n(TITLE_ROW_KEY[row])),
 			ids: [...rows],
 			style: MenuStyle.BARE,
-			position: titleMenuPosition(this.display.getViewportDimension())
+			position: titleMenuPosition(this.display.getViewportDimension(), rows.length)
 		});
 		this.stateManager.push(MenuState);
 	}

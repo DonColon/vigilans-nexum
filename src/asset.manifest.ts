@@ -1,5 +1,6 @@
 import { AssetType } from "@/core/assets/Asset";
 import { AssetManifest } from "@/core/assets/AssetManifest";
+import { TITLE_STAGES, titleSceneAsset, titleSheetAsset } from "@/game/campaign/content/TitleScene";
 import { MUSIC_LIST_ASSET, musicAsset, MusicId } from "@/game/sound/content/Music";
 import { soundAsset, soundFiles, SoundId } from "@/game/sound/content/Sounds";
 import { SPRITE_STEPS, SpriteAssets } from "@/game/units/content/SpriteLayers";
@@ -21,6 +22,20 @@ const music = Object.values(MusicId).map((id): AssetType => ({ id: musicAsset(id
 const bodies = ["citizen", "red-soldier_armored-knight"];
 const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "red-soldier", "generic-man", "generic-man-blond", "generic-woman"];
 const weapons = ["sword", "lance", "axe", "bow", "knife", "gauntlet", "battle-staff", "staff"];
+
+/** How high the sheet of each title picture is; all are 640 pixels wide. */
+const TITLE_SHEET_HEIGHTS: Record<(typeof TITLE_STAGES)[number], number> = { 1: 1251, 2: 1312 };
+
+const titlePictures = TITLE_STAGES.flatMap((stage): AssetType[] => [
+	{
+		id: titleSheetAsset(stage),
+		type: "image",
+		subtype: "spritesheet",
+		url: `/title/title-${stage}.png`,
+		layout: { type: "grid", tileWidth: 640, tileHeight: TITLE_SHEET_HEIGHTS[stage], columns: 1, rows: 1 }
+	},
+	{ id: titleSceneAsset(stage), type: "json", url: `/data/title/title-${stage}.json` }
+]);
 
 const assetManifest: AssetManifest = {
 	bundles: {
@@ -146,6 +161,9 @@ const assetManifest: AssetManifest = {
 				type: "json",
 				url: "/data/campaign/campaign.json"
 			},
+			// The title picture, one sheet of parts and one list of them per stage,
+			// drawn by tools/art-generator/title - see src/game/campaign.
+			...titlePictures,
 			// Scenario content, one document of each kind per scenario under
 			// `<kind>-<scenario>`. A deployment names the units it puts on the map, and
 			// each is looked up as `unit-<id>`, so a new character is a sheet plus an

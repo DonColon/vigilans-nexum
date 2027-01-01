@@ -408,7 +408,7 @@ suite("Campaign Flow Test Suite", () => {
 		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.NEW_GAME] });
 
 		const screen = stateManager.getState(TitleState).getScreen()?.getComponent(TitleComponent).read();
-		expect(screen).toMatchObject({ hasSave: false, menuOpened: true });
+		expect(screen).toMatchObject({ hasSave: false, menuOpened: true, stage: 1 });
 		expect(screen?.elapsed).toBeGreaterThan(0);
 	});
 
@@ -419,6 +419,8 @@ suite("Campaign Flow Test Suite", () => {
 
 		expect(slotRead).toStrictEqual([expect.objectContaining({ found: true })]);
 		expect(menu()?.read()).toMatchObject({ id: TITLE_MENU_ID, ids: [TitleRow.CONTINUE, TitleRow.NEW_GAME] });
+		// The run is past the first chapter, so the picture shows the knights as adults.
+		expect(stateManager.getState(TitleState).getScreen()?.getComponent(TitleComponent).read().stage).toBe(2);
 	});
 
 	test("Either title row opens the save slot list: every slot, the occupied ones put into words, and backing out returns to the menu", async () => {

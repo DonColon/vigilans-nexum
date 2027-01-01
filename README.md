@@ -150,7 +150,7 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | `status` | the hover card and the unit sheet screen |
 | `ai` | the enemy phase: enemies moving and fighting on their turn |
 | `objective` | what the battle is won and lost by, the "Objective" readout, the seize marker on the map, the victory / defeat banner, the restart of a lost battle |
-| `campaign` | the title screen and its menu, suspending a battle and resuming it, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
+| `campaign` | the title screen - a moving picture that grows with the run written last - and its menu, suspending a battle and resuming it, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
 | `prepare` | battle preparations over the map before the first turn of a run's chapter: who deploys (the deployment's capacity, deploy tiles and required units), where each stands, what each carries and the convoy |
 | `sound` | the sound effects: which sound answers which event, swing, step and cursor move, and the takes played in turn; the music: which song is heard when |
 
@@ -481,7 +481,7 @@ The `Display` creates one canvas per configured layer (`background`, `gameplay`,
 | update | 13, 14 | `SoundCueSystem`, `SoundPlayerSystem` - hear what the frame did, then play it |
 | sync | 0 | `TransformSystem` |
 | render `background` | 10 | `GridRenderSystem` - **clears the layer** |
-| render `background` | 11 | `CampaignRenderSystem` - the title screen and the chapter card, which never share the screen with a map |
+| render `background` | 11 | `CampaignRenderSystem` - the title picture, the save slot list and the chapter card, which never share the screen with a map |
 | render `background` | 13, 14 | `TileMapRenderSystem`, `LightingRenderSystem` - the painted map and the light on it |
 | render `background` | 15, 16, 17, 18, 19 | `SeizeMarkerRenderSystem` and `PrepareRenderSystem` (15), `ThreatRenderSystem`, `MovementRenderSystem`, `UnitRenderSystem` (lights each token itself, `drawLit`: the markings of 15 to 17 lie between the map and the tokens and stay unlit), `PositionalRenderSystem` (the landing wash, over the tokens) and `ChainRenderSystem` (the shield bar, over the tokens) (19) |
 | render `gameplay` | 20 | `CursorRenderSystem` - **clears the layer** |
@@ -846,6 +846,7 @@ Every document carries a `format` and a `version`, and the feature that owns it 
 | `catalog/items.json` | `vigilans-items` | `units/content/UnitCatalog.ts` | consumables: healing, stat boosts, keys |
 | `units/*.unit.json` | `vigilans-unit` | `units/content/UnitSheets.ts` | a character: faction, class, level, pack, abilities, base stats, growths, caps |
 | `campaign/campaign.json` | `vigilans-campaign` | `campaign/content/Campaigns.ts` | the chapters in order: each a scenario id, a title per locale and the map it is fought on |
+| `title/title-*.json` | `vigilans-title` | `campaign/content/TitleScene.ts` | the parts of a stage of the title picture: where they lie on its sheet, where they stand and how they move; generated |
 | `deployments/*.deployment.json` | `vigilans-deployment` | `units/content/Deployments.ts` | the units and where they stand (a placement's `id` when one sheet stands there twice, `required` for a unit the preparations keep), each enemy's `behaviour`, the `objective`, the `capacity` and extra deploy `slots` |
 | `tilesets/*.animations.json` | `vigilans-tile-animations` | `map/content/TileAnimations.ts` | which tiles of a tileset move and how; generated |
 | `maps/*.tilemap.json` | `vigilans-tilemap` | `map/content/TileMaps.ts` | tile layers of frame indices into the tileset, and the light the map is seen in |
