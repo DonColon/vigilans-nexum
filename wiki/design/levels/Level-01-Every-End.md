@@ -273,7 +273,7 @@ Alle sind **Citizens auf Level 1** ([Progression System](../Progression-System.m
 
 | Improvisierte Waffe | Katalogeintrag | Warum dieser Typ |
 | ------------------- | -------------- | ---------------- |
-| Holzstück, Holzschwert, Holzlatte | Bronze Sword | „ein Stück Holz wie ein Schwert“ – kurz, leicht, geschlagen |
+| Holzschwert, Holzlatte | Bronze Sword | wie ein Schwert geführt – kurz, leicht, geschlagen |
 | Stock | Bronze Lance | lang, gestoßen, auf Abstand gehalten |
 | Brett, alte Pfanne | Bronze Axe | schwer, stumpf, mit Wucht geschwungen |
 | Steine | Bronze Bow | geworfen, Reichweite 2–3, keine Antwort im Nahkampf |
@@ -285,9 +285,10 @@ Der rostige Dolch ist ein Messer und der Besenstiel ein Kampfstab – zwei Typen
 
 | Kampf | Einheit | Waffen |
 | ----- | ------- | ------ |
-| 1 | Dardan | Holzstück (Bronze Sword) · Steine (Bronze Bow) mit **3 verbleibenden Uses** · Heilmittel (Vulnerary) mit **1 verbleibenden Use** |
-| 2 | Dardan | Holzstück (Bronze Sword) |
-| 2 | Hasan | Alte Pfanne (Bronze Axe) |
+| 1 | Dardan | Holzschwert (Bronze Sword) · Steine (Bronze Bow) mit **3 verbleibenden Uses** · Heilmittel (Vulnerary) mit **1 verbleibenden Use** |
+| 2 | Dardan | Holzschwert (Bronze Sword) |
+| 1 | Hasan | Holzschwert (Bronze Sword) |
+| 2 | Hasan | Alte Pfanne (Bronze Axe), vom Platz aufgehoben und in der Hand · Holzschwert (Bronze Sword) aus Kampf 1 (Entscheidung Dardans, 2027-01-01) |
 | 2 | Ivan | Stock (Bronze Lance) |
 | 2 | Maksimo | Steine (Bronze Bow) |
 | 2 | Lina | Besenstiel (Bronze Battle Staff) |
@@ -301,7 +302,7 @@ Der rostige Dolch ist ein Messer und der Besenstiel ein Kampfstab – zwei Typen
 
 **Warum drei Steine in Kampf 1:** Drei Würfe reichen, um Reichweite zu lernen – Hasan kann auf Distanz 2 nicht antworten –, aber nicht, um den Kampf ohne Nahkampf zu gewinnen. Dardan muss am Ende herangehen und zutippen, wie im Text. Die verbleibenden Uses sind ein Zustand dieses Gegenstands in diesem Level, kein neuer Katalogwert.
 
-**Warum ein Heilmittel in Kampf 1** (Entscheidung Dardans, 2026-12-30): Der Kapitel-Kasten nennt *Gegenstände* als Mechanik dieses Kampfs. Mit dem Heilmittel lernt der Spieler, einen Gegenstand zu benutzen, und dass er dafür seine Aktion hergibt. Eine Anwendung genügt: Sie nimmt zwei von Hasans Treffern auf dem Gras zurück. Geprüft mit den Kampf- und KI-Regeln des Spiels: Wer nur mit dem Holzstück auf dem Gras zuschlägt, gewinnt in 6 % der Fälle; wer dabei rechtzeitig heilt, immer.
+**Warum ein Heilmittel in Kampf 1** (Entscheidung Dardans, 2026-12-30): Der Kapitel-Kasten nennt *Gegenstände* als Mechanik dieses Kampfs. Mit dem Heilmittel lernt der Spieler, einen Gegenstand zu benutzen, und dass er dafür seine Aktion hergibt. Eine Anwendung genügt: Sie nimmt zwei von Hasans Treffern auf dem Gras zurück. Geprüft mit den Kampf- und KI-Regeln des Spiels: Wer nur mit dem Holzschwert auf dem Gras zuschlägt, gewinnt in 6 % der Fälle; wer dabei rechtzeitig heilt, immer.
 
 **Fähigkeiten und Kampfkünste** ([Prolog-Fähigkeiten](../catalog/Abilities.md#prologue-abilities-ch-01-only), [Prolog-Kampfkünste](../catalog/Combat-Arts.md#prologue-combat-arts-ch-01-only)), fest und ohne Capacity:
 
@@ -329,7 +330,7 @@ Der rostige Dolch ist ein Messer und der Besenstiel ein Kampfstab – zwei Typen
 
 **Kampf 1 – Hasan.** Hasan ist eine benannte Einheit; seine Werte stehen auf [seinem Bogen](../../story/characters/playable/Hasan-Eyletmez.md) und werden hier nicht dupliziert. **Der Bogen ist leer** (Lücke). Für Kampf 1 braucht der Bogen, was der Text behauptet: Hasan ist „körperlich stärker“ – mehr HP und Stärke als Dardan –, Dardan „hatte Köpfchen“ – mehr Geschick und Tempo als Hasan. Nur dann zeigt die erste Kampfvorschau die Frage des Kapitels ([Combat Fundamentals → Introduction](../mechanics/Combat-Fundamentals.md#introduction)).
 
-**Hasans HP im Duell: 19** (Entscheidung Dardans, 2026-12-30), so viele wie Dardan. Drei Steine und ein Schlag mit dem Holzstück bringen ihn damit genau auf 0 – der Weg aus dem Kapiteltext geht auf. Stärker bleibt er durch seine Stärke.
+**Hasans HP im Duell: 19** (Entscheidung Dardans, 2026-12-30), so viele wie Dardan. Drei Steine und ein Schlag mit dem Holzschwert bringen ihn damit genau auf 0 – der Weg aus dem Kapiteltext geht auf. Stärker bleibt er durch seine Stärke.
 
 | Einheit | Waffe | Position | KI |
 | ------- | ----- | -------- | -- |
@@ -348,7 +349,7 @@ Der rostige Dolch ist ein Messer und der Besenstiel ein Kampfstab – zwei Typen
 
 **Gesamte Feindanzahl:** 1 (Kampf 1) · 6 (Kampf 2) · 1 (Kampf 3)
 
-**Warum diese Waffenmischung:** Jeder Nahkämpfer der Waisen hat ein gutes Ziel, und wer Schwert, Axt oder Lanze führt, auch ein schlechtes ([Weapon Triangles → Introduction](../mechanics/Weapon-Triangles.md#introduction)). Dardans Holzstück schlägt das Brett des Anführers und verliert gegen die Stöcke; Hasans Pfanne schlägt die Stöcke und verliert gegen die Holzlatten; Ivans Stock schlägt die Holzlatten und verliert gegen das Brett. Linas Besenstiel schlägt die Stöcke und hat hier kein schlechtes Ziel. Maksimos Steine stehen außerhalb des Rads, Leona greift nicht an. Das Mädchen mit den Steinen verliert gegen jeden Nahkämpfer, der sie erreicht. Dass das Ziel des Kampfes ein Brett trägt, heißt: Dardan hat die richtige Waffe gegen den Anführer; Hasan steht ihm mit der Pfanne gleich gegenüber.
+**Warum diese Waffenmischung:** Jeder Nahkämpfer der Waisen hat ein gutes Ziel, und wer Schwert, Axt oder Lanze führt, auch ein schlechtes ([Weapon Triangles → Introduction](../mechanics/Weapon-Triangles.md#introduction)). Dardans Holzschwert schlägt das Brett des Anführers und verliert gegen die Stöcke; Hasans Pfanne schlägt die Stöcke und verliert gegen die Holzlatten, sein Holzschwert schlägt das Brett und verliert gegen die Stöcke – er hat als Einziger die Wahl und zeigt, dass sich der Wechsel der Waffe lohnt; Ivans Stock schlägt die Holzlatten und verliert gegen das Brett. Linas Besenstiel schlägt die Stöcke und hat hier kein schlechtes Ziel. Maksimos Steine stehen außerhalb des Rads, Leona greift nicht an. Das Mädchen mit den Steinen verliert gegen jeden Nahkämpfer, der sie erreicht. Dass das Ziel des Kampfes ein Brett trägt, heißt: Dardan hat die richtige Waffe gegen den Anführer, Hasan auch, sobald er von der Pfanne zum Holzschwert wechselt.
 
 ### Boss-Einheit
 
@@ -430,7 +431,7 @@ Keine Truhen, keine Dörfer, keine Nebenziele: Nichts aus dem Prolog geht in Kap
 
 Die Kästen nennen die Mechaniken; das Level bringt sie über die Karte und die Kampfvorschau bei, nicht über Texttafeln.
 
-- **Kampf 1 – Bewegung, Attackieren, Gegenstände** ([Combat Fundamentals](../mechanics/Combat-Fundamentals.md#introduction)). Bewegung: der Weg zum Busch in der Mitte. Attackieren: die erste Vorschau, Hasans Schaden gegen Dardans Trefferchance. Gegenstände: Dardans Inventar – Holzstück und Steine, der Wechsel ohne Aktion (*Adaptability*), die sichtbar schwindenden Uses der Steine, und das Heilmittel, das eine Aktion kostet.
+- **Kampf 1 – Bewegung, Attackieren, Gegenstände** ([Combat Fundamentals](../mechanics/Combat-Fundamentals.md#introduction)). Bewegung: der Weg zum Busch in der Mitte. Attackieren: die erste Vorschau, Hasans Schaden gegen Dardans Trefferchance. Gegenstände: Dardans Inventar – Holzschwert und Steine, der Wechsel ohne Aktion (*Adaptability*), die sichtbar schwindenden Uses der Steine, und das Heilmittel, das eine Aktion kostet.
 - **Kampf 2 – Waffenvorteile, Umgebungsvorteile, Fähigkeiten, Kampfkünste.** Waffenvorteile: die Waffenmischung oben ([Weapon Triangles](../mechanics/Weapon-Triangles.md#introduction)). Umgebungsvorteile: der Park in der Mitte und die Enge zwischen den Ständen. Fähigkeiten: *Cover Each Other* – wer neben einem anderen Waisenkind steht, ist schwerer zu treffen ([Abilities](../mechanics/Abilities.md#introduction)). Kampfkünste: *Leg Sweep* – Dardan baut mit zwei Angriffen MP auf und bereitet Hasans Treffer vor ([Combat Arts](../mechanics/Combat-Arts.md#introduction)).
 - **Kampf 3 – Boss-Einheiten und Schilde, Kettenangriff** ([Chain Attack](../mechanics/Chain-Attack.md#introduction)). Der Schildbalken, wie ihn jeder Angriff zermürbt; die Formation; der Kettenangriff, der ihn bricht. Dazu die ersten aktiven Fähigkeiten – *Distract*, *Call Orders* – und *Sand in the Eyes*.
 
@@ -474,13 +475,13 @@ Feindwerte skalieren nach der [Modus-Tabelle](../Balancing-Guide.md#-difficulty-
 
 ### Beabsichtigter Lösungsansatz
 
-- **Kampf 1:** Dardan nutzt den Busch als Deckung, wirft aus zwei Feldern, heilt sich, wenn Hasan ihn getroffen hat, wechselt aufs Holzstück, als die Steine aufgebraucht sind, und beendet das Duell mit einem Schlag. 4–5 Runden.
+- **Kampf 1:** Dardan nutzt den Busch als Deckung, wirft aus zwei Feldern, heilt sich, wenn Hasan ihn getroffen hat, wechselt aufs Holzschwert, als die Steine aufgebraucht sind, und beendet das Duell mit einem Schlag. 4–5 Runden.
 - **Kampf 2:** Die Waisen rücken zu zweit vor (*Cover Each Other*), nehmen den Park, schicken Hasan und Lina gegen die Stöcke und Ivan gegen die Holzlatten, Maksimo wirft aus der zweiten Reihe, Leona verbindet, wen es trifft. Sie locken Gefolgsleute in die Enge. Ab Runde 3 kommt der Anführer; Dardan setzt *Leg Sweep*, Hasan trifft sicher. 5–7 Runden.
 - **Kampf 3:** Maksimo wirft jede Runde Steine. Ein unverletztes Kind fängt den Hieb ab und kontert; danach geht es aus der Reichweite, und Leona verbindet es. Ivan lenkt ab, Hasan ruft Befehle, Maksimo blendet. Steht der Schild auf dem letzten Punkt, führen drei Kinder den Kettenangriff aus. Leona gehört nicht dazu: Mit dem Heilstab schlägt sie nicht zu, es sei denn, jemand gibt ihr eine Waffe.
 
 ### Typische Fehler
 
-- In Kampf 2 Dardan auf ein Kind mit Stock oder Hasan auf eines mit Holzlatte schicken: Nachteil, und beide sind Niederlagebedingung.
+- In Kampf 2 Dardan auf ein Kind mit Stock oder Hasan mit der Pfanne auf eines mit Holzlatte schicken: Nachteil, und beide sind Niederlagebedingung.
 - In Kampf 3 versuchen, den Soldaten zu töten. Die HP-Untergrenze ist sichtbar, damit dieser Fehler nicht mehr als einen Zug kostet.
 - In Kampf 3 die Kinder einzeln heranführen, sodass das niedergeschlagene Kind eines aus der späteren Formation ist.
 - In Kampf 3 in eine Hofecke oder an den Brunnen ausweichen. Er folgt dorthin – und in den Ecken hat er zu wenige freie Nachbarfelder für drei Nahkämpfer: in F11 und O11 zwei, in F5 und O5 neben den Trümmern nur eines. Neben dem Brunnen oder an der Mauer bleiben drei – genau genug, solange keines davon besetzt ist. Wer den Kettenangriff will, stellt ihn auf offenem Pflaster.

@@ -24,7 +24,7 @@ suite("Battle Forecast Test Suite", () => {
 		const forecast = meleeForecast();
 
 		expect(forecast.attacker).toMatchObject({ name: "Dardan Niveli", weaponName: "Bronze Sword", hp: 20, damage: 2, hit: 100, crit: 0, attacks: 2 });
-		expect(forecast.defender).toMatchObject({ name: "Hasan Eyletmez", weaponName: "Bronze Axe", hp: 26, damage: 7, hit: 57, crit: 0, attacks: 1 });
+		expect(forecast.defender).toMatchObject({ name: "Hasan Eyletmez", weaponName: "Bronze Axe", hp: 26, damage: 7, hit: 52, crit: 0, attacks: 1 });
 		expect(forecast.distance).toBe(1);
 	});
 

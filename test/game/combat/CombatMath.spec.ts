@@ -87,7 +87,7 @@ suite("Combat Math Test Suite", () => {
 
 		expect(counter.relation).toBe("disadvantage");
 		expect(counter.damage).toBe(7); // (9 + 5 - 1) - 6
-		expect(counter.hit).toBe(57); // (80 + 10 + 2 - 10) - 25
+		expect(counter.hit).toBe(52); // (80 + 10 + 2 - 15) - 25
 		expect(counter.crit).toBe(0);
 	});
 
@@ -102,7 +102,7 @@ suite("Combat Math Test Suite", () => {
 		});
 
 		expect(onForest.damage).toBe(6); // one less than on plain
-		expect(onForest.hit).toBe(37); // 20 less than on plain
+		expect(onForest.hit).toBe(32); // 20 less than on plain
 	});
 
 	test("The battle staff parries the lance, and loses to knife and gauntlet inside its reach", () => {
