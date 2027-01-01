@@ -126,7 +126,7 @@ suite("Level 01 Test Suite", () => {
 		const strike = (attacker: UnitData, weapon: UnitData["weapon"], defender: UnitData, ground: (typeof Terrain)[keyof typeof Terrain]) =>
 			computeStrike({ attacker, attackerWeapon: weapon as NonNullable<UnitData["weapon"]>, defender, defenderWeapon: defender.weapon, defenderTerrain: ground, distance: weapon?.minRange ?? 1 });
 
-		test("Dardan carries the piece of wood readied, three stones and one remedy, under their story names", () => {
+		test("Dardan carries the wooden sword readied, three stones and one remedy, under their story names", () => {
 			expect(dardan.inventory.map((entry) => [entry.id, entry.uses])).toStrictEqual([
 				["bronze-sword", 45],
 				["bronze-bow", 3],
@@ -266,6 +266,19 @@ suite("Level 01 Test Suite", () => {
 			expect(against("ivan-grussinskin", "older-child-3")).toBe("advantage");
 			expect(against("ivan-grussinskin", "blond-leader")).toBe("disadvantage");
 			expect(against("lina-yukari", "older-child-1")).toBe("advantage");
+		});
+
+		test("Hasan can choose: the pan he picked up against the sticks, the wooden sword of the duel against the plank", () => {
+			const hasan = placed("bellum-brawl", "hasan-eyletmez");
+			const [pan, sword] = hasan.inventory;
+			const against = (weapon: typeof pan, enemy: string) => weaponTriangle(weapon.weapon!.type, placed("bellum-brawl", enemy).weapon!.type);
+
+			expect(hasan.inventory).toHaveLength(2);
+			expect(pan.equipped).toBe(true);
+			expect(sword.name).toBe(placed("bellum-duel", "hasan-duel").weapon?.name);
+			expect([against(pan, "older-child-1"), against(sword, "older-child-1")]).toStrictEqual(["advantage", "disadvantage"]);
+			expect([against(pan, "older-child-3"), against(sword, "older-child-3")]).toStrictEqual(["disadvantage", "neutral"]);
+			expect([against(pan, "blond-leader"), against(sword, "blond-leader")]).toStrictEqual(["neutral", "advantage"]);
 		});
 
 		test("The leader holds his post through turn 2 and charges from turn 3", () => {

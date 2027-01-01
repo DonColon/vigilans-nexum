@@ -23,6 +23,6 @@ export { WinCondition, isWinCondition, objectiveOf } from "@/game/objective/cont
 export type { ObjectiveSetup } from "@/game/objective/content/Objectives";
 export { battleOutcome, canSeize } from "@/game/objective/rules/Outcome";
 export { OutcomeBannerTheme, outcomeBannerFrame, outcomeAcceptsPress, OUTCOME_HOLD_MS } from "@/game/objective/view/OutcomeBanner";
-export { OBJECTIVE_PLATE, OBJECTIVE_WIDTH, OBJECTIVE_LABEL_WIDTH, winText, loseText, objectiveLines, objectiveHeight, objectivePanel } from "@/game/objective/view/ObjectiveScreen";
+export { OBJECTIVE_WIDTH, OBJECTIVE_LABEL_WIDTH, winText, loseText, objectiveLines, objectiveHeight, objectivePanel } from "@/game/objective/view/ObjectiveScreen";
 export type { ObjectiveLine } from "@/game/objective/view/ObjectiveScreen";
 export { SeizeMarkerTheme, seizeMarkerBob } from "@/game/objective/view/SeizeMarker";

@@ -10,6 +10,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+**Dardan carries a wooden sword in Level 01, like Hasan** (decided by Dardan, 2027-01-01)
+- **Only the name on screen changes, from "piece of wood".** It was the Bronze Sword before and still is, so no number moves. It holds for all three fights.
+
+**Hasan goes into the brawl of Level 01 with two weapons** (decided by Dardan, 2027-01-01)
+- **The old pan he picks up, and the wooden sword he fought the duel with.** The pan beats the sticks, the sword beats the leader's plank: he is the one child who can choose, so the weapon triangle is something the player does, not only something he reads. He keeps both for the red soldier.
+- **The simulated win rates of 2026-12-30 no longer hold exactly.** They were played with the pan alone and with a triangle of 10 Hit in the game instead of the 15 the Balancing Guide gives; the game now uses 15.
+
 **Marven wears his hair short** (decided by Dardan, 2027-01-01)
 - **Short at the sides, full on top and laid to one side, instead of down to the shoulders.** Dardan gave a picture of how he sees Marven. Sheet, unit sprite and title screen show the same man now.
 

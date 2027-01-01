@@ -64,6 +64,7 @@ suite("Options Service Test Suite", () => {
 			expect(options.getNumber("nonsense")).toBe(0);
 			expect(options.isEnabled("nonsense")).toBe(false);
 			expect(options.cycle("nonsense", 1)).toBe("");
+			expect(options.slide("nonsense", 1)).toBe("");
 		});
 
 		test("Settings can be listed whole or by heading", () => {

@@ -42,7 +42,8 @@ export function setUpMobileScreen(display: Display): void {
 				}
 			});
 		},
-		{ once: true }
+		// On the way down: the touchpad stops a touch on the game at the viewport.
+		{ once: true, capture: true }
 	);
 }
 

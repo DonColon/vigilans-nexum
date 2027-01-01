@@ -19,7 +19,7 @@ import { BattleForecast, CombatantForecast } from "@/game/combat/rules/BattleFor
 import { CombatTheme } from "@/game/combat/view/CombatTheme";
 import { forecastBattle } from "@/game/combat/rules/Targeting";
 import { ForecastComponent } from "@/game/combat/components/ForecastComponent";
-import { drawPanel, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
+import { drawPanelFrame, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
 import { menuBeside } from "@/game/ui/view/UILayout";
 import { UITheme } from "@/game/ui/view/UITheme";
 
@@ -117,14 +117,16 @@ export class ForecastRenderSystem extends MapRenderSystem {
 		const box = menuBeside(viewport, this.tileAnchor(view, defenderTile), width, height, view.cellSize);
 		const { x, y } = box.getPosition();
 
-		drawPanel(graphics, this.assetStorage, new Rectangle(x, y, width, height));
-
 		const centreX = x + width / 2;
 
 		// Fire Emblem tints each half of the forecast in that combatant's faction colour.
-		const inset = UITheme.nineSlice.corner / 2;
-		graphics.fillColor(CombatTheme.factionWash[forecast.attacker.faction]).fillRectangle(new Rectangle(x + inset, y + inset, centreX - x - inset, height - 2 * inset));
-		graphics.fillColor(CombatTheme.factionWash[forecast.defender.faction]).fillRectangle(new Rectangle(centreX, y + inset, x + width - inset - centreX, height - 2 * inset));
+		// The halves fill the panel up to its border and round its corners, so the border goes on last.
+		const panel = new Rectangle(x, y, width, height);
+		const corner = UITheme.panelCorner;
+		graphics.fillColor(UITheme.panelFill).fillRoundRectangle(panel, corner);
+		graphics.fillColor(CombatTheme.factionWash[forecast.attacker.faction]).fillRoundRectangle(new Rectangle(x, y, width / 2, height), [corner, 0, 0, corner]);
+		graphics.fillColor(CombatTheme.factionWash[forecast.defender.faction]).fillRoundRectangle(new Rectangle(centreX, y, width / 2, height), [0, corner, corner, 0]);
+		drawPanelFrame(graphics, this.assetStorage, panel);
 
 		const leftName = x + width * CombatTheme.columnCentre;
 		const rightName = x + width * (1 - CombatTheme.columnCentre);

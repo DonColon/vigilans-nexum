@@ -13,9 +13,9 @@ import { RosterSystem } from "@/game/roster/systems/RosterSystem";
  *
  *  - `roster:requested` (the "Units" row of the global menu) opens a
  *    [[RosterState]] over the map, which freezes it the way a menu does.
- *  - Up and down move the highlight; confirm or cancel closes it and reports
- *    `roster:closed`. Nothing about the army changes - it is a readout, so there
- *    is nothing on it to confirm.
+ *  - Up and down move the highlight; confirm opens the unit's sheet over the
+ *    list (`status:requested`), cancel closes the list and reports
+ *    `roster:closed`. Nothing about the army changes.
  *  - Only the player's own units are listed. What the other side is carrying is
  *    not something the list is for; the enemy-range overlay is.
  *

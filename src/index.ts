@@ -25,6 +25,7 @@ import { TurnFeature } from "@/game/turn";
 import { UIFeature } from "@/game/ui";
 import { UnitsFeature } from "@/game/units";
 import { VisitFeature } from "@/game/visit";
+import { EventBus } from "@/core/events/EventBus";
 import { Display } from "@/core/graphics/Display";
 import { InputDevice } from "@/core/input/InputDevice";
 import { VirtualPadOverlay } from "@/core/input/virtualpad/VirtualPadOverlay";
@@ -145,12 +146,12 @@ if (import.meta.env.DEV) {
 }
 
 // Offline play: the service worker (written by tools/offline.ts at build time)
-// stores the whole game on the first visit and serves it from then on. Builds
-// only - the dev server has no sw.js and must not have its files cached.
+// stores the whole game on the first visit and serves it from then on. Only once
+// the game has fetched everything itself: on a first visit the worker asks for
+// every file too, and would take the line from the title screen. Builds only -
+// the dev server has no sw.js and must not have its files cached.
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
-	try {
-		await navigator.serviceWorker.register("/sw.js");
-	} catch (error) {
-		console.warn("Offline play is unavailable:", error);
-	}
+	ServiceRegistry.get<EventBus>(EventBus).subscribeOnce("loading:finished", () => {
+		navigator.serviceWorker.register("/sw.js").catch((error: unknown) => console.warn("Offline play is unavailable:", error));
+	});
 }

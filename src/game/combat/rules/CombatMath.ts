@@ -29,9 +29,9 @@ const TRIANGLE_BEATS: Partial<Record<WeaponType, readonly WeaponType[]>> = {
 /** Weapon types that draw on Magic rather than Strength - staves for now, tomes once they exist. */
 const MAGIC_WEAPON_TYPES: ReadonlySet<WeaponType> = new Set([WeaponType.STAFF]);
 
-/** Weapon-triangle bonus: advantage adds it to Might and Hit, disadvantage subtracts it. */
+/** Weapon-triangle bonus: advantage adds it to Might and Hit, disadvantage subtracts it - see `wiki/design/Balancing-Guide.md`. */
 export const TRIANGLE_MIGHT = 1;
-export const TRIANGLE_HIT = 10;
+export const TRIANGLE_HIT = 15;
 /** Guard: Hit an attack from the next tile loses against a readied battle staff - see `wiki/design/Balancing-Guide.md`. */
 export const GUARD_HIT = 10;
 /** This much more Attack Speed than the opponent and you land a follow-up strike. */

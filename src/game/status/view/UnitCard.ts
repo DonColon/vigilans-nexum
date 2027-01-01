@@ -12,8 +12,8 @@ import { UnitTheme } from "@/game/units/view/UnitTheme";
  * to it: who it is, what it is and how far along its level, how hurt and
  * how much magic it has left, how close its next level is, and what it is
  * holding - at a glance and without opening anything. An enemy never gains
- * experience, so its card has no EXP bar and is one row shorter. Drawn on the same dark
- * plate, in the same small pixel font, as the terrain readout in the corner,
+ * experience, so its card has no EXP bar and is one row shorter. Drawn on the same
+ * framed panel, in the same small pixel font, as the terrain readout in the corner,
  * so the two read as one HUD.
  *
  * Where it goes is worked out here, so the edge cases - a unit at the top of
@@ -27,18 +27,18 @@ const LABEL_FAMILY = "'kenney-mini', 'Trebuchet MS', sans-serif";
 export const UnitCard = {
 	/** Gap between the tip of the arrow and what it points at: the unit's head, or its tile from below. */
 	gap: 2,
-	/** Corner radius of the plate - well rounded, a speech bubble rather than the squared-off corner readouts. */
-	radius: 8,
+	/** How far the ornaments in the corners of the frame reach; the arrow stays clear of them. */
+	corner: 12,
 	/** The arrow from the plate to the tile: how wide its base is, how far it reaches. */
 	arrow: { width: 18, height: 10 },
 	/** Gap the card keeps from the edges of the screen when it has to be pushed in. */
 	inset: 6,
 	/** Inner padding of the plate around its rows. */
-	padding: 6,
+	padding: 12,
 	/** Baseline-to-baseline distance of the rows. */
 	lineHeight: 20,
 	/** Width of the plate - fixed, so it never jitters as the cursor moves between units. */
-	width: 248,
+	width: 260,
 	/** Room a bar row keeps on its left for its label - "HP", "MP", "EXP". */
 	barLabelWidth: 36,
 	/** Room a bar row keeps on its right for its numbers - "20/20" at the widest. */
@@ -58,8 +58,6 @@ export const UnitCard = {
 	/** Cap height over em for the font above - used to sit a row on its optical centre. */
 	capRatio: 0.625,
 
-	/** The same plate as the terrain readout - see TileInfoHud. */
-	plate: Color.hex("#141a26f0"),
 	/** The unit's name, in the gold the UI uses for a heading. */
 	name: Color.hex("#ffe07a"),
 	/** The class line under the name. */
@@ -188,8 +186,8 @@ export function unitCardPlacement(tile: Rectangle, viewport: Dimension, height: 
 
 	y = Math.max(UnitCard.inset, Math.min(y, viewport.height - UnitCard.inset - height));
 
-	// The tip stays on the tile; the arrow itself stays clear of the plate's rounded corners.
-	const margin = UnitCard.arrow.width / 2 + UnitCard.radius;
+	// The tip stays on the tile; the arrow itself stays clear of the frame's corners.
+	const margin = UnitCard.arrow.width / 2 + UnitCard.corner;
 	const anchorX = Math.max(x + margin, Math.min(centreX, x + width - margin));
 
 	return { box: new Rectangle(Math.round(x), Math.round(y), width, height), below, anchorX: Math.round(anchorX) };

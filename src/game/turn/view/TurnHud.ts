@@ -19,8 +19,8 @@ const LABEL_FAMILY = "'kenney-mini', 'Trebuchet MS', sans-serif";
 
 /**
  * The turn counter tucked into the screen's top-left corner: a localized label
- * ("Turn" / "Zug") followed by a couple of `kenney-1bit` digit tiles on a dark
- * plate. Always at least two digits, so turn 3 reads `03`.
+ * ("Turn" / "Zug") followed by a couple of `kenney-1bit` digit tiles on a
+ * framed panel. Always at least two digits, so turn 3 reads `03`.
  */
 export const TurnHud = {
 	sheet: TURN_SHEET,
@@ -31,13 +31,11 @@ export const TurnHud = {
 	/** Gap between the plate and the screen's top-left corner. */
 	inset: 6,
 	/** Inner padding of the plate above and below the digits. */
-	padding: 4,
-	/** Inner padding of the plate left and right - roomier, so the label clears the rounded corner. */
-	paddingX: 10,
+	padding: 8,
+	/** Inner padding of the plate left and right - roomier, so the label clears the ornaments of the frame. */
+	paddingX: 14,
 	/** Extra pixels trimmed between digits - the glyphs carry their own side margin. */
 	kerning: 4,
-	/** Corner radius of the plate - the unit card's and the terrain readout's. */
-	radius: 8,
 	/** Narrowest the plate gets - the terrain readout's, so the two line up down their right edge. */
 	minWidth: TileInfoHud.minWidth,
 	/** Gap between the label and the first digit. */
@@ -46,9 +44,7 @@ export const TurnHud = {
 	labelFont: { size: "16px", family: LABEL_FAMILY, weight: "normal" } as FontStyleSettings,
 	labelCapRatio: 0.625,
 	/** Matches the baked colour of the `kenney-1bit` digit glyphs so label and count read as one. */
-	label: Color.hex("#cfc6b8"),
-	/** The same plate as the terrain readout above, so the two read as one corner. */
-	plate: Color.hex("#141a26f0")
+	label: Color.hex("#cfc6b8")
 } as const;
 
 /**

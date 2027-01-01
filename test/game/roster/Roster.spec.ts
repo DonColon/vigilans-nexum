@@ -24,6 +24,10 @@ import { RosterComponent } from "@/game/roster/components/RosterComponent";
 import { RosterFeature } from "@/game/roster/RosterFeature";
 import { RosterState } from "@/game/roster/states/RosterState";
 import { RosterSystem } from "@/game/roster/systems/RosterSystem";
+import { StatusComponent } from "@/game/status/components/StatusComponent";
+import { StatusFeature } from "@/game/status/StatusFeature";
+import { StatusState } from "@/game/status/states/StatusState";
+import { StatusSystem } from "@/game/status/systems/StatusSystem";
 import { UIFeature } from "@/game/ui/UIFeature";
 import { UnitComponent } from "@/game/units/components/UnitComponent";
 import { unitsInWorld, unitById } from "@/game/units/rules/UnitLookup";
@@ -76,6 +80,7 @@ suite("Roster Test Suite", () => {
 	let units: UnitsFeature;
 	let ui: UIFeature;
 	let roster: RosterFeature;
+	let status: StatusFeature;
 	let movement: MovementFeature;
 	let map: Entity;
 
@@ -128,6 +133,8 @@ suite("Roster Test Suite", () => {
 		ui.install();
 		roster = new RosterFeature({ dependencies: [units] });
 		roster.install();
+		status = new StatusFeature({ dependencies: [units] });
+		status.install();
 		movement = new MovementFeature({ dependencies: [units, ui] });
 		movement.install();
 
@@ -148,6 +155,7 @@ suite("Roster Test Suite", () => {
 		}
 
 		movement.uninstall();
+		status.uninstall();
 		roster.uninstall();
 		ui.uninstall();
 		units.uninstall();
@@ -228,11 +236,34 @@ suite("Roster Test Suite", () => {
 			expect(world.getEntities().filter((entity) => entity.hasComponent(RosterComponent))).toStrictEqual([]);
 		});
 
-		test("Confirm does the same - there is nothing on a readout to choose", () => {
+		test("Confirm opens the sheet of the unit, and closing it comes back to the list on the unit last looked at", () => {
 			openFromMenu();
+			press(RosterDownCommand);
 			press(RosterConfirmCommand);
+			eventBus.processQueue(); // status:requested
 
-			expect(world.getEntities().filter((entity) => entity.hasComponent(RosterComponent))).toStrictEqual([]);
+			expect(stateManager.peek()).toBeInstanceOf(StatusState);
+			const sheet = (stateManager.getState(StatusState).getStatus() as Entity).getComponent(StatusComponent);
+			expect(sheet.read()).toMatchObject({ unitIds: ["dardan", "elira", "teuta"], index: 1 });
+
+			// Paged on to Teuta, then closed.
+			sheet.update({ ...sheet.read(), index: 2, closed: true });
+			const system = new StatusSystem(10).initialize();
+			system.execute(16, 0);
+			system.dispose();
+			eventBus.processQueue();
+
+			expect(stateManager.peek()).toBeInstanceOf(RosterState);
+			expect(state().read()).toMatchObject({ selectedIndex: 2, closed: false, confirmed: false });
+		});
+
+		test("A list another feature opened is not answered with a sheet", () => {
+			stateManager.getState(RosterState).request({ unitIds: ["dardan"], selectable: true });
+			stateManager.push(RosterState);
+			press(RosterConfirmCommand);
+			eventBus.processQueue();
+
+			expect(stateManager.peek()).toBeInstanceOf(RosterState);
 		});
 
 		test("On a selectable list confirm reports the row and leaves the list up, and the list can be rewritten in place", () => {
@@ -316,6 +347,10 @@ suite("Roster Test Suite", () => {
 			expect(stateManager.peek()).toBeInstanceOf(RosterState);
 			expect(state().read().unitIds).toStrictEqual([]);
 			expect(state().read().selectedIndex).toBe(0);
+
+			// With nobody to choose, confirm closes it.
+			press(RosterConfirmCommand);
+			expect(stateManager.peek()).not.toBeInstanceOf(RosterState);
 		});
 	});
 });

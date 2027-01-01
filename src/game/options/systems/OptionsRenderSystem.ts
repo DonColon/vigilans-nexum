@@ -12,7 +12,7 @@ import { GameCoreService } from "@/core/service/GameCoreService";
 import { OptionsComponent } from "@/game/options/components/OptionsComponent";
 import { choiceOf, OptionDefinition } from "@/core/options/Option";
 import { OptionId } from "@/game/options/content/GameOptions";
-import { OPTIONS_ARROW_GAP, OPTIONS_PLATE, OPTIONS_VALUE_WIDTH, optionsPanel } from "@/game/options/view/OptionsScreen";
+import { OPTIONS_ARROW_GAP, OPTIONS_VALUE_WIDTH, optionsPanel } from "@/game/options/view/OptionsScreen";
 import { OptionsService } from "@/core/options/OptionsService";
 import { drawMenuHighlight, drawPanel, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
 import { UITheme } from "@/game/ui/view/UITheme";
@@ -60,9 +60,6 @@ export class OptionsRenderSystem extends RenderSystem {
 		const graphics = this.display.getLayer("ui");
 		const panel = optionsPanel(this.display.getViewportDimension(), definitions.length, sections.size);
 
-		// Solid plate first, the ornate frame over it - the Kenney panel body alone
-		// is too translucent for rows of small text over a busy map.
-		graphics.fillColor(OPTIONS_PLATE).fillRectangle(panel);
 		drawPanel(graphics, this.assetStorage, panel);
 
 		const { x, y } = panel.getPosition();

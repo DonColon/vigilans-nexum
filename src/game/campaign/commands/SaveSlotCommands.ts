@@ -40,7 +40,7 @@ abstract class MoveSlotHighlightCommand extends SaveSlotCommand {
 			return;
 		}
 
-		component.update({ ...data, selectedIndex: (data.selectedIndex + this.step + data.slots.length) % data.slots.length });
+		component.update({ ...data, selectedIndex: (data.selectedIndex + this.step + data.slots.length) % data.slots.length, waiting: false });
 	}
 }
 

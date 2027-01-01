@@ -34,6 +34,9 @@ export abstract class GameCommand<CommandContext = void> {
 	private held: boolean;
 	private remaining: number;
 
+	/** Whether the current `action` comes from an input held down rather than from a fresh press. */
+	protected repeating = false;
+
 	constructor(
 		protected binding: InputBinding,
 		private readonly repeat?: RepeatPolicy
@@ -69,6 +72,7 @@ export abstract class GameCommand<CommandContext = void> {
 
 		if (!this.held) {
 			this.held = true;
+			this.repeating = false;
 			this.remaining = this.repeat ? this.repeat.delay : 0;
 			return true;
 		}
@@ -84,6 +88,7 @@ export abstract class GameCommand<CommandContext = void> {
 		}
 
 		this.remaining = this.repeat.rate;
+		this.repeating = true;
 		return true;
 	}
 

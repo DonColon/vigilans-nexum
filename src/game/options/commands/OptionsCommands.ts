@@ -1,7 +1,7 @@
 import { Entity } from "@/core/ecs/Entity";
 import { GameCommand, GameCommandConstructor } from "@/core/input/commands/GameCommand";
 import { InputBinding } from "@/core/input/commands/InputBinding";
-import { pressed, pressedOrHeld } from "@/core/input/commands/InputBindings";
+import { pressedOrHeld } from "@/core/input/commands/InputBindings";
 import { cancelBinding, confirmBinding, DOWN, LEFT, RIGHT, UP } from "@/game/input/Controls";
 import { OptionsComponent } from "@/game/options/components/OptionsComponent";
 import { gameSettings } from "@/game/options/GameSettings";
@@ -61,22 +61,29 @@ export class OptionsDownCommand extends MoveOptionsCursorCommand {
  * change takes effect under the cursor - a language switch relabels the row it
  * was made on.
  *
- * No repeat policy: a setting has a handful of choices, and a held key that
- * spun through them would be more likely to overshoot than to help.
+ * Held down, a volume or the brightness runs on and stops at its end. The other
+ * settings have a handful of choices and change once per press, because a held
+ * key would sooner overshoot than help.
  */
 abstract class CycleOptionCommand extends OptionsCommand {
 	constructor(
 		private readonly step: number,
 		binding: InputBinding
 	) {
-		super(binding);
+		super(binding, { delay: REPEAT_DELAY, rate: REPEAT_RATE });
 	}
 
 	protected action(_elapsed: number, _frame: number, { options }: OptionsCommandContext): void {
 		const data = options.getComponent(OptionsComponent).read();
 		const id = data.optionIds[data.selectedIndex];
 
-		if (id !== undefined) {
+		if (id === undefined) {
+			return;
+		}
+
+		if (this.repeating) {
+			gameSettings().slide(id, this.step);
+		} else {
 			gameSettings().cycle(id, this.step);
 		}
 	}
@@ -84,13 +91,13 @@ abstract class CycleOptionCommand extends OptionsCommand {
 
 export class OptionsPreviousCommand extends CycleOptionCommand {
 	constructor() {
-		super(-1, pressed(LEFT));
+		super(-1, pressedOrHeld(LEFT));
 	}
 }
 
 export class OptionsNextCommand extends CycleOptionCommand {
 	constructor() {
-		super(1, pressed(RIGHT));
+		super(1, pressedOrHeld(RIGHT));
 	}
 }
 

@@ -9,7 +9,7 @@ import { getTerrainProperties, IMPASSABLE, TerrainType } from "@/game/map/conten
  * keeps the same box on screen at all times and swaps its contents as the cursor
  * moves, which is what this does.
  *
- * It is drawn on the same dark plate as the turn counter, in the same small
+ * It is drawn on the same framed panel as every menu and the turn counter, in the same small
  * pixel font, so the two read as one corner rather than two widgets.
  */
 
@@ -24,13 +24,11 @@ export const TileInfoHud = {
 	/** Gap between the plate and the screen's top-left corner - the turn counter's own inset. */
 	inset: 6,
 	/** Inner padding of the plate around its rows. */
-	padding: 10,
+	padding: 14,
 	/** Gap between this plate and the turn counter tucked under it. */
 	gap: 4,
 	/** Baseline-to-baseline distance of the rows. */
 	lineHeight: 20,
-	/** Corner radius of the plate - the unit card's, so the three plates read as one family. */
-	radius: 8,
 	/** Narrowest the plate gets; it grows to fit a long terrain name. The turn counter under it is at least as wide. */
 	minWidth: 200,
 	/** Gap between the widest label and the value column. */
@@ -40,11 +38,6 @@ export const TileInfoHud = {
 	/** Cap height over em for the font above - used to sit a row on its optical centre. */
 	capRatio: 0.625,
 
-	/**
-	 * Near-solid: four rows of a 16px font need the map behind them held back.
-	 * The turn counter and the unit card share it, so the HUD plates read as one.
-	 */
-	plate: Color.hex("#141a26f0"),
 	/** The terrain's name, in the gold the UI uses for a heading. */
 	name: Color.hex("#ffe07a"),
 	/** The label half of a row. */

@@ -27,8 +27,8 @@
 				{
 					"item": "bronze-sword",
 					"name": {
-						"de": "Holzstück",
-						"en": "Piece of Wood"
+						"de": "Holzschwert",
+						"en": "Wooden Sword"
 					}
 				}
 			]
@@ -44,6 +44,13 @@
 					"name": {
 						"de": "Alte Pfanne",
 						"en": "Old Pan"
+					}
+				},
+				{
+					"item": "bronze-sword",
+					"name": {
+						"de": "Holzschwert",
+						"en": "Wooden Sword"
 					}
 				}
 			]

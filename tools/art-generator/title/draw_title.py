@@ -772,6 +772,10 @@ CAST = {
 }
 
 
+# The boughs of the tree, each an oval of leaves: its middle and its two radii. They end before the logo begins.
+CROWN = ((4, 112, 40, 30), (34, 94, 32, 20), (50, 118, 36, 24), (16, 146, 34, 20), (80, 136, 26, 17), (60, 156, 28, 13), (96, 154, 15, 9))
+
+
 def draw_tree(a):
     """An old tree at the left edge, which frames the picture."""
     r = rng("title tree")
@@ -785,23 +789,32 @@ def draw_tree(a):
             a[y, x] = (*bark[1 if (x * 3 + y // 5) % 4 else 0], 255)
         for y, x in np.argwhere(mask & ~np.roll(mask, -1, 1)):
             a[y, x] = (*mix(LIGHT, bark[2], 0.35), 255)
-    leaves = np.zeros((HEIGHT, WIDTH), bool)
+    crown, leaves = np.zeros_like(a), np.zeros((HEIGHT, WIDTH), bool)
+    Y, X = np.mgrid[0:HEIGHT, 0:WIDTH]
     clumps = []
-    for _ in range(80):
-        u = r.random()
-        x, y = u * 92 - 14, 132 + r.gauss(0, 15) - 16 * (1 - u)
-        clumps.append((x, y, r.uniform(6, 14) * (1.15 - 0.55 * u)))
-    clumps.sort(key=lambda spot: spot[1])
-    for x, y, size in clumps:
-        mask = polygon([(x - size, y - size * 0.62), (x + size, y + size * 0.62)], True)
-        for Y, X in np.argwhere(mask):
-            u = (X - x) / size + (y - Y) / size
-            noise = r.random()
-            if noise < 0.1 and abs(u) > 0.7:
-                continue
-            a[Y, X] = (*mix(COLORS["leaf"][2 if u > 0.55 else 1 if u > -0.2 else 0], NIGHT, LEAVES), 255)
-            leaves[Y, X] = True
-    edge = leaves & ~np.roll(leaves, -1, 1)
+    for cx, cy, rx, ry in CROWN:
+        for _ in range(round(rx * ry / 11)):
+            # Evenly over the bough; the ones at its edge are smaller and make its outline.
+            far, turn = math.sqrt(r.random()), r.uniform(0, 2 * math.pi)
+            clumps.append((cx + math.cos(turn) * far * rx, cy + math.sin(turn) * far * ry, r.uniform(6, 9) - 3 * far, math.cos(turn) * far * 0.45 + math.sin(turn) * far * 0.2))
+    r.shuffle(clumps)
+    for x, y, size, lit in clumps:
+        # Leaves stick out all around a clump, so its edge goes in and out.
+        teeth, first = r.randint(7, 10), r.uniform(0, 6)
+        angle = np.arctan2(Y - y, X - x)
+        reach = size * (0.86 + 0.2 * np.sin(angle * teeth + first))
+        mask = np.hypot(X - x, (Y - y) * 1.3) < reach
+        for v, u in np.argwhere(mask):
+            light = lit + (u - x) / size * 0.5 + (y - v) / size * 0.35 + r.uniform(-0.16, 0.16)
+            crown[v, u] = (*mix(COLORS["leaf"][3 if light > 0.85 else 2 if light > 0.3 else 1 if light > -0.35 else 0], NIGHT, LEAVES), 255)
+            leaves[v, u] = True
+    # Only what hangs together with the middle of the crown stays, so that no clump floats beside it.
+    whole = np.zeros_like(leaves)
+    whole[CROWN[2][1], CROWN[2][0]] = True
+    while (grown := (whole | around(whole)) & leaves).sum() > whole.sum():
+        whole = grown
+    a[whole] = crown[whole]
+    edge = whole & ~np.roll(whole, -1, 1)
     for y, x in np.argwhere(edge):
         if r.random() < 0.7:
             a[y, x] = (*mix(LIGHT, COLORS["leaf"][3], 0.35), 255)

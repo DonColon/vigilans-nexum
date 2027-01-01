@@ -40,12 +40,6 @@ export const NO_VALUE = "-";
 /** Drawn in a pack slot that holds nothing - the trade screen's own marker. */
 export const EMPTY_SLOT = "--";
 
-/**
- * Painted under the panel before its frame goes on, the same solid plate the
- * army list uses: a page this wide over the map needs the map held back.
- */
-export const STATUS_PLATE = Color.hex("#141a26fa");
-
 /** The rule under a column heading, separating it from the rows. */
 export const STATUS_RULE = Color.hex("#c8a86e66");
 

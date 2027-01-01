@@ -248,6 +248,58 @@ suite("Options Test Suite", () => {
 			expect(settings().get(OptionId.TEXT_SPEED)).toBe("normal");
 		});
 
+		suite("Holding a direction", () => {
+			/** Holds a direction for so many milliseconds, in frames of ten. */
+			const hold = (commandType: (typeof optionsCommands)[number], milliseconds: number) => {
+				const binding = bindings.get(commandType) as TestBinding;
+				const system = optionsSystem();
+
+				binding.pressed = true;
+
+				for (let frame = 0; frame * 10 < milliseconds; frame++) {
+					system.execute(10, frame);
+				}
+
+				binding.pressed = false;
+				system.execute(10, 0);
+			};
+
+			test("A volume runs on and stops at silence, and at full the other way", () => {
+				openFromMenu();
+				selectRow(OptionId.MASTER_VOLUME);
+
+				hold(OptionsPreviousCommand, 500);
+				expect(Number(settings().get(OptionId.MASTER_VOLUME))).toBeLessThan(70);
+				expect(Number(settings().get(OptionId.MASTER_VOLUME))).toBeGreaterThan(0);
+
+				hold(OptionsPreviousCommand, 3000);
+				expect(settings().get(OptionId.MASTER_VOLUME)).toBe("0");
+				expect(audio.getVolume()).toBe(0);
+
+				settings().set(OptionId.MASTER_VOLUME, "50");
+				hold(OptionsNextCommand, 3000);
+				expect(settings().get(OptionId.MASTER_VOLUME)).toBe("100");
+			});
+
+			test("The brightness runs on too", () => {
+				openFromMenu();
+				selectRow(OptionId.BRIGHTNESS);
+
+				hold(OptionsPreviousCommand, 3000);
+				const lowest = settings().get(OptionId.BRIGHTNESS);
+
+				expect(lowest).toBe(settings().definitionOf(OptionId.BRIGHTNESS)?.choices[0].value);
+			});
+
+			test("A setting that is not a range changes once per press", () => {
+				openFromMenu();
+				selectRow(OptionId.TEXT_SPEED);
+
+				hold(OptionsNextCommand, 3000);
+				expect(settings().get(OptionId.TEXT_SPEED)).toBe("fast");
+			});
+		});
+
 		test("Only the highlighted setting changes", () => {
 			openFromMenu();
 			selectRow(OptionId.GRID_LINES);

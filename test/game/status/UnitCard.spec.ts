@@ -108,7 +108,7 @@ suite("Unit Card Test Suite", () => {
 			expect(box.getPosition().x + box.getWidth()).toBeLessThanOrEqual(viewport.width - UnitCard.inset);
 			// The tip is still over the tile, not the middle of the plate.
 			expect(anchorX).toBeGreaterThan(box.getPosition().x + box.getWidth() / 2);
-			expect(anchorX).toBeLessThanOrEqual(box.getPosition().x + box.getWidth() - UnitCard.arrow.width / 2 - UnitCard.radius);
+			expect(anchorX).toBeLessThanOrEqual(box.getPosition().x + box.getWidth() - UnitCard.arrow.width / 2 - UnitCard.corner);
 		});
 
 		test("The card never leaves the screen, whichever way it is pushed", () => {
