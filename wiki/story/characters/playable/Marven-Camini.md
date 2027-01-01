@@ -18,7 +18,7 @@
 
 ## Appearance
 
-Marven Camini ist der Mann dem man ansieht dass er lieber draußen ist als drinnen. Seine dunklen Haare fallen lang und leicht zerzaust bis auf die Schultern – nie gebunden, selten gekämmt, immer irgendwie genau richtig. Ein kurzer Stoppelbart umrahmt sein Kinn, dunkel wie sein Haar, mit der Gleichgültigkeit eines Mannes dem es schlicht egal ist ob er sich rasiert oder nicht. Seine braunen Augen sind ruhig und scharf zugleich – die Augen eines Jägers, die gewohnt sind Dinge zu sehen die anderen entgehen.
+Marven Camini ist der Mann dem man ansieht dass er lieber draußen ist als drinnen. Seine dunklen Haare trägt er kurz an den Seiten und voll auf dem Kopf, locker zur Seite gelegt – selten gekämmt, immer irgendwie genau richtig. Ein kurzer Stoppelbart umrahmt sein Kinn, dunkel wie sein Haar, mit der Gleichgültigkeit eines Mannes dem es schlicht egal ist ob er sich rasiert oder nicht. Seine braunen Augen sind ruhig und scharf zugleich – die Augen eines Jägers, die gewohnt sind Dinge zu sehen die anderen entgehen.
 
 Sein Körper ist sehnig und durchtrainiert auf eine Art die nicht vom Schwert kommt sondern vom Land – vom Tragen, Klettern, Spurenlesen, stundenlangem Stillhalten in unwegsamem Gelände. Er bewegt sich leise. Nicht absichtlich. Es ist einfach wie er ist.
 

@@ -58,7 +58,7 @@ PLAYABLE = {  # playable figures, looks after wiki/story/characters/playable
     "maksimo": make_look(
         hair="parting", hair_color="hbrown", top="hgray", jacket="hdbrown", pants="olive", beard="stubble", weapon="sword"
     ),
-    "marven": make_look(hair="long", hair_color="hblack", top="leather", jacket="forest", pants="leather", beard="stubble", weapon="bow"),
+    "marven": make_look(hair="side", hair_color="hblack", top="leather", jacket="forest", pants="leather", beard="stubble", weapon="bow"),
     "mikael": make_look(
         hair="forward",
         hair_color="hbrown",
