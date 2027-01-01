@@ -180,6 +180,7 @@ export function gameOptions(locales: readonly string[] = [], channels: readonly 
 			section: OptionSection.GRAPHICS,
 			label: () => i18n("options.brightness"),
 			choices: rangeChoices(MIN_BRIGHTNESS, MAX_BRIGHTNESS, 10, (value) => `${value}%`),
+			range: true,
 			defaultValue: DEFAULT_BRIGHTNESS,
 			apply: (value) => void display()?.setBrightness(Number(value))
 		},
@@ -195,6 +196,7 @@ export function gameOptions(locales: readonly string[] = [], channels: readonly 
 			section: OptionSection.AUDIO,
 			label: () => i18n("options.masterVolume"),
 			choices: volumeChoices(),
+			range: true,
 			defaultValue: DEFAULT_VOLUME,
 			apply: (value) => audio()?.setVolume(Number(value))
 		},
@@ -205,6 +207,7 @@ export function gameOptions(locales: readonly string[] = [], channels: readonly 
 			section: OptionSection.AUDIO,
 			label: () => i18n(`options.volume.${channel}`),
 			choices: volumeChoices(),
+			range: true,
 			defaultValue: DEFAULT_VOLUME,
 			apply: (value: string) => audio()?.setVolume(Number(value), channel)
 		}))

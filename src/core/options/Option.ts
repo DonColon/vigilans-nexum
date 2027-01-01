@@ -31,6 +31,8 @@ export interface OptionDefinition {
 	section?: string;
 	label: () => string;
 	choices: OptionChoice[];
+	/** The choices are a scale with two ends, like a volume: a held direction runs along it. */
+	range?: boolean;
 	/** Value used when nothing has been chosen, or when what was chosen is no longer offered. */
 	defaultValue: string;
 	/**
@@ -82,6 +84,22 @@ export function cycleChoice(definition: OptionDefinition, value: string, step: n
 	const next = (current + step + definition.choices.length) % definition.choices.length;
 
 	return definition.choices[next].value;
+}
+
+/**
+ * The value a held direction moves a setting on to. Only a range is run through,
+ * and it stops at its ends: going round would turn the sound from silent to full
+ * under the player's finger.
+ */
+export function slideChoice(definition: OptionDefinition, value: string, step: number): string {
+	if (definition.range !== true) {
+		return value;
+	}
+
+	const current = definition.choices.findIndex((choice) => choice.value === choiceOf(definition, value).value);
+	const next = Math.max(0, Math.min(definition.choices.length - 1, current + step));
+
+	return definition.choices[next]?.value ?? value;
 }
 
 /** A list of on/off choices, labelled by the caller - the shape most switches want. */
