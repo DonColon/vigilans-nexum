@@ -412,7 +412,7 @@ export interface MapInfoRequestedEvent extends GameEvent {
 	row: number;
 }
 
-/** A request to open the options screen (from the global command menu). */
+/** A request to open the options screen (from the global command menu or the title menu). */
 export type OptionsRequestedEvent = GameEvent;
 
 /**

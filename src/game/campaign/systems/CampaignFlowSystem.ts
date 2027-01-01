@@ -40,9 +40,11 @@ import { MenuState } from "@/game/ui/states/MenuState";
  *  - `title:opened` reads every save slot; `campaign:slotRead`, once the
  *    store has answered, puts up the title picture that goes with the run
  *    written last (`rules/TitleStage`) and the title menu over it -
- *    "Continue" when any slot holds a run, "New Game" always. The menu cannot be backed out of:
+ *    "Continue" when any slot holds a run, "New Game" and "Options" always. The menu cannot be backed out of:
  *    cancelled, it goes straight back up.
- *  - Either row opens the save slot list ([[SaveSlotState]]): every slot with
+ *  - "Options" asks for the settings screen (`options:requested`), the same one
+ *    the map's menu opens; once it closes (`options:closed`) the menu is back.
+ *  - The other rows open the save slot list ([[SaveSlotState]]): every slot with
  *    the chapter its run is on, its playtime, its date and the screen it was
  *    written from. "New Game" then begins a run at the campaign's first
  *    chapter in the chosen slot and writes it; "Continue" takes the chosen
@@ -116,6 +118,7 @@ export class CampaignFlowSystem extends ReactiveSystem {
 		// Ahead of the turn feature (0) and the preparations (10): a resumed turn is not a new one.
 		this.subscribe("turn:changed", (event) => this.skipOpening(event), 11);
 		this.subscribe("campaign:slotChosen", (event) => this.onSlotChosen(event));
+		this.subscribe("options:closed", () => this.offerMenu(this.stored.size > 0, TitleRow.OPTIONS));
 		this.subscribe("campaign:slotsClosed", () => this.offerMenu(this.stored.size > 0));
 		// After every feature has put its part of the battle up (the enemy tags at -1).
 		this.subscribe("map:ready", () => this.applyRun(), -2);
@@ -155,8 +158,8 @@ export class CampaignFlowSystem extends ReactiveSystem {
 		this.offerMenu(hasSave);
 	}
 
-	/** Puts the title menu up over the title screen. */
-	private offerMenu(hasSave: boolean): void {
+	/** Puts the title menu up over the title screen, on its first row or the one named. Anywhere else nothing happens: the options screen closes over a battle too. */
+	private offerMenu(hasSave: boolean, row?: TitleRow): void {
 		const state = this.stateManager.peek();
 
 		if (!(state instanceof TitleState)) {
@@ -176,19 +179,33 @@ export class CampaignFlowSystem extends ReactiveSystem {
 			id: TITLE_MENU_ID,
 			items: rows.map((row) => i18n(TITLE_ROW_KEY[row])),
 			ids: [...rows],
+			selectedIndex: row === undefined ? 0 : rows.indexOf(row),
 			style: MenuStyle.BARE,
 			position: titleMenuPosition(this.display.getViewportDimension(), rows.length)
 		});
 		this.stateManager.push(MenuState);
 	}
 
-	/** Either row of the title menu opens the slot list - "Continue" on the first occupied slot, "New Game" on the first empty one. */
+	/** "Options" opens the settings; the other rows the slot list - "Continue" on the first occupied slot, "New Game" on the first empty one. */
 	private onTitleChoice(event: MenuConfirmedEvent): void {
 		if (event.menu !== TITLE_MENU_ID) {
 			return;
 		}
 
+		if (event.row === TitleRow.OPTIONS) {
+			this.openOptions();
+			return;
+		}
+
 		this.openSlots(event.row === TitleRow.CONTINUE && this.stored.size > 0 ? SlotPurpose.CONTINUE : SlotPurpose.NEW_GAME);
+	}
+
+	/** Asks the options feature for its screen; the menu is offered again when that closes. */
+	private openOptions(): void {
+		const component = this.world.entityWith(TitleComponent)?.getComponent(TitleComponent);
+
+		component?.update({ ...component.read(), menuOpened: false });
+		this.events.dispatch("options:requested", {});
 	}
 
 	/** The title menu is the only way forward, so backing out of it puts it straight back up. */

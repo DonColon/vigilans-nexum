@@ -32,6 +32,7 @@ import { drawTitlePicture } from "@/game/campaign/view/TitlePicture";
 import { TITLE_TAGLINE_KEY, taglineAlpha, titleAlpha, titleMenuShade, titleRows, TitleTheme } from "@/game/campaign/view/TitleScreen";
 import { menuRowColor } from "@/game/ui/view/UIMenuPanel";
 import { drawMenuHighlight, drawPanel, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
+import { wrapText } from "@/game/ui/view/TextReveal";
 import { UITheme } from "@/game/ui/view/UITheme";
 
 /**
@@ -184,7 +185,8 @@ export class CampaignRenderSystem extends RenderSystem {
 	private renderTitle(graphics: Graphics, viewport: Dimension, data: TitleData): void {
 		const screen = new Rectangle(0, 0, viewport.width, viewport.height);
 		graphics.fillColor(TitleTheme.background).fillRectangle(screen);
-		this.renderPicture(graphics, viewport, data, true);
+		// The settings stand in the middle of the picture and would cut the logo in half.
+		this.renderPicture(graphics, viewport, data, data.menuOpened);
 
 		if (data.menuOpened) {
 			graphics
@@ -194,11 +196,23 @@ export class CampaignRenderSystem extends RenderSystem {
 		}
 
 		graphics.alpha(taglineAlpha(data.elapsed));
-		drawText(graphics, i18n(TITLE_TAGLINE_KEY), Math.round(viewport.width * TitleTheme.taglineX), Math.round(viewport.height * TitleTheme.taglineY), {
-			font: TitleTheme.taglineFont,
-			color: TitleTheme.tagline
-		});
+		this.renderTagline(graphics, viewport);
 		graphics.alpha(1);
+	}
+
+	/** The tagline, in as many lines as the rock has room for in this language; the last one keeps its place. */
+	private renderTagline(graphics: Graphics, viewport: Dimension): void {
+		graphics.fontStyle(TitleTheme.taglineFont);
+
+		const lines = wrapText(i18n(TITLE_TAGLINE_KEY), viewport.width * TitleTheme.taglineWidth, (text) => graphics.measureText(text).width);
+		const last = Math.round(viewport.height * TitleTheme.taglineY);
+
+		for (const [index, line] of lines.entries()) {
+			drawText(graphics, line, Math.round(viewport.width * TitleTheme.taglineX), last - (lines.length - 1 - index) * TitleTheme.taglineLineHeight, {
+				font: TitleTheme.taglineFont,
+				color: TitleTheme.tagline
+			});
+		}
 	}
 
 	/** The picture of the title's stage, or nothing before the store has answered and where the art is missing. */

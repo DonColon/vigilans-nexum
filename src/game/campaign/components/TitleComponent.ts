@@ -8,7 +8,7 @@ export interface TitleData extends JsonSchema {
 	stage: number;
 	/** Whether a save was found for the slot - the "Continue" row is offered only then. */
 	hasSave: boolean;
-	/** The title menu has been put up - once, when the store has answered. */
+	/** The title menu is up, or the slot list it leads to - not before the store has answered, and not behind the options screen. */
 	menuOpened: boolean;
 }
 

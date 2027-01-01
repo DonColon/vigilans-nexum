@@ -134,7 +134,7 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | `units` | putting units on the map from the deployment sheet, their sheets, positions and figures: put together from the sprite layers once per look, standing, walking, fighting, drained of colour once they have acted |
 | `turn` | the turn counter, the phases, the phase banner |
 | `roster` | the "Units" army list screen |
-| `options` | the options screen; the settings themselves live on the core `OptionsService` |
+| `options` | the options screen, opened from the map's menu and the title menu; the settings themselves live on the core `OptionsService` |
 | `combat` | "Attack": the forecast, the fight resolution, the map animation, deaths |
 | `staff` | "Staff": healing an ally in reach |
 | `experience` | scoring fights and heals, level-ups, the experience bar |

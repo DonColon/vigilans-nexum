@@ -183,7 +183,7 @@ suite("Title Picture Test Suite", () => {
 				system.dispose();
 				world.unregisterEntity(screen);
 
-				return images.mock.calls;
+				return [...images.mock.calls];
 			};
 
 			afterEach(() => vi.restoreAllMocks());
@@ -201,6 +201,13 @@ suite("Title Picture Test Suite", () => {
 				const sky = picture.scene[0];
 
 				expect(calls.length).toBe(picture.scene.filter((entry) => titlePose(entry, 300) !== null).length);
+				const withLogo = [...picture.scene, ...picture.logo].filter((entry) => titlePose(entry, 5000) !== null).length;
+
+				vi.restoreAllMocks();
+				expect(drawn({ stage: 1, elapsed: 5000, menuOpened: true })).toHaveLength(withLogo);
+				vi.restoreAllMocks();
+				// Behind the settings, which the menu makes room for, the logo is gone.
+				expect(drawn({ stage: 1, elapsed: 5000, menuOpened: false }).length).toBeLessThan(withLogo);
 				expect(calls[0]).toStrictEqual([image, ...sky.cells[0], ...sky.size, 0, 0, sky.size[0] * 2, sky.size[1] * 2]);
 			});
 		});

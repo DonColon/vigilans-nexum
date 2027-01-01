@@ -196,8 +196,8 @@ suite("Campaign Test Suite", () => {
 
 	suite("The screens' clocks", () => {
 		test("The title offers a fresh run always and the saved one first when there is one", () => {
-			expect(titleRows(false)).toStrictEqual([TitleRow.NEW_GAME]);
-			expect(titleRows(true)).toStrictEqual([TitleRow.CONTINUE, TitleRow.NEW_GAME]);
+			expect(titleRows(false)).toStrictEqual([TitleRow.NEW_GAME, TitleRow.OPTIONS]);
+			expect(titleRows(true)).toStrictEqual([TitleRow.CONTINUE, TitleRow.NEW_GAME, TitleRow.OPTIONS]);
 		});
 
 		test("The title and the card fade in over their first moments, and the card takes a press only once it has been read", () => {

@@ -17,7 +17,8 @@ export const TITLE_MENU_ID = "title";
 /** Row ids of the title menu. */
 export const TitleRow = {
 	NEW_GAME: "new",
-	CONTINUE: "continue"
+	CONTINUE: "continue",
+	OPTIONS: "options"
 } as const;
 
 export type TitleRow = (typeof TitleRow)[keyof typeof TitleRow];
@@ -25,7 +26,8 @@ export type TitleRow = (typeof TitleRow)[keyof typeof TitleRow];
 /** i18n keys of the title menu's rows, by row id. */
 export const TITLE_ROW_KEY: Record<TitleRow, string> = {
 	[TitleRow.NEW_GAME]: "campaign.newGame",
-	[TitleRow.CONTINUE]: "campaign.continue"
+	[TitleRow.CONTINUE]: "campaign.continue",
+	[TitleRow.OPTIONS]: "menu.options"
 };
 
 /** i18n key of the line under the knights. */
@@ -46,6 +48,9 @@ export const TitleTheme = {
 	/** The tagline's left end and centre line, as shares of the screen: on the rock below the knights. */
 	taglineX: 0.02,
 	taglineY: 0.955,
+	/** Room for it up to the edge of the rock, and the distance of its lines. */
+	taglineWidth: 0.42,
+	taglineLineHeight: 24,
 	/** When the tagline comes in, in milliseconds - with the last letters of the logo. */
 	taglineSince: 3300,
 	/** Room between the menu and the right and lower edge of the screen. */
@@ -58,9 +63,9 @@ export const TitleTheme = {
 	slotsShadeAlpha: 0.72
 } as const;
 
-/** The rows the title menu offers: a fresh run always, and the saved one when there is one. */
+/** The rows the title menu offers: the saved run when there is one, and always a fresh one and the settings. */
 export function titleRows(hasSave: boolean): TitleRow[] {
-	return hasSave ? [TitleRow.CONTINUE, TitleRow.NEW_GAME] : [TitleRow.NEW_GAME];
+	return hasSave ? [TitleRow.CONTINUE, TitleRow.NEW_GAME, TitleRow.OPTIONS] : [TitleRow.NEW_GAME, TitleRow.OPTIONS];
 }
 
 /** Top-left point of the title menu: in the lower right corner, where no knight stands. */
