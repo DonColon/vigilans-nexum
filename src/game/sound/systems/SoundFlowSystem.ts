@@ -22,6 +22,7 @@ const ALWAYS: readonly (readonly [SoundId, readonly EventNames[]])[] = [
 			"map:threatToggled",
 			"objective:acknowledged",
 			"campaign:slotChosen",
+			"status:requested",
 			"prepare:deployed",
 			"prepare:benched"
 		]

@@ -425,6 +425,12 @@ export interface OptionsClosedEvent extends GameEvent {
 	selectedIndex: number;
 }
 
+/** A request to open the unit sheet on `unitId`, with left and right paging through `unitIds` (from the army list). */
+export interface StatusRequestedEvent extends GameEvent {
+	unitIds: string[];
+	unitId: string;
+}
+
 /** The unit sheet (status screen) went up for this unit. */
 export interface StatusOpenedEvent extends GameEvent {
 	unitId: string;
@@ -523,6 +529,20 @@ export type ObjectiveRequestedEvent = GameEvent;
 
 /** The objective screen was closed. It is a readout, so nothing changed and there is nothing to report. */
 export type ObjectiveClosedEvent = GameEvent;
+
+/** The start screen went up, the first thing the game shows. The campaign feature begins to fetch the title and then the battles. */
+export type StartOpenedEvent = GameEvent;
+
+/** A bundle of assets could not be fetched. The screen waiting for it asks the player to try again. */
+export interface LoadingFailedEvent extends GameEvent {
+	bundle: string;
+}
+
+/** The player wants the bundle that failed fetched once more. */
+export type LoadingRetriedEvent = GameEvent;
+
+/** Every bundle is there; nothing is fetched from here on. */
+export type LoadingFinishedEvent = GameEvent;
 
 /** The title screen went up. The campaign feature reads the save slot in answer, and puts the title menu up once it knows what to offer. */
 export type TitleOpenedEvent = GameEvent;
@@ -703,6 +723,7 @@ declare module "@/core/events/GameEvents" {
 		"roster:requested": RosterRequestedEvent;
 		"roster:closed": RosterClosedEvent;
 		"roster:confirmed": RosterConfirmedEvent;
+		"status:requested": StatusRequestedEvent;
 		"status:opened": StatusOpenedEvent;
 		"status:closed": StatusClosedEvent;
 		"turn:end": TurnEndEvent;
@@ -712,6 +733,10 @@ declare module "@/core/events/GameEvents" {
 		"objective:acknowledged": ObjectiveAcknowledgedEvent;
 		"objective:requested": ObjectiveRequestedEvent;
 		"objective:closed": ObjectiveClosedEvent;
+		"start:opened": StartOpenedEvent;
+		"loading:failed": LoadingFailedEvent;
+		"loading:retried": LoadingRetriedEvent;
+		"loading:finished": LoadingFinishedEvent;
 		"title:opened": TitleOpenedEvent;
 		"suspend:requested": SuspendRequestedEvent;
 		"suspend:confirmed": SuspendConfirmedEvent;
