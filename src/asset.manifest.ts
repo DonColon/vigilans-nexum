@@ -24,7 +24,7 @@ const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", 
 const weapons = ["sword", "lance", "axe", "bow", "knife", "gauntlet", "battle-staff", "staff"];
 
 /** How high the sheet of each title picture is; all are 640 pixels wide. */
-const TITLE_SHEET_HEIGHTS: Record<(typeof TITLE_STAGES)[number], number> = { 1: 1251, 2: 1312 };
+const TITLE_SHEET_HEIGHTS: Record<(typeof TITLE_STAGES)[number], number> = { 1: 1275, 2: 1287 };
 
 const titlePictures = TITLE_STAGES.flatMap((stage): AssetType[] => [
 	{

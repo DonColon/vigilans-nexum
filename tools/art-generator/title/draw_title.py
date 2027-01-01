@@ -1,7 +1,7 @@
 """The parts of the title screen: the knights above Bellum, what moves around them, and the logo.
 
-The picture grows with the story. Stage 1 shows the children at dawn, stage 2 the same eight as adults on a bright
-morning, in the same places, above a city that is being rebuilt after the war.
+The picture grows with the story. Stage 1 shows the children on a bright morning, stage 2 the same eight as adults
+at sunset, in the same places, above a city that is being rebuilt after the war.
 
 The picture is 640 by 360 pixels and is shown twice as large, so its pixels are as big as those of the maps. Everything
 is lit from behind by the sun, which stands right below the X of the logo. Gold belongs to the thread alone.
@@ -36,20 +36,20 @@ def mix(c, d, t):
 # What changes from one stage to the next. The names become the globals the drawing code uses.
 STAGES = {
     1: dict(
-        STAGE=1,
-        SKY=ramp("141938 1b2249 262d5b 373a6e 504780 70558b 94658f b87a8c d8937f efb183 f9cf98 fee8bd"),
-        SEA=ramp("232c54 2f3862 414572 5b5582 7d688d a47d90 c99589"),
-        ROCK=ramp("0d102b 141737 1c1f45 282a55 3a3765 594b78"),
-        SHADE=rgb("20234a"), HAZE=rgb("b07c8d"), LIGHT=rgb("f3b487"), BRIGHT=rgb("ffe2b0"), LAND=rgb("5c4a7b"), DEEP=rgb("1a1d42"),
-        SMOKE=rgb("e9b9a6"), SUN_Y=197, LAMPS=0.3, LEAVES=0.45, TINT=0.36, DUSK=1, STREET=mix(rgb("20234a"), rgb("b07c8d"), 0.22),
-    ),
-    2: dict(
-        STAGE=2,
+        STAGE=1, DAY=True,
         SKY=ramp("2a4c8c 32599c 3d69ab 4d7db9 6495c6 82add1 a0c2d8 bfd3da d9dfd6 eee6c8 f9edc2 fff7dc"),
         SEA=ramp("28517e 31618e 40749d 5689ab 72a0b8 97b9c3 c2d3cd"),
         ROCK=ramp("1d2340 2b3153 3a4266 4c557a 666f90 8c93aa"),
         SHADE=rgb("3c4775"), HAZE=rgb("a8bccb"), LIGHT=rgb("ffdfa6"), BRIGHT=rgb("fff3d0"), LAND=rgb("5d8480"), DEEP=rgb("2b4a4a"),
         SMOKE=rgb("f4efe2"), SUN_Y=172, LAMPS=0.04, LEAVES=0.16, TINT=0.2, DUSK=0.5, STREET=rgb("77757f"),
+    ),
+    2: dict(
+        STAGE=2, DAY=False,
+        SKY=ramp("141938 1b2249 262d5b 373a6e 504780 70558b 94658f b87a8c d8937f efb183 f9cf98 fee8bd"),
+        SEA=ramp("232c54 2f3862 414572 5b5582 7d688d a47d90 c99589"),
+        ROCK=ramp("0d102b 141737 1c1f45 282a55 3a3765 594b78"),
+        SHADE=rgb("20234a"), HAZE=rgb("b07c8d"), LIGHT=rgb("f3b487"), BRIGHT=rgb("ffe2b0"), LAND=rgb("5c4a7b"), DEEP=rgb("1a1d42"),
+        SMOKE=rgb("e9b9a6"), SUN_Y=197, LAMPS=0.3, LEAVES=0.45, TINT=0.36, DUSK=1, STREET=mix(rgb("20234a"), rgb("b07c8d"), 0.22),
     ),
 }
 
@@ -98,7 +98,7 @@ def draw_sky(a):
     far = np.hypot((x - SUN) * 0.62, y - SUN_Y - 1)
     field = 9.2 * t**1.45 - 1.9 * t * np.minimum(1, np.abs(x - SUN) / 330) + 3.4 * np.exp(-far / 42)
     a[:HORIZON] = dither(field, SKY)
-    if STAGE > 1:
+    if DAY:
         return []
     r, bright = rng("title stars"), []
     for _ in range(95):
@@ -202,7 +202,7 @@ def draw_woods(a):
 
     def leaf(y):
         near = min(1, max(0, (y - 205) / 100))
-        return near, mix(LAND, mix(COLORS["pine"][1 if STAGE == 1 else 3], SHADE, 0.55 if STAGE == 1 else 0.25), near)
+        return near, mix(LAND, mix(COLORS["pine"][3 if DAY else 1], SHADE, 0.25 if DAY else 0.55), near)
 
     for y in range(226, 320):  # the ground of the wood, so that no street shows between the trees
         fill(a, 0, y, round(min(216 - (y - 250) * 0.35, (y - 207) * 5)), y, mix(leaf(y)[1], NIGHT, 0.18))
@@ -260,7 +260,7 @@ def house(a, x, foot, w, far, r, big=False):
     """A house seen from above and from its dark side -> whether its roof lies open to us. far is 1 at the harbour and 0 in front."""
 
     def seen(c, dark=0.5):
-        return mix(mix(mix(c, SHADE, dark * DUSK), HAZE, far * (0.3 + 0.2 * DUSK)), NIGHT, (0.3 if STAGE == 1 else 0.12) * (1 - far))
+        return mix(mix(mix(c, SHADE, dark * DUSK), HAZE, far * (0.3 + 0.2 * DUSK)), NIGHT, (0.12 if DAY else 0.3) * (1 - far))
 
     wall_height = max(2, round(w * (0.42 if not big else 0.55)))
     roof_height = max(3, round(w * (0.5 if not big else 0.42)))
@@ -336,7 +336,7 @@ def town_hall(a):
         fill(a, min(x + 1, x1), eaves, min(x + 1, x1), foot, stone[4])
     for x in range(x0 + 5, x1 - 5, w // 5):
         fill(a, x, eaves + 4, x + 3, eaves + 9, stone[0])
-        fill(a, x + 1, eaves + 3, x + 2, eaves + 9, rgb("ffc978") if STAGE == 1 else mix(SKY[4], NIGHT, 0.35))
+        fill(a, x + 1, eaves + 3, x + 2, eaves + 9, mix(SKY[4], NIGHT, 0.35) if DAY else LAMP)
         fill(a, x, eaves + 6, x + 3, eaves + 6, stone[0])
     for y in range(ridge_line, eaves + 1):
         inset = round((eaves - y) * 0.42) - 2
@@ -900,7 +900,7 @@ def strand(a, points):
     upper, lower = np.roll(mask, 1, 0), np.roll(mask, -1, 0)
     b[mask] = (*GOLD[3], 255)
     b[mask & ~upper] = (*GOLD[4], 255)
-    if STAGE > 1:  # a bright sky needs a deeper gold, and a shadow below it
+    if DAY:  # a bright sky needs a deeper gold, and a shadow below it
         b[np.roll(mask, 1, 0) & ~mask & ~thick] = (*GOLD[0], 150)
         b[mask & ~thick] = (*GOLD[2], 255)
     b[mask & ~upper & thick] = (*GOLD[5], 255)
@@ -934,7 +934,7 @@ class Logo:
     def draw_rising(self, a):
         """The thread rises from the sun, swings below the first letters and runs into the foot of the chi."""
         left, foot = self.left, self.middle + self.sign * 0.42
-        return strand(a, [(SUN, SUN_Y - 8, 1), (SUN - 22, SUN_Y - 15, 1), (SUN - 78, 167 if STAGE == 1 else 158, 1), (left + 6, 157, 1), (left - 10, 148, 1), (left + 14, 142, 1), (SUN - 64, 143, 1.6), (SUN - 33, foot + 1, 2)])
+        return strand(a, [(SUN, SUN_Y - 8, 1), (SUN - 22, SUN_Y - 15, 1), (SUN - 78, 158 if DAY else 167, 1), (left + 6, 157, 1), (left - 10, 148, 1), (left + 14, 142, 1), (SUN - 64, 143, 1.6), (SUN - 33, foot + 1, 2)])
 
     def draw_leaving(self, a):
         """From the other foot of the chi the thread goes on below the last letters."""

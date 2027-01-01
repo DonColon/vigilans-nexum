@@ -143,7 +143,7 @@ def add_city(parts):
         if window.size and (window == window[0, 0]).all() and free[y : y + h, x : x + w].all() and window[0, 0, :3].sum() < 330:
             seen.append((x, y, w, h))
     r.shuffle(seen)
-    early = len(seen) // 3 if title.STAGE == 1 else len(seen)
+    early = len(seen) if title.DAY else len(seen) // 3
     for x, y, w, h in seen[:early]:
         fill(a, x, y, x + w - 1, y + h - 1, title.LAMP)
     parts.add("city", [a])
