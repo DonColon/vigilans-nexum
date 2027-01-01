@@ -8,6 +8,7 @@ import { WeaponType } from "../../src/game/units/content/UnitCatalog";
 import { tileCards, unitCards } from "../../tools/artboard/catalog";
 import { CAST, GROUNDS, SCENES } from "../../tools/artboard/scenes";
 import { SEQUENCES } from "../../tools/soundboard/sequences";
+import { MUSIC_LIST_ASSET, musicAsset, MusicId, musicLoop } from "../../src/game/sound/content/Music";
 import { soundAsset, soundFiles, SoundId } from "../../src/game/sound/content/Sounds";
 import { bodyOf, isFigure, SpriteAssets } from "../../src/game/units/content/SpriteLayers";
 import { MapTheme } from "../../src/game/map/view/MapTheme";
@@ -62,7 +63,8 @@ suite("Generated Assets Test Suite", () => {
 		const { sounds } = read("src/assets/audio/sounds.json") as { sounds: { id: string; files: string[] }[] };
 		const shipped = readdirSync("src/assets/audio", { recursive: true, encoding: "utf8" })
 			.filter((path) => path.endsWith(".mp3"))
-			.map((path) => path.replaceAll("\\", "/").slice(0, -".mp3".length));
+			.map((path) => path.replaceAll("\\", "/").slice(0, -".mp3".length))
+			.filter((path) => !path.startsWith("music/"));
 		const played = Object.values(SEQUENCES as Record<string, [number, string][]>).flatMap((sequence) => sequence.map(([, id]) => id));
 
 		expect(shipped.sort()).toEqual(sounds.flatMap(({ files }) => files).sort());
@@ -74,10 +76,34 @@ suite("Generated Assets Test Suite", () => {
 		const used = Object.values(SoundId);
 		const loaded = Object.values(assetManifest.bundles)
 			.flat()
-			.filter(({ type }) => type === "audio");
+			.filter((asset) => asset.type === "audio" && asset.subtype === "sound");
 
 		expect(used.map((id) => sounds.find((sound) => sound.id === id)?.files)).toEqual(used.map(soundFiles));
 		expect(loaded.map(({ id, url }) => ({ id, url }))).toEqual(used.flatMap(soundFiles).map((file) => ({ id: soundAsset(file), url: `/audio/${file}.mp3` })));
+	});
+
+	test("music.json lists exactly the songs of the soundboard, and the manifest loads the ones the game plays", () => {
+		const { songs } = read("src/assets/audio/music.json") as { songs: { id: string }[] };
+		const written = readdirSync("tools/soundboard/songs").map((file) => file.slice(0, -".song.json".length));
+		const files = readdirSync("src/assets/audio/music").map((file) => file.slice(0, -".mp3".length));
+		const assets = Object.values(assetManifest.bundles).flat();
+
+		// A sketch waits for its export; what was exported has a song and a file.
+		expect(songs.map(({ id }) => id).filter((id) => !written.includes(id))).toEqual([]);
+		expect(files.sort()).toEqual(songs.map(({ id }) => id).sort());
+		expect(assets).toContainEqual({ id: MUSIC_LIST_ASSET, type: "json", url: "/audio/music.json" });
+		expect(assets.filter((asset) => asset.type === "audio" && asset.subtype === "music").map(({ id, url }) => ({ id, url }))).toEqual(
+			Object.values(MusicId).map((id) => ({ id: musicAsset(id), url: `/audio/music/${id}.mp3` }))
+		);
+	});
+
+	test("the loop of a song is as long as its bars", () => {
+		for (const id of Object.values(MusicId)) {
+			const { tempo, beats, bars, loopFrom } = read(`tools/soundboard/songs/${id}.song.json`);
+			const { loopStart, loopEnd } = musicLoop(read("src/assets/audio/music.json"), id);
+
+			expect(loopEnd - loopStart).toBeCloseTo((60 / tempo) * beats * (bars - loopFrom + 1), 2);
+		}
 	});
 
 	test("the artboard shows every tile, every sprite and every map of the tileset", () => {

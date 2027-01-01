@@ -1,5 +1,6 @@
 import { AssetType } from "@/core/assets/Asset";
 import { AssetManifest } from "@/core/assets/AssetManifest";
+import { MUSIC_LIST_ASSET, musicAsset, MusicId } from "@/game/sound/content/Music";
 import { soundAsset, soundFiles, SoundId } from "@/game/sound/content/Sounds";
 import { SPRITE_STEPS, SpriteAssets } from "@/game/units/content/SpriteLayers";
 
@@ -12,6 +13,9 @@ function sprite(id: string, file: string, columns: number, rows: number, frame =
 const sounds = Object.values(SoundId)
 	.flatMap(soundFiles)
 	.map((file): AssetType => ({ id: soundAsset(file), type: "audio", subtype: "sound", url: `/audio/${file}.mp3` }));
+
+/** The songs the game plays, for the "music" channel. */
+const music = Object.values(MusicId).map((id): AssetType => ({ id: musicAsset(id), type: "audio", subtype: "music", url: `/audio/music/${id}.mp3` }));
 
 /** Bodies of the classes and heads the units and placements name, and a weapon for each weapon type. */
 const bodies = ["citizen", "red-soldier_armored-knight"];
@@ -114,6 +118,9 @@ const assetManifest: AssetManifest = {
 			// Made by tools/sound-generator; which ones, and when they are heard, is
 			// src/game/sound.
 			...sounds,
+			// The songs, and the list that says where each of them wraps.
+			{ id: MUSIC_LIST_ASSET, type: "json", url: "/audio/music.json" },
+			...music,
 			// The game's rulebook: the shared catalogs every unit sheet resolves
 			// against. Seeded into the catalog registry by the UnitsFeature - see
 			// src/game/units/content/UnitCatalog.ts.

@@ -1,6 +1,7 @@
 import { byId, contextOf, element, messageOf } from "./page";
 import { createRequests } from "./requests";
 import { type Cue, PACES, SEQUENCES } from "./sequences";
+import { createSongs } from "./songs";
 
 /** An entry of src/assets/audio/sounds.json. */
 interface Sound {
@@ -111,6 +112,7 @@ function fail(error: unknown) {
 let chosen = Object.keys(SEQUENCES)[0];
 let run: { sources: AudioBufferSourceNode[]; frame: number } | null = null;
 let request = 0;
+let songs: { stop: () => void } | null = null;
 
 const lengthOf = ([, id]: Cue) => soundOf(id).duration;
 const endOf = (sequence: Cue[]) => Math.max(...sequence.map((entry) => entry[0] + lengthOf(entry)));
@@ -147,6 +149,7 @@ function stop() {
 
 async function start() {
 	stop();
+	songs?.stop();
 	const mine = request;
 	const sequence = SEQUENCES[chosen];
 	byId("play").textContent = "Loading";
@@ -303,3 +306,35 @@ byId("search").oninput = filterSounds;
 byId("copy").onclick = copyFeedback;
 drawTimeline();
 saveNotes();
+
+// --- The two pages ---
+
+/** The songs are set up when they are first looked at: their grid needs its place on the page. */
+let preparing: Promise<unknown> | null = null;
+
+function showPage() {
+	const page = location.hash === "#songs" ? "songs" : "sounds";
+	for (const button of document.querySelectorAll<HTMLButtonElement>("#pages button")) button.ariaPressed = String(button.dataset.page === page);
+	byId("sounds-page").hidden = byId("sounds-head").hidden = page !== "sounds";
+	byId("songs-page").hidden = page !== "songs";
+	stop();
+	songs?.stop();
+
+	if (page === "songs") {
+		preparing ??= createSongs({
+			start: async () => {
+				const audio = await startAudio();
+				if (!playback) throw new Error("The audio has not started");
+				return { audio, output: playback.output };
+			},
+			quiet: stop
+		}).then(
+			(created) => (songs = created),
+			(error) => (byId("song-none").textContent = `The songs could not be read: ${messageOf(error)}`)
+		);
+	}
+}
+
+for (const button of document.querySelectorAll<HTMLButtonElement>("#pages button")) button.onclick = () => (location.hash = button.dataset.page ?? "");
+window.addEventListener("hashchange", showPage);
+showPage();

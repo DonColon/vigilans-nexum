@@ -23,7 +23,7 @@ A tactical RPG in TypeScript on a framework of its own, together with its design
 | A new mechanic, screen or command in the game | `create-game-feature` |
 | Units, items, maps, conversations and other content | `add-content` |
 | A `Level sketch:` from the level editor: build the level | `levelcraft` for its page, then `add-content` |
-| Feedback from the soundboard: change or add sounds | `soundboard` |
+| Feedback from the soundboard: change or add sounds; a `Song sketch:` | `soundboard` |
 | Feedback from the artboard: change or add tiles, sprites, sample maps | `artboard` |
 | Interface text | `i18n-sync` |
 | Specs | `write-feature-spec` |
