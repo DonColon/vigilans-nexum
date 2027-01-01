@@ -1,4 +1,3 @@
-import { Color } from "@/core/graphics/color/Color";
 import { Dimension } from "@/core/math/geometry/Dimension";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { UITheme } from "@/game/ui/view/UITheme";
@@ -7,13 +6,6 @@ import { UITheme } from "@/game/ui/view/UITheme";
  * Where the options screen sits and how wide its two columns are: the setting's
  * name down the left, what it is on down the right.
  */
-
-/**
- * Painted under the panel before its frame goes on, for the same reason the army
- * list has one: the Kenney panel body is slightly translucent, which a busy map
- * shows straight through.
- */
-export const OPTIONS_PLATE = Color.hex("#141a26fa");
 
 /** Width of the panel - wide enough for a long setting name beside a long value. */
 export const OPTIONS_WIDTH = 720;

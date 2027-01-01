@@ -4,7 +4,7 @@ import { Graphics } from "@/core/graphics/rendering/Graphics";
 import { TextAlign } from "@/core/graphics/styles/text/TextAlign";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { MenuData, MenuStyle } from "@/game/ui/components/MenuComponent";
-import { BADGE_DIAMETER, drawBadge, drawDivider, drawMenuFrame, drawMenuHighlight, drawPanel, drawText } from "@/game/ui/view/UIPanel";
+import { BADGE_DIAMETER, drawBadge, drawMenuFrame, drawMenuHighlight, drawPanel, drawText } from "@/game/ui/view/UIPanel";
 import { BARE_ROW_GAP, bareRowPitch } from "@/game/ui/view/UILayout";
 import { UITheme } from "@/game/ui/view/UITheme";
 
@@ -30,7 +30,6 @@ export function drawMenu(graphics: Graphics, assets: AssetStorage, data: MenuDat
 	if (hasTitle) {
 		drawText(graphics, data.title, x + box.getWidth() / 2, slotTop + UITheme.lineHeight / 2, { font: UITheme.name, color: UITheme.menuTitle, align: TextAlign.CENTER });
 		slotTop += UITheme.lineHeight;
-		drawDivider(graphics, assets, x + UITheme.padding, slotTop, box.getWidth() - 2 * UITheme.padding);
 		slotTop += UITheme.padding / 2;
 	}
 

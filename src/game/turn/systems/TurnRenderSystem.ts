@@ -12,6 +12,7 @@ import { hudOnRight, hudPlateX, TILE_INFO_BOTTOM } from "@/game/map/view/TileInf
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
 import { TurnComponent } from "@/game/turn/components/TurnComponent";
 import { TurnHud, turnDigits } from "@/game/turn/view/TurnHud";
+import { drawPanel } from "@/game/ui/view/UIPanel";
 
 /**
  * Draws the turn counter from `kenney-1bit` digit tiles, in the screen's top-left
@@ -64,7 +65,8 @@ export class TurnRenderSystem extends MapRenderSystem {
 		// height is fixed, so this never shifts as the cursor moves.
 		const plateY = TILE_INFO_BOTTOM;
 
-		graphics.fillColor(TurnHud.plate).fillRoundRectangle(new Rectangle(plateX, plateY, width, height), TurnHud.radius);
+		drawPanel(graphics, this.assetStorage, new Rectangle(plateX, plateY, width, height));
+		graphics.fontStyle(TurnHud.labelFont);
 
 		const y = plateY + TurnHud.padding;
 

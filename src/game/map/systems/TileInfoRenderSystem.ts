@@ -1,14 +1,17 @@
+import { AssetStorage } from "@/core/assets/AssetStorage";
 import { Query } from "@/core/ecs/Query";
 import { Color } from "@/core/graphics/color/Color";
 import { Graphics } from "@/core/graphics/rendering/Graphics";
 import { TextAlign, TextAlignType } from "@/core/graphics/styles/text/TextAlign";
 import { TextBaseline } from "@/core/graphics/styles/text/TextBaseline";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
+import { GameCoreService } from "@/core/service/GameCoreService";
 import { CursorComponent } from "@/game/map/components/CursorComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
 import { hudOnRight, hudPlateX, terrainName, tileInfoRows, TileInfoHud, TILE_INFO_HEIGHT } from "@/game/map/view/TileInfoHud";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
+import { drawPanel } from "@/game/ui/view/UIPanel";
 
 /**
  * Draws the terrain readout in the top-left corner of the screen, wherever the
@@ -21,6 +24,9 @@ import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
  * place the turn counter sits, directly underneath it.
  */
 export class TileInfoRenderSystem extends MapRenderSystem {
+	@GameCoreService(AssetStorage)
+	private assetStorage!: AssetStorage;
+
 	public initialize(): this {
 		this.queries = {
 			cursors: new Query({ allowlist: [CursorComponent, GridPositionComponent] }),
@@ -62,7 +68,7 @@ export class TileInfoRenderSystem extends MapRenderSystem {
 		const plateX = hudPlateX(this.display.getViewportDimension().width, width, onRight);
 		const plateY = TileInfoHud.inset;
 
-		graphics.fillColor(TileInfoHud.plate).fillRoundRectangle(new Rectangle(plateX, plateY, width, TILE_INFO_HEIGHT), TileInfoHud.radius);
+		drawPanel(graphics, this.assetStorage, new Rectangle(plateX, plateY, width, TILE_INFO_HEIGHT));
 
 		const left = plateX + TileInfoHud.padding;
 		const right = plateX + width - TileInfoHud.padding;

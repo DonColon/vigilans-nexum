@@ -25,14 +25,6 @@ export interface RosterColumn {
 	value: (unit: UnitData) => string;
 }
 
-/**
- * Painted under the panel before its frame goes on. The Kenney panel body is a
- * touch translucent, which reads well on a menu a few rows tall and does not at
- * all on a table this wide - the map behind it competes with the numbers. A
- * solid plate first, the ornate frame over it, and the columns stay readable.
- */
-export const ROSTER_PLATE = Color.hex("#141a26fa");
-
 /** The rule under the heading row, separating the headings from the numbers. */
 export const ROSTER_RULE = Color.hex("#c8a86e66");
 

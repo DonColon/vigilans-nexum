@@ -6,6 +6,7 @@ import { TextAlign, TextAlignType } from "@/core/graphics/styles/text/TextAlign"
 import { TextBaseline } from "@/core/graphics/styles/text/TextBaseline";
 import { GameStateManager } from "@/core/GameStateManager";
 import { Polygon } from "@/core/math/geometry/Polygon";
+import { Line } from "@/core/math/geometry/Line";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { Vector2D } from "@/core/math/geometry/Vector2D";
 import { GameCoreService } from "@/core/service/GameCoreService";
@@ -21,6 +22,8 @@ import { UnitCard, UnitCardBar, unitCardHeight, unitCardLines, unitCardPlacement
 import { UnitComponent } from "@/game/units/components/UnitComponent";
 import { drawUnitPortrait } from "@/game/units/view/UnitToken";
 import { unitAt } from "@/game/units/rules/UnitLookup";
+import { drawPanel } from "@/game/ui/view/UIPanel";
+import { UITheme } from "@/game/ui/view/UITheme";
 
 /**
  * Draws the hover card over whichever unit the map cursor is resting on - a
@@ -102,7 +105,7 @@ export class UnitCardRenderSystem extends MapRenderSystem {
 		const graphics = this.display.getLayer("ui");
 		const { x, y } = card.getPosition();
 
-		graphics.fillColor(UnitCard.plate).fillRoundRectangle(card, UnitCard.radius);
+		drawPanel(graphics, this.assetStorage, card);
 		this.renderArrow(graphics, card, below, anchorX);
 
 		// The token on the left, centred on the name and class lines beside it.
@@ -161,16 +164,19 @@ export class UnitCardRenderSystem extends MapRenderSystem {
 	/**
 	 * The arrow from the plate to the token: a small triangle off the bottom edge
 	 * pointing down at the tile - or off the top edge pointing up, when the card
-	 * had to go under the unit. Filled in the plate colour so the two read as one
-	 * bubble; its base overlaps the plate by a pixel so no seam shows.
+	 * had to go under the unit. Filled in the panel's colour and edged like it, so
+	 * the two read as one bubble; its base opens the border where it meets it.
 	 */
 	private renderArrow(graphics: Graphics, card: Rectangle, below: boolean, anchorX: number): void {
 		const { width, height } = UnitCard.arrow;
 		const { y } = card.getPosition();
-		const base = below ? y + 1 : y + card.getHeight() - 1;
+		const base = below ? y + 2 : y + card.getHeight() - 2;
 		const tip = below ? y - height : y + card.getHeight() + height;
 
-		graphics.fillColor(UnitCard.plate).fillPolygon(new Polygon([new Vector2D(anchorX - width / 2, base), new Vector2D(anchorX + width / 2, base), new Vector2D(anchorX, tip)]));
+		graphics.fillColor(UITheme.panelFill).fillPolygon(new Polygon([new Vector2D(anchorX - width / 2, base), new Vector2D(anchorX + width / 2, base), new Vector2D(anchorX, tip)]));
+		graphics.strokeColor(UITheme.panelEdge).lineStyle({ width: 2 });
+		graphics.drawLine(new Line(anchorX - width / 2, base, anchorX, tip));
+		graphics.drawLine(new Line(anchorX + width / 2, base, anchorX, tip));
 	}
 
 	/** A bar: a dark border, the empty track, then the fill - the token's own HP bar, wider. */

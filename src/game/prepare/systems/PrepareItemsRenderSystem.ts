@@ -20,7 +20,7 @@ import { EMPTY_SLOT, tradeSlots } from "@/game/trade/view/TradeScreen";
 import { MenuComponent } from "@/game/ui/components/MenuComponent";
 import { MenuState } from "@/game/ui/states/MenuState";
 import { menuRowColor } from "@/game/ui/view/UIMenuPanel";
-import { BADGE_DIAMETER, drawBadge, drawDivider, drawMenuHighlight, drawPanel, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
+import { BADGE_DIAMETER, drawBadge, drawMenuHighlight, drawPanel, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
 import { UITheme } from "@/game/ui/view/UITheme";
 import { InventoryEntry, UnitComponent, UnitData } from "@/game/units/components/UnitComponent";
 
@@ -188,7 +188,6 @@ export class PrepareItemsRenderSystem extends RenderSystem {
 
 		drawText(graphics, panel.title, x + box.getWidth() / 2, slotTop + UITheme.lineHeight / 2, { font: UITheme.name, color: UITheme.menuTitle, align: TextAlign.CENTER });
 		slotTop += UITheme.lineHeight;
-		drawDivider(graphics, this.assetStorage, x + UITheme.padding, slotTop, box.getWidth() - 2 * UITheme.padding);
 		slotTop += UITheme.padding / 2;
 
 		// The cursor sits a couple of pixels in from the panel keyline, so its

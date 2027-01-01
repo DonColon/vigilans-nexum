@@ -17,7 +17,6 @@ export type { StatusCommandContext } from "@/game/status/commands/StatusCommands
 export {
 	STATUS_COLUMNS,
 	STATUS_COLUMN_ORDER,
-	STATUS_PLATE,
 	NO_VALUE,
 	EMPTY_SLOT,
 	statusPanel,

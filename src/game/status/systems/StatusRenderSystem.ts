@@ -35,7 +35,6 @@ import {
 	STATUS_BAR_HEIGHT,
 	STATUS_BAR_TRACK,
 	STATUS_HP_FILL,
-	STATUS_PLATE,
 	STATUS_RULE,
 	STATUS_TOKEN_RADIUS
 } from "@/game/status/view/StatusScreen";
@@ -97,8 +96,6 @@ export class StatusRenderSystem extends RenderSystem {
 		const graphics = this.display.getLayer("ui");
 		const panel = statusPanel(this.display.getViewportDimension());
 
-		// Solid plate first, the ornate frame over it - see STATUS_PLATE.
-		graphics.fillColor(STATUS_PLATE).fillRectangle(panel);
 		drawPanel(graphics, this.assetStorage, panel);
 
 		const { x, y } = panel.getPosition();
