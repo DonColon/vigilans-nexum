@@ -13,7 +13,7 @@ With ids behind it, the script exports only those sounds: `export_sounds.py hit/
 | File | Content |
 |---|---|
 | `lib.py` | building blocks: signals, instruments, materials, `finish()` for reverb and level |
-| `interface.py`, `combat.py`, `magic.py`, `reactions.py`, `nexus.py` | the recipes, one function per sound |
+| `interface.py`, `combat.py`, `magic.py`, `reactions.py`, `nexus.py`, `scenes.py` | the recipes, one function per sound |
 | `export_sounds.py` | writes the files and `sounds.json` |
 | `export_songs.py` | plays the songs of `tools/soundboard/songs`, writes `music/` and `music.json` |
 | `instruments.py` | the instruments songs are played on |

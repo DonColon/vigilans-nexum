@@ -1,10 +1,22 @@
 {
  "songs": [
   {
+   "id": "after-the-storm",
+   "title": "After the storm",
+   "loopStart": 20.2381,
+   "loopEnd": 126.9048
+  },
+  {
    "id": "battle-map",
    "title": "Battle map",
    "loopStart": 19.5455,
    "loopEnd": 121.3636
+  },
+  {
+   "id": "burning-bellum",
+   "title": "Burning Bellum",
+   "loopStart": 11.3158,
+   "loopEnd": 106.0526
   },
   {
    "id": "friendly-duel",

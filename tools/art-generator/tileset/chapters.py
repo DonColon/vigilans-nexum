@@ -2,6 +2,7 @@
 moving an obstacle inside a battle's area changes the fight, see wiki/design/levels/ and test/game/campaign/Level01.spec.ts.
 """
 
+from atlas import PLACES, tile_index
 from maps import Map
 
 COBBLES = [f"cobble{i}" for i in range(6)]
@@ -9,9 +10,9 @@ GRASS = ["grass0", "grass1", "grass2", "grass3"]
 LEVEL_01 = "design/levels/Level-01-Every-End.md"
 
 
-def market_square():
+def market_square(lay_out=Map, name="market_square", title="Bellum – market square", tint=(255, 244, 222)):
     """Fights 1 and 2. The battle takes columns and rows 7 to 23, everything around it is backdrop."""
-    m = Map("market_square", 31, 31, COBBLES, "Bellum – market square", (255, 244, 222), LEVEL_01)
+    m = lay_out(name, 31, 31, COBBLES, title, tint, LEVEL_01)
     # town hall, its door above the leader's tile
     m.house(
         "bellum",
@@ -230,4 +231,140 @@ def bellum_orphanage_war():
     return m
 
 
-CHAPTERS = [market_square, bellum_orphanage_war]
+def bellum_burning_streets():
+    """No battle, only a scene: the way from the market to the orphanage. Two streets, joined by two alleys,
+    and each street is blocked once, so the children have to change over and back."""
+    m = Map(
+        "bellum_burning_streets",
+        46,
+        20,
+        ["cobble0", "cobble1", "cobble_moss0", "cobble2", "cobble_moss1"],
+        "Bellum – the burning streets",
+        (214, 176, 178),
+        LEVEL_01,
+    )
+    chimney = lambda i: [("chimney", i, 0)]  # noqa: E731
+    # north of the upper street
+    for n, (x, w) in enumerate(((0, 6), (6, 5), (11, 7), (18, 6), (24, 6), (30, 5), (35, 6), (41, 5))):
+        m.house("ruin" if n % 2 else "bellumalt" if n % 4 else "bellum", x, 0, w, 2, 2, 1 + n % 3, extras=chimney(1 + n % 3))
+    # between the streets, with the alleys at 13 to 15 and 30 to 32
+    for n, (x, w) in enumerate(((0, 6), (6, 7), (16, 7), (23, 7), (33, 6), (39, 7))):
+        m.house("bellum" if n in (0, 4) else "ruin" if n % 2 else "bellumalt", x, 8, w, 2, 2, 2 + n % 3, extras=chimney(1 + n % 4))
+    # south of the lower street
+    for n, (x, w) in enumerate(((0, 7), (7, 6), (13, 7), (20, 6), (26, 7), (33, 6), (39, 7))):
+        m.house("ruin" if n % 2 == 0 else "bellumalt", x, 16, w, 2, 2, 2 + n % 3, extras=chimney(1 + n % 3))
+    # the lower street is buried under a house, the upper one closed by burning carts
+    for y in (12, 13, 14, 15):
+        for x in (18, 19, 20):
+            m.obj(["rubble_dark", "wreckage", "rubble_cobble"], x, y)
+    for x, y in ((36, 5), (36, 7)):
+        m.obj("cart", x, y)
+    m.obj("barrels", 38, 5)
+    for n, x, y in (
+        ("rubble_cobble", 5, 14),
+        ("crates", 8, 12),
+        ("rubble_dark", 11, 15),
+        ("wreckage", 23, 7),
+        ("rubble_cobble", 27, 4),
+        ("rubble_dark", 14, 9),
+        ("cart_empty", 3, 4),
+        ("sacks", 33, 15),
+        ("rubble_cobble", 38, 14),
+        ("rubble_dark", 31, 10),
+    ):
+        m.obj(n, x, y)
+    fires = (
+        # what blocks the way
+        *((19, y) for y in (12, 13, 14, 15)),
+        *((36, y) for y in (4, 5, 6, 7)),
+        (18, 13),
+        (20, 14),
+        (37, 5),
+        (37, 7),
+        # the houses
+        *((2, 1), (4, 3), (7, 0), (9, 2), (12, 1), (16, 3), (19, 0), (22, 2), (25, 1), (28, 3), (32, 0), (33, 2), (37, 1), (40, 3), (43, 0), (44, 2)),
+        *((1, 9), (4, 8), (8, 9), (11, 11), (17, 8), (21, 10), (20, 9), (24, 9), (28, 8), (26, 11), (34, 9), (37, 11), (41, 8), (44, 10)),
+        *((3, 17), (5, 16), (9, 18), (14, 16), (17, 17), (22, 18), (24, 16), (28, 17), (31, 16), (35, 18), (40, 17), (43, 16)),
+        # the streets, by their edges
+        *((6, 15), (10, 12), (24, 4), (18, 7), (27, 7), (42, 15), (35, 12), (1, 7)),
+    )
+    for x, y in fires:
+        m.obj("blaze", x, y)
+        m.light(x, y, 2.4, (255, 150, 70), 0.22, 0.45)
+    return m
+
+
+class Ruined(Map):
+    """Lays a place out as it is after the war: the houses burnt out, the stalls in pieces, the trees bare."""
+
+    REMAINS = ["rubble_dark", "wreckage", "rubble_cobble"]
+    GONE = {"street_lantern": None, "cart": "wreckage", "cart_empty": "wreckage"}
+
+    def house(self, style, x, y, w, roof=2, storeys=2, door=None, arcade=(), extras=()):
+        kept = [(name, i, j) for name, i, j in extras if name in ("chimney", "dormer")]
+        super().house("ruin", x, y, w, roof, storeys, door, arcade, kept)
+
+    def tree(self, names, x, y):
+        super().tree("tree_burnt" if (x + y) % 2 else "tree_dead", x, y)
+
+    def obj(self, names, x, y):
+        name = names if isinstance(names, str) else names[0]
+        if name.startswith("market_stall"):
+            for i, j in ((0, 0), (1, 0), (0, 1), (1, 1)):
+                super().obj(self.REMAINS[(x + i + 2 * (y + j)) % 3], x + i, y + j)
+        elif name.startswith("tree_small"):
+            super().obj("stump", x, y)
+        elif name.startswith("bush"):
+            super().obj("bush_dry0" if "bush_dry0" in PLACES else "bush_dry", x, y)
+        elif name in self.GONE:
+            if self.GONE[name]:
+                super().obj(self.GONE[name], x, y)
+        elif name in ("crates", "barrels", "barrel", "amphorae", "fruit_crate", "crate", "sacks"):
+            super().obj(self.REMAINS[(x + y) % 3], x, y)
+        else:
+            super().obj(names, x, y)
+
+
+def bellum_ruins():
+    """No battle, only a scene: the market square on the morning after."""
+    m = market_square(Ruined, "bellum_ruins", "Bellum – the morning after", (226, 220, 232))
+    park = [(x, y) for y in range(12, 19) for x in range(12, 19) if abs(x - 15) + abs(y - 15) < 5]
+    m.autotile("scorch", park)
+    for x, y in ((11, 11), (20, 14), (9, 15), (22, 19), (13, 10), (18, 23), (12, 24), (10, 6)):
+        m.obj(Ruined.REMAINS[(x + y) % 3], x, y)
+    for x, y in ((3, 2), (28, 8), (12, 4), (26, 24)):
+        m.obj("blaze", x, y)
+        m.light(x, y, 2.4, (255, 150, 70), 0.3, 0.45)
+    return m
+
+
+def bellum_bunker():
+    """No battle, only a scene: one of the old bunkers under the town, where the orphans wait for the morning."""
+    m = Map("bellum_bunker", 29, 17, [f"darkfloor{i}" for i in range(4)], "Bellum – a bunker under the town", (120, 118, 146), LEVEL_01)
+    room = m.cells((7, 5, 21, 12), (9, 13, 19, 13))
+    solid = m.cells((0, 0, 28, 16)) - room
+    m.autotile("crown_dark", solid)
+    for x in range(7, 22):
+        part = "_doorway" if x == 14 else "_holder" if x in (10, 18) else "_crack" if x in (8, 16) else ""
+        m.put(x, 5, tile_index(f"inner_wall_dark{part}"))
+        if part == "_holder":
+            m.obj("torch", x, 5)
+            m.light(x, 5.4, 4.6, (255, 170, 90), 0.85, 0.3)
+    for n, x, y in (
+        ("bed", 7, 7),
+        ("bed", 7, 10),
+        ("bed", 21, 7),
+        ("crates", 19, 6),
+        ("barrels", 8, 6),
+        ("sacks", 20, 11),
+        ("crate", 9, 13),
+        ("pillar_dark_broken", 11, 6),
+        ("straw_bale", 21, 12),
+    ):
+        m.obj(n, x, y)
+    m.obj("campfire", 14, 11)
+    m.light(14, 11, 4.2, (255, 160, 80), 0.8, 0.45)
+    return m
+
+
+CHAPTERS = [market_square, bellum_orphanage_war, bellum_burning_streets, bellum_bunker, bellum_ruins]
