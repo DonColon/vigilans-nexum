@@ -11,6 +11,9 @@
 		throw new Error("window.game is missing - run the dev server (npm start), not a production build");
 	}
 
+	// The user hears this machine: a test makes no sound. Nothing of it is stored.
+	game.audioDevice.mute();
+
 	const key = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true }));
 	const frames = (n = 1, elapsed = 16) => {
 		for (let i = 0; i < n; i++) game.step(elapsed);
