@@ -16,16 +16,16 @@ import { ObjectiveComponent, Outcome } from "@/game/objective/components/Objecti
  */
 export class CutsceneCueSystem extends UpdateSystem {
 	@GameCoreService(AssetStorage)
-	private assets!: AssetStorage;
+	private readonly assets!: AssetStorage;
 
 	@GameCoreService(EventBus)
-	private events!: EventBus;
+	private readonly events!: EventBus;
 
 	@GameCoreService(GameStateManager)
-	private stateManager!: GameStateManager;
+	private readonly stateManager!: GameStateManager;
 
 	@GameCoreService(World)
-	private world!: World;
+	private readonly world!: World;
 
 	public initialize(): this {
 		return this;

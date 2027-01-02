@@ -34,13 +34,13 @@ export class CutsceneState extends GameState {
 	protected commands = [...cutsceneCommands];
 
 	@GameCoreService(World)
-	private world!: World;
+	private readonly world!: World;
 
 	@GameCoreService(AssetStorage)
-	private assets!: AssetStorage;
+	private readonly assets!: AssetStorage;
 
 	@GameCoreService(EventBus)
-	private events!: EventBus;
+	private readonly events!: EventBus;
 
 	private pending: CutsceneRequest | null = null;
 	private steps: CutsceneStep[] = [];

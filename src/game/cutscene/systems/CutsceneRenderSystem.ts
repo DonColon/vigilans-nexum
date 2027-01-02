@@ -24,7 +24,7 @@ import { UnitTheme } from "@/game/units/view/UnitTheme";
  */
 export class CutsceneRenderSystem extends MapRenderSystem {
 	@GameCoreService(AssetStorage)
-	private assets!: AssetStorage;
+	private readonly assets!: AssetStorage;
 
 	/** Milliseconds the scenes have been drawn for - the clock the figures breathe by. */
 	private time = 0;

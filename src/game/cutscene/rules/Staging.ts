@@ -98,7 +98,7 @@ export function begun(scene: CutsceneData, step: CutsceneStep): CutsceneData {
 		case "tremble":
 			return change(step.actors, () => ({ trembling: step.duration }));
 		case "together":
-			return step.steps.reduce<CutsceneData>(begun, scene);
+			return step.steps.reduce<CutsceneData>((staged, part) => begun(staged, part), scene);
 		default:
 			return scene;
 	}

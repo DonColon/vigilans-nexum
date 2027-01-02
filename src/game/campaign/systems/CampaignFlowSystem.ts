@@ -328,7 +328,8 @@ export class CampaignFlowSystem extends ReactiveSystem {
 	private openSlots(purpose: SlotPurpose): void {
 		const slots = Array.from({ length: SAVE_SLOTS }, (_, index) => this.summarize(index + 1));
 		const goingOn = slots.findIndex((slot) => !slot.empty && !slot.ended);
-		const wanted = purpose === SlotPurpose.NEW_GAME ? slots.findIndex((slot) => slot.empty) : goingOn >= 0 ? goingOn : slots.findIndex((slot) => !slot.empty);
+		const taken = goingOn >= 0 ? goingOn : slots.findIndex((slot) => !slot.empty);
+		const wanted = purpose === SlotPurpose.NEW_GAME ? slots.findIndex((slot) => slot.empty) : taken;
 
 		if (purpose === SlotPurpose.SAVE) {
 			const own = (this.world.entityWith(CampaignComponent)?.getComponent(CampaignComponent).read().slot ?? CAMPAIGN_SLOT) - 1;

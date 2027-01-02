@@ -25,19 +25,19 @@ import { DialogState } from "@/game/ui/states/DialogState";
  */
 export class CutsceneSystem extends UpdateSystem {
 	@GameCoreService(GameStateManager)
-	private stateManager!: GameStateManager;
+	private readonly stateManager!: GameStateManager;
 
 	@GameCoreService(EventBus)
-	private events!: EventBus;
+	private readonly events!: EventBus;
 
 	@GameCoreService(World)
-	private world!: World;
+	private readonly world!: World;
 
 	@GameCoreService(Display)
-	private display!: Display;
+	private readonly display!: Display;
 
 	@GameCoreService(I18nService)
-	private i18n!: I18nService;
+	private readonly i18n!: I18nService;
 
 	public initialize(): this {
 		return this;

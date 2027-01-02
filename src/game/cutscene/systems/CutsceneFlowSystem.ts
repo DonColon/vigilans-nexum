@@ -33,10 +33,10 @@ import { Outcome } from "@/game/objective/components/ObjectiveComponent";
  */
 export class CutsceneFlowSystem extends ReactiveSystem {
 	@GameCoreService(AssetStorage)
-	private assets!: AssetStorage;
+	private readonly assets!: AssetStorage;
 
 	@GameCoreService(I18nService)
-	private i18n!: I18nService;
+	private readonly i18n!: I18nService;
 
 	/** The scenario whose opening is still to be played, or "". */
 	private awaited = "";
