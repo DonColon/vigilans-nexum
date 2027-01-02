@@ -46,7 +46,7 @@ The game puts the layers together in `src/game/units` (`content/SpriteLayers.ts`
 Mount, body, head and weapon as separate layers (paper doll), all 48 × 48. The [unit builder](../../unit-builder/README.md) shows them assembled.
 
 - The **body** and the **mount** come from the class, the **head** and skin tone from the figure, the **weapon** from the equipment.
-- There are: citizen, 18 base classes, 29 master classes, plus the classes between them that are drawn so far (`BETWEEN` in `masters.py`). 28 heads of playable figures, one of the red soldier, 8 heads for enemies, 20 weapons, 5 mounts.
+- There are: citizen, 18 base classes, 29 master classes, plus the classes between them that are drawn so far (`BETWEEN` in `masters.py`). 28 heads of playable figures and 3 of them as children, 4 of the rich children of chapter 1 (`RICH_CHILDREN` in `roster.py`, each with clothes of its own), one of the red soldier, 8 heads for enemies, 20 weapons, 5 mounts.
 - **Master bodies of their own** (`uniques` in `modular.json`): Dardan and Hasan have a variant for each of the 29 master classes, Tifa for Divine Monk, Aylin for Celestial Valkyrie. `paths` holds the fixed class paths of Tifa and Aylin.
 - **Class clothes in fixed colours**, whatever the side: `OWN_BODIES` and `OWN_HEADS` in `masters.py`. The red soldier wears them as an Armored Knight.
 - A class is drawn as layers only, never as a finished figure in every team colour.

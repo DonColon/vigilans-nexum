@@ -3,10 +3,11 @@ import { Color } from "@/core/graphics/color/Color";
 import { Graphics } from "@/core/graphics/rendering/Graphics";
 import { Circle } from "@/core/math/geometry/Circle";
 import { Line } from "@/core/math/geometry/Line";
+import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { Vector2D } from "@/core/math/geometry/Vector2D";
-import { UnitData, UnitFaction } from "@/game/units/components/UnitComponent";
+import { UnitFaction } from "@/game/units/components/UnitComponent";
 import { WeaponType } from "@/game/units/content/UnitCatalog";
-import { spritePortrait, unitSprite } from "@/game/units/view/UnitSprite";
+import { Appearance, bustBackdrop, drawBust, spritePortrait, unitSprite } from "@/game/units/view/UnitSprite";
 import { UnitTheme } from "@/game/units/view/UnitTheme";
 
 /**
@@ -29,7 +30,7 @@ export function drawUnitToken(graphics: Graphics, faction: UnitFaction, weapon: 
  * The unit in the corner of a window: head and shoulders of its figure on a
  * disc in the colour of its side, or the plain token when it has no figure.
  */
-export function drawUnitPortrait(graphics: Graphics, assets: AssetStorage, unit: UnitData, centre: Vector2D, radius: number): void {
+export function drawUnitPortrait(graphics: Graphics, assets: AssetStorage, unit: Appearance, centre: Vector2D, radius: number): void {
 	const sprite = unitSprite(assets, unit);
 
 	if (sprite === null) {
@@ -41,6 +42,23 @@ export function drawUnitPortrait(graphics: Graphics, assets: AssetStorage, unit:
 	graphics.imageSmoothing();
 	graphics.drawImage(spritePortrait(sprite, radius), Math.round(centre.x - radius), Math.round(centre.y - radius));
 	drawRing(graphics, unit.faction, centre, radius);
+}
+
+/** The unit in a textbox: head, shoulders and chest before a quiet backdrop, or the plain token when it has no figure. */
+export function drawUnitBust(graphics: Graphics, assets: AssetStorage, unit: Appearance, bounds: Rectangle): void {
+	const sprite = unitSprite(assets, unit);
+
+	const { x, y } = bounds.getPosition();
+
+	graphics.drawImage(bustBackdrop(bounds.getWidth(), bounds.getHeight()), x, y);
+
+	if (sprite === null) {
+		const centre = new Vector2D(x + bounds.getWidth() / 2, y + bounds.getHeight() / 2);
+		drawUnitToken(graphics, unit.faction, unit.weapon?.type ?? null, centre, bounds.getWidth() / 3);
+		return;
+	}
+
+	drawBust(graphics, sprite, bounds);
 }
 
 function drawDisc(graphics: Graphics, faction: UnitFaction, centre: Vector2D, radius: number): void {

@@ -10,6 +10,8 @@ export interface ChapterCardData extends JsonSchema {
 	title: string;
 	/** Asset id of the tile map the battle is fought on. */
 	map: string;
+	/** The chapter is only announced: the title screen follows its card, not a battle. */
+	upcoming: boolean;
 	/** Milliseconds the card has been up; `CampaignSystem` advances it. */
 	elapsed: number;
 	/** The player has pressed on it, once it was up long enough to be read. */
@@ -17,7 +19,7 @@ export interface ChapterCardData extends JsonSchema {
 }
 
 /**
- * The chapter card - "Chapter 2 / ...Is A New Beginning" on a dark screen,
+ * The chapter card - "Chapter 2 / ...Is A New Beginning" on a night sky,
  * held until the player presses, and then the battle. One at a time, on its
  * own entity, created by [[ChapterCardState]]; `CampaignSystem` runs the
  * clock and the press, `CampaignRenderSystem` draws it.

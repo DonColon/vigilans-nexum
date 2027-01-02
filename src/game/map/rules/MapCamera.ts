@@ -11,6 +11,9 @@ export const CAMERA_MARGIN_TILES = 2;
 /** Milliseconds the view takes to cover most of the way to where it is going. */
 export const CAMERA_GLIDE_MS = 70;
 
+/** The same for a view that is led over the map rather than following the cursor. */
+export const CAMERA_PAN_MS = 420;
+
 /** One axis of the map and the screen, in pixels. */
 export interface CameraAxis {
 	/** Where the map's edge is on screen now. */
@@ -47,6 +50,19 @@ export function cameraOffset({ offset, cursor, cellSize, mapSize, viewSize }: Ca
 	return clamped(Math.max(lowest, Math.min(highest, offset)), mapSize, viewSize);
 }
 
+/** Pixels the view is thrown to the side by while the ground trembles, and the milliseconds over which that dies away at the end. */
+const SHAKE_PIXELS = 7;
+const SHAKE_FADE_MS = 400;
+
+/**
+ * How far the view is off its place with so many milliseconds of trembling
+ * left. Only sideways: a stage at the upper or lower edge of its map would
+ * otherwise show what is behind it, and every map is wider than the screen.
+ */
+export function cameraShake(left: number): number {
+	return left <= 0 ? 0 : Math.round(Math.sin(left / 14) * SHAKE_PIXELS * Math.min(1, left / SHAKE_FADE_MS));
+}
+
 /** The view with the cursor in its middle. */
 export function cameraCentred({ cursor, cellSize, mapSize, viewSize }: Omit<CameraAxis, "offset">): number {
 	return clamped(Math.round((viewSize - cellSize) / 2 - cursor), mapSize, viewSize);
@@ -66,9 +82,9 @@ export function cameraOpening({ fieldStart, fieldSize, ...axis }: Omit<CameraAxi
 }
 
 /** The next frame of a glide from `from` to `to`: whole pixels, so the art stays crisp, and landing rather than creeping. */
-export function cameraGlide(from: number, to: number, elapsed: number): number {
+export function cameraGlide(from: number, to: number, elapsed: number, glide = CAMERA_GLIDE_MS): number {
 	const distance = Math.abs(to - from);
-	const step = Math.ceil(distance * (1 - Math.exp(-elapsed / CAMERA_GLIDE_MS)));
+	const step = Math.ceil(distance * (1 - Math.exp(-elapsed / glide)));
 
 	return from + Math.sign(to - from) * Math.min(distance, step);
 }

@@ -4,6 +4,7 @@
 	"wiki": "story/characters/playable/Hasan-Eyletmez.md",
 	"id": "hasan-eyletmez",
 	"name": "Hasan Eyletmez",
+	"firstName": "Hasan",
 	"faction": "player",
 	"sprite": "hasan",
 	"class": "citizen",

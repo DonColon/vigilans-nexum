@@ -46,7 +46,9 @@ Er wurde ein enger Vertrauter König Rikus. Nicht offiziell – es gibt keine Ur
 
 In der Nacht als Bellum angegriffen wurde, war Rayloth dort.
 
-Niemand weiß warum. Er spricht nicht darüber. Aber er war dort – in silberner Rüstung, das alte Schwert wieder in der Hand – und er rettete Leben. Darunter ein kleiner Junge mit einer blutenden Wunde an der Seite, der sich weigerte aufzugeben. Rayloth brachte ihn und seine Begleiter in Sicherheit, in einen der alten Bunker unter der Stadt.
+Auf ihrem Weg zum Waisenhaus traf ihn Elena. Dardan und seine Freunde fehlten noch, und sie bat ihn um Hilfe.
+
+Warum er überhaupt in der Stadt war, weiß niemand. Er spricht nicht darüber. Aber er war dort – in silberner Rüstung, das alte Schwert wieder in der Hand – und er rettete Leben. Darunter ein kleiner Junge mit einer blutenden Wunde an der Seite, der sich weigerte aufzugeben. Rayloth brachte ihn und seine Begleiter in Sicherheit, in einen der alten Bunker unter der Stadt.
 
 Dann verschwand er wieder.
 

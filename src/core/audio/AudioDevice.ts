@@ -81,8 +81,9 @@ export class AudioDevice {
 	}
 
 	/**
-	 * Plays a spoken line and makes room for it: the ducked channels dip while
-	 * it speaks and come back up once the last line under way has ended.
+	 * Plays a spoken line, or a call that has to be heard like one, and makes
+	 * room for it: the ducked channels dip while it speaks and come back up once
+	 * the last line under way has ended.
 	 */
 	public playVoice(id: string, options?: VoiceOptions): AudioVoice {
 		const voice = this.playSound(id, options);

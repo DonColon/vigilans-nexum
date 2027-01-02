@@ -4,7 +4,7 @@ import { BATTLE_BUNDLE, START_BUNDLE, TITLE_BUNDLE } from "@/game/campaign/conte
 import { TITLE_STAGES, titleSceneAsset, titleSheetAsset } from "@/game/campaign/content/TitleScene";
 import { MUSIC_LIST_ASSET, musicAsset, MusicId } from "@/game/sound/content/Music";
 import { soundAsset, soundFiles, SoundId } from "@/game/sound/content/Sounds";
-import { SPRITE_STEPS, SpriteAssets } from "@/game/units/content/SpriteLayers";
+import { FIGURE_FRAME, SPRITE_ROWS, SPRITE_STEPS, SpriteAssets } from "@/game/units/content/SpriteLayers";
 
 /** A picture of the unit sprites, cut into frames of `frame` pixels. */
 function sprite(id: string, file: string, columns: number, rows: number, frame = 48): AssetType {
@@ -31,8 +31,40 @@ const battleSongs = Object.values(MusicId)
 	.map(song);
 
 /** Bodies of the classes and heads the units and placements name, and a weapon for each weapon type. */
-const bodies = ["citizen", "red-soldier_armored-knight"];
-const heads = ["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "red-soldier", "generic-man", "generic-man-blond", "generic-woman"];
+const bodies = [
+	"citizen",
+	...["dardan", "hasan", "ivan", "leona", "lina", "maksimo", "marven", "mikael", "elena"].map((figure) => `${figure}_citizen`),
+	...["rich-boy", "rich-boy-blond", "rich-boy-dark", "rich-girl"].map((figure) => `${figure}_citizen`),
+	"red-soldier_armored-knight"
+];
+const heads = [
+	"dardan",
+	"dardan-child",
+	"elena",
+	"generic-bearded",
+	"generic-man",
+	"generic-man-blond",
+	"generic-woman",
+	"generic-woman-short",
+	"hasan",
+	"hasan-child",
+	"ivan",
+	"leona",
+	"lina",
+	"maksimo",
+	"maksimo-child",
+	"marven",
+	"marven-child",
+	"mikael",
+	"mikael-child",
+	"red-soldier",
+	"rich-boy",
+	"rich-boy-blond",
+	"rich-boy-dark",
+	"rich-girl"
+];
+/** Figures that come finished: who is only seen in the cutscenes. */
+const figures = ["enemies-npcs/merchant", "enemies-npcs/monk", "enemies-npcs/citizen-man", "enemies-npcs/citizen-woman", "enemies-npcs/market-woman", "story/silver-knight"];
 const weapons = ["sword", "lance", "axe", "bow", "knife", "gauntlet", "battle-staff", "staff"];
 
 /** How high the sheet of each title picture is; all are 640 pixels wide. */
@@ -165,13 +197,13 @@ const assetManifest: AssetManifest = {
 			// How the units look, drawn by tools/art-generator/sprites: layers that are
 			// put together per unit, and figures that come finished - see
 			// src/game/units/content/SpriteLayers.ts. Only what the game's units wear is
-			// loaded; test/tools/GeneratedAssets.spec.ts finds what is missing. No unit wears
-			// a finished figure yet: the first one is a `sprite` under the id
-			// SpriteAssets.figure, SPRITE_STEPS by SPRITE_ROWS frames of FIGURE_FRAME pixels.
+			// loaded; test/tools/GeneratedAssets.spec.ts finds what is missing. Finished
+			// figures are SPRITE_STEPS by SPRITE_ROWS frames of FIGURE_FRAME pixels.
 			{ id: SpriteAssets.layers, type: "json", url: "/sprites/modular/modular.json" },
 			sprite(SpriteAssets.shadow, "modular/shadow-small", 1, 1),
 			...bodies.map((id) => sprite(SpriteAssets.body(id), `modular/bodies/${id}`, SPRITE_STEPS, 10)),
 			...heads.map((id) => sprite(SpriteAssets.head(id), `modular/heads/${id}`, 3, 1)),
+			...figures.map((id) => sprite(SpriteAssets.figure(id), id, SPRITE_STEPS, SPRITE_ROWS, FIGURE_FRAME)),
 			...weapons.map((id) => sprite(SpriteAssets.weapon(id), `modular/weapons/${id}`, 4, 1)),
 			// Made by tools/sound-generator; which ones, and when they are heard, is
 			// src/game/sound.
@@ -214,6 +246,22 @@ const assetManifest: AssetManifest = {
 				id: "deployment-bellum-soldier",
 				type: "json",
 				url: "/data/deployments/bellum-soldier.deployment.json"
+			},
+			// The scenes before and after the battles - only the scenarios that have any.
+			{
+				id: "cutscenes-bellum-duel",
+				type: "json",
+				url: "/data/cutscenes/bellum-duel.cutscenes.json"
+			},
+			{
+				id: "cutscenes-bellum-brawl",
+				type: "json",
+				url: "/data/cutscenes/bellum-brawl.cutscenes.json"
+			},
+			{
+				id: "cutscenes-bellum-soldier",
+				type: "json",
+				url: "/data/cutscenes/bellum-soldier.cutscenes.json"
 			},
 			// The eight Vigilant Knights, keyed by their wiki slug, and their enemies. A
 			// deployment can place one sheet several times (see the `id` on a placement).
@@ -341,6 +389,24 @@ const assetManifest: AssetManifest = {
 				id: "map-bellum-orphanage-war",
 				type: "json",
 				url: "/data/maps/bellum-orphanage-war.tilemap.json"
+			},
+			// Only a scene plays here: the way through the burning town to the orphanage.
+			{
+				id: "map-bellum-burning-streets",
+				type: "json",
+				url: "/data/maps/bellum-burning-streets.tilemap.json"
+			},
+			// Only a scene plays here: the bunker under the town.
+			{
+				id: "map-bellum-bunker",
+				type: "json",
+				url: "/data/maps/bellum-bunker.tilemap.json"
+			},
+			// Only a scene plays here: the market square on the morning after.
+			{
+				id: "map-bellum-ruins",
+				type: "json",
+				url: "/data/maps/bellum-ruins.tilemap.json"
 			},
 			// The Level-01 sketches of the market and of the orphanage, unused.
 			{

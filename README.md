@@ -47,7 +47,7 @@ npm run test:smoke      # open the built bundle in a headless browser (after bui
 
 Tests run one file at a time (`fileParallelism: false` in `vitest.config.ts`): `vitest.setup.ts` seeds process-wide singletons - the `World`, the `EventBus`, the asset bundle - into the service registry, so files cannot share a process safely.
 
-In development the running game is exposed as `window.game` (`src/index.ts`). Browser automation and a backgrounded tab both throttle `requestAnimationFrame` to a stop; `game.step(elapsed?)` runs one fixed update and one render by hand, which is how the game is driven from the console or a script when that happens.
+In development the running game is exposed as `window.game` (`src/index.ts`). An address leads straight to a scene or a battle, as often as the page is loaded and without touching a save: `/?scene=<battle>/<opening | closing | takeover | defeat | battle>`, for example `/?scene=bellum-brawl/closing`; the story goes on from there (`src/dev/SceneJump.ts`). Browser automation and a backgrounded tab both throttle `requestAnimationFrame` to a stop; `game.step(elapsed?)` runs one fixed update and one render by hand, which is how the game is driven from the console or a script when that happens.
 
 ```ts
 // src/index.ts - stripped from production builds
@@ -68,7 +68,7 @@ vigilans-nexum
 │   │   │   ├── campaign          # the chapters in order, each a scenario on a map
 │   │   │   ├── deployments       # which units a battle starts with, where, and what it is won by
 │   │   │   ├── maps              # *.tilemap.json
-│   │   │   ├── houses, locks, conversations
+│   │   │   ├── houses, locks, conversations, cutscenes
 │   │   ├── fonts, icons, sprites, tilesets, ui
 │   │   └── manifest.json         # the web app manifest (PWA), not the asset manifest
 │   ├── core                      # The framework - knows nothing about this game
@@ -150,8 +150,9 @@ The game is one folder per feature under `src/game`, installed in this order in 
 | `status` | the hover card and the unit sheet screen |
 | `ai` | the enemy phase: enemies moving and fighting on their turn |
 | `objective` | what the battle is won and lost by, the "Objective" readout, the seize marker on the map, the victory / defeat banner, the restart of a lost battle |
-| `campaign` | the start screen, which asks for the first press, and the fetching of the asset bundles behind it; the title screen - a moving picture that grows with the run written last - and its menu, suspending a battle and resuming it, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
+| `campaign` | the start screen, which asks for the first press, and the fetching of the asset bundles behind it; the title screen - a moving picture that grows with the run written last - and its menu, suspending a battle and resuming it, the save slot list (each slot's chapter, playtime, date and a thumbnail of the screen it was saved from), the chapters in order and their cards, the save screen at the end of each, and the save: the roster, the fallen and the convoy carried from a won chapter into the next |
 | `prepare` | battle preparations over the map before the first turn of a run's chapter: who deploys (the deployment's capacity, deploy tiles and required units), where each stands, what each carries and the convoy |
+| `cutscene` | the scenes around a battle, played by its figures on its map: the opening before the first turn, the closing after the victory, a defeat told instead of the banner; their dialogue, their camera and the way to skip them |
 | `sound` | the sound effects: which sound answers which event, swing, step and cursor move, and the takes played in turn; the music: which song is heard when |
 
 A new feature is added to this table at its install position - the [Building a feature](#building-a-feature) section says how one is built.
@@ -373,7 +374,7 @@ declare module "@/core/model/Savegame" {
 
 `Game.save(slot, extension)` writes the framework's snapshot with the game's part laid over it; `Game.load(slot)` restores the timer, re-registers every entity through `Entity.parse` (each component by its `type`), pushes each saved state and hands the record back for the game to take up its part. Three consequences for feature code: component data must stay JSON-serialisable; components **and** states need a stable `static type`; state that only lives between two events and is not worth persisting belongs on the system, not on a component.
 
-The campaign feature is what writes saves today: at the top of every chapter it lays its run into `snapshotWorld()` (`CampaignComponent.toSave`) and, on "Continue", takes it back out (`fromSave`) and rebuilds the chapter rather than restoring the world snapshot - a run resumes at the top of its chapter. A **suspended** battle is the exception: the record then also carries `suspended`, and its `entities` are laid over the rebuilt battle once, by `src/game/campaign/rules/Suspension.ts`. A feature that keeps a new record per battle adds its component to the list there. The store is configured in `src/game.config.ts`; a store's key is fixed when it is created, so changing one (`key` in the repository settings, IndexedDB's `keyPath`) is a database `version` bump, and `LocalDatabase` recreates a store whose key no longer matches - and drops one no longer listed - on upgrade.
+The campaign feature is what writes saves today: between the battles of a chapter by itself, and at a chapter's end into the slot the player picks, it lays its run into `snapshotWorld()` (`CampaignComponent.toSave`) and, on "Continue", takes it back out (`fromSave`) and rebuilds the chapter rather than restoring the world snapshot - a run resumes at the top of its chapter. A **suspended** battle is the exception: the record then also carries `suspended`, and its `entities` are laid over the rebuilt battle once, by `src/game/campaign/rules/Suspension.ts`. A run saved after the last chapter there is carries `completed` and goes on at the chapter that follows once the campaign has one; until then it leads to the card of the `upcoming` one. A feature that keeps a new record per battle adds its component to the list there. The store is configured in `src/game.config.ts`; a store's key is fixed when it is created, so changing one (`key` in the repository settings, IndexedDB's `keyPath`) is a database `version` bump, and `LocalDatabase` recreates a store whose key no longer matches - and drops one no longer listed - on upgrade.
 
 ## Systems
 
@@ -473,10 +474,11 @@ The `Display` creates one canvas per configured layer (`background`, `gameplay`,
 
 | Schedule | Priority | Systems |
 |---|---|---|
+| update | 5 | `CutsceneCueSystem` - puts a scene in the place of the outcome banner, so ahead of `ObjectiveSystem` |
 | update | 6 | `ObjectiveSystem` - ahead of the two clocks it must beat to a quiet map |
 | update | 8 | the clocks: `TurnSystem`, `PhaseBannerSystem`, `BattleAnimationSystem`, `StaffCastSystem`, `ExperienceSystem`, `EnemyPhaseSystem`, `LightingSystem`, `ChainSystem`, `UnitWalkSystem`, `UnitPopSystem` |
 | update | 9 | `PrepareSystem` - runs the cursor commands for the preparations screen just ahead of `CursorSystem`, which syncs the cursor's transform |
-| update | 10 | the screens, polling their commands: `CursorSystem`, `MenuSystem`, `DialogSystem`, `PopupSystem`, `ForecastSystem`, `TradeSystem`, `StaffChoiceSystem`, `TalkChoiceSystem`, `PositionalChoiceSystem`, `OptionsSystem`, `RosterSystem`, `StatusSystem`, `ObjectiveScreenSystem`, `CampaignSystem`, `PrepareExchangeSystem` |
+| update | 10 | the screens, polling their commands: `CutsceneSystem`, `CursorSystem`, `MenuSystem`, `DialogSystem`, `PopupSystem`, `ForecastSystem`, `TradeSystem`, `StaffChoiceSystem`, `TalkChoiceSystem`, `PositionalChoiceSystem`, `OptionsSystem`, `RosterSystem`, `StatusSystem`, `ObjectiveScreenSystem`, `CampaignSystem`, `PrepareExchangeSystem` |
 | update | 12 | `PathPreviewSystem` - after the cursor has moved |
 | update | 13, 14 | `SoundCueSystem`, `SoundPlayerSystem` - hear what the frame did, then play it |
 | sync | 0 | `TransformSystem` |
@@ -486,7 +488,7 @@ The `Display` creates one canvas per configured layer (`background`, `gameplay`,
 | render `background` | 15, 16, 17, 18, 19 | `SeizeMarkerRenderSystem` and `PrepareRenderSystem` (15), `ThreatRenderSystem`, `MovementRenderSystem`, `UnitRenderSystem` (lights each token itself, `drawLit`: the markings of 15 to 17 lie between the map and the tokens and stay unlit), `PositionalRenderSystem` (the landing wash, over the tokens) and `ChainRenderSystem` (the shield bar, over the tokens) (19) |
 | render `gameplay` | 20 | `CursorRenderSystem` - **clears the layer** |
 | render `ui` | 50 | `UIRenderSystem` - **clears the layer**; menus, textboxes, popups |
-| render `ui` | 51-56 | `UnitCardRenderSystem` (51), `ForecastRenderSystem` and `ExperienceRenderSystem` (52), `TradeRenderSystem` (53), `TileInfoRenderSystem` (54), `TurnRenderSystem` (55), the options, roster, status and objective screens and the preparations' pack panels (56) |
+| render `ui` | 51-56 | `UnitCardRenderSystem` and `CutsceneRenderSystem` (51; the latter draws its figures and its curtain on the layers below too), `ForecastRenderSystem` and `ExperienceRenderSystem` (52), `TradeRenderSystem` (53), `TileInfoRenderSystem` (54), `TurnRenderSystem` (55), the options, roster, status and objective screens and the preparations' pack panels (56) |
 | render `ui` | 57 | `UIRaisedMenuRenderSystem` - menus that asked to be `raised` over the corner readouts (the preparations' army list) |
 | render `ui` | 58, 59 | `PhaseBannerRenderSystem`, `OutcomeRenderSystem` - the banners, over everything |
 
@@ -651,7 +653,7 @@ The module augmentation is what makes `dispatch("objective:decided", { outcome }
 - `event.stopPropagation()` stops the remaining handlers of that delivery.
 - The bus keeps a history (100 events in the game's configuration) with per-event statistics; `printEventStatistics()` dumps it to the console.
 
-Names are `<feature>:<what happened>`. The game currently declares 104 of them under these prefixes: `map`, `ui`, `unit`, `combat`, `experience`, `staff`, `door` / `chest` / `lock`, `trade`, `talk`, `positional`, `threat`, `convoy`, `visit`, `options`, `roster`, `status`, `turn`, `seize`, `objective`, `prepare`, `start`, `loading`, `title`, `campaign`, `suspend`. Two conventions carry the whole game:
+Names are `<feature>:<what happened>`. The game currently declares 107 of them under these prefixes: `map`, `ui`, `unit`, `combat`, `experience`, `staff`, `door` / `chest` / `lock`, `trade`, `talk`, `positional`, `threat`, `convoy`, `visit`, `options`, `roster`, `status`, `turn`, `seize`, `objective`, `prepare`, `start`, `loading`, `title`, `campaign`, `suspend`, `cutscene`, `music`. Two conventions carry the whole game:
 
 **Request, flow, result.** A command or a menu row asks for something (`combat:requested`, `trade:requested`, `seize:requested`); the owning feature's flow system does it and reports how it ended in the past tense (`combat:fought` then `combat:resolved`, `trade:swapped` then `trade:closed`, `objective:decided` then `objective:acknowledged`), with a `...:cancelled` when the player backed out. Whoever asked listens for the result; the feature that did the work never knows who asked.
 
@@ -845,7 +847,7 @@ Every document carries a `format` and a `version`, and the feature that owns it 
 | `catalog/weapons.json` | `vigilans-weapons` | `units/content/UnitCatalog.ts` | might, hit, critical, weight, range, uses |
 | `catalog/items.json` | `vigilans-items` | `units/content/UnitCatalog.ts` | consumables: healing, stat boosts, keys |
 | `units/*.unit.json` | `vigilans-unit` | `units/content/UnitSheets.ts` | a character: faction, class, level, pack, abilities, base stats, growths, caps |
-| `campaign/campaign.json` | `vigilans-campaign` | `campaign/content/Campaigns.ts` | the chapters in order: each a scenario id, a title per locale and the map it is fought on |
+| `campaign/campaign.json` | `vigilans-campaign` | `campaign/content/Campaigns.ts` | the chapters in order: each a scenario id, a title per locale (and the chapter's own for its `card`) and the map it is fought on; an entry that `continues` the one before is a further battle of the same chapter and gets no card. `upcoming` is the title of the chapter after the last, which has no battle yet: its card is shown and the title screen follows. Take it out once the chapter is in the list |
 | `title/title-*.json` | `vigilans-title` | `campaign/content/TitleScene.ts` | the parts of a stage of the title picture: where they lie on its sheet, where they stand and how they move; generated |
 | `deployments/*.deployment.json` | `vigilans-deployment` | `units/content/Deployments.ts` | the units and where they stand (a placement's `id` when one sheet stands there twice, `required` for a unit the preparations keep), each enemy's `behaviour`, the `objective`, the `capacity` and extra deploy `slots` |
 | `tilesets/*.animations.json` | `vigilans-tile-animations` | `map/content/TileAnimations.ts` | which tiles of a tileset move and how; generated |
@@ -853,6 +855,7 @@ Every document carries a `format` and a `version`, and the feature that owns it 
 | `houses/*.houses.json` | `vigilans-houses` | `visit/content/Houses.ts` | who is in, what they say (per locale), what they hand over |
 | `locks/*.locks.json` | `vigilans-locks` | `locks/content/Locks.ts` | doors and chests, their open frames and rewards |
 | `conversations/*.conversations.json` | `vigilans-conversations` | `talk/content/Conversations.ts` | which pairs can talk, and the pages they say |
+| `cutscenes/*.cutscenes.json` | `vigilans-cutscenes` | `cutscene/content/Cutscenes.ts` | the scenes around a battle by kind (`opening`, `closing`, `takeover`, `defeat`): who is on stage, where the view begins, and the steps; a battle without scenes has no document |
 
 Adding content is therefore a data change:
 
@@ -862,6 +865,7 @@ Adding content is therefore a data change:
 - **An enemy's behaviour** is the optional `behaviour` on its placement (`charge` or `hold`; bosses hold by default).
 - **The objective** is the `objective` block of the deployment: `{ "win": "rout" }` or `{ "win": "seize", "column", "row" }`.
 - **A house, a lock or a conversation** is an entry in the scenario's sheet; the text is authored per locale inline (`{ "de": ..., "en": ... }`).
+- **A scene** is a `cast` and a list of `steps` - `say`, `narrate`, `walk`, `face`, `hop`, `show`, `lie`, `arm`, `camera`, `fade`, `tint`, `shake`, `exchange` (two figures trade places in a light of their own), `tremble`, `map` (the scene goes on in another place, which needs a tile map and is no battle), `place`, `wait`, `music` (with `from`, a song begins that many seconds in), `sound`, and `together` for several at once. A scene changes nothing in the battle; its figures are its own. Somebody who never fights needs no unit sheet, only a `name` and a `sprite`.
 - **A chapter** is an entry in `campaign/campaign.json` naming a scenario and a map, plus one document of each scenario kind - deployment, houses, locks, conversations, the latter three may hold empty lists - under `<kind>-<scenario>` in the manifest, and the map under `map-<name>`.
 
 Interface strings are separate from content: flat `[locale].json` tables under `src/game/i18n`, read through `i18n(key, params)`, with the locale detected from the browser and German as the fallback. A test fails the build when the locales disagree on their keys - see [src/game/i18n/README.md](src/game/i18n/README.md).

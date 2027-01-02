@@ -3,6 +3,7 @@ import { TransformComponent } from "@/core/ecs/components/TransformComponent";
 import { World } from "@/core/ecs/World";
 import { CursorComponent } from "@/game/map/components/CursorComponent";
 import { GridComponent, GridData } from "@/game/map/components/GridComponent";
+import { StageComponent } from "@/game/map/components/StageComponent";
 
 /*
  * The battle map [[MapState]] has on screen, for anything that reacts to it
@@ -24,6 +25,11 @@ export function activeGrid(world: World): GridData | null {
 /** The map cursor, or null while no map is on screen. */
 export function activeCursor(world: World): Entity | null {
 	return world.entityWith(CursorComponent);
+}
+
+/** Whether something other than the battle is shown on the map, which then keeps its units, cursor and readouts to itself. */
+export function isStaged(world: World): boolean {
+	return world.entityWith(StageComponent) !== null;
 }
 
 /** Top-left screen pixel of a map tile - the map transform plus the tile offset. */

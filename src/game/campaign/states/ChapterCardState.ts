@@ -10,10 +10,12 @@ export interface ChapterCardRequest {
 	number: number;
 	title: string;
 	map: string;
+	/** Left out for a chapter that can be played. */
+	upcoming?: boolean;
 }
 
 /**
- * The chapter card between two battles - and before the first. Nothing is
+ * The card at the start of a chapter - not between the battles of one. Nothing is
  * under it: it is switched to from the title screen or from a won battle's
  * map, so the last battle is torn down before the card goes up. It allows
  * one thing: acknowledging the card, which is what enters the battle.
@@ -44,7 +46,7 @@ export class ChapterCardState extends GameState {
 		}
 
 		this.card = this.world.createEntity();
-		this.card.addComponent(ChapterCardComponent, { ...this.pending, elapsed: 0, acknowledged: false });
+		this.card.addComponent(ChapterCardComponent, { ...this.pending, upcoming: this.pending.upcoming ?? false, elapsed: 0, acknowledged: false });
 		this.pending = null;
 
 		this.resetCommands();

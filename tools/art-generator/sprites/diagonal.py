@@ -104,6 +104,16 @@ def head_diagonal(a, look, cx, y):
         if style == "side":
             strand(-6, 3, -4, 5, 3)
             strand(-6, 6, -6, 8, 3)
+        if style == "curls":  # short ones, down to the ears
+            for x, c in ((-4, 4), (-3, 5), (-1, 5), (0, 4), (2, 4), (3, 3)):
+                pixel(b, cx + x, y - 1, hair[c])
+            for i, c in ((2, 3), (3, 2), (5, 2), (6, 1)):
+                pixel(b, cx + 6, y + i, hair[c])
+            pixel(b, cx - 6, y + 2, hair[3])
+            for x, i in ((-3, 1), (0, 1), (2, 1), (-4, 3), (-1, 2), (1, 3), (3, 3), (4, 5)):
+                pixel(b, cx + x, y + i, hair[2])
+            for x in (-4, -2, 1):
+                pixel(b, cx + x, y + 4, hair[3])
         if style == "curly":
             for x in (-4, -2, 0, 2, 4):
                 pixel(b, cx + x, y - 1 + (x % 2), hair[4])

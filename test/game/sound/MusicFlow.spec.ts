@@ -2,21 +2,25 @@ import { afterEach, beforeEach, expect, suite, test, vi } from "vitest";
 import { AssetStorage } from "@/core/assets/AssetStorage";
 import { AudioDevice } from "@/core/audio/AudioDevice";
 import { AudioMixer } from "@/core/audio/AudioMixer";
+import { World } from "@/core/ecs/World";
 import { EventBus } from "@/core/events/EventBus";
 import { GameStateManager } from "@/core/GameStateManager";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
-import { battleSong, MUSIC_LIST_ASSET, musicAsset, MusicId, musicLoop } from "@/game/sound/content/Music";
+import { SceneKind } from "@/game/cutscene/content/Cutscenes";
+import { StageComponent } from "@/game/map/components/StageComponent";
+import { MUSIC_LIST_ASSET, musicAsset, MusicId, musicLoop } from "@/game/sound/content/Music";
 import { MusicFlowSystem } from "@/game/sound/systems/MusicFlowSystem";
 import { FakeAudioContext } from "../../core/audio/FakeAudioContext";
 
-/** Which song is heard when: the title's own until a chapter begins, then the battle's. */
+/** Which song is heard when: the title's own until a chapter begins, then the battle's, or what a scene asks for. */
 suite("Music Flow Test Suite", () => {
 	const list = {
 		songs: [
 			{ id: MusicId.TITLE, title: "Title", loopStart: 18, loopEnd: 98 },
 			{ id: MusicId.FRIENDLY_DUEL, title: "Duel", loopStart: 13, loopEnd: 120 },
 			{ id: MusicId.MARKET_BRAWL, title: "Brawl", loopStart: 11, loopEnd: 102 },
-			{ id: MusicId.BATTLE_MAP, title: "Battle", loopStart: 19, loopEnd: 121 }
+			{ id: MusicId.BATTLE_MAP, title: "Battle", loopStart: 19, loopEnd: 121 },
+			{ id: MusicId.BURNING_BELLUM, title: "Fire", loopStart: 12, loopEnd: 111 }
 		]
 	};
 	const mapReady = (scenario: string) => {
@@ -51,32 +55,79 @@ suite("Music Flow Test Suite", () => {
 	test("a chapter that begins fades the music out", () => {
 		const stop = vi.spyOn(audio, "stopMusic").mockReturnValue();
 
-		events.dispatch("campaign:chapterStarted", { chapter: "bellum-duel", number: 1 });
+		events.dispatch("campaign:chapterStarted", { chapter: "bellum-duel", number: 1, resumed: false, continues: false });
 		events.processQueue();
 
 		expect(stop).toHaveBeenCalledOnce();
 		expect(stop.mock.calls[0][0]).toBeGreaterThan(0);
 	});
 
-	test.each([
-		["bellum-duel", MusicId.FRIENDLY_DUEL, { loopStart: 13, loopEnd: 120 }],
-		["bellum-brawl", MusicId.MARKET_BRAWL, { loopStart: 11, loopEnd: 102 }],
-		["bellum-soldier", MusicId.BATTLE_MAP, { loopStart: 19, loopEnd: 121 }]
-	])("the battle %s plays its song once the map stands", (scenario, song, loop) => {
+	test("a battle that follows without a card takes the song of the scene before it over, which does not start again", () => {
 		const play = vi.spyOn(audio, "playMusic").mockReturnValue(null as never);
+		const stop = vi.spyOn(audio, "stopMusic").mockReturnValue();
 
-		mapReady(scenario);
+		events.dispatch("music:requested", { song: MusicId.BURNING_BELLUM });
+		events.dispatch("campaign:chapterStarted", { chapter: "bellum-soldier", number: 3, resumed: false, continues: true });
+		events.dispatch("music:requested", { song: MusicId.BURNING_BELLUM });
+		events.processQueue();
 
-		expect(play).toHaveBeenCalledExactlyOnceWith(musicAsset(song), loop);
+		expect(stop).not.toHaveBeenCalled();
+		expect(play).toHaveBeenCalledOnce();
 	});
 
-	test("a battle without a song stays silent", () => {
+	test("every battle plays the battle song once its map stands", () => {
 		const play = vi.spyOn(audio, "playMusic").mockReturnValue(null as never);
 
-		mapReady("no-song");
+		mapReady("bellum-duel");
 
-		expect(battleSong("no-song")).toBeNull();
+		expect(play).toHaveBeenCalledExactlyOnceWith(musicAsset(MusicId.BATTLE_MAP), { loopStart: 19, loopEnd: 121 });
+	});
+
+	test("a scene before the battle asks for its own song, and the battle song waits until it is over", () => {
+		const play = vi.spyOn(audio, "playMusic").mockReturnValue(null as never);
+		const stop = vi.spyOn(audio, "stopMusic").mockReturnValue();
+		const world = ServiceRegistry.get<World>(World);
+		world.registerComponent(StageComponent);
+		const stage = world.createEntity();
+		stage.addComponent(StageComponent, { column: 0, row: 0, cut: false, shake: 0 });
+
+		mapReady("bellum-duel");
 		expect(play).not.toHaveBeenCalled();
+
+		events.dispatch("music:requested", { song: MusicId.FRIENDLY_DUEL });
+		events.processQueue();
+		expect(play).toHaveBeenCalledExactlyOnceWith(musicAsset(MusicId.FRIENDLY_DUEL), { loopStart: 13, loopEnd: 120 });
+
+		events.dispatch("music:requested", { song: "" });
+		events.processQueue();
+		expect(stop).toHaveBeenCalledOnce();
+
+		events.dispatch("cutscene:finished", { scenario: "bellum-duel", scene: SceneKind.OPENING });
+		events.processQueue();
+		expect(play).toHaveBeenLastCalledWith(musicAsset(MusicId.BATTLE_MAP), { loopStart: 19, loopEnd: 121 });
+
+		world.unregisterEntity(stage);
+	});
+
+	test("a battle fought again after a scene with a song of its own brings the battle song back", () => {
+		const play = vi.spyOn(audio, "playMusic").mockReturnValue(null as never);
+		vi.spyOn(audio, "stopMusic").mockReturnValue();
+
+		mapReady("bellum-duel");
+		events.dispatch("music:requested", { song: "" });
+		events.dispatch("music:requested", { song: MusicId.FRIENDLY_DUEL });
+		mapReady("bellum-duel");
+
+		expect(play.mock.calls.map(([asset]) => asset)).toStrictEqual([MusicId.BATTLE_MAP, MusicId.FRIENDLY_DUEL, MusicId.BATTLE_MAP].map(musicAsset));
+	});
+
+	test("a scene can have a song begin where it is loudest", () => {
+		const play = vi.spyOn(audio, "playMusic").mockReturnValue(null as never);
+
+		events.dispatch("music:requested", { song: MusicId.FRIENDLY_DUEL, from: 42 });
+		events.processQueue();
+
+		expect(play).toHaveBeenCalledExactlyOnceWith(musicAsset(MusicId.FRIENDLY_DUEL), { loopStart: 13, loopEnd: 120, startAt: 42 });
 	});
 
 	test("the end of the campaign fades the last battle's song out before the title's begins", () => {

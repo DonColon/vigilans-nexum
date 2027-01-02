@@ -25,13 +25,13 @@ import { conversationBetween, parseConversations, partnersOf, ConversationsDocum
 import { conversationDialog, conversationSides, pageText } from "@/game/talk/view/TalkDialog";
 import { availableTalk, canTalk } from "@/game/talk/rules/Talks";
 import { TalkFeature } from "@/game/talk/TalkFeature";
-import { DialogComponent } from "@/game/ui/components/DialogComponent";
+import { DialogComponent, NO_PORTRAIT } from "@/game/ui/components/DialogComponent";
 import { DialogState } from "@/game/ui/states/DialogState";
 import { DialogSide } from "@/game/ui/view/UILayout";
 import { MenuComponent } from "@/game/ui/components/MenuComponent";
 import { MenuState } from "@/game/ui/states/MenuState";
 import { UIFeature } from "@/game/ui/UIFeature";
-import { UnitComponent } from "@/game/units/components/UnitComponent";
+import { UnitComponent, UnitData } from "@/game/units/components/UnitComponent";
 import { unitsInWorld, unitById } from "@/game/units/rules/UnitLookup";
 import { UnitsFeature } from "@/game/units/UnitsFeature";
 import { specConversations } from "../../support/SpecContent";
@@ -103,12 +103,14 @@ suite("Conversation Sheet Test Suite", () => {
 	test("A conversation lays out as a textbox with a name per page", () => {
 		const [conversation] = parseConversations(sheet([{ id: "a-b", between: ["dardan", "elira"], pages: [page("dardan", "Eins"), page("elira", "Zwei")] }]));
 
-		const dialog = conversationDialog(conversation, "de", "en", (id) => (id === "dardan" ? "Dardan Niveli" : null));
+		const dardan = { name: "Dardan Niveli", firstName: "Dardan", sprite: "dardan", className: "citizen", faction: "player" } as UnitData;
+		const dialog = conversationDialog(conversation, "de", "en", (id) => (id === "dardan" ? dardan : null));
 
 		expect(dialog.id).toBe("talk-a-b");
 		expect(dialog.pages).toStrictEqual(["Eins", "Zwei"]);
 		// A resolved name where there is a unit; the raw id rather than nothing where there is not.
-		expect(dialog.speakers).toStrictEqual(["Dardan Niveli", "elira"]);
+		expect(dialog.speakers).toStrictEqual(["Dardan", "elira"]);
+		expect(dialog.portraits).toStrictEqual([{ sprite: "dardan", className: "citizen", faction: "player" }, NO_PORTRAIT]);
 	});
 
 	test("A malformed sheet is rejected", () => {

@@ -28,7 +28,7 @@ Matt. Silbern. Leicht abgenutzt, als hätte es viele Jahre auf vielen Reisen mit
 
 Und in dem Moment, als seine Augen darauf ruhten, öffnete sich in ihm etwas – eine Tür zu einem Raum, den er seit Jahren geschlossen gehalten hatte, ohne zu wissen dass er existierte.
 
-*Ein Ritter in silberner Rüstung, das Wappen einer unbekannten Ordnung auf der Brust.* *Mit einem einzigen, mächtigen Hieb schlug er die Lanze des Soldaten zur Seite.* *Er sagte kein Wort. Langsam, beinahe feierlich, senkte er sein Schwert.*
+*Ein Ritter in silberner Rüstung, das Wappen einer unbekannten Ordnung auf der Brust.* *Mit einem einzigen, mächtigen Hieb schlug er die Lanze des Soldaten zur Seite.* *Langsam, beinahe feierlich, senkte er sein Schwert.*
 
 Er hatte ihn damals kaum gesehen. Er war ein Kind gewesen, verletzt, halb bewusstlos, das Blut warm an seiner Seite. Aber die Stimme – ruhig, tief, unvermittelt – die hatte er nicht vergessen.
 

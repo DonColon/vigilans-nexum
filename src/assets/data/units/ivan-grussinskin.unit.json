@@ -4,6 +4,7 @@
 	"wiki": "story/characters/playable/Ivan-Grussinskin.md",
 	"id": "ivan-grussinskin",
 	"name": "Ivan Grussinskin",
+	"firstName": "Ivan",
 	"faction": "player",
 	"sprite": "ivan",
 	"class": "citizen",

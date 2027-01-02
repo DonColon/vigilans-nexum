@@ -38,6 +38,8 @@ suite("Title Picture Test Suite", () => {
 		test("Without a save, and through all of the first chapter, the children are shown", () => {
 			expect(titleStage(campaign, [])).toBe(1);
 			expect(titleStage(campaign, [save(1, "soldier", "2026-01-01T00:00:00.000Z")])).toBe(1);
+			// Saved at its end, the prologue lies behind the run.
+			expect(titleStage(campaign, [{ ...save(1, "soldier", "2026-01-01T00:00:00.000Z"), completed: true }])).toBe(2);
 		});
 
 		test("From the second chapter on the knights are adults", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAMERA_MARGIN_TILES, cameraCentred, cameraGlide, cameraOffset, cameraOpening } from "@/game/map/rules/MapCamera";
+import { CAMERA_MARGIN_TILES, cameraCentred, cameraGlide, cameraOffset, cameraOpening, cameraShake } from "@/game/map/rules/MapCamera";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { parseTileMap } from "@/game/map/content/TileMaps";
 import { hudOnRight, hudPlateX, TileInfoHud } from "@/game/map/view/TileInfoHud";
@@ -15,6 +15,13 @@ describe("Map Camera Test Suite", () => {
 		expect(cameraOffset({ ...fits, offset: 0, cursor: 0 })).toBe(240);
 		expect(cameraOffset({ ...fits, offset: 240, cursor: 4 * cellSize })).toBe(240);
 		expect(cameraCentred({ ...fits, cursor: 0 })).toBe(240);
+	});
+
+	it("Trembling ground throws the view about less and less, and then lets it be", () => {
+		const reach = (from: number, to: number) => Math.max(...Array.from({ length: to - from }, (_, at) => Math.abs(cameraShake(from + at))));
+
+		expect(reach(400, 600)).toBeGreaterThan(reach(1, 100));
+		expect(cameraShake(0)).toBe(0);
 	});
 
 	it("The view does not move while the cursor is inside the margins", () => {

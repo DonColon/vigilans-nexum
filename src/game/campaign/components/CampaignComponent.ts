@@ -6,6 +6,9 @@ import { InventoryEntry, UnitData } from "@/game/units/components/UnitComponent"
 /** The first save slot - the one a spec writes; the title screen's slot list offers [[SAVE_SLOTS]] of them. */
 export const CAMPAIGN_SLOT = 1;
 
+/** The slot of a run that is never written: one begun in the middle of the story to look at a scene (`src/dev/SceneJump.ts`). */
+export const UNSAVED_SLOT = 0;
+
 /** How many save slots the title screen lists. */
 export const SAVE_SLOTS = 3;
 
@@ -75,7 +78,7 @@ export class CampaignComponent extends Component<CampaignData> {
 			slot: save.id,
 			chapter: save.chapter,
 			// A save written before sheets had a floor or a sprite holds none; the fight's sums need a number.
-			roster: save.roster.map((unit) => ({ ...unit, hpFloor: unit.hpFloor ?? 0, sprite: unit.sprite ?? "" })),
+			roster: save.roster.map((unit) => ({ ...unit, hpFloor: unit.hpFloor ?? 0, sprite: unit.sprite ?? "", facing: unit.facing ?? "" })),
 			fallen: [...save.fallen],
 			convoy: save.convoy.map((entry) => ({ ...entry })),
 			casualties: [...save.casualties],

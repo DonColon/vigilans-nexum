@@ -20,6 +20,7 @@
 	"units": [
 		{
 			"unit": "dardan-niveli",
+			"sprite": "dardan-child",
 			"column": 14,
 			"row": 19,
 			"required": true,
@@ -35,6 +36,7 @@
 		},
 		{
 			"unit": "hasan-eyletmez",
+			"sprite": "hasan-child",
 			"column": 16,
 			"row": 19,
 			"required": true,
@@ -57,6 +59,7 @@
 		},
 		{
 			"unit": "maksimo-auditore",
+			"sprite": "maksimo-child",
 			"column": 13,
 			"row": 19,
 			"required": true,
@@ -121,8 +124,8 @@
 			"column": 15,
 			"row": 7,
 			"name": {
-				"de": "Anführer",
-				"en": "Ringleader"
+				"de": "Blonder Junge",
+				"en": "Blond Boy"
 			},
 			"behaviour": "hold",
 			"chargeFromTurn": 3,
@@ -139,12 +142,12 @@
 		{
 			"unit": "older-child",
 			"id": "stone-girl",
-			"sprite": "generic-woman",
+			"sprite": "rich-girl",
 			"column": 15,
 			"row": 8,
 			"name": {
-				"de": "Steinwerferin",
-				"en": "Stone-Thrower"
+				"de": "Reiches Mädchen",
+				"en": "Rich Girl"
 			},
 			"pack": [
 				{
@@ -159,11 +162,12 @@
 		{
 			"unit": "older-child",
 			"id": "older-child-1",
+			"sprite": "rich-boy-dark",
 			"column": 13,
 			"row": 7,
 			"name": {
-				"de": "Gefolgsmann",
-				"en": "Follower"
+				"de": "Reiches Kind",
+				"en": "Rich Kid"
 			},
 			"pack": [
 				{
@@ -181,8 +185,8 @@
 			"column": 17,
 			"row": 7,
 			"name": {
-				"de": "Gefolgsmann",
-				"en": "Follower"
+				"de": "Reiches Kind",
+				"en": "Rich Kid"
 			},
 			"pack": [
 				{
@@ -200,8 +204,8 @@
 			"column": 12,
 			"row": 7,
 			"name": {
-				"de": "Gefolgsmann",
-				"en": "Follower"
+				"de": "Reiches Kind",
+				"en": "Rich Kid"
 			},
 			"pack": [
 				{
@@ -216,11 +220,12 @@
 		{
 			"unit": "older-child",
 			"id": "older-child-4",
+			"sprite": "rich-boy-dark",
 			"column": 18,
 			"row": 7,
 			"name": {
-				"de": "Gefolgsmann",
-				"en": "Follower"
+				"de": "Reiches Kind",
+				"en": "Rich Kid"
 			},
 			"pack": [
 				{

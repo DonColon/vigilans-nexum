@@ -4,6 +4,7 @@
 	"wiki": "story/characters/playable/Lina-Yukari.md",
 	"id": "lina-yukari",
 	"name": "Lina Yukari",
+	"firstName": "Lina",
 	"faction": "player",
 	"sprite": "lina",
 	"class": "citizen",

@@ -4,6 +4,7 @@
 	"wiki": "story/characters/playable/Maksimo-Auditore.md",
 	"id": "maksimo-auditore",
 	"name": "Maksimo Auditore",
+	"firstName": "Maksimo",
 	"faction": "player",
 	"sprite": "maksimo",
 	"class": "citizen",

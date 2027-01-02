@@ -10,6 +10,7 @@ import { GridComponent, GridData } from "@/game/map/components/GridComponent";
 import { TileMapComponent, TileMapData } from "@/game/map/components/TileMapComponent";
 import { animatedFrame, parseTileAnimations, TileAnimations, tileAnimationsAsset, TileAnimationsDocument } from "@/game/map/content/TileAnimations";
 import { EMPTY_TILE } from "@/game/map/content/TileMapFormat";
+import { isStaged } from "@/game/map/rules/ActiveMap";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
 import { MapTheme } from "@/game/map/view/MapTheme";
 
@@ -75,9 +76,9 @@ export class TileMapRenderSystem extends MapRenderSystem {
 		this.renderOutOfPlay(graphics, view.grid, view.origin);
 	}
 
-	/** Dims the backdrop of a battle fought on part of the map. */
+	/** Dims the backdrop of a battle fought on part of the map. A scene has all of it. */
 	private renderOutOfPlay(graphics: Graphics, grid: GridData, origin: Vector2D) {
-		if (grid.area.length === 0) {
+		if (grid.area.length === 0 || isStaged(this.world)) {
 			return;
 		}
 
