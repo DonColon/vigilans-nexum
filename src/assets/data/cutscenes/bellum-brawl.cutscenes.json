@@ -1,0 +1,1864 @@
+{
+	"format": "vigilans-cutscenes",
+	"version": 1,
+	"wiki": "design/mechanics/Cutscenes.md",
+	"scenes": {
+		"opening": {
+			"camera": [15, 16],
+			"cast": [
+				{
+					"id": "dardan",
+					"unit": "dardan-niveli",
+					"sprite": "dardan-child",
+					"weapon": "sword",
+					"at": [14, 15],
+					"facing": "up"
+				},
+				{
+					"id": "hasan",
+					"unit": "hasan-eyletmez",
+					"sprite": "hasan-child",
+					"weapon": "sword",
+					"at": [14, 14],
+					"facing": "down"
+				},
+				{
+					"id": "leona",
+					"unit": "leona-kaori",
+					"at": [12, 13],
+					"facing": "right"
+				},
+				{
+					"id": "maksimo",
+					"unit": "maksimo-auditore",
+					"sprite": "maksimo-child",
+					"at": [13, 15],
+					"facing": "right"
+				},
+				{
+					"id": "lina",
+					"unit": "lina-yukari",
+					"at": [18, 13],
+					"facing": "left"
+				},
+				{
+					"id": "ivan",
+					"unit": "ivan-grussinskin",
+					"at": [17, 16],
+					"facing": "left"
+				},
+				{
+					"id": "leader",
+					"unit": "older-child-leader",
+					"name": {
+						"de": "Blonder Junge",
+						"en": "Blond Boy"
+					},
+					"side": "enemy",
+					"at": [15, 7],
+					"facing": "down"
+				},
+				{
+					"id": "girl",
+					"unit": "older-child",
+					"name": {
+						"de": "Reiches Mädchen",
+						"en": "Rich Girl"
+					},
+					"side": "enemy",
+					"sprite": "rich-girl",
+					"at": [16, 7],
+					"facing": "down"
+				},
+				{
+					"id": "older-1",
+					"unit": "older-child",
+					"name": {
+						"de": "Reiches Kind",
+						"en": "Rich Kid"
+					},
+					"side": "enemy",
+					"sprite": "rich-boy-dark",
+					"at": [14, 7],
+					"facing": "down"
+				},
+				{
+					"id": "older-2",
+					"unit": "older-child",
+					"name": {
+						"de": "Reiches Kind",
+						"en": "Rich Kid"
+					},
+					"side": "enemy",
+					"at": [13, 7],
+					"facing": "down"
+				},
+				{
+					"id": "older-3",
+					"unit": "older-child",
+					"name": {
+						"de": "Reiches Kind",
+						"en": "Rich Kid"
+					},
+					"side": "enemy",
+					"at": [17, 7],
+					"facing": "down"
+				},
+				{
+					"id": "older-4",
+					"unit": "older-child",
+					"name": {
+						"de": "Reiches Kind",
+						"en": "Rich Kid"
+					},
+					"side": "enemy",
+					"sprite": "rich-boy-dark",
+					"at": [18, 7],
+					"facing": "down"
+				}
+			],
+			"steps": [
+				{
+					"type": "hop",
+					"actors": ["leona", "lina", "ivan"]
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Plötzlich unterbricht sie ein höhnisches Lachen.",
+						"en": "Suddenly a sneering laugh cuts in."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"],
+							"facing": "up"
+						},
+						{
+							"type": "music",
+							"song": "market-brawl"
+						},
+						{
+							"type": "camera",
+							"at": [15, 11]
+						},
+						{
+							"type": "wait",
+							"duration": 1200
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "leader",
+							"to": [[15, 9]]
+						},
+						{
+							"type": "walk",
+							"actor": "girl",
+							"to": [[16, 8]]
+						},
+						{
+							"type": "walk",
+							"actor": "older-1",
+							"to": [[14, 8]]
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "leader",
+					"text": {
+						"de": "Na, seht euch das an. Ein Haufen kleiner Niemande, die glauben, sie wären Helden.",
+						"en": "Well, look at that. A bunch of little nobodies who think they're heroes."
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["girl", "older-1", "older-2", "older-3", "older-4"],
+					"times": 3
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [
+								[16, 14],
+								[16, 11]
+							]
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[14, 11]]
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [
+								[14, 15],
+								[14, 12]
+							]
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [
+								[18, 14],
+								[16, 14],
+								[16, 12]
+							]
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [
+								[16, 16],
+								[16, 13]
+							]
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [
+								[12, 14],
+								[14, 14],
+								[14, 13]
+							]
+						}
+					]
+				},
+				{
+					"type": "face",
+					"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"],
+					"facing": "up"
+				},
+				{
+					"type": "say",
+					"speaker": "girl",
+					"text": {
+						"de": "Ihr solltet dankbar sein, dass man euch überhaupt auf die Welt gelassen hat. Niemand will euch. Ihr seid Ballast. Dreck.",
+						"en": "You should be grateful you were let into this world at all. Nobody wants you. You're dead weight. Dirt."
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "leona",
+					"to": [[14, 14]],
+					"pace": 450,
+					"facing": "up"
+				},
+				{
+					"type": "hop",
+					"actors": ["maksimo"]
+				},
+				{
+					"type": "say",
+					"speaker": "maksimo",
+					"text": {
+						"de": "Der Platz gehört allen!",
+						"en": "The square belongs to everyone!"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "girl",
+					"text": {
+						"de": "Allen, die dazugehören.",
+						"en": "Everyone who belongs."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Lasst uns in Ruhe.",
+						"en": "Leave us alone."
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["leader", "girl", "older-1", "older-2", "older-3", "older-4"],
+					"times": 3
+				},
+				{
+					"type": "say",
+					"speaker": "leader",
+					"text": {
+						"de": "Warum? Weil ihr Angst habt? Vielleicht weint ihr ja gleich. Ach wartet, habt ihr eure Mamas verloren? Oh, stimmt ja. Ihr habt ja keine!",
+						"en": "Why? Because you're scared? Maybe you're about to cry. Oh wait, did you lose your mamas? Oh, that's right. You don't have any!"
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "face",
+					"actors": ["hasan"],
+					"facing": "left"
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "face",
+					"actors": ["dardan"],
+					"facing": "right"
+				},
+				{
+					"type": "wait",
+					"duration": 1000
+				},
+				{
+					"type": "face",
+					"actors": ["dardan", "hasan"],
+					"facing": "up"
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Ihr solltet lieber gehen.",
+						"en": "You'd better leave."
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "leader",
+					"to": [[15, 10]],
+					"pace": 350
+				},
+				{
+					"type": "say",
+					"speaker": "leader",
+					"text": {
+						"de": "Und wenn nicht? Was wollt ihr tun, Niemande? Uns mit euren Spielsachen bewerfen?",
+						"en": "And if we don't? What will you do, nobodies? Throw your toys at us?"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Dann bringen wir euch bei, dass man uns nicht einfach tritt.",
+						"en": "Then we'll teach you that you don't just kick us around."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [15, 17]
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [
+								[16, 20],
+								[14, 20]
+							],
+							"pace": 130
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[16, 20]],
+							"pace": 130
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[16, 19]],
+							"pace": 130
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [
+								[14, 16],
+								[16, 16],
+								[16, 19],
+								[17, 19]
+							],
+							"pace": 130
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [
+								[14, 19],
+								[13, 19]
+							],
+							"pace": 130
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[14, 19]],
+							"pace": 130
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "arm",
+							"actor": "maksimo",
+							"weapon": "bow"
+						},
+						{
+							"type": "arm",
+							"actor": "ivan",
+							"weapon": "lance"
+						},
+						{
+							"type": "hop",
+							"actors": ["maksimo", "ivan"]
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "arm",
+							"actor": "lina",
+							"weapon": "battle-staff"
+						},
+						{
+							"type": "arm",
+							"actor": "leona",
+							"weapon": "staff"
+						},
+						{
+							"type": "hop",
+							"actors": ["lina", "leona"]
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "arm",
+							"actor": "hasan",
+							"weapon": "axe"
+						},
+						{
+							"type": "hop",
+							"actors": ["hasan"]
+						}
+					]
+				},
+				{
+					"type": "face",
+					"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"],
+					"facing": "up"
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Bleibt zusammen. Keiner geht allein.",
+						"en": "Stay together. Nobody goes alone."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Ihr habt ihn gehört!",
+						"en": "You heard him!"
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 600
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [15, 10]
+						},
+						{
+							"type": "walk",
+							"actor": "leader",
+							"to": [[15, 7]],
+							"pace": 260,
+							"facing": "down"
+						},
+						{
+							"type": "walk",
+							"actor": "girl",
+							"to": [[15, 8]],
+							"pace": 260,
+							"facing": "down"
+						},
+						{
+							"type": "walk",
+							"actor": "older-1",
+							"to": [
+								[14, 7],
+								[13, 7]
+							],
+							"pace": 260,
+							"facing": "down"
+						},
+						{
+							"type": "walk",
+							"actor": "older-2",
+							"to": [[12, 7]],
+							"pace": 260,
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "arm",
+							"actor": "leader",
+							"weapon": "axe"
+						},
+						{
+							"type": "arm",
+							"actor": "girl",
+							"weapon": "bow"
+						},
+						{
+							"type": "arm",
+							"actor": "older-1",
+							"weapon": "lance"
+						},
+						{
+							"type": "arm",
+							"actor": "older-2",
+							"weapon": "sword"
+						},
+						{
+							"type": "arm",
+							"actor": "older-3",
+							"weapon": "lance"
+						},
+						{
+							"type": "arm",
+							"actor": "older-4",
+							"weapon": "sword"
+						},
+						{
+							"type": "hop",
+							"actors": ["leader", "girl", "older-1", "older-2", "older-3", "older-4"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "fade",
+					"to": "black",
+					"duration": 500
+				}
+			]
+		},
+		"closing": {
+			"camera": [15, 12],
+			"cast": [
+				{
+					"id": "dardan",
+					"unit": "dardan-niveli",
+					"sprite": "dardan-child",
+					"weapon": "sword",
+					"at": [16, 11],
+					"facing": "up"
+				},
+				{
+					"id": "hasan",
+					"unit": "hasan-eyletmez",
+					"sprite": "hasan-child",
+					"weapon": "axe",
+					"at": [14, 11],
+					"facing": "up"
+				},
+				{
+					"id": "leona",
+					"unit": "leona-kaori",
+					"weapon": "staff",
+					"at": [18, 11],
+					"facing": "up"
+				},
+				{
+					"id": "maksimo",
+					"unit": "maksimo-auditore",
+					"sprite": "maksimo-child",
+					"weapon": "bow",
+					"at": [12, 11],
+					"facing": "up"
+				},
+				{
+					"id": "lina",
+					"unit": "lina-yukari",
+					"weapon": "battle-staff",
+					"at": [19, 12],
+					"facing": "up"
+				},
+				{
+					"id": "ivan",
+					"unit": "ivan-grussinskin",
+					"weapon": "lance",
+					"at": [11, 12],
+					"facing": "up"
+				},
+				{
+					"id": "leader",
+					"unit": "older-child-leader",
+					"name": {
+						"de": "Blonder Junge",
+						"en": "Blond Boy"
+					},
+					"side": "enemy",
+					"weapon": "axe",
+					"at": [15, 10],
+					"facing": "down"
+				},
+				{
+					"id": "girl",
+					"unit": "older-child",
+					"name": {
+						"de": "Reiches Mädchen",
+						"en": "Rich Girl"
+					},
+					"side": "enemy",
+					"sprite": "rich-girl",
+					"weapon": "bow",
+					"at": [17, 9],
+					"facing": "down"
+				},
+				{
+					"id": "older-1",
+					"unit": "older-child",
+					"name": {
+						"de": "Reiches Kind",
+						"en": "Rich Kid"
+					},
+					"side": "enemy",
+					"sprite": "rich-boy-dark",
+					"weapon": "lance",
+					"at": [13, 10],
+					"facing": "down"
+				},
+				{
+					"id": "older-2",
+					"unit": "older-child",
+					"name": {
+						"de": "Reiches Kind",
+						"en": "Rich Kid"
+					},
+					"side": "enemy",
+					"weapon": "sword",
+					"at": [11, 10],
+					"facing": "down"
+				},
+				{
+					"id": "older-3",
+					"unit": "older-child",
+					"name": {
+						"de": "Reiches Kind",
+						"en": "Rich Kid"
+					},
+					"side": "enemy",
+					"weapon": "lance",
+					"at": [18, 10],
+					"facing": "down"
+				},
+				{
+					"id": "older-4",
+					"unit": "older-child",
+					"name": {
+						"de": "Reiches Kind",
+						"en": "Rich Kid"
+					},
+					"side": "enemy",
+					"sprite": "rich-boy-dark",
+					"weapon": "sword",
+					"at": [20, 10],
+					"facing": "down"
+				},
+				{
+					"id": "voice",
+					"name": {
+						"de": "Stimme",
+						"en": "Voice"
+					},
+					"side": "neutral",
+					"at": [7, 10],
+					"facing": "right",
+					"hidden": true
+				},
+				{
+					"id": "trader",
+					"name": {
+						"de": "Händler",
+						"en": "Trader"
+					},
+					"side": "neutral",
+					"sprite": "enemies-npcs/merchant",
+					"at": [1, 14],
+					"facing": "right"
+				},
+				{
+					"id": "woman-1",
+					"name": {
+						"de": "Frau",
+						"en": "Woman"
+					},
+					"side": "neutral",
+					"sprite": "enemies-npcs/citizen-woman",
+					"at": [0, 14],
+					"facing": "right"
+				},
+				{
+					"id": "woman-2",
+					"name": {
+						"de": "Ältere Frau",
+						"en": "Older Woman"
+					},
+					"side": "neutral",
+					"sprite": "enemies-npcs/market-woman",
+					"at": [0, 15],
+					"facing": "right"
+				}
+			],
+			"steps": [
+				{
+					"type": "music",
+					"song": ""
+				},
+				{
+					"type": "wait",
+					"duration": 300
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "hit/normal"
+						},
+						{
+							"type": "walk",
+							"actor": "leader",
+							"to": [[15, 9]],
+							"pace": 420,
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 250
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "unit/fall"
+						},
+						{
+							"type": "arm",
+							"actor": "leader",
+							"weapon": ""
+						},
+						{
+							"type": "lie",
+							"actors": ["leader"],
+							"lying": true
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 1400
+				},
+				{
+					"type": "music",
+					"song": "market-brawl"
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "hop",
+							"actors": ["girl", "older-1", "older-2", "older-3", "older-4"],
+							"times": 2
+						},
+						{
+							"type": "arm",
+							"actor": "girl",
+							"weapon": ""
+						},
+						{
+							"type": "arm",
+							"actor": "older-1",
+							"weapon": ""
+						},
+						{
+							"type": "arm",
+							"actor": "older-2",
+							"weapon": ""
+						},
+						{
+							"type": "arm",
+							"actor": "older-3",
+							"weapon": ""
+						},
+						{
+							"type": "arm",
+							"actor": "older-4",
+							"weapon": ""
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "older-1",
+							"to": [
+								[14, 10],
+								[14, 7],
+								[8, 7],
+								[8, 0]
+							],
+							"pace": 110
+						},
+						{
+							"type": "walk",
+							"actor": "older-2",
+							"to": [
+								[11, 7],
+								[7, 7],
+								[7, 0]
+							],
+							"pace": 110
+						},
+						{
+							"type": "walk",
+							"actor": "girl",
+							"to": [
+								[16, 9],
+								[16, 7],
+								[22, 7],
+								[22, 0]
+							],
+							"pace": 110
+						},
+						{
+							"type": "walk",
+							"actor": "older-3",
+							"to": [
+								[19, 10],
+								[19, 7],
+								[22, 7],
+								[22, 1]
+							],
+							"pace": 110
+						},
+						{
+							"type": "walk",
+							"actor": "older-4",
+							"to": [
+								[19, 10],
+								[19, 7],
+								[23, 7],
+								[23, 0]
+							],
+							"pace": 110
+						}
+					]
+				},
+				{
+					"type": "show",
+					"actors": ["girl", "older-1", "older-2", "older-3", "older-4"],
+					"shown": false
+				},
+				{
+					"type": "say",
+					"speaker": "leader",
+					"text": {
+						"de": "Wartet! Wartet doch… wartet auf mich!",
+						"en": "Wait! Wait, will you… wait for me!"
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "walk",
+					"actor": "dardan",
+					"to": [
+						[15, 11],
+						[15, 10]
+					],
+					"pace": 260,
+					"facing": "up"
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Komm. Steh auf.",
+						"en": "Come on. Get up."
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 600
+				},
+				{
+					"type": "lie",
+					"actors": ["leader"],
+					"lying": false
+				},
+				{
+					"type": "hop",
+					"actors": ["leader"]
+				},
+				{
+					"type": "say",
+					"speaker": "leader",
+					"text": {
+						"de": "Fass mich nicht an!",
+						"en": "Don't you touch me!"
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "leader",
+					"to": [[15, 8]],
+					"pace": 200,
+					"facing": "down"
+				},
+				{
+					"type": "say",
+					"speaker": "leader",
+					"text": {
+						"de": "Das sag ich meinem Vater! Der wird euch… ihr werdet schon sehen! Ihr seid trotzdem niemand!",
+						"en": "I'm telling my father! He'll… just you wait! You're still nobody!"
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["hasan"]
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Dann sag ihm, Niemand hat dich umgehauen!",
+						"en": "Then tell him Nobody knocked you down!"
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "leader",
+					"to": [
+						[15, 7],
+						[8, 7],
+						[8, 0]
+					],
+					"pace": 120
+				},
+				{
+					"type": "show",
+					"actors": ["leader"],
+					"shown": false
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [
+								[15, 11],
+								[14, 11]
+							],
+							"pace": 200
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[14, 10]],
+							"pace": 200
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [
+								[13, 11],
+								[13, 10],
+								[16, 10]
+							],
+							"pace": 200
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[16, 11]],
+							"pace": 200
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [
+								[19, 11],
+								[17, 11]
+							],
+							"pace": 200
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [
+								[12, 12],
+								[12, 11],
+								[15, 11]
+							],
+							"pace": 200
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["hasan", "maksimo"],
+							"facing": "down"
+						},
+						{
+							"type": "face",
+							"actors": ["dardan", "leona", "ivan"],
+							"facing": "up"
+						},
+						{
+							"type": "face",
+							"actors": ["lina"],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "hop",
+					"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"],
+					"times": 3
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Habt ihr das gesehen?! Habt ihr gesehen, wie die gerannt sind?!",
+						"en": "Did you see that?! Did you see them run?!"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "maksimo",
+					"text": {
+						"de": "Einer hat seinen Schuh verloren. Ich hab's gehört.",
+						"en": "One of them lost a shoe. I heard it."
+					}
+				},
+				{
+					"type": "face",
+					"actors": ["leona"],
+					"facing": "right"
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Seid ihr alle heil? Lina, deine Hand…",
+						"en": "Is everyone all right? Lina, your hand…"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "lina",
+					"text": {
+						"de": "Nur ein Kratzer. Der Besen sieht schlimmer aus.",
+						"en": "Just a scratch. The broom looks worse."
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["hasan"],
+					"times": 2
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Könige der Helden! Alle sechs!",
+						"en": "Kings of the heroes! All six of us!"
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["dardan", "leona", "maksimo", "lina", "ivan"],
+					"times": 3
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "say",
+					"speaker": "voice",
+					"text": {
+						"de": "Was in aller Welt geht hier vor sich?!",
+						"en": "What in the world is going on here?!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "hop",
+							"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"]
+						},
+						{
+							"type": "face",
+							"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [13, 12]
+						},
+						{
+							"type": "walk",
+							"actor": "trader",
+							"to": [
+								[10, 14],
+								[10, 11],
+								[12, 11]
+							],
+							"pace": 170
+						},
+						{
+							"type": "walk",
+							"actor": "woman-1",
+							"to": [
+								[10, 14],
+								[10, 12],
+								[11, 12]
+							],
+							"pace": 185
+						},
+						{
+							"type": "walk",
+							"actor": "woman-2",
+							"to": [
+								[0, 14],
+								[10, 14],
+								[10, 10],
+								[11, 10]
+							],
+							"pace": 185
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["trader", "woman-1", "woman-2"],
+							"facing": "right"
+						},
+						{
+							"type": "hop",
+							"actors": ["trader"]
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "trader",
+					"text": {
+						"de": "Was glaubt ihr, was ihr da tut?!",
+						"en": "What do you think you are doing?!"
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "hasan",
+					"to": [[15, 10]],
+					"pace": 300,
+					"facing": "left"
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Maksimo schließt die Faust fester um seinen letzten Stein. Dardan hebt die Hand, ein stummes Zeichen, ruhig zu bleiben.",
+						"en": "Maksimo closes his fist around his last stone. Dardan raises a hand, a silent sign to stay calm."
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["ivan"]
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Sie haben angefangen!",
+						"en": "They started it!"
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["woman-1"]
+				},
+				{
+					"type": "say",
+					"speaker": "woman-1",
+					"text": {
+						"de": "Ist mir egal, wer angefangen hat! Ihr seid Waisen! Seid froh, dass man euch überhaupt hier duldet! Ihr bringt nur Ärger!",
+						"en": "I don't care who started it! You're orphans! Be glad you're tolerated here at all! You bring nothing but trouble!"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "woman-2",
+					"text": {
+						"de": "Immer nur Ärger. Armes Bellum, wenn solche wie ihr heranwachsen.",
+						"en": "Nothing but trouble. Poor Bellum, with the likes of you growing up in it."
+					}
+				},
+				{
+					"type": "face",
+					"actors": ["leona"],
+					"facing": "down"
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "face",
+					"actors": ["maksimo"],
+					"facing": "right"
+				},
+				{
+					"type": "wait",
+					"duration": 260
+				},
+				{
+					"type": "face",
+					"actors": ["maksimo"],
+					"facing": "left"
+				},
+				{
+					"type": "wait",
+					"duration": 260
+				},
+				{
+					"type": "face",
+					"actors": ["maksimo", "hasan"],
+					"facing": "down"
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "hop",
+					"actors": ["trader"]
+				},
+				{
+					"type": "say",
+					"speaker": "trader",
+					"text": {
+						"de": "Verschwindet! Und wagt es ja nicht, euch hier noch einmal blicken zu lassen!",
+						"en": "Get lost! And don't you dare show your faces here again!"
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 1100
+				},
+				{
+					"type": "walk",
+					"actor": "hasan",
+					"to": [
+						[15, 9],
+						[17, 9],
+						[17, 10],
+						[19, 10],
+						[19, 12]
+					],
+					"pace": 230
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [
+								[19, 20],
+								[16, 20]
+							],
+							"pace": 230
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [
+								[19, 11],
+								[19, 20],
+								[17, 20]
+							],
+							"pace": 230
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [
+								[19, 11],
+								[19, 20],
+								[18, 20]
+							],
+							"pace": 230
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [
+								[19, 11],
+								[19, 20]
+							],
+							"pace": 230
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [
+								[20, 10],
+								[20, 20]
+							],
+							"pace": 230
+						}
+					]
+				},
+				{
+					"type": "show",
+					"actors": ["hasan", "lina", "leona", "ivan", "maksimo"],
+					"shown": false
+				},
+				{
+					"type": "walk",
+					"actor": "dardan",
+					"to": [[19, 11]],
+					"pace": 260
+				},
+				{
+					"type": "face",
+					"actors": ["dardan"],
+					"facing": "left"
+				},
+				{
+					"type": "wait",
+					"duration": 1200
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Für einen Moment war der Platz ihre kleine Bühne für Träume. Jetzt ist er wieder nur ein Ort, an dem sie nicht willkommen sind.",
+						"en": "For a moment the square was their little stage for dreams. Now it is only a place where they aren't welcome again."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[19, 16]],
+							"pace": 260
+						},
+						{
+							"type": "fade",
+							"to": "black",
+							"duration": 1300
+						},
+						{
+							"type": "music",
+							"song": ""
+						}
+					]
+				},
+				{
+					"type": "show",
+					"actors": ["trader", "woman-1", "woman-2"],
+					"shown": false
+				},
+				{
+					"type": "arm",
+					"actor": "dardan",
+					"weapon": ""
+				},
+				{
+					"type": "arm",
+					"actor": "hasan",
+					"weapon": ""
+				},
+				{
+					"type": "arm",
+					"actor": "leona",
+					"weapon": ""
+				},
+				{
+					"type": "arm",
+					"actor": "maksimo",
+					"weapon": ""
+				},
+				{
+					"type": "arm",
+					"actor": "lina",
+					"weapon": ""
+				},
+				{
+					"type": "arm",
+					"actor": "ivan",
+					"weapon": ""
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [15, 23],
+							"cut": true
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [
+								[16, 22],
+								[15, 22]
+							],
+							"pace": 1
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [
+								[19, 20],
+								[16, 20],
+								[16, 21],
+								[14, 21]
+							],
+							"pace": 1
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [
+								[16, 20],
+								[16, 21]
+							],
+							"pace": 1
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [
+								[16, 20],
+								[14, 20]
+							],
+							"pace": 1
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[16, 20]],
+							"pace": 1
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [
+								[19, 19],
+								[15, 19]
+							],
+							"pace": 1
+						}
+					]
+				},
+				{
+					"type": "show",
+					"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"],
+					"shown": true
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "fade",
+							"to": "clear",
+							"duration": 900
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[15, 28]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[14, 28]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[16, 28]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[14, 27]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[16, 27]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[15, 26]],
+							"pace": 300
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Es reicht.",
+						"en": "Enough."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["hasan", "maksimo", "leona"],
+							"facing": "up"
+						},
+						{
+							"type": "face",
+							"actors": ["ivan"],
+							"facing": "right"
+						},
+						{
+							"type": "face",
+							"actors": ["lina"],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Es reicht, dass sie über uns lachen. Es reicht, dass sie glauben, wir wären nichts.",
+						"en": "Enough of them laughing at us. Enough of them thinking we're nothing."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Ich werde stärker werden. So stark, dass sie uns nicht mehr ignorieren können.",
+						"en": "I'm going to get stronger. So strong that they can't ignore us anymore."
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 900
+				},
+				{
+					"type": "hop",
+					"actors": ["hasan"]
+				},
+				{
+					"type": "wait",
+					"duration": 300
+				},
+				{
+					"type": "hop",
+					"actors": ["maksimo"]
+				},
+				{
+					"type": "say",
+					"speaker": "maksimo",
+					"text": {
+						"de": "Ich auch.",
+						"en": "Me too."
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["leona"]
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Ich auch.",
+						"en": "Me too."
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["ivan"]
+				},
+				{
+					"type": "hop",
+					"actors": ["lina"]
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/rumble"
+						},
+						{
+							"type": "shake",
+							"duration": 1500
+						},
+						{
+							"type": "wait",
+							"duration": 1700
+						}
+					]
+				},
+				{
+					"type": "face",
+					"actors": ["dardan"],
+					"facing": "down"
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Habt ihr das gehört?",
+						"en": "Did you hear that?"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/explosion"
+						},
+						{
+							"type": "shake",
+							"duration": 700
+						},
+						{
+							"type": "hop",
+							"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 800
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/explosion"
+						},
+						{
+							"type": "shake",
+							"duration": 1100
+						},
+						{
+							"type": "face",
+							"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"],
+							"facing": "down"
+						},
+						{
+							"type": "music",
+							"song": "burning-bellum"
+						},
+						{
+							"type": "tint",
+							"color": "#eda596",
+							"duration": 2200
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Explosionen…",
+						"en": "Explosions…"
+					}
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Über den Dächern von Bellum steigt schwarzer Rauch auf. Der Himmel färbt sich blutrot.",
+						"en": "Black smoke rises over the rooftops of Bellum. The sky turns red as blood."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/explosion"
+						},
+						{
+							"type": "shake",
+							"duration": 900
+						},
+						{
+							"type": "hop",
+							"actors": ["hasan"]
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Lauft!",
+						"en": "Run!"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Zum Waisenhaus! Wir müssen die anderen holen!",
+						"en": "To the orphanage! We have to get the others!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[15, 30]],
+							"pace": 220
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[14, 30]],
+							"pace": 220
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[16, 30]],
+							"pace": 220
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[14, 29]],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[16, 29]],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[15, 29]],
+							"pace": 150
+						},
+						{
+							"type": "fade",
+							"to": "black",
+							"duration": 650
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				}
+			]
+		}
+	}
+}

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, suite, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, suite, test, MockInstance, vi } from "vitest";
 import { AudioDevice } from "@/core/audio/AudioDevice";
 import { AudioMixer } from "@/core/audio/AudioMixer";
 import { Entity } from "@/core/ecs/Entity";
@@ -70,6 +70,8 @@ suite("Sound Flow Test Suite", () => {
 	const audio = new AudioDevice({ channels: ["sound"] }, new AudioMixer(new FakeAudioContext().asContext()));
 
 	let played: string[] = [];
+	/** What was played with the music turned down. */
+	let spoken: MockInstance<AudioDevice["playVoice"]>;
 	let cursor: Entity;
 	let features: { install(): void; uninstall(): void }[];
 
@@ -125,6 +127,7 @@ suite("Sound Flow Test Suite", () => {
 			played.push(id.replace("sound-", ""));
 			return undefined as never;
 		});
+		spoken = vi.spyOn(audio, "playVoice").mockImplementation((id) => audio.playSound(id));
 		stateManager.clear();
 		stateManager.registerState(MapStub);
 
@@ -164,6 +167,17 @@ suite("Sound Flow Test Suite", () => {
 
 		eventBus.dispatch("turn:changed", { number: 1, phase: "enemy" });
 		expect(listen()).toEqual([SoundId.ENEMY_PHASE]);
+	});
+
+	test("the music makes room for the call of a phase, and for nothing else", () => {
+		eventBus.dispatch("ui:refused", {});
+		listen();
+		expect(spoken).not.toHaveBeenCalled();
+
+		eventBus.dispatch("turn:changed", { number: 1, phase: "player" });
+		eventBus.dispatch("turn:changed", { number: 1, phase: "enemy" });
+		listen();
+		expect(spoken).toHaveBeenCalledTimes(2);
 	});
 
 	test("the map cursor ticks when it moves and not when a menu takes over", () => {

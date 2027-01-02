@@ -8,15 +8,17 @@ export const CAMPAIGN_ASSET = "campaign";
  * One chapter of the campaign: the scenario it is fought as - the id every
  * scenario document (`deployment-<id>`, `houses-<id>`, ...) is shipped under,
  * see `src/game/map/content/Scenario` - the tile map it is fought on, and the
- * title its card shows, per locale. The chapter's number is its place in the
+ * title the save slot list shows, per locale - `card` is the chapter's own title,
+ * for its card, where the entry's is the name of a battle. The chapter's number is its place in the
  * list, not counting the entries that `continues` the one before - further
- * battles of the same chapter, under its number. A `prologue` entry follows the
+ * battles of the same chapter, under its number and without a card. A `prologue` entry follows the
  * story rather than the run: nobody falls for good, each battle hands out its
  * own packs, and nothing of it reaches the first entry that is not one.
  */
 export interface CampaignChapter {
 	id: string;
 	title: LocalizedText;
+	card?: LocalizedText;
 	map: string;
 	continues?: boolean;
 	prologue?: boolean;
@@ -30,6 +32,8 @@ export interface CampaignDocument {
 	format: "vigilans-campaign";
 	version: 1;
 	chapters: CampaignChapter[];
+	/** The chapter after the last one, which cannot be played yet: its card is shown, and the title follows. */
+	upcoming?: { title: LocalizedText };
 }
 
 /** Checks a parsed campaign sheet's shape. Throws a `GameError` naming what is wrong. */
@@ -80,6 +84,14 @@ export function parseCampaign(document: unknown): CampaignDocument {
 		if (!isLocalizedText(chapter.title)) {
 			throw new GameError(`Campaign chapter "${chapter.id}" needs a title per locale`);
 		}
+
+		if (chapter.card !== undefined && !isLocalizedText(chapter.card)) {
+			throw new GameError(`Campaign chapter "${chapter.id}" needs the title on its card per locale`);
+		}
+	}
+
+	if (sheet.upcoming !== undefined && !isLocalizedText((sheet.upcoming as Record<string, unknown> | null)?.title)) {
+		throw new GameError("The upcoming chapter of the campaign needs a title per locale");
 	}
 
 	return document as CampaignDocument;
@@ -95,6 +107,14 @@ export function chapterNumber(document: CampaignDocument, id: string): number {
 	const index = document.chapters.findIndex((chapter) => chapter.id === id);
 
 	return document.chapters.slice(0, index + 1).filter((chapter) => chapter.continues !== true).length;
+}
+
+/** The title of the chapter an entry belongs to, without the name of the battle: what its card says. */
+export function chapterTitle(document: CampaignDocument, id: string): LocalizedText | null {
+	const index = document.chapters.findIndex((chapter) => chapter.id === id);
+	const first = document.chapters.slice(0, index + 1).findLast((chapter) => chapter.continues !== true);
+
+	return first === undefined ? null : (first.card ?? first.title);
 }
 
 /** The chapter played after this one, or null when it is the last - or not in the sheet at all. */

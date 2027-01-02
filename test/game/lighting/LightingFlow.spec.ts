@@ -89,6 +89,20 @@ suite("Lighting Flow Test Suite", () => {
 		eventBus.processQueue();
 	});
 
+	test("a scene in another place has the light of that place, or none", () => {
+		open(dusk);
+		const there: MapLighting = { ambient: "#402020", lights: [] };
+
+		for (const lighting of [there, null]) {
+			const tilemap = map.getComponent(TileMapComponent);
+			tilemap.update({ ...tilemap.read(), lighting });
+			eventBus.dispatch("map:changed", {});
+			eventBus.processQueue();
+
+			expect(map.hasComponent(LightingComponent) ? light().lighting : null).toStrictEqual(lighting);
+		}
+	});
+
 	test("A map without lights is left alone: nothing is added, nothing is drawn over it", () => {
 		open(null);
 

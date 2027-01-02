@@ -10,7 +10,7 @@ import { TileMapComponent } from "@/game/map/components/TileMapComponent";
 import { activeMap } from "@/game/map/rules/ActiveMap";
 import { LocksComponent } from "@/game/locks/components/LocksComponent";
 import { ObjectiveComponent } from "@/game/objective/components/ObjectiveComponent";
-import { TalkComponent } from "@/game/talk/components/TalkComponent";
+import { TalkComponent, TalkData } from "@/game/talk/components/TalkComponent";
 import { ThreatComponent } from "@/game/threat/components/ThreatComponent";
 import { TurnComponent } from "@/game/turn/components/TurnComponent";
 import { UnitComponent, UnitData } from "@/game/units/components/UnitComponent";
@@ -59,7 +59,11 @@ export function wasPreparing(entities: readonly EntityType[]): boolean {
 	return prepare !== undefined && prepare.mode !== "done";
 }
 
-/** Writes the saved battle over the one just set up: its records, its units and the cursor. */
+/**
+ * Writes the saved battle over the one just set up: its records, its units and
+ * the cursor. Of the conversations only the held ones are taken over: the lines
+ * come from the sheet, or a save from before a conversation was written hides it.
+ */
 export function restoreBattle(world: World, saved: readonly EntityType[]): void {
 	// Detached, so the battle that goes on does not write into the save.
 	const entities = structuredClone(saved) as EntityType[];
@@ -68,7 +72,9 @@ export function restoreBattle(world: World, saved: readonly EntityType[]): void 
 		const data = entities.find((entity) => type in entity.components)?.components[type];
 
 		if (data !== undefined) {
-			world.entityWith(type)?.getComponent(world.getComponent(type)).update(data);
+			const record = world.entityWith(type)?.getComponent(world.getComponent(type));
+
+			record?.update(type === TalkComponent.type ? { ...record.read(), talked: (data as TalkData).talked } : data);
 		}
 	}
 

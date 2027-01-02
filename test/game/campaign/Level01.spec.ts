@@ -8,6 +8,8 @@ import { isPassable, Terrain, TerrainType } from "@/game/map/content/Terrain";
 import { parseTileMapDocument, TileMapDocument } from "@/game/map/content/TileMapFormat";
 import { attackableTiles, reachableTiles, tileKey } from "@/game/movement/rules/Pathfinding";
 import { behaviourOnTurn, EnemyBehaviour } from "@/game/ai/content/Behaviours";
+import { SceneKind, sceneOf } from "@/game/cutscene/content/Cutscenes";
+import { ConversationsDocument, conversationBetween, parseConversations } from "@/game/talk/content/Conversations";
 import { UnitData, UnitFaction } from "@/game/units/components/UnitComponent";
 import { deploymentAsset, DeploymentDocument, DeploymentPlacement, parseDeployment, placementId } from "@/game/units/content/Deployments";
 import { buildUnit, placedUnit, UnitDocument } from "@/game/units/content/UnitSheets";
@@ -290,10 +292,22 @@ suite("Level 01 Test Suite", () => {
 			expect(behaviourOnTurn(EnemyBehaviour.HOLD, 0, 99)).toBe(EnemyBehaviour.HOLD);
 		});
 
+		test("Those who watch the duel stand as in the scene before it: empty hands, eyes on the fight", () => {
+			const scene = sceneOf(ServiceRegistry.get<AssetStorage>(AssetStorage), "bellum-duel", SceneKind.OPENING);
+
+			for (const placement of sheet("bellum-duel").units.filter(({ spectator }) => spectator === true)) {
+				const unit = placed("bellum-duel", placementId(placement));
+				const actor = scene?.cast.find(({ unit: id }) => id === placement.unit);
+
+				expect(unit).toMatchObject({ weapon: null, inventory: [], facing: actor?.facing });
+				expect([placement.column, placement.row]).toStrictEqual(actor?.at);
+			}
+		});
+
 		test("A placement's name goes on the map in the player's language, and the weapon goes under it", () => {
 			const stones = placed("bellum-brawl", "stone-girl");
 
-			expect(["Steinwerferin", "Stone-Thrower"]).toContain(stones.name);
+			expect(["Reiches Mädchen", "Rich Girl"]).toContain(stones.name);
 			expect(stones.weapon?.name).toBe(stones.inventory[0].name);
 		});
 	});
@@ -372,6 +386,19 @@ suite("Level 01 Test Suite", () => {
 			}
 		});
 
+		test("He never leaves the gate, and three children find room beside him while others throw from two tiles away", () => {
+			const soldier = units.find((placement) => placement.unit === "red-soldier") as DeploymentPlacement;
+			const start = units.find((placement) => placement.unit === "dardan-niveli") as DeploymentPlacement;
+			const blocked = new Set([tileKey(soldier.column, soldier.row)]);
+			const ground = reachableTiles(yard, { column: start.column, row: start.row }, 10_000, blocked);
+			const at = (distance: number) => ground.filter((tile) => Math.abs(tile.column - soldier.column) + Math.abs(tile.row - soldier.row) === distance);
+
+			expect(soldier.behaviour).toBe(EnemyBehaviour.HOLD);
+			expect(soldier.chargeFromTurn).toBeUndefined();
+			expect(at(1)).toHaveLength(3); // the fourth side is the gate behind him
+			expect(at(2).length).toBeGreaterThanOrEqual(1);
+		});
+
 		test("He is a slow Armored Knight: no child is struck twice in one fight, and every child at full health survives one blow", () => {
 			const soldier = placed("bellum-soldier", "red-soldier");
 			const children = units.filter((placement) => placement.unit !== "red-soldier").map(place);
@@ -405,6 +432,19 @@ suite("Level 01 Test Suite", () => {
 			expect(onGround(lina, soldier).damage).toBe(0);
 			expect(2 * onGround(soldier, lina).damage).toBeGreaterThanOrEqual(lina.stats.hp);
 		});
+	});
+
+	test("Dardan and Hasan can talk in the duel, and every page has a speaker of the fight and both languages", () => {
+		const [conversation] = parseConversations(assets.getJson<ConversationsDocument>("conversations-bellum-duel"));
+		const fighters = sheet("bellum-duel").units.map(placementId);
+
+		expect(conversationBetween([conversation], "dardan-niveli", "hasan-duel")).toBe(conversation);
+
+		for (const page of conversation.pages) {
+			expect(conversation.between).toContain(page.speaker);
+			expect(fighters).toContain(page.speaker);
+			expect(Object.keys(page.text).sort()).toStrictEqual(["de", "en"]);
+		}
 	});
 
 	suite("Spectators", () => {

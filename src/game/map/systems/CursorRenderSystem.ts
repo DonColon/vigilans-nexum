@@ -5,6 +5,7 @@ import { GameCoreService } from "@/core/service/GameCoreService";
 import { CursorComponent } from "@/game/map/components/CursorComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { animatedFrame, parseTileAnimations, TileAnimations, tileAnimationsAsset, TileAnimationsDocument } from "@/game/map/content/TileAnimations";
+import { isStaged } from "@/game/map/rules/ActiveMap";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
 import { MapTheme } from "@/game/map/view/MapTheme";
 
@@ -44,7 +45,7 @@ export class CursorRenderSystem extends MapRenderSystem {
 		const { sheet, frame, tileSize } = MapTheme.cursor;
 		const animations = this.loadedAnimations(sheet);
 
-		if (map === null || animations === null || !this.assetStorage.hasSpritesheet(sheet)) {
+		if (map === null || isStaged(this.world) || animations === null || !this.assetStorage.hasSpritesheet(sheet)) {
 			return;
 		}
 

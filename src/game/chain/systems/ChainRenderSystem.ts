@@ -5,6 +5,7 @@ import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { ChainComponent, ChainData } from "@/game/chain/components/ChainComponent";
 import { ChainTheme } from "@/game/chain/view/ChainTheme";
 import { GridComponent } from "@/game/map/components/GridComponent";
+import { isStaged } from "@/game/map/rules/ActiveMap";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
 import { tileOf, unitById, unitsInWorld } from "@/game/units/rules/UnitLookup";
 import { UnitTheme } from "@/game/units/view/UnitTheme";
@@ -27,7 +28,7 @@ export class ChainRenderSystem extends MapRenderSystem {
 		const view = this.mapView(this.queries.grids.getSingleResult());
 		const chain = this.world.entityWith(ChainComponent)?.getComponent(ChainComponent).read() ?? null;
 
-		if (view === null || chain === null || chain.maxShield <= 0) {
+		if (view === null || isStaged(this.world) || chain === null || chain.maxShield <= 0) {
 			return;
 		}
 

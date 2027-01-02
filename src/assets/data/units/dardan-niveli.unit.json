@@ -4,6 +4,7 @@
 	"wiki": "story/characters/playable/Dardan-Niveli.md",
 	"id": "dardan-niveli",
 	"name": "Dardan Niveli",
+	"firstName": "Dardan",
 	"faction": "player",
 	"sprite": "dardan",
 	"class": "citizen",

@@ -14,6 +14,8 @@ export interface VoiceOptions {
 	loopStart?: number;
 	/** Where in the clip, in seconds, a loop wraps from. Zero means the very end. */
 	loopEnd?: number;
+	/** Where in the clip, in seconds, it begins. */
+	startAt?: number;
 }
 
 export type VoiceState = "idle" | "playing" | "paused" | "stopped";
@@ -59,6 +61,7 @@ export class AudioVoice {
 		this.clip = clip;
 		this.options = { ...options };
 		this.volume = options.volume ?? 100;
+		this.offset = Math.max(options.startAt ?? 0, 0);
 
 		this.gain = context.createGain();
 		this.gain.gain.value = gainFromPercentage(this.volume);

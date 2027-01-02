@@ -1,14 +1,16 @@
-import { test, expect, suite, afterEach } from "vitest";
+import { test, expect, suite, afterEach, vi } from "vitest";
 import { assetManifest } from "@/asset.manifest";
 import { Entity } from "@/core/ecs/Entity";
 import { World } from "@/core/ecs/World";
+import { Display } from "@/core/graphics/Display";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
 import { CampaignComponent } from "@/game/campaign/components/CampaignComponent";
 import { chapterAfter, chapterById, chapterNumber, parseCampaign } from "@/game/campaign/content/Campaigns";
 import { rested, rosterOf } from "@/game/campaign/rules/Roster";
-import { chapterCardAcceptsPress, chapterCardAlpha, CHAPTER_FADE_IN, CHAPTER_HOLD_MS } from "@/game/campaign/view/ChapterCard";
+import { chapterCardAcceptsPress, chapterCardAlpha, ChapterCardTheme, CHAPTER_FADE_IN, CHAPTER_HOLD_MS, comingIn, drawChapterCard, letterStart } from "@/game/campaign/view/ChapterCard";
 import { SaveSlotComponent, SlotPurpose } from "@/game/campaign/components/SaveSlotComponent";
 import { formatPlaytime, formatSavedOn, SLOT_GAP, slotPanelHeight, slotPanels, slotThumbnailBox } from "@/game/campaign/view/SaveSlots";
+import { shootingStar, StartTheme } from "@/game/campaign/view/StartScreen";
 import { titleAlpha, titleRows, TitleRow } from "@/game/campaign/view/TitleScreen";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
 import { mapAsset, scenarioAsset } from "@/game/map/content/Scenario";
@@ -66,6 +68,7 @@ suite("Campaign Test Suite", () => {
 			expect(() => parseCampaign({ format: "other", version: 1, chapters: [chapter] })).toThrow(/format/);
 			expect(() => parseCampaign({ format: "vigilans-campaign", version: 2, chapters: [chapter] })).toThrow(/version/);
 			expect(() => parseCampaign({ format: "vigilans-campaign", version: 1, chapters: [] })).toThrow(/at least one chapter/);
+			expect(() => parseCampaign({ format: "vigilans-campaign", version: 1, chapters: [chapter], upcoming: { title: "Two" } })).toThrow(/upcoming/);
 			expect(() => parseCampaign({ format: "vigilans-campaign", version: 1, chapters: [{ ...chapter, id: "" }] })).toThrow(/missing its id/);
 			expect(() => parseCampaign({ format: "vigilans-campaign", version: 1, chapters: [chapter, chapter] })).toThrow(/twice/);
 			expect(() => parseCampaign({ format: "vigilans-campaign", version: 1, chapters: [{ ...chapter, map: "" }] })).toThrow(/map/);
@@ -208,10 +211,46 @@ suite("Campaign Test Suite", () => {
 			expect(chapterCardAcceptsPress(CHAPTER_HOLD_MS - 1)).toBe(false);
 			expect(chapterCardAcceptsPress(CHAPTER_HOLD_MS)).toBe(true);
 		});
+
+		test("The words of the card come in quickly and settle, and a long title is not spelled out slower than it may take", () => {
+			expect(comingIn(100, 100)).toBe(0);
+			expect(comingIn(100 + ChapterCardTheme.inTime / 2, 100)).toBeGreaterThan(0.5);
+			expect(comingIn(100 + ChapterCardTheme.inTime, 100)).toBe(1);
+
+			expect(letterStart(0, 13)).toBe(ChapterCardTheme.titleAt);
+			expect(letterStart(3, 13)).toBe(ChapterCardTheme.titleAt + 3 * ChapterCardTheme.letterStep);
+			expect(letterStart(100, 100)).toBe(ChapterCardTheme.titleAt + ChapterCardTheme.lettersSpread);
+		});
+
+		test("The card spells its title out letter by letter and asks for a press once it takes one", () => {
+			const written: string[] = [];
+			const display = new Display("card-test", { dimension: { width: 1280, height: 720 }, layers: { 1: "ui" } });
+			const graphics = display.getLayer("ui");
+			const text = vi.spyOn(graphics, "fillText").mockImplementation((value) => void written.push(value));
+			const fill = vi.spyOn(graphics, "fillRectangle").mockReturnValue(graphics);
+			const words = { label: "Chapter 1", title: "End", begin: "Press" };
+
+			drawChapterCard(graphics, null, display.getViewportDimension(), words, CHAPTER_HOLD_MS - 1);
+			expect(written).toStrictEqual(["Chapter 1", "E", "n", "d"]);
+
+			drawChapterCard(graphics, null, display.getViewportDimension(), words, CHAPTER_HOLD_MS);
+			expect(written.at(-1)).toBe("Press");
+			text.mockRestore();
+			fill.mockRestore();
+		});
+
+		test("A star falls through the sky now and then, and there is none in between", () => {
+			const { shootingFirst, shootingEvery, shootingTime } = StartTheme;
+
+			expect(shootingStar(0)).toBeNull();
+			expect(shootingStar(shootingFirst + shootingTime / 2)).toStrictEqual({ index: 0, way: 0.5 });
+			expect(shootingStar(shootingFirst + shootingTime)).toBeNull();
+			expect(shootingStar(shootingFirst + 2 * shootingEvery)).toStrictEqual({ index: 2, way: 0 });
+		});
 	});
 
 	suite("The save slot list", () => {
-		const empty = { slot: 1, empty: true, chapter: "", number: 0, title: "", playtime: 0, savedOn: "", snapshot: "", suspendedTurn: 0 };
+		const empty = { slot: 1, empty: true, chapter: "", number: 0, title: "", playtime: 0, savedOn: "", snapshot: "", suspendedTurn: 0, upcoming: false, ended: false };
 		const held = { ...empty, slot: 2, empty: false, chapter: "chapter-two", number: 2, title: "River", playtime: 60_000 };
 
 		test("Playtime reads as a clock, and the date in the player's format - or not at all for a run never written", () => {

@@ -3,13 +3,14 @@ import { UpdateSystem } from "@/core/ecs/UpdateSystem";
 import { EventBus } from "@/core/events/EventBus";
 import { UnsubscribeFunction } from "@/core/events/GameEvents";
 import { GameCoreService } from "@/core/service/GameCoreService";
-import { soundAsset, soundFiles, SoundId } from "@/game/sound/content/Sounds";
+import { DUCKING_SOUNDS, soundAsset, soundFiles, SoundId } from "@/game/sound/content/Sounds";
 import { audibleSounds } from "@/game/sound/rules/SoundMix";
 
 /**
  * Plays what `sound:requested` asks for. The requests of a frame are settled
  * together (`audibleSounds`), so a press that closes one menu and opens the
- * next is answered once, and the takes of a sound are played in turn.
+ * next is answered once, and the takes of a sound are played in turn. The
+ * calls of the phases have the music turned down while they are heard.
  */
 export class SoundPlayerSystem extends UpdateSystem {
 	@GameCoreService(AudioDevice)
@@ -51,6 +52,11 @@ export class SoundPlayerSystem extends UpdateSystem {
 
 		this.takes.set(sound, (take + 1) % files.length);
 		this.startedAt.set(sound, this.now);
-		this.audio.playSound(soundAsset(files[take]));
+
+		if (DUCKING_SOUNDS.includes(sound)) {
+			this.audio.playVoice(soundAsset(files[take]));
+		} else {
+			this.audio.playSound(soundAsset(files[take]));
+		}
 	}
 }

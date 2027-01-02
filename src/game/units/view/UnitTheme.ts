@@ -32,6 +32,13 @@ export const UnitTheme = {
 		}
 	} as Record<UnitFaction, FactionColors>,
 
+	/** Behind a figure in a textbox: a soft light at its head that falls off in steps towards the blue of the box. */
+	backdrop: ["#5a6688", "#4e5979", "#424c6a", "#37405b", "#2d354e"],
+	/** How far from the head the last of those steps begins, as a fraction of the picture's height. */
+	backdropReach: 0.55,
+	/** Where the head is, as a fraction of the picture's height. */
+	backdropHead: 0.4,
+
 	/** Dark pass drawn under the ring, like the cursor's outline. */
 	tokenOutline: Color.hex("#141a26"),
 	/** Diameter of the token as a fraction of the cell. */

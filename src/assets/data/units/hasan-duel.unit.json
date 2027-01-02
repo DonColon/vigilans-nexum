@@ -4,6 +4,7 @@
 	"wiki": "story/characters/playable/Hasan-Eyletmez.md",
 	"id": "hasan-duel",
 	"name": "Hasan Eyletmez",
+	"firstName": "Hasan",
 	"faction": "enemy",
 	"sprite": "hasan",
 	"class": "citizen",

@@ -63,6 +63,13 @@ export function walkingPose(path: readonly GridPositionData[], progress: number)
 	return { row: WALKING[facingTowards(path[tile], path[tile + 1])], step: Math.floor(walked * WALK_STEPS_PER_TILE) % SPRITE_STEPS };
 }
 
+/** A figure standing and looking somewhere: it breathes sideways, and holds still towards or away from us. */
+export function facingPose(facing: Facing, time: number): UnitPose {
+	const sideways = facing === Facing.LEFT || facing === Facing.RIGHT;
+
+	return { row: FIGHTING[facing], step: sideways ? standingPose(time, false).step : 0 };
+}
+
 /** A unit in a fight, looking at its opponent. */
 export function fightingPose(facing: Facing): UnitPose {
 	return { row: FIGHTING[facing], step: 0 };

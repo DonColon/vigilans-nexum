@@ -4,6 +4,7 @@
 	"wiki": "story/characters/playable/Marven-Camini.md",
 	"id": "marven-camini",
 	"name": "Marven Camini",
+	"firstName": "Marven",
 	"faction": "player",
 	"sprite": "marven",
 	"class": "citizen",

@@ -8,6 +8,51 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+**Cutscenes tell the story on the map** (decided by Dardan, 2027-01-01)
+- **The units themselves play the scenes, without large portraits for now.** Dialogue carries them and narration only supports, because what the figures can show need not be told.
+- **Named characters wear the clothes of their character sheet as Citizens and in every cutscene.** The body of a class shows a role in battle; a scene shows the person.
+- **`battle-map` becomes the general battle song; `friendly-duel` and `market-brawl` move to the scenes before fights 1 and 2 of Ch 01.**
+- **The chapter card stands only at the start of a chapter.** Between its battles the story goes on, and a title in between would cut it apart.
+- **Losing the duel in Level 01 is no game over.** Hasan wins and offers a rematch, because a game among friends does not end in death.
+- **The text box shows the face of whoever speaks** (2027-01-02), so that a line belongs to a person at a glance.
+- **The older children of Level 01 are called Blond Boy, Rich Girl and Rich Kid on screen** (2027-01-02, wording proposed). Ringleader, follower and stone-thrower named a role and sounded too harsh for children.
+- **The older children wear finer clothes than the orphans, with careful hair** (decided by Dardan, 2027-01-02), as the chapter describes them. In the plain clothes of every citizen nobody saw that they look down on the others.
+- **An opening scene ends in the formation the battle starts with** (2027-01-02). Before the brawl the orphans run to the stalls south of the park for their weapons, and the older children line up before the town hall. The start tiles of Level 01 stay, since distance and park carry the fight.
+- **Those who watch the duel hold no weapons** (2027-01-02) and stand as in the scene before it.
+- **The scene after the brawl runs from the blond boy's fall to the first explosions** (2027-01-02): flight, scolding, oath and fire follow each other on the market square, without a battle between them. The trader and the two women have no names in the chapter and are called Trader, Woman and Older Woman on screen (decided by Dardan).
+- **Every chapter ends with the save screen** (decided by Dardan, 2027-01-02), so that the player decides where a finished chapter is kept. Between the battles of a chapter the game still saves by itself. The run goes on in the slot chosen, and the card of the next chapter follows.
+- **The game asks before a slot with another run is written over** (decided by Dardan, 2027-01-02), since that run is gone for good.
+- **A curtain falls between every opening scene and its battle**, also where the scene ends in the starting formation (decided by Dardan, 2027-01-02).
+- **The music is turned down while the call of a phase is heard** (decided by Dardan, 2027-01-02): both at the same loudness got in each other's way.
+- **After the duel the song from before it returns** (decided by Dardan, 2027-01-02): `battle-map` fades once the fight is over and `friendly-duel` takes up again, because the children are back to playing. A rematch brings the battle song back.
+- **The destruction of Bellum has a song of its own, `burning-bellum`** (decided by Dardan, 2027-01-02). It begins with the first explosions, and the break with the music of the market is heard at once. `market-brawl` plays on for the flight and the adults.
+- **The scene before the red soldier plays in the yard of the burning orphanage** (2027-01-02). The children run in through the only gate and the soldier comes through it after them, so the player sees before the fight why nobody can flee. He says nothing, as Level 01 asks.
+- **The way to the orphanage is shown, on a map of its own** (decided by Dardan, 2027-01-02). Two burning streets, each blocked once, so the children have to change over and back, as the chapter tells it. Ivan stumbles there and no longer in the yard. No battle is fought on this map.
+- **Before the soldier comes, Dardan thinks of the bunkers** (decided by Dardan, 2027-01-02): the other orphans may be there, and the children want to follow. The soldier stops them at the gate. This gives them a goal when they meet him, and prepares the bunker at the end of the chapter. The chapter text has the lines too.
+- **`burning-bellum` no longer resembles the battle map** (2027-01-02): a rushing piano, a wide lament and drums in half time instead of galloping strings, brass and march.
+- **The chain attack on the red soldier is followed by the rest of the chapter as one scene** (2027-01-02): the sacrifice, the knight, Elena, the way through the burning streets, the bunker and the oath the morning after, on three more maps without a battle. The knight speaks once, to calm the children: he will protect them, Elena sent him, and their friend needs them first (decided by Dardan, 2027-01-02). Who he is stays open.
+- **The place swap shows on the two figures alone** (decided by Dardan, 2027-01-02): both fill with light, draw together into threads that cross, and stand in each other's place. A flash over the whole screen hid what happened. It uses the sound of the later Exchange and still has no name.
+- **After striking Dardan the soldier turns to Leona, and only then the knight comes, running in from the street** (decided by Dardan, 2027-01-02), as Elena does after him. He no longer appears out of light.
+- **The bunker is full of townspeople, and Mikael and Marven wait there** (decided by Dardan, 2027-01-02). The trader and the older woman from the market make room for the children they scolded that morning. All eight children stand together for the oath.
+- **Dardan is speechless before his promise** (decided by Dardan, 2027-01-02): silence, trembling, then rage and grief break out of him. The promise weighs more when it follows that.
+- **Fights 1 and 2 have more to say** (asked for by Dardan, 2027-01-02; the wording is a proposal). The blond boy is left behind by his friends, refuses Dardan's hand and runs; the orphans celebrate before the adults come, so that the scolding has something to take away.
+- **Talking on the map no longer uses up the action of the turn** (decided by Dardan, 2027-01-02): a talk is a scene, and nobody should give up an attack to see it. It still needs both units side by side, and a unit that has not acted yet. The game already worked this way.
+- **Dardan and Hasan can talk in the duel about why they want to be heroes** (asked for by Dardan, 2027-01-02; their reasons are a proposal). Hasan wants to be strong so that nobody is robbed, after the day he fought for Dardan's bread; Dardan wants to be the one who comes for somebody.
+- **The text box is smaller** (decided by Dardan, 2027-01-02): three lines at most, the speaker from head to chest in a picture as tall as the box, and only the first name, over the words. It had covered too much of the scene.
+- **Every child answers Dardan's promise** (decided by Dardan, 2027-01-02): one line each, what this child will do or sees, so that the oath belongs to all eight.
+- **A sound of its own for someone dropping to the ground** (`unit/fall`, decided by Dardan, 2027-01-02). Scenes had borrowed `unit/defeated`, which fades a unit off the battlefield, and the clank of a blow without damage.
+- **The red soldier holds the gate in fight 3 and never moves** (decided by Dardan, 2027-01-02). He bars the only way out, and the children choose when to step up to him. He strikes only at whoever stands beside him. The shield bar of 7 was checked against a soldier who walks after them; whether it still fits is open.
+- **Chapter 01 tells its end as the scene shows it** (decided by Dardan, 2027-01-02): the light lies on Dardan and Leona alone, the knight runs in from the street and speaks, the townspeople are in the bunker, Mikael and Marven appear for the first time, and Dardan breaks down before he makes his promise.
+- **Chapter 12 no longer remembers a silent knight.** Dardan recognises him by his voice there, which he can only do if he heard it in Ch 01. Elena could send him because she met him on her way to the orphanage and asked for his help: Dardan and his friends were still missing (decided by Dardan, 2027-01-02). Why he was in Bellum at all stays a secret.
+- **A curtain falls wherever a battle and a scene meet** (decided by Dardan, 2027-01-02, after the hard cuts looked wrong).
+- **The sacrifice has no music** (decided by Dardan, 2027-01-02). The battle song breaks off when Ivan falls, and `burning-bellum` returns with the knight at its loudest passage, so that the rescue is heard.
+- **Chapter 1 ends with `after-the-storm`** (decided by Dardan, 2027-01-02): piano and few strings on the tune of the title screen, so the game's theme stands at the end of its first chapter.
+- **The oath is sworn on the market square in ruins** (wording and place proposed, 2027-01-02), where the day began. The chapter only says that they stand outside.
+- **The children of Ch 01 have heads without beards.** Their sheets describe them at about twenty.
+- **A scene is skipped by holding the cancel button**, so that no single press loses it (built that way, pending Dardan's review).
+
 ### Changed
 
 **Dardan carries a wooden sword in Level 01, like Hasan** (decided by Dardan, 2027-01-01)

@@ -16,7 +16,8 @@ import { UITheme } from "@/game/ui/view/UITheme";
 /** i18n keys of the heading, by what the list is for. */
 export const SLOT_HEADING_KEY: Record<SlotPurpose, string> = {
 	[SlotPurpose.CONTINUE]: "campaign.loadGame",
-	[SlotPurpose.NEW_GAME]: "campaign.newGame"
+	[SlotPurpose.NEW_GAME]: "campaign.newGame",
+	[SlotPurpose.SAVE]: "campaign.saveGame"
 };
 
 export const SLOT_KEY = "campaign.slot";
@@ -24,6 +25,10 @@ export const SLOT_EMPTY_KEY = "campaign.emptySlot";
 export const SLOT_PLAYTIME_KEY = "campaign.playtime";
 export const SLOT_SAVED_KEY = "campaign.savedOn";
 export const SLOT_SUSPENDED_KEY = "campaign.suspended";
+/** Under the list at the end of a chapter: what confirming and backing out do. */
+export const SLOT_SAVE_HINT_KEY = "campaign.saveHint";
+export const SLOT_ENDED_KEY = "campaign.completed";
+export const SLOT_UPCOMING_KEY = "campaign.toBeContinued";
 export const SLOT_CHAPTER_KEY = "campaign.chapter";
 
 /** Width of a slot panel, when the screen has room for it. */

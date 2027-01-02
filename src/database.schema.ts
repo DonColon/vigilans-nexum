@@ -40,6 +40,8 @@ declare module "@/core/model/Savegame" {
 		casualties: string[];
 		/** The battle the run was suspended in, or left out. Taken out of the store the moment it is resumed: it is good for one time. */
 		suspended?: SuspendedBattle;
+		/** The run was saved at the end of `chapter`, which had none after it: continued, it goes on at the next one, once there is one. */
+		completed?: boolean;
 	}
 }
 

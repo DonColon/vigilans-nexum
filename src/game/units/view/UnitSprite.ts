@@ -1,6 +1,8 @@
 import { AssetStorage } from "@/core/assets/AssetStorage";
 import { Graphics } from "@/core/graphics/rendering/Graphics";
+import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { UnitData, UnitFaction } from "@/game/units/components/UnitComponent";
+import { WeaponType } from "@/game/units/content/UnitCatalog";
 import {
 	bodyOf,
 	drain,
@@ -17,6 +19,7 @@ import {
 	spriteParts
 } from "@/game/units/content/SpriteLayers";
 import { MIRRORED_ROWS, POSE_ROWS, PoseRow, UnitPose } from "@/game/units/view/UnitPose";
+import { UnitTheme } from "@/game/units/view/UnitTheme";
 
 /** A unit's figure, put together once: every pose in a grid of [[SPRITE_STEPS]] by [[POSE_ROWS]] frames. */
 export interface UnitSprite {
@@ -32,6 +35,8 @@ export interface UnitSprite {
 	flash: HTMLCanvasElement;
 	/** Head and shoulders cut to a circle, by the circle's radius - see [[spritePortrait]]. */
 	portraits: Map<number, HTMLCanvasElement>;
+	/** Tipped over, once somebody has seen it so - see [[drawLying]]. */
+	lying: HTMLCanvasElement | null;
 }
 
 /** The palette of each side, by the name it has in the layers' description. */
@@ -44,11 +49,20 @@ const TEAM: Record<UnitFaction, string> = {
 /** Pixels from the ground to the middle of the head. */
 const HEAD_HEIGHT = 20;
 
+/** Pixels from the ground to the crown. */
+const BODY_HEIGHT = 24;
+
+/** The part of a figure a textbox shows, in its own pixels: about how much, and how far above the ground it begins - over the crown, for hats and hair. */
+export const BUST = { height: 20, top: 26 } as const;
+
 /** Every figure put together so far, by what it is made of. There are only as many as looks in the game. */
 const sprites = new Map<string, UnitSprite>();
 
+/** The backdrops painted so far, by their size. */
+const backdrops = new Map<string, HTMLCanvasElement>();
+
 /** What decides how a unit looks. */
-type Appearance = Pick<UnitData, "sprite" | "className" | "faction" | "weapon">;
+export type Appearance = Pick<UnitData, "sprite" | "className" | "faction"> & { weapon: { type: WeaponType } | null };
 
 /**
  * The figure of a unit: the finished one its sheet names, or its own head on
@@ -189,13 +203,87 @@ function spriteOf(figure: HTMLCanvasElement, frame: number, foot: readonly [numb
 	flash.context.fillStyle = "#ffffff";
 	flash.context.fillRect(0, 0, flash.canvas.width, flash.canvas.height);
 
-	return { frame, foot, figure, spent: spent.canvas, flash: flash.canvas, portraits: new Map() };
+	return { frame, foot, figure, spent: spent.canvas, flash: flash.canvas, lying: null, portraits: new Map() };
 }
 
 /** Draws one pose out of a figure's sheet, its frame's top left corner at `x`, `y`. */
 export function drawPose(graphics: Graphics, { frame }: UnitSprite, sheet: HTMLCanvasElement, { row, step }: UnitPose, x: number, y: number, scale: number): void {
 	graphics.imageSmoothing();
 	graphics.drawImage(sheet, step * frame, row * frame, frame, frame, x, y, frame * scale, frame * scale);
+}
+
+/** What a figure stands before in a textbox, in steps as coarse as the pixels of the figure. Painted once per size. */
+export function bustBackdrop(width: number, height: number): HTMLCanvasElement {
+	const key = `${width}x${height}`;
+	const known = backdrops.get(key);
+
+	if (known !== undefined) {
+		return known;
+	}
+
+	const { canvas, context } = canvasOf(width, height);
+	const { backdrop, backdropHead, backdropReach } = UnitTheme;
+	const pixel = bustScale(height);
+	const step = (height * backdropReach) / (backdrop.length - 1);
+
+	for (let y = 0; y < height; y += pixel) {
+		for (let x = 0; x < width; x += pixel) {
+			const distance = Math.hypot(x + pixel / 2 - width / 2, y + pixel / 2 - height * backdropHead);
+
+			context.fillStyle = backdrop[Math.min(backdrop.length - 1, Math.floor(distance / step))];
+			context.fillRect(x, y, pixel, pixel);
+		}
+	}
+
+	backdrops.set(key, canvas);
+
+	return canvas;
+}
+
+/** How large a pixel of a figure is in a picture of this height. */
+function bustScale(height: number): number {
+	return Math.max(1, Math.round(height / BUST.height));
+}
+
+/** Fills `bounds` with head, shoulders and chest of a figure, every pixel of it at the same whole size. */
+export function drawBust(graphics: Graphics, { figure, foot, frame }: UnitSprite, bounds: Rectangle): void {
+	const { x, y } = bounds.getPosition();
+	const scale = bustScale(bounds.getHeight());
+	const [width, height] = [bounds.getWidth() / scale, bounds.getHeight() / scale];
+
+	graphics.imageSmoothing();
+	graphics.drawImage(figure, foot[0] - width / 2, PoseRow.IDLE * frame + foot[1] - BUST.top, width, height, x, y, bounds.getWidth(), bounds.getHeight());
+}
+
+/** Draws a figure flat on its back, its head to the left: the frame at `x`, `y` has the middle of the body in its own. */
+export function drawLying(graphics: Graphics, sprite: UnitSprite, x: number, y: number, scale: number): void {
+	const size = sprite.frame * scale;
+
+	graphics.imageSmoothing();
+	graphics.drawImage(lyingFigure(sprite), x, y, size, size);
+}
+
+/** The standing figure tipped over, without the shadow at its feet. */
+function lyingFigure(sprite: UnitSprite): HTMLCanvasElement {
+	if (sprite.lying === null) {
+		const { frame, foot } = sprite;
+		const { canvas, context } = canvasOf(frame, frame);
+
+		context.translate(frame / 2, frame / 2);
+		context.rotate(-Math.PI / 2);
+		context.drawImage(sprite.figure, 0, PoseRow.IDLE * frame, frame, frame, -foot[0], BODY_HEIGHT / 2 - foot[1], frame, frame);
+		changePixels(context, clearShadow);
+		sprite.lying = canvas;
+	}
+
+	return sprite.lying;
+}
+
+/** The shadow is all of a figure one can see through. */
+function clearShadow(pixels: Uint8ClampedArray): void {
+	for (let at = 3; at < pixels.length; at += 4) {
+		pixels[at] = pixels[at] < 255 ? 0 : 255;
+	}
 }
 
 /** Head and shoulders of a figure, cut to a circle of `radius`. */

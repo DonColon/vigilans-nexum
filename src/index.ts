@@ -4,6 +4,7 @@ import { AIFeature } from "@/game/ai";
 import { CampaignFeature } from "@/game/campaign";
 import { ChainFeature } from "@/game/chain";
 import { CombatFeature } from "@/game/combat";
+import { CutsceneFeature } from "@/game/cutscene";
 import { ExperienceFeature } from "@/game/experience";
 import { ConvoyFeature } from "@/game/convoy";
 import { SoundFeature } from "@/game/sound";
@@ -30,6 +31,7 @@ import { Display } from "@/core/graphics/Display";
 import { InputDevice } from "@/core/input/InputDevice";
 import { VirtualPadOverlay } from "@/core/input/virtualpad/VirtualPadOverlay";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
+import { jumpToScene } from "@/dev/SceneJump";
 import { setUpMobileScreen } from "@/game/input/MobileScreen";
 import { touchControls } from "@/game/input/TouchControls";
 
@@ -130,7 +132,12 @@ game.install(campaign);
 // campaign feature, moves the cursor with the map's commands, opens its lists
 // through the UI feature and holds the turn feature's opening banner back, so
 // it is installed after all of them.
-game.install(new PrepareFeature({ dependencies: [ui, units, convoy, turn, campaign, roster] }));
+const prepare = new PrepareFeature({ dependencies: [ui, units, convoy, turn, campaign, roster] });
+game.install(prepare);
+// The scenes before and after the battles. They hold the opening turn back and
+// take a decided battle ahead of the campaign, speak through the UI feature's
+// textbox, and come after the preparations.
+game.install(new CutsceneFeature({ dependencies: [ui, units, turn, ai, objective, campaign, prepare] }));
 // What all of it sounds like. It listens to every feature above and watches
 // their screens and animations, so it is installed last.
 game.install(new SoundFeature({ dependencies: [ui, units, turn, combat, movement, campaign] }));
@@ -143,6 +150,7 @@ game.start().catch((error: unknown) => console.error("The game could not be star
 // at will. Stripped from production builds.
 if (import.meta.env.DEV) {
 	Object.assign(window, { game, touchPad });
+	jumpToScene(window.location.search);
 }
 
 // Offline play: the service worker (written by tools/offline.ts at build time)

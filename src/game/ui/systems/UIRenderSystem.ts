@@ -9,15 +9,16 @@ import { FontStyleSettings } from "@/core/graphics/styles/text/FontStyle";
 import { TextAlign, TextAlignType } from "@/core/graphics/styles/text/TextAlign";
 import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { GameCoreService } from "@/core/service/GameCoreService";
-import { DialogComponent, DialogData } from "@/game/ui/components/DialogComponent";
+import { DialogComponent, DialogData, NO_PORTRAIT } from "@/game/ui/components/DialogComponent";
 import { MenuComponent } from "@/game/ui/components/MenuComponent";
 import { PopupComponent, PopupData } from "@/game/ui/components/PopupComponent";
-import { drawPanel, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
+import { drawPanel, drawPanelFrame, drawText, uiAssetsReady } from "@/game/ui/view/UIPanel";
 import { drawMenu } from "@/game/ui/view/UIMenuPanel";
 import { countWords, revealedWordCount, splitWords, wrapText } from "@/game/ui/view/TextReveal";
-import { dialogBox, popupBox } from "@/game/ui/view/UILayout";
+import { DIALOG_BODY_LINES, DIALOG_PORTRAIT, DIALOG_PORTRAIT_GAP, dialogBox, popupBox } from "@/game/ui/view/UILayout";
 import { UITheme } from "@/game/ui/view/UITheme";
 import { textRevealDelay } from "@/game/options/GameSettings";
+import { drawUnitBust } from "@/game/units/view/UnitToken";
 
 /**
  * Draws the UI layer: the menu panel first, the textbox over it, both framed
@@ -97,20 +98,19 @@ export class UIRenderSystem extends RenderSystem {
 
 		drawPanel(graphics, this.assetStorage, box);
 
-		const innerX = x + UITheme.padding;
-		const innerWidth = box.getWidth() - 2 * UITheme.padding;
-
-		// Every line - speaker included - is centred in its own lineHeight slot.
+		// Who is talking on this page stands at the left, their name over the words.
+		const speaker = data.speakers[data.pageIndex] ?? data.speaker;
+		const textStart = this.renderSpeaker(graphics, data, box);
+		const innerX = x + textStart;
+		const innerWidth = box.getWidth() - textStart - UITheme.padding;
 		let slotTop = y + UITheme.padding;
 
-		// Whoever is talking on this page - a two-hander swaps the name as it goes.
-		const speaker = data.speakers[data.pageIndex] ?? data.speaker;
-
+		// The name and a full page share the height of the box evenly.
 		if (speaker.length > 0) {
+			slotTop = y + (box.getHeight() - (DIALOG_BODY_LINES + 1) * UITheme.lineHeight) / 2;
 			this.label(graphics, speaker, innerX, slotTop + UITheme.lineHeight / 2, UITheme.name, UITheme.speaker, TextAlign.LEFT);
+			slotTop += UITheme.lineHeight;
 		}
-
-		slotTop += UITheme.lineHeight;
 
 		graphics.fontStyle(UITheme.body);
 		const lines = wrapText(data.pages[data.pageIndex] ?? "", innerWidth, (text) => graphics.measureText(text).width);
@@ -143,6 +143,24 @@ export class UIRenderSystem extends RenderSystem {
 			const glyph = data.pageIndex < data.pages.length - 1 ? "▼" : "■";
 			this.label(graphics, glyph, x + box.getWidth() - UITheme.padding, y + box.getHeight() - UITheme.padding, UITheme.name, UITheme.hint, TextAlign.RIGHT);
 		}
+	}
+
+	/** The speaker's picture at the left end of the box. Returns where the words begin, from the left edge of the box. */
+	private renderSpeaker(graphics: Graphics, data: DialogData, box: Rectangle): number {
+		const portrait = data.portraits[data.pageIndex] ?? NO_PORTRAIT;
+
+		if (portrait.sprite === "") {
+			return UITheme.padding;
+		}
+
+		const { x, y } = box.getPosition();
+		const { width, height, inset } = DIALOG_PORTRAIT;
+
+		drawUnitBust(graphics, this.assetStorage, { ...portrait, weapon: null }, new Rectangle(x + inset, y + inset, width, height));
+		graphics.fillColor(UITheme.panelEdge).fillRectangle(new Rectangle(x + inset + width, y + inset, 2, height));
+		drawPanelFrame(graphics, this.assetStorage, box);
+
+		return inset + width + DIALOG_PORTRAIT_GAP;
 	}
 
 	/**
