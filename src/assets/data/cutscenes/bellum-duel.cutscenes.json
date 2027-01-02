@@ -1,0 +1,511 @@
+{
+	"format": "vigilans-cutscenes",
+	"version": 1,
+	"wiki": "design/mechanics/Cutscenes.md",
+	"scenes": {
+		"opening": {
+			"camera": [15, 9],
+			"cast": [
+				{
+					"id": "dardan",
+					"unit": "dardan-niveli",
+					"sprite": "dardan-child",
+					"weapon": "sword",
+					"at": [13, 15],
+					"facing": "right"
+				},
+				{
+					"id": "hasan",
+					"unit": "hasan-eyletmez",
+					"sprite": "hasan-child",
+					"weapon": "sword",
+					"at": [17, 15],
+					"facing": "left"
+				},
+				{
+					"id": "leona",
+					"unit": "leona-kaori",
+					"at": [12, 13],
+					"facing": "right"
+				},
+				{
+					"id": "maksimo",
+					"unit": "maksimo-auditore",
+					"sprite": "maksimo-child",
+					"at": [12, 17],
+					"facing": "right"
+				},
+				{
+					"id": "lina",
+					"unit": "lina-yukari",
+					"at": [18, 13],
+					"facing": "left"
+				},
+				{
+					"id": "ivan",
+					"unit": "ivan-grussinskin",
+					"at": [18, 17],
+					"facing": "left"
+				}
+			],
+			"steps": [
+				{
+					"type": "fade",
+					"to": "black",
+					"duration": 0
+				},
+				{
+					"type": "music",
+					"song": "friendly-duel"
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "fade",
+					"to": "clear",
+					"duration": 1200
+				},
+				{
+					"type": "camera",
+					"at": [15, 16]
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Bellum, an einem sonnigen Mittag. Zwischen den Ständen des Marktplatzes spielen die Waisenkinder Helden.",
+						"en": "Bellum, on a sunny noon. Among the stalls of the market square, the orphans are playing heroes."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "hop",
+							"actors": ["maksimo", "ivan"],
+							"times": 2
+						},
+						{
+							"type": "hop",
+							"actors": ["leona", "lina"]
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "maksimo",
+					"text": {
+						"de": "Zeig's ihm, Dardan!",
+						"en": "Show him, Dardan!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "hop",
+							"actors": ["ivan"],
+							"times": 2
+						},
+						{
+							"type": "hop",
+							"actors": ["lina"]
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Hasan! Hasan! Hasan!",
+						"en": "Hasan! Hasan! Hasan!"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "lina",
+					"text": {
+						"de": "Hasan ist stärker. Das wird nicht lange dauern.",
+						"en": "Hasan is stronger. This won't take long."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Pass auf deine Finger auf, Dardan!",
+						"en": "Watch your fingers, Dardan!"
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["hasan"]
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Ich werde heute König der Helden sein!",
+						"en": "Today I'll be the king of heroes!"
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["dardan"]
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Nur wenn du mich besiegst!",
+						"en": "Only if you beat me!"
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["hasan"]
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Alles ist erlaubt!",
+						"en": "Anything goes!"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Alles? …Na gut. Das hast du gesagt.",
+						"en": "Anything? …All right. You said it."
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["leona", "maksimo", "lina", "ivan"],
+					"times": 2
+				}
+			]
+		},
+		"closing": {
+			"camera": [15, 16],
+			"cast": [
+				{
+					"id": "dardan",
+					"unit": "dardan-niveli",
+					"sprite": "dardan-child",
+					"weapon": "sword",
+					"at": [14, 15],
+					"facing": "right"
+				},
+				{
+					"id": "hasan",
+					"unit": "hasan-eyletmez",
+					"sprite": "hasan-child",
+					"weapon": "sword",
+					"at": [16, 15],
+					"facing": "left"
+				},
+				{
+					"id": "leona",
+					"unit": "leona-kaori",
+					"at": [12, 13],
+					"facing": "right"
+				},
+				{
+					"id": "maksimo",
+					"unit": "maksimo-auditore",
+					"sprite": "maksimo-child",
+					"at": [12, 17],
+					"facing": "right"
+				},
+				{
+					"id": "lina",
+					"unit": "lina-yukari",
+					"at": [18, 13],
+					"facing": "left"
+				},
+				{
+					"id": "ivan",
+					"unit": "ivan-grussinskin",
+					"at": [18, 17],
+					"facing": "left"
+				}
+			],
+			"steps": [
+				{
+					"type": "music",
+					"song": ""
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "music",
+					"song": "friendly-duel"
+				},
+				{
+					"type": "walk",
+					"actor": "hasan",
+					"to": [[17, 15]],
+					"pace": 260,
+					"facing": "left"
+				},
+				{
+					"type": "hop",
+					"actors": ["leona", "maksimo", "lina"],
+					"times": 2
+				},
+				{
+					"type": "walk",
+					"actor": "ivan",
+					"to": [
+						[18, 16],
+						[17, 16]
+					],
+					"pace": 130
+				},
+				{
+					"type": "hop",
+					"actors": ["ivan"]
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Das zählt nicht! Er hat geschummelt!",
+						"en": "That doesn't count! He cheated!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [
+								[12, 16],
+								[13, 16],
+								[13, 15]
+							],
+							"pace": 130
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "maksimo",
+					"text": {
+						"de": "Nein, er war einfach schlauer!",
+						"en": "No, he was just smarter!"
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["ivan"]
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Schlau ist doch kein Held! Helden sind stark!",
+						"en": "Clever isn't a hero! Heroes are strong!"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "maksimo",
+					"text": {
+						"de": "Und wer von den beiden ist gerade umgefallen?",
+						"en": "And which of the two just fell over?"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "lina",
+					"text": {
+						"de": "Ein Held braucht beides.",
+						"en": "A hero needs both."
+					}
+				},
+				{
+					"type": "face",
+					"actors": ["dardan"],
+					"facing": "right"
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Wir hatten gesagt, alles ist erlaubt, oder?",
+						"en": "We said anything goes, right?"
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "hop",
+					"actors": ["hasan"]
+				},
+				{
+					"type": "walk",
+					"actor": "hasan",
+					"to": [
+						[17, 14],
+						[14, 14]
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["hasan"],
+							"facing": "down"
+						},
+						{
+							"type": "face",
+							"actors": ["dardan"],
+							"facing": "up"
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Schon gut, Dardan. Heute hast du gewonnen.",
+						"en": "It's all right, Dardan. Today you won."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Morgen hau ich dich um.",
+						"en": "Tomorrow I'll knock you down."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Morgen vielleicht.",
+						"en": "Tomorrow, maybe."
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["leona", "maksimo", "dardan"],
+					"times": 2
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Für einen Moment fühlt Dardan eine Wärme in seiner Brust.",
+						"en": "For a moment Dardan feels a warmth in his chest."
+					}
+				}
+			]
+		},
+		"defeat": {
+			"camera": [15, 16],
+			"cast": [
+				{
+					"id": "dardan",
+					"unit": "dardan-niveli",
+					"sprite": "dardan-child",
+					"weapon": "sword",
+					"at": [13, 15],
+					"facing": "right"
+				},
+				{
+					"id": "hasan",
+					"unit": "hasan-eyletmez",
+					"sprite": "hasan-child",
+					"weapon": "sword",
+					"at": [14, 15],
+					"facing": "left"
+				},
+				{
+					"id": "leona",
+					"unit": "leona-kaori",
+					"at": [12, 13],
+					"facing": "right"
+				},
+				{
+					"id": "maksimo",
+					"unit": "maksimo-auditore",
+					"sprite": "maksimo-child",
+					"at": [12, 17],
+					"facing": "right"
+				},
+				{
+					"id": "lina",
+					"unit": "lina-yukari",
+					"at": [18, 13],
+					"facing": "left"
+				},
+				{
+					"id": "ivan",
+					"unit": "ivan-grussinskin",
+					"at": [18, 17],
+					"facing": "left"
+				}
+			],
+			"steps": [
+				{
+					"type": "music",
+					"song": ""
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "music",
+					"song": "friendly-duel"
+				},
+				{
+					"type": "hop",
+					"actors": ["hasan"],
+					"times": 2
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Heute bin ich König der Helden!",
+						"en": "Today I am the king of heroes!"
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["lina", "ivan"],
+					"times": 3
+				},
+				{
+					"type": "wait",
+					"duration": 300
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Na los, steh auf. Noch eine Runde?",
+						"en": "Come on, get up. One more round?"
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["dardan"]
+				}
+			]
+		}
+	}
+}

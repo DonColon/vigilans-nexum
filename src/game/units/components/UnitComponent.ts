@@ -1,6 +1,7 @@
 import { Component } from "@/core/ecs/Component";
 import { JsonSchema } from "@/core/ecs/JsonSchema";
 import { GameError } from "@/core/GameError";
+import { Facing } from "@/game/units/content/Facing";
 import { ClassTier, getItem, getWeapon, isCatalogItem, isCatalogWeapon, isStaff, ItemData, LockKind, NO_BOOST, STAT_NAMES, StatBoost, WeaponData, WeaponType } from "@/game/units/content/UnitCatalog";
 
 /**
@@ -99,9 +100,13 @@ export interface InventoryEntry extends JsonSchema {
 export interface UnitData extends JsonSchema {
 	id: string;
 	name: string;
+	/** What a textbox calls it; "" for somebody who has only a `name`. */
+	firstName: string;
 	faction: UnitFaction;
 	/** How it looks on the map: the head it wears on the body of its class, or a finished figure (`<group>/<name>`); "" is a plain token. */
 	sprite: string;
+	/** Where it looks while it stands, set by its placement; "" for the way every figure rests. */
+	facing: Facing | "";
 	className: string;
 	classLabel: string;
 	/** Which rung of the promotion ladder the class is on - what a level is worth in a fight. */

@@ -92,6 +92,16 @@
    "description": "Fading away on the wind"
   },
   {
+   "id": "unit/fall",
+   "files": [
+    "unit/fall-1",
+    "unit/fall-2"
+   ],
+   "duration": 0.6,
+   "peak": 0.21,
+   "description": "Knees, then the whole body drops to the ground"
+  },
+  {
    "id": "hit/no-damage",
    "files": [
     "hit/no-damage"
@@ -1052,6 +1062,26 @@
    "duration": 3.98,
    "peak": 1.01,
    "description": "Everything sets, a deep bell"
+  },
+  {
+   "id": "scene/rumble",
+   "files": [
+    "scene/rumble"
+   ],
+   "duration": 3.11,
+   "peak": 0.7,
+   "description": "Distant rumble, the ground begins to tremble"
+  },
+  {
+   "id": "scene/explosion",
+   "files": [
+    "scene/explosion-1",
+    "scene/explosion-2",
+    "scene/explosion-3"
+   ],
+   "duration": 2.62,
+   "peak": 0.06,
+   "description": "Explosion somewhere in the town"
   }
  ]
 }

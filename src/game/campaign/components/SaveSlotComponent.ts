@@ -1,12 +1,13 @@
 import { Component } from "@/core/ecs/Component";
 import { JsonSchema } from "@/core/ecs/JsonSchema";
 
-/** What the slot list was opened for: taking a saved run up, or choosing where a new one is written. */
+/** What the slot list was opened for: taking a saved run up, choosing where a new one is written, or saving at the end of a chapter. */
 export type SlotPurpose = (typeof SlotPurpose)[keyof typeof SlotPurpose];
 
 export const SlotPurpose = {
 	CONTINUE: "continue",
-	NEW_GAME: "new"
+	NEW_GAME: "new",
+	SAVE: "save"
 } as const;
 
 /** One save slot as the list shows it - what the store holds, put into words. */
@@ -29,6 +30,10 @@ export interface SaveSlotSummary extends JsonSchema {
 	snapshot: string;
 	/** The turn of the battle the run was suspended in, or 0 when it continues at the top of its chapter. */
 	suspendedTurn: number;
+	/** Whether the chapter named is only announced: continued, the run comes as far as its card. */
+	upcoming: boolean;
+	/** Whether the run is at the end of the campaign: the chapter named is over and nothing follows. */
+	ended: boolean;
 }
 
 export interface SaveSlotData extends JsonSchema {
@@ -68,10 +73,10 @@ export class SaveSlotComponent extends Component<SaveSlotData> {
 		return data.slots[data.selectedIndex] ?? null;
 	}
 
-	/** Whether the highlighted slot can be chosen for what the list is for: any slot for a new game, an occupied one to continue. */
+	/** Whether the highlighted slot can be chosen for what the list is for: any slot to write to, and to continue one whose run goes on. */
 	public static canChoose(data: SaveSlotData): boolean {
 		const slot = SaveSlotComponent.selected(data);
 
-		return slot !== null && (data.purpose === SlotPurpose.NEW_GAME || !slot.empty);
+		return slot !== null && (data.purpose !== SlotPurpose.CONTINUE || (!slot.empty && !slot.ended));
 	}
 }

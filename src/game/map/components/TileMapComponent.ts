@@ -1,7 +1,7 @@
 import { Component } from "@/core/ecs/Component";
 import { JsonSchema } from "@/core/ecs/JsonSchema";
 import { MapLighting } from "@/game/map/content/MapLighting";
-import { EMPTY_TILE } from "@/game/map/content/TileMapFormat";
+import { EMPTY_TILE, ParsedTileMap } from "@/game/map/content/TileMapFormat";
 
 export interface TileMapLayerData extends JsonSchema {
 	name: string;
@@ -35,6 +35,22 @@ export interface TileMapData extends JsonSchema {
  */
 export class TileMapComponent extends Component<TileMapData> {
 	public static readonly type = "tilemap";
+
+	/** The look of an authored map, in arrays of its own: a door opened in a battle must not open in the document. */
+	public static fromDocument(document: ParsedTileMap): TileMapData {
+		const { tileset, tileWidth, tileHeight, columns, rows, background, layers, lighting } = document;
+
+		return {
+			tileset,
+			tileWidth,
+			tileHeight,
+			columns,
+			rows,
+			background: background ?? "",
+			layers: layers.map((layer) => ({ name: layer.name, tiles: [...layer.tiles], flips: [...layer.flips] })),
+			lighting
+		};
+	}
 
 	/**
 	 * What the map draws on a tile: the topmost layer with anything in that

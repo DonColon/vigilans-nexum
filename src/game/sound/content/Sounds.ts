@@ -24,12 +24,16 @@ export const SoundId = {
 	CHAIN: "combat/chain-cue",
 	DEFEATED: "unit/defeated",
 	DEATH_STING: "unit/death-sting",
+	FALL: "unit/fall",
 	HP_GAIN: "hp/gain",
 	HP_DRAIN: "hp/drain",
 	STAFF_CAST: "staff/cast",
 	HEAL: "staff/heal",
 	EXPERIENCE_TICK: "exp/tick",
-	LEVEL_UP: "exp/level-up"
+	LEVEL_UP: "exp/level-up",
+	RUMBLE: "scene/rumble",
+	EXPLOSION: "scene/explosion",
+	EXCHANGE: "nexus/exchange"
 } as const;
 
 /** How many takes a sound has when it has more than one. They are played in turn, so a sound that repeats a lot does not grate. */
@@ -38,7 +42,9 @@ const VARIANTS: Partial<Record<SoundId, number>> = {
 	[SoundId.STEP_ARMOR]: 4,
 	[SoundId.SWORD]: 3,
 	[SoundId.HIT]: 4,
-	[SoundId.EXPERIENCE_TICK]: 3
+	[SoundId.FALL]: 2,
+	[SoundId.EXPERIENCE_TICK]: 3,
+	[SoundId.EXPLOSION]: 3
 };
 
 /** The files of a sound, as paths under `src/assets/audio` without their ending. */
@@ -47,6 +53,9 @@ export function soundFiles(sound: SoundId): string[] {
 
 	return variants === undefined ? [sound] : Array.from({ length: variants }, (_, index) => `${sound}-${index + 1}`);
 }
+
+/** The sounds the music makes room for: it is turned down while they are heard. */
+export const DUCKING_SOUNDS: readonly SoundId[] = [SoundId.PLAYER_PHASE, SoundId.ENEMY_PHASE];
 
 /** The asset id a sound file is loaded under. */
 export function soundAsset(file: string): string {

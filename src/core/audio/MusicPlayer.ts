@@ -13,6 +13,8 @@ export interface MusicOptions {
 	loopStart?: number;
 	/** Where the loop wraps from, in seconds. Zero means the end of the track. */
 	loopEnd?: number;
+	/** Where in the track, in seconds, it begins - at its loudest, say. */
+	startAt?: number;
 }
 
 /**
@@ -61,7 +63,8 @@ export class MusicPlayer {
 			volume: crossfade > 0 ? 0 : volume,
 			loop: options.loop ?? true,
 			loopStart: options.loopStart,
-			loopEnd: options.loopEnd
+			loopEnd: options.loopEnd,
+			startAt: options.startAt
 		});
 
 		if (crossfade > 0) {

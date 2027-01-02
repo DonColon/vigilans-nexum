@@ -7,6 +7,7 @@ import numpy as np
 from colors import OUTLINE
 from figure import layer_look, make_look
 from lib import COLORS, fill, line, pixel
+from roster import CHILDREN, CITIZENS, PLAYABLE, RICH_CHILDREN
 from shapes import bar, blade_wing, lay, polygon, tube
 from traits import BEHIND, trait
 
@@ -475,6 +476,13 @@ UNIQUES = {
     "aylin": {"celestial-valkyrie": "aylin_celestial-valkyrie"},
 }
 OWN_BODIES = {"red-soldier": {"armored-knight": layer_look(**RED_SOLDIER)}}
+
+
+def clothes_of(figure):
+    """What somebody wears, as a body: the look without the head and what is in the hand."""
+    return layer_look(**{part: value for part, value in (PLAYABLE | RICH_CHILDREN)[figure].items() if part not in ("hair", "hair_color", "skin", "beard", "weapon", "ribbon")})
+
+
 PATHS = {"tifa": ["martial-monk", "martial-saint", "divine-monk"], "aylin": ["valkyrie", "celestial-valkyrie"]}
 
 # Every body beyond the base classes, and what the classes need to be listed.
@@ -485,6 +493,15 @@ for figure, variants in UNIQUES.items():
 for figure, looks in OWN_BODIES.items():
     UNIQUES[figure] = {name: f"{figure}_{name}" for name in looks}
     BODIES |= {f"{figure}_{name}": look for name, look in looks.items()}
+for figure in CITIZENS:
+    UNIQUES.setdefault(figure, {})["citizen"] = f"{figure}_citizen"
+    BODIES[f"{figure}_citizen"] = clothes_of(figure)
+for child in RICH_CHILDREN:
+    head = child.replace("_", "-")
+    UNIQUES[head] = {"citizen": f"{head}_citizen"}
+    BODIES[f"{head}_citizen"] = clothes_of(child)
+for child in CHILDREN:
+    UNIQUES[child.replace("_", "-")] = {"citizen": f"{child.removesuffix('_child')}_citizen"}
 CLASS_LIST = {name: dict(entry, body=name) for name, (_, entry) in BETWEEN.items()} | {
     name: dict(rank="master", body=name, mount=master["mount"], weapon=master["weapon"], title=master["title"])
     for name, master in MASTERS.items()

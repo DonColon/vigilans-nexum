@@ -1,5 +1,82 @@
 {
 	"format": "vigilans-conversations",
 	"version": 1,
-	"conversations": []
+	"conversations": [
+		{
+			"id": "why-heroes",
+			"between": ["dardan-niveli", "hasan-duel"],
+			"pages": [
+				{
+					"speaker": "dardan-niveli",
+					"text": {
+						"de": "Hasan? Warum willst du eigentlich ein Held sein?",
+						"en": "Hasan? Why do you want to be a hero, anyway?"
+					}
+				},
+				{
+					"speaker": "hasan-duel",
+					"text": {
+						"de": "Jetzt? Mitten im Kampf?",
+						"en": "Now? In the middle of a fight?"
+					}
+				},
+				{
+					"speaker": "dardan-niveli",
+					"text": {
+						"de": "Nur so.",
+						"en": "Just asking."
+					}
+				},
+				{
+					"speaker": "hasan-duel",
+					"text": {
+						"de": "Helden sind stark. Keiner nimmt ihnen was weg. Weißt du noch, der Große? Der mit deinem Brot?",
+						"en": "Heroes are strong. Nobody takes anything from them. Remember that big boy? The one with your bread?"
+					}
+				},
+				{
+					"speaker": "dardan-niveli",
+					"text": {
+						"de": "Wir waren sechs. Und du bist einfach auf ihn los.",
+						"en": "We were six. And you just went for him."
+					}
+				},
+				{
+					"speaker": "hasan-duel",
+					"text": {
+						"de": "Er hat geheult. Du hast gegessen. So was machen Helden.",
+						"en": "He cried. You ate. That's what heroes do."
+					}
+				},
+				{
+					"speaker": "hasan-duel",
+					"text": {
+						"de": "Und du?",
+						"en": "What about you?"
+					}
+				},
+				{
+					"speaker": "dardan-niveli",
+					"text": {
+						"de": "Ich weiß nicht… Wenn ein Held kommt, dann heißt das doch, dass einen jemand gesucht hat. Ich glaube, ich wäre gern der, der kommt.",
+						"en": "I don't know… When a hero comes, doesn't that mean somebody was looking for you? I think I'd like to be the one who comes."
+					}
+				},
+				{
+					"speaker": "hasan-duel",
+					"text": {
+						"de": "…",
+						"en": "…"
+					}
+				},
+				{
+					"speaker": "hasan-duel",
+					"text": {
+						"de": "Du denkst zu viel, Dardan. Heb dein Schwert!",
+						"en": "You think too much, Dardan. Raise your sword!"
+					}
+				}
+			]
+		}
+	]
 }

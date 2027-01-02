@@ -26,6 +26,7 @@
 	"units": [
 		{
 			"unit": "dardan-niveli",
+			"sprite": "dardan-child",
 			"column": 15,
 			"row": 9,
 			"required": true,
@@ -50,6 +51,7 @@
 		},
 		{
 			"unit": "hasan-eyletmez",
+			"sprite": "hasan-child",
 			"column": 14,
 			"row": 9,
 			"required": true,
@@ -87,6 +89,7 @@
 		},
 		{
 			"unit": "maksimo-auditore",
+			"sprite": "maksimo-child",
 			"column": 14,
 			"row": 8,
 			"required": true,
@@ -138,7 +141,7 @@
 				"de": "Roter Soldat",
 				"en": "Red Soldier"
 			},
-			"behaviour": "charge",
+			"behaviour": "hold",
 			"shield": 7,
 			"hpFloor": 1
 		}

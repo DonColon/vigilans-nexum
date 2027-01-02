@@ -10,6 +10,7 @@ import { World } from "@/core/ecs/World";
 import { EventBus } from "@/core/events/EventBus";
 import { Spritesheet } from "@/core/graphics/components/Spritesheet";
 import { Display } from "@/core/graphics/Display";
+import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { Vector2D } from "@/core/math/geometry/Vector2D";
 import { ServiceRegistry } from "@/core/service/ServiceRegistry";
 import { ChargeKind, CombatAnimationComponent, CombatAnimationData } from "@/game/combat/components/CombatAnimationComponent";
@@ -26,8 +27,8 @@ import { SpriteAssets } from "@/game/units/content/SpriteLayers";
 import { buildUnit, placedUnit, UnitDocument } from "@/game/units/content/UnitSheets";
 import { UnitRenderSystem } from "@/game/units/systems/UnitRenderSystem";
 import { IDLE_STEP_MS, PoseRow } from "@/game/units/view/UnitPose";
-import { UnitSprite, unitSprite } from "@/game/units/view/UnitSprite";
-import { drawUnitPortrait } from "@/game/units/view/UnitToken";
+import { BUST, bustBackdrop, drawLying, UnitSprite, unitSprite } from "@/game/units/view/UnitSprite";
+import { drawUnitBust, drawUnitPortrait } from "@/game/units/view/UnitToken";
 
 /**
  * Units on the screen: whose figure is drawn, in which pose, where and in what
@@ -88,7 +89,7 @@ suite("Unit Render Test Suite", () => {
 
 		assets.setJson(SpriteAssets.layers, layersDocument);
 		sheet(SpriteAssets.shadow, 48, 1, 1);
-		sheet(SpriteAssets.body("citizen"), 48, 4, 10);
+		sheet(SpriteAssets.body("dardan_citizen"), 48, 4, 10);
 		sheet(SpriteAssets.head("dardan"), 48, 3, 1);
 		sheet(SpriteAssets.weapon("sword"), 48, 4, 1);
 		sheet(SpriteAssets.body("red-soldier_armored-knight"), 48, 4, 10);
@@ -148,6 +149,13 @@ suite("Unit Render Test Suite", () => {
 
 		expect(ready).toMatchObject({ picture: figureOf(dardan()).figure, step: 2 });
 		expect(spent).toMatchObject({ picture: figureOf(dardan()).spent, step: 0 });
+	});
+
+	test("A unit told where to look stands that way, until its turn is behind it", () => {
+		place(dardan({ facing: Facing.RIGHT }), 2, 3);
+		place(dardan({ facing: Facing.RIGHT, hasMoved: true }), 2, 4);
+
+		expect(render().map(({ row }) => row)).toStrictEqual([PoseRow.IDLE_RIGHT, PoseRow.IDLE]);
 	});
 
 	test("A walking unit is between its tiles, looking ahead", () => {
@@ -217,6 +225,26 @@ suite("Unit Render Test Suite", () => {
 		expect(pictures).toHaveBeenCalledTimes(2);
 	});
 
+	test("A textbox shows a figure from its head to its chest, or the token", () => {
+		const pictures = vi.spyOn(screen, "drawImage").mockReturnValue(undefined as never);
+		const discs = vi.spyOn(screen, "fillCircle");
+		const { figure, foot } = figureOf(dardan());
+
+		drawUnitBust(screen, assets, dardan(), new Rectangle(10, 20, 128, 142));
+		const backdrop = bustBackdrop(128, 142);
+		expect([backdrop.width, backdrop.height]).toStrictEqual([128, 142]);
+		expect(bustBackdrop(128, 142)).toBe(backdrop); // painted once
+		expect(pictures.mock.calls).toStrictEqual([
+			[backdrop, 10, 20],
+			[figure, foot[0] - 64 / 7, foot[1] - BUST.top, 128 / 7, 142 / 7, 10, 20, 128, 142]
+		]);
+		expect(discs).not.toHaveBeenCalled();
+
+		drawUnitBust(screen, assets, dardan({ sprite: "" }), new Rectangle(10, 20, 128, 142));
+		expect(pictures).toHaveBeenCalledTimes(3); // the backdrop alone
+		expect(discs).toHaveBeenCalled();
+	});
+
 	test("A placement can give a unit another look, and a look has to be a name", () => {
 		const placement = { unit: "dardan-niveli", column: 0, row: 0 };
 		const deployment = (sprite: unknown) => parseDeployment({ format: "vigilans-deployment", version: 1, map: "spec", units: [{ ...placement, sprite }] });
@@ -226,5 +254,18 @@ suite("Unit Render Test Suite", () => {
 		expect(() => deployment("generic-woman")).not.toThrow();
 		expect(() => deployment("")).toThrow(/sprite/);
 		expect(() => buildUnit({ ...(dardanDocument as unknown as UnitDocument), sprite: "" })).toThrow(/sprite/);
+	});
+
+	test("A figure knocked down is its standing one tipped over, put together once", () => {
+		const sprite = unitSprite(assets, dardan()) as UnitSprite;
+		const pictures = vi.spyOn(screen, "drawImage").mockReturnValue(undefined as never);
+
+		drawLying(screen, sprite, 10, 20, 2);
+		drawLying(screen, sprite, 10, 20, 2);
+
+		const [[first, ...place], [second]] = pictures.mock.calls as unknown as [HTMLCanvasElement, ...number[]][];
+		expect(place).toStrictEqual([10, 20, 2 * sprite.frame, 2 * sprite.frame]);
+		expect(first).not.toBe(sprite.figure);
+		expect(second).toBe(first);
 	});
 });

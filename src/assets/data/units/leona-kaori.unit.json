@@ -4,6 +4,7 @@
 	"wiki": "story/characters/playable/Leona-Kaori.md",
 	"id": "leona-kaori",
 	"name": "Leona Kaori",
+	"firstName": "Leona",
 	"faction": "player",
 	"sprite": "leona",
 	"class": "citizen",

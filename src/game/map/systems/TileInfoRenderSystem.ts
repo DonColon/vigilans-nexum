@@ -10,6 +10,7 @@ import { CursorComponent } from "@/game/map/components/CursorComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
 import { hudOnRight, hudPlateX, terrainName, tileInfoRows, TileInfoHud, TILE_INFO_HEIGHT } from "@/game/map/view/TileInfoHud";
+import { isStaged } from "@/game/map/rules/ActiveMap";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
 import { drawPanel } from "@/game/ui/view/UIPanel";
 
@@ -40,7 +41,7 @@ export class TileInfoRenderSystem extends MapRenderSystem {
 		const cursor = this.queries.cursors.getSingleResult();
 		const view = this.mapView(this.queries.grids.getSingleResult());
 
-		if (cursor === null || view === null) {
+		if (cursor === null || view === null || isStaged(this.world)) {
 			return;
 		}
 

@@ -10,6 +10,14 @@ Dardan hielt ein Holzschwert in der Hand und funkelte Hasan an, der ihm mit erho
 
 Leona und Maksimo standen fest an Dardans Seite, während Lina und Ivan Hasan ihre Unterstützung zuriefen. Trotz des neckischen Wettstreits lag eine echte Spannung in der Luft – heute sollte entschieden werden, wer der stärkere Anführer war.
 
+„Hasan ist stärker“, stellte Lina fest. „Das wird nicht lange dauern.“
+
+„Pass auf deine Finger auf, Dardan!“, rief Leona.
+
+„Alles ist erlaubt!“, verkündete Hasan.
+
+„Alles?“ Dardan legte den Kopf schief. „Na gut. Das hast du gesagt.“
+
 > **Tutorial – Teil 01 beginnt:** Dardan gegen Hasan
 >
 > **Siegbedingung:** Hasans HP fallen auf 0.
@@ -21,6 +29,26 @@ Leona und Maksimo standen fest an Dardans Seite, während Lina und Ivan Hasan ih
 
 Dardan wusste, dass Hasan körperlich stärker war. Hasans Holzschwert traf ihn an der Schulter, dann am Handgelenk, und beim zweiten Mal hätte er sein eigenes fast fallen lassen. Er wich hinter den Busch in der Mitte des kleinen Parks zurück. Hasan schlug nach ihm, Blätter flogen, mehr nicht.
 
+„Hasan?“, fragte Dardan über den Busch hinweg. „Warum willst du eigentlich ein Held sein?“
+
+„Jetzt? Mitten im Kampf?“
+
+„Nur so.“
+
+Hasan musste nicht überlegen. „Helden sind stark. Keiner nimmt ihnen was weg.“ Er wischte sich den Schweiß von der Stirn. „Weißt du noch, der Große? Der mit deinem Brot?“
+
+„Wir waren sechs. Und du bist einfach auf ihn los.“
+
+„Er hat geheult. Du hast gegessen. So was machen Helden.“ Hasan grinste. „Und du?“
+
+Dardan drehte das Holzschwert in der Hand.
+
+„Ich weiß nicht… Wenn ein Held kommt, dann heißt das doch, dass einen jemand gesucht hat. Ich glaube, ich wäre gern der, der kommt.“
+
+Hasan sah ihn an, länger als sonst.
+
+„Du denkst zu viel, Dardan“, sagte er schließlich. „Heb dein Schwert!“
+
 Dardan zog eine zerbeulte Dose Salbe aus der Tasche und strich sich einen Klecks auf das pochende Handgelenk. „Du verarztest dich? Mitten im Kampf?“, rief Hasan. Er lachte so sehr, dass er den Stein erst sah, als der neben ihm ins Gras schlug. Er drehte den Kopf. Nur kurz.
 
 Es reichte. Dardan kam um den Busch herum, ein schneller Stoß, und die Spitze seines Holzschwerts tippte Hasan an die Brust. Hasan stolperte zurück.
@@ -31,11 +59,19 @@ Ein Aufschrei ging durch die Menge. Einige Kinder jubelten, andere protestierten
 
 "Nein, er war einfach schlauer!" rief Maksimo triumphierend.
 
+„Schlau ist doch kein Held! Helden sind stark!“
+
+„Und wer von den beiden ist gerade umgefallen?“
+
+„Ein Held braucht beides“, sagte Lina.
+
 Eine hitzige Debatte entbrannte. Wer war wirklich der Stärkere? War es rohe Kraft oder kluge Taktik, die einen Helden ausmachte?
 
 Dardan lächelte unsicher und kratzte sich am Kopf. "Wir hatten gesagt, alles ist erlaubt, oder?" fragte er und sah zu Hasan.
 
-Hasan lachte und klopfte ihm kameradschaftlich auf die Schulter. "Schon gut, Dardan. Heute hast du gewonnen."
+Hasan lachte und klopfte ihm kameradschaftlich auf die Schulter. "Schon gut, Dardan. Heute hast du gewonnen." Er grinste. „Morgen hau ich dich um.“
+
+„Morgen vielleicht.“
 
 Für einen Moment fühlte Dardan eine Wärme in seiner Brust. Vielleicht... vielleicht hatte er doch Führungsqualitäten? Aber er schüttelte den Gedanken schnell ab. Hasan war ihr Anführer. Er war nur... der Berater.
 
@@ -51,7 +87,11 @@ Das Lachen seiner Freunde hallte über den Platz. Dardan und Hasan erstarrten. D
 
 „Ihr solltet dankbar sein, dass man euch überhaupt auf die Welt gelassen hat“, sagte ein Mädchen mit kaltem Lächeln. Ihre Worte tropften wie Gift auf die fröhliche Stimmung. „Niemand will euch. Ihr seid Ballast. Dreck.“
 
-Maksimo ballte die Fäuste. Leona schluckte schwer und trat einen halben Schritt zurück. Dardan spürte, wie seine Wut in ihm aufstieg, aber er sah sofort zu Hasan. Hasan stand da, die Schultern angespannt, die Stirn gerunzelt.
+Maksimo ballte die Fäuste. „Der Platz gehört allen!“
+
+„Allen, die dazugehören“, sagte das Mädchen.
+
+Leona schluckte schwer und trat einen halben Schritt zurück. Dardan spürte, wie seine Wut in ihm aufstieg, aber er sah sofort zu Hasan. Hasan stand da, die Schultern angespannt, die Stirn gerunzelt.
 
 Hasan hob das Holzschwert leicht an. „Lasst uns in Ruhe“, sagte er ruhig.
 
@@ -75,6 +115,10 @@ Hasan spannte seine Muskeln an. „Dann bringen wir euch bei, dass man uns nicht
 
 Die Waisenkinder rückten zusammen. Dardan und Hasan hatten noch ihre Holzschwerter. Die anderen griffen nach dem, was herumlag – ein Stock, ein Besenstiel, eine Handvoll Steine. Hasan hob mit der freien Hand eine alte Pfanne auf. Leona wickelte ihr Salbentuch um einen Stock. Ihre Gesichter waren entschlossen. Sie würden nicht einfach untergehen.
 
+„Bleibt zusammen“, sagte Dardan. „Keiner geht allein.“
+
+„Ihr habt ihn gehört!“, rief Hasan.
+
 > **Tutorial – Teil 02 beginnt:** Die feindlichen Kinder
 >
 > **Siegbedingung:** Besiege den Anführer!
@@ -97,9 +141,37 @@ Einen Moment lang herrschte Stille.
 
 Dann schrien die restlichen Kinder auf, warfen ihre "Waffen" weg und rannten davon, als hätte der Teufel selbst sie verfolgt.
 
-Dardan atmete schwer und sah sich um. Seine Freunde standen noch, erschöpft, verschrammt – aber stolz.
+„Wartet!“ Der blonde Junge stemmte sich auf die Ellbogen. „Wartet doch… wartet auf mich!“
 
-Ein kurzer Triumph flammte auf. Doch er verlosch sofort, als laute Rufe durch die Gassen hallten.
+Keiner drehte sich um.
+
+Dardan trat zu ihm. Er atmete noch schwer, seine Hand zitterte vom Kampf. Er hielt sie ihm trotzdem hin.
+
+„Komm. Steh auf.“
+
+Der Junge starrte auf die Hand. Dann schlug er sie weg und kam allein auf die Beine.
+
+„Fass mich nicht an!“ Staub klebte in seinen Locken. „Das sag ich meinem Vater! Der wird euch… ihr werdet schon sehen! Ihr seid trotzdem niemand!“
+
+„Dann sag ihm, Niemand hat dich umgehauen!“, rief Hasan.
+
+Der Blonde öffnete den Mund, fand nichts und rannte den anderen hinterher.
+
+Dardan sah sich um. Seine Freunde standen noch, erschöpft, verschrammt – aber stolz.
+
+„Habt ihr das gesehen?!“ Ivan hüpfte auf der Stelle. „Habt ihr gesehen, wie die gerannt sind?!“
+
+„Einer hat seinen Schuh verloren“, sagte Maksimo. „Ich hab’s gehört.“
+
+Leona ging von einem zum anderen. „Seid ihr alle heil? Lina, deine Hand…“
+
+„Nur ein Kratzer. Der Besen sieht schlimmer aus.“
+
+Hasan riss die Pfanne in die Höhe. „Könige der Helden! Alle sechs!“
+
+Sie lachten und schrien durcheinander, und für einen Moment gehörte der Platz wirklich ihnen.
+
+Der Triumph flammte auf. Doch er verlosch sofort, als laute Rufe durch die Gassen hallten.
 
 „Was in aller Welt geht hier vor sich?!“
 
@@ -193,6 +265,10 @@ Sie standen nur da, unfähig zu begreifen, was sie sahen. Alles, was sie kannten
 
 Dardan spürte einen Stich in seiner Brust – tiefer als jede Beleidigung, schmerzhafter als jeder Schlag. Er wusste: Hierher konnten sie nicht mehr zurück.
 
+„Die anderen…“, sagte er leise. Dann lauter: „Vielleicht sind sie in den Bunkern! Wir müssen auch dorthin!“
+
+Sie kamen nur bis zum Tor.
+
 ## Die Jagd beginnt – Der dunkle Soldat
 
 Ein Beben lief durch den Boden, ein schweres, dumpfes Geräusch – Schritte, schwer wie der Tod.
@@ -231,11 +307,15 @@ Doch es war zwecklos.
 
 Der rote Soldat war wie ein Sturm, gegen den sie nichts ausrichten konnten. Er schlug Ivan zu Boden, warf Hasan gegen eine Wand und schritt dann auf Leona zu.
 
-Sie stolperte rückwärts, die Angst stand ihr ins Gesicht geschrieben.
+Sie stolperte rückwärts, bis hinter ihr nur noch Feuer war.
+
+„Bitte… bitte nicht…“
 
 „NEIN!“, schrie Dardan. Ohne zu denken, rannte er los.
 
-Er hörte nicht, wie die anderen seinen Namen riefen. Alles, was er fühlte, war die Angst, Leona zu verlieren – und den eisernen Willen, das nicht zuzulassen.
+„Dardan, nicht! Komm zurück!“
+
+Er hörte Maksimo nicht. Alles, was er fühlte, war die Angst, Leona zu verlieren – und den eisernen Willen, das nicht zuzulassen.
 
 Der Soldat holte aus.
 
@@ -246,27 +326,37 @@ Und im Bruchteil einer Sekunde spürte Dardan wieder diese Energie. Dieses unsic
 
 „Nein!“, rief er.
 
-Ein grelles Licht umhüllte ihn, und in der nächsten Sekunde verschwammen die Grenzen der Welt.
+Licht umhüllte ihn. Ihn und Leona, niemanden sonst. Zwei Fäden, die aufeinander zuliefen, sich kreuzten – und die Grenzen der Welt verschwammen.
 
 ## Das Opfer – Dardans Erwachen
-
-Ein Schrei gellte über den Platz.
 
 Wo eben noch Leona gestanden hatte, stand nun Dardan.
 
 Die Lanze des Soldaten drang tief in seine Seite.
 
-Die Kinder schrien entsetzt auf.
+„…Dardan?“
 
-Dardan taumelte, spürte, wie sein Blut die Erde tränkte – doch er lächelte. Leona war sicher. Das war alles, was zählte.
+Leona stand dort, wo er losgerannt war. Sie sah auf ihre Hände, dann zu ihm.
 
-Der Soldat zog seine Lanze heraus, bereit, sein nächstes Opfer zu suchen.
+Dardan taumelte, spürte, wie sein Blut die Erde tränkte – doch er lächelte.
 
-Doch diesmal kam er nicht weit.
+„Leona… dir ist nichts passiert… ein Glück…“
 
-Mit einem gleißenden Aufblitzen tauchte eine zweite Gestalt auf: Ein Ritter in silberner Rüstung, das Wappen einer unbekannten Ordnung auf der Brust. Mit einem einzigen, mächtigen Hieb schlug er die Lanze des Soldaten zur Seite und streckte ihn mit einem gezielten Schlag nieder.
+Dann gaben seine Knie nach.
 
-Für einen Moment herrschte absolute Stille.
+„Nein… nein, nein, nein… DARDAN!“
+
+Der Soldat zog seine Lanze heraus. Er sah nicht einmal hin, wen er getroffen hatte. Er drehte den Kopf, suchte und fand Leona. Schritt für Schritt kam er auf sie zu.
+
+„Lauf, Leona!“, brüllte Ivan vom Boden. „Steh nicht da, lauf doch, LAUF!“
+
+„Ich… ich kann nicht…“
+
+Die Lanze hob sich.
+
+Da klirrten Schritte auf dem Pflaster. Schwer, schnell, von der Straße her. Durch das Tor des Hofes stürmte eine Gestalt: ein Ritter in silberner Rüstung, das Wappen einer unbekannten Ordnung auf der Brust. Mit einem einzigen, mächtigen Hieb schlug er die Lanze des Soldaten zur Seite und streckte ihn mit einem gezielten Schlag nieder.
+
+Nur noch das Feuer war zu hören.
 
 ## Rettung – Hoffnung in silberner Rüstung
 
@@ -274,13 +364,23 @@ Die Kinder wichen erschrocken zurück.
 
 Der silberne Ritter stand ruhig da, das Schwert locker in der Hand, während der rote Soldat reglos zu seinen Füßen lag. Die glänzende Rüstung spiegelte das Licht der brennenden Stadt, sodass er fast wirkte wie eine Erscheinung – wunderschön und furchteinflößend zugleich.
 
-Leona klammerte sich an Maksimo. Ivan schluchzte leise. Hasan stellte sich zögernd vor die anderen, die Fäuste geballt, obwohl sein ganzer Körper zitterte.
+Hasan stellte sich vor die anderen, die Fäuste geballt, obwohl sein ganzer Körper zitterte.
 
-„Freund… oder Feind?“ flüsterte Leona kaum hörbar.
+„Bleib weg von ihnen. Ich hab keine Angst vor dir.“
 
-Der Ritter sagte kein Wort. Langsam, beinahe feierlich, senkte er sein Schwert.
+„Freund… oder Feind?“, flüsterte Leona kaum hörbar.
 
-In diesem Moment hörten sie schnelle Schritte.
+Langsam, beinahe feierlich, senkte der Ritter sein Schwert.
+
+„Habt keine Angst.“ Die Stimme unter dem Helm war ruhig und tief. „Ich beschütze euch. Elena schickt mich.“ Er trat zur Seite und gab den Weg frei. „Kümmert euch erst einmal um euren mutigen Freund.“
+
+Leona rannte. Neben Dardan fiel sie auf die Knie.
+
+„Dardan… mach die Augen auf. Bitte, mach die Augen auf…“
+
+Seine Lider zuckten.
+
+„…nicht weinen, Leona…“
 
 „DARDAN! KINDER!“
 
@@ -288,37 +388,73 @@ Eine bekannte Stimme – voller Panik und zugleich Hoffnung.
 
 Elena.
 
-Die Pflegerin stürmte über den Platz, den Rock ihres Kleides hochgerafft, die Haare zerzaust vom Rauch. Ihre Augen weiteten sich entsetzt, als sie Dardan blutend am Boden sah.
+Die Pflegerin stürmte durch das Tor, den Rock ihres Kleides hochgerafft, die Haare zerzaust vom Rauch. Als sie Dardan blutend am Boden sah, wurden ihre Schritte langsamer. Dann schneller.
 
-„Nein…“, hauchte sie und fiel neben ihm auf die Knie.
+„Nein… nein, nicht du…“, hauchte sie und sank neben ihm nieder.
 
-„Elena…“, murmelte Dardan schwach und versuchte, ein beruhigendes Lächeln aufzusetzen.
+„Elena… du bist da…“, murmelte Dardan und versuchte zu lächeln.
 
-„Ganz ruhig“, flüsterte sie hastig. „Ich bin da. Alles wird gut. Alles wird gut…“
+„Ganz ruhig.“ Sie drückte saubere Tücher auf seine Wunde. „Ich bin da. Alles wird gut. Alles wird gut…“
 
-Sie drückte saubere Tücher auf seine Wunde, während der silberne Ritter schweigend neben ihnen stand, wie ein unerschütterlicher Wächter.
+Maksimo klammerte sich an ihren Rock. Ivan kam herangestolpert und brachte zum ersten Mal an diesem Tag kein Wort heraus.
 
-Die anderen Kinder stürmten auf Elena zu. Maksimo klammerte sich an ihren Rock, Leona umarmte sie schluchzend. Selbst Hasan wischte sich verstohlen die Tränen aus dem Gesicht.
+„Er stand auf einmal vor mir“, sagte Leona. Ihre Hände hörten nicht auf zu zittern. „Das war für mich, Elena. Das war doch für mich…“
 
-„Wir… wir müssen hier weg!“, stammelte Elena, als ein weiteres Beben die Stadt erschütterte.
+„Ich war zu langsam“, sagte Hasan. Er wischte sich mit dem Ärmel über das Gesicht und sah niemanden an.
+
+Elena hob den Kopf und schaute von einem zum anderen, als müsste sie jeden einzeln zählen.
+
+„Ihr lebt. Hört ihr? Ihr lebt alle.“
+
+„Sind… alle da?“, fragte Dardan.
+
+„Alle. Und du bleibst jetzt bei mir.“
+
+Ein weiteres Beben erschütterte die Stadt. Funken regneten vom Dach des Waisenhauses.
+
+„Wir… wir müssen hier weg!“, stammelte Elena.
 
 Der Ritter nickte knapp und deutete ihnen mit einer stummen Geste, ihm zu folgen.
 
 ## Flucht in die Sicherheit – Der Bunker
 
-Getragen von Elena und gestützt von dem Ritter, schaffte es Dardan, auf die Beine zu kommen. Jeder Schritt war eine Qual, aber er ließ sich nicht unterkriegen.
+Auf Elena gestützt, schaffte es Dardan, auf die Beine zu kommen. Jeder Schritt war eine Qual.
 
 Gemeinsam eilten sie durch die brennenden Straßen, vorbei an zerstörten Häusern, vorbei an Schreien und Chaos. Der silberne Ritter schritt ihnen voran, schützte sie mit seinem Schild, wann immer neue Trümmer von den Häusern herabstürzten.
 
+„Elena… meine Beine…“
+
+„Stütz dich auf mich. Noch ein kleines Stück, Dardan. Nur noch ein kleines Stück.“
+
+„Seht nicht hin“, sagte Ivan hinter ihnen, immer wieder. „Seht einfach… einfach nur nach vorn.“
+
 Endlich erreichten sie einen der alten Bunker unter der Stadt – dicke Steintüren, versteckt zwischen verfallenen Mauern.
 
-Drinnen warteten bereits andere Waisenkinder – ihre Freunde, ihre Familie. Als sie Dardan sahen, brach ein Weinen und Wimmern aus. Doch Elena hob beschwichtigend die Hände.
+Drinnen drängte sich das halbe Viertel um ein kleines Feuer. Männer und Frauen mit rußigen Gesichtern, ein Verwundeter auf dem nackten Boden, dazwischen die anderen Waisenkinder. Köpfe hoben sich, als die Tür aufging.
 
-„Er lebt“, sagte sie. „Dardan lebt.“
+„Das sind doch…“ Der Händler vom Markt ließ die Hände sinken. „Das sind die Kinder vom Markt.“
 
-Ein kollektives Aufatmen ging durch den Raum.
+Am Mittag hatte er sie noch ausgeschimpft.
 
-Die Kinder ließen sich auf den Boden sinken, erschöpft, verängstigt – aber zusammen.
+„Macht Platz!“, rief eine ältere Frau neben ihm. „Legt ihn ans Feuer, der Junge zittert ja.“
+
+Und die Menschen machten Platz.
+
+„Ist er… ist Dardan tot?“, fragte eines der Kinder.
+
+Ein Junge mit dunkler Kleidung hatte sich bereits durch die Menge geschoben. Mikael sah Dardan an, lange und genau, wie er alles ansah.
+
+„Er atmet.“
+
+„Er lebt“, sagte Elena. „Dardan lebt.“
+
+Ein Aufatmen ging durch den Raum. Die Kinder ließen sich auf den Boden sinken, erschöpft, verängstigt – aber zusammen.
+
+Marven setzte sich dicht neben Dardan, ohne zu fragen und ohne etwas zu sagen.
+
+„Marven… Mikael… ihr seid hier…“
+
+„Wir gehen nicht weg“, sagte Marven.
 
 Und für einen Moment, trotz allem, fühlte sich Dardan sicher.
 
@@ -334,9 +470,39 @@ Bellum war nur noch ein Schatten seiner selbst.
 
 Die Häuser, die Straßen, die Plätze – alles lag in Trümmern. Der Marktplatz, auf dem sie gestern noch gespielt hatten, war nicht mehr wiederzuerkennen. Das Waisenhaus war nur noch ein schwarzer, rauchender Fleck auf der Erde.
 
-Dardan trat nach vorne. Seine Wunde war notdürftig verbunden, doch der Schmerz saß tiefer in seiner Seele als in seinem Körper.
+„Wo… wo ist unser Haus?“, fragte Ivan.
+
+„Dort, wo der Rauch ist“, sagte Lina.
+
+Dardan trat nach vorne. Seine Wunde war notdürftig verbunden. Er öffnete den Mund und schloss ihn wieder.
+
+„Dardan?“, fragte Hasan.
+
+Er antwortete nicht. Seine Finger hatten sich in den Saum seines Hemdes gekrallt.
+
+„Gestern…“, sagte er schließlich. „Gestern haben wir hier noch gespielt.“
+
+Seine Schultern begannen zu beben. Erst kaum sichtbar, dann so heftig, dass Leona einen Schritt auf ihn zu machte.
+
+„WARUM?!“
+
+Der Schrei brach sich an den leeren Fassaden und kam zurück.
+
+„Wir haben doch niemandem etwas getan! Niemandem! Wir hatten nur… wir hatten doch nur das hier…“
+
+Asche trieb über den Platz. Niemand wusste eine Antwort, auch die Erwachsenen nicht, die hinter ihnen aus dem Bunker gekommen waren.
+
+Leona stellte sich neben ihn.
+
+„Wir sind noch da“, sagte sie.
+
+Dardan sah auf den schwarzen Platz hinaus. Er atmete ein, und es tat weh, und er atmete noch einmal ein. Dann drehte er sich um.
 
 „Wir…“, seine Stimme zitterte, doch er sprach weiter, „…wir bauen alles wieder auf.“
+
+„Alles?“, fragte Ivan.
+
+„Alles. Jedes Haus. Jeden Stand. Und wenn es ewig dauert.“
 
 Die anderen sahen ihn an – voller Zweifel, voller Trauer.
 
@@ -346,7 +512,25 @@ Aber auch voller Hoffnung.
 
 Langsam, einer nach dem anderen, nickten die anderen Kinder.
 
-Hasan trat an Dardans Seite. Dann Maksimo, Ivan, Leona, Lina.
+Hasan trat an Dardans Seite.
+
+„Dann fangen wir an.“
+
+„Ich bin dabei“, sagte Maksimo und stellte sich neben ihn. „Irgendwer muss ja aufpassen, dass ihr keinen Unsinn baut.“
+
+„Ich auch.“ Ivan wischte sich mit dem Ärmel über die Augen. „Und ich hab gar nicht geweint. Das war nur der Rauch.“
+
+Leona sah auf den Verband an Dardans Seite.
+
+„Aber diesmal passe ich auch auf dich auf, Dardan.“
+
+„Zuerst ein Dach“, sagte Lina. „Dann alles andere.“
+
+„Ich hole Holz“, sagte Marven. Mehr sagte er nicht.
+
+Mikael kam als Letzter. Er blickte nach Osten, über die zerbrochenen Dächer hinweg.
+
+„Es wird hell.“
 
 Gemeinsam, inmitten der Ruinen ihrer Heimat, schworen sie sich, stärker zu werden.
 

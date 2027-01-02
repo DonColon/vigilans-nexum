@@ -86,7 +86,19 @@ suite("Start Flow Test Suite", () => {
 		round.mockRestore();
 		return lines.join("\n");
 	};
-	const emptySlot = (slot: number): SaveSlotSummary => ({ slot, empty: true, chapter: "", number: 0, title: "", playtime: 0, savedOn: "", snapshot: "", suspendedTurn: 0 });
+	const emptySlot = (slot: number): SaveSlotSummary => ({
+		slot,
+		empty: true,
+		chapter: "",
+		number: 0,
+		title: "",
+		playtime: 0,
+		savedOn: "",
+		snapshot: "",
+		suspendedTurn: 0,
+		upcoming: false,
+		ended: false
+	});
 	const slotList = () => (world.entityWith(SaveSlotComponent) as Entity).getComponent(SaveSlotComponent);
 
 	/** The title fetched, the battles on their way, and a slot for a new game chosen on the list. */

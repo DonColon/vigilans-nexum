@@ -28,6 +28,7 @@ import { OptionsState } from "@/game/options/states/OptionsState";
 import { OptionsSystem } from "@/game/options/systems/OptionsSystem";
 import { TitleState } from "@/game/campaign/states/TitleState";
 import { CampaignSystem } from "@/game/campaign/systems/CampaignSystem";
+import { OVERWRITE_MENU_ID, OverwriteRow } from "@/game/campaign/view/OverwriteMenu";
 import { SUSPEND_MENU_ID, SuspendRow } from "@/game/campaign/view/SuspendMenu";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
 import { TurnComponent } from "@/game/turn/components/TurnComponent";
@@ -183,6 +184,11 @@ suite("Campaign Flow Test Suite", () => {
 		const component = card() as ChapterCardComponent;
 		component.update({ ...component.read(), acknowledged: true });
 		frame(); // the map is entered
+		standUp();
+	};
+
+	/** A further battle of the chapter, which the map is already up for: it sets itself up under its banner. */
+	const standUp = () => {
 		frame(); // map:ready - the battle is set up
 		frame(); // turn:changed - the player's banner
 		dismissBanner();
@@ -213,6 +219,16 @@ suite("Campaign Flow Test Suite", () => {
 		frame(); // acknowledged: the states come down, the outcome is handed on
 		frame(); // objective:acknowledged - the campaign or the objective feature answers
 		frame(); // what the answer dispatched lands: the campaign's report, or the map's rebuild
+	};
+
+	/** The slot list at the end of a chapter: the run is written to a slot, and the story goes on once the store has it. */
+	const saveChapter = async (slot = CAMPAIGN_SLOT) => {
+		expect(stateManager.getCurrentStates().map((state) => (state.constructor as typeof GameState).type)).toStrictEqual([SaveSlotState.type]);
+		expect(slotList()?.read()).toMatchObject({ purpose: SlotPurpose.SAVE, selectedIndex: campaign().slot - 1 });
+		pickSlot(slot);
+		await tick();
+		frame(); // campaign:saved - the card goes up, or the title
+		frame();
 	};
 
 	/** Every enemy of the first chapter felled - a rout. */
@@ -336,9 +352,12 @@ suite("Campaign Flow Test Suite", () => {
 			fell("hasan-duel");
 			acknowledge();
 
-			expect(card()?.read()).toMatchObject({ chapter: "bellum-brawl", number: 1, map: "map-market-square" });
+			// The same chapter goes on, so no card stands between the two.
+			expect(card()).toBeUndefined();
+			expect(stateManager.getState(MapState).getBattle()).toStrictEqual({ scenario: "bellum-brawl", map: "map-market-square" });
+			expect(started.at(-1)).toMatchObject({ chapter: "bellum-brawl", number: 1 });
 
-			enterBattle();
+			standUp();
 
 			const veteran = sheet("dardan-niveli").read();
 			expect(veteran).toMatchObject({ level: 2, currentHP: veteran.stats.hp });
@@ -356,9 +375,11 @@ suite("Campaign Flow Test Suite", () => {
 			acknowledge();
 
 			// Fight 3 changes the map, not the chapter number, and everyone still carries their own; Dardan finds the dagger.
-			expect(card()?.read()).toMatchObject({ chapter: "bellum-soldier", number: 1, map: "map-bellum-orphanage-war" });
+			expect(card()).toBeUndefined();
+			expect(stateManager.getState(MapState).getBattle()).toStrictEqual({ scenario: "bellum-soldier", map: "map-bellum-orphanage-war" });
+			expect(started.at(-1)).toMatchObject({ chapter: "bellum-soldier", number: 1 });
 
-			enterBattle();
+			standUp();
 
 			expect(ready.at(-1)).toMatchObject({ scenario: "bellum-soldier", columns: 31, rows: 17 });
 			expect(
@@ -372,31 +393,102 @@ suite("Campaign Flow Test Suite", () => {
 
 			chainStarted();
 			acknowledge();
+			await saveChapter();
 
 			// Nothing of the prologue reaches chapter two - the run goes on with its slot and playtime.
 			expect(card()?.read()).toMatchObject({ chapter: "chapter-two", number: 2 });
 			expect(campaign()).toMatchObject({ chapter: "chapter-two", slot: CAMPAIGN_SLOT, roster: [], fallen: [], convoy: [], casualties: [] });
 		});
 
+		test("The chapter's card carries the chapter's own title, without the name of its first battle", async () => {
+			await openTitle();
+			choose(TitleRow.NEW_GAME);
+
+			expect(card()?.read()).toMatchObject({ chapter: "bellum-duel", number: 1 });
+			expect(["Every End...", "Jedes Ende..."]).toContain(card()?.read().title);
+		});
+
 		test("A campaign that ends with the soldier returns to the title once he is beaten", async () => {
-			assets.setJson(CAMPAIGN_ASSET, { ...campaignDocument, chapters: prologue });
+			assets.setJson(CAMPAIGN_ASSET, { ...campaignDocument, chapters: prologue, upcoming: undefined });
 			stash(CampaignComponent.begin(CAMPAIGN_SLOT, "bellum-soldier"));
 			await openTitle();
 			choose(TitleRow.CONTINUE);
-			enterBattle();
+			standUp();
 
 			chainStarted();
 			acknowledge();
+			expect(finished).toBe(0);
+			await saveChapter();
 
 			expect(finished).toBe(1);
 			expect(stateManager.getCurrentStates().some((state) => state instanceof TitleState)).toBe(true);
+			expect(slots.get(CAMPAIGN_SLOT)).toMatchObject({ chapter: "bellum-soldier", completed: true });
+		});
+
+		test("A run saved at the end of the last chapter waits there, and goes on once a chapter has followed", async () => {
+			assets.setJson(CAMPAIGN_ASSET, { ...campaignDocument, chapters: prologue, upcoming: undefined });
+			stash({ ...CampaignComponent.begin(CAMPAIGN_SLOT, "bellum-soldier"), roster: [buildUnit(dardanDocument as unknown as UnitDocument)] });
+			slots.set(CAMPAIGN_SLOT, { ...(slots.get(CAMPAIGN_SLOT) as Savegame), completed: true });
+			await openTitle();
+			chooseRow(TitleRow.CONTINUE);
+			expect(slotList()?.read().slots[0]).toMatchObject({ upcoming: false, ended: true, number: 1 });
+			expect(["Every End...", "Jedes Ende..."]).toContain(slotList()?.read().slots[0].title);
+			pickSlot(CAMPAIGN_SLOT);
+			expect(stateManager.peek()).toBeInstanceOf(SaveSlotState);
+
+			// The game has grown by a chapter since.
+			assets.setJson(CAMPAIGN_ASSET, { ...campaignDocument, chapters: [...prologue, specCampaign.chapters[1]] });
+			stateManager.pop();
+			stateManager.pop();
+			await openTitle();
+			chooseRow(TitleRow.CONTINUE);
+			pickSlot(CAMPAIGN_SLOT);
+			expect(card()?.read()).toMatchObject({ chapter: "chapter-two", number: 2 });
+			expect(campaign()).toMatchObject({ chapter: "chapter-two", roster: [] });
+			await tick();
+			expect(slots.get(CAMPAIGN_SLOT)).toMatchObject({ chapter: "chapter-two" });
+			expect(slots.get(CAMPAIGN_SLOT)?.completed).toBeUndefined();
+		});
+
+		test("Chapter 1 leads to the card of the chapter the campaign announces, and continuing the run shows it again", async () => {
+			assets.setJson(CAMPAIGN_ASSET, campaignDocument);
+			stash(CampaignComponent.begin(CAMPAIGN_SLOT, "bellum-soldier"));
+			await openTitle();
+			choose(TitleRow.CONTINUE);
+			standUp();
+			chainStarted();
+			acknowledge();
+			await saveChapter();
+
+			const title = ["...ist ein neuer Anfang", "...Is A New Beginning"];
+			const pressOn = () => {
+				expect(card()?.read()).toMatchObject({ number: 2, upcoming: true });
+				expect(title).toContain(card()?.read().title);
+				(card() as ChapterCardComponent).update({ ...(card() as ChapterCardComponent).read(), acknowledged: true });
+				frame();
+			};
+
+			expect(finished).toBe(0);
+			pressOn();
+			frame();
+			expect(finished).toBe(1);
+			expect(stateManager.getCurrentStates()[0]).toBeInstanceOf(TitleState);
+			await tick();
+			frame();
+
+			chooseRow(TitleRow.CONTINUE);
+			expect(slotList()?.read().slots[0]).toMatchObject({ number: 2, upcoming: true, ended: false });
+			expect(title).toContain(slotList()?.read().slots[0].title);
+			pickSlot(CAMPAIGN_SLOT);
+			pressOn();
+			expect(topType()).toBe(TitleState.type);
 		});
 
 		test("Hasan falling in the brawl loses it, and it starts over", async () => {
 			stash(CampaignComponent.begin(CAMPAIGN_SLOT, "bellum-brawl"));
 			await openTitle();
 			choose(TitleRow.CONTINUE);
-			enterBattle();
+			standUp();
 
 			fell("hasan-eyletmez");
 			acknowledge();
@@ -561,6 +653,7 @@ suite("Campaign Flow Test Suite", () => {
 
 		routBellum();
 		acknowledge();
+		await saveChapter();
 
 		// The next chapter's card, and the run on it.
 		expect(stateManager.getCurrentStates().map((state) => (state.constructor as typeof GameState).type)).toStrictEqual([ChapterCardState.type]);
@@ -603,6 +696,109 @@ suite("Campaign Flow Test Suite", () => {
 		expect(world.entityWith(ObjectiveComponent)?.getComponent(ObjectiveComponent).read()).toMatchObject({ win: "rout" });
 	});
 
+	test("At the end of a chapter another slot can take the run, which stays there, and the old one keeps what it had", async () => {
+		await beginRun();
+		await tick();
+		const thumbnail = vi.spyOn(ServiceRegistry.get<Display>(Display), "thumbnail").mockReturnValue("the victory");
+		routBellum();
+		thumbnail.mockReturnValue("the save screen");
+		acknowledge();
+		expect(slots.get(CAMPAIGN_SLOT)?.chapter).toBe("chapter-one");
+
+		await saveChapter(3);
+		thumbnail.mockRestore();
+
+		// The picture is the map as it was won, not the list it was saved from.
+		expect(slots.get(3)?.screenshot).toBe("the victory");
+
+		expect(slots.get(CAMPAIGN_SLOT)?.chapter).toBe("chapter-one");
+		expect(slots.get(3)?.chapter).toBe("chapter-two");
+		expect(campaign()).toMatchObject({ chapter: "chapter-two", slot: 3 });
+		expect(topType()).toBe(ChapterCardState.type);
+	});
+
+	/** Answers the question whether a run may be written over. */
+	const answerOverwrite = (row: OverwriteRow) => {
+		const component = menu() as MenuComponent;
+		const data = component.read();
+		expect(data).toMatchObject({ id: OVERWRITE_MENU_ID, selectedIndex: data.ids.indexOf(OverwriteRow.KEEP) });
+		component.update({ ...data, confirmedIndex: data.ids.indexOf(row) });
+		frame();
+		frame();
+	};
+
+	test("A new game in an occupied slot is asked about first, and the run there is kept unless the player says so", async () => {
+		stash(CampaignComponent.begin(CAMPAIGN_SLOT, "chapter-two"));
+		await openTitle();
+		chooseRow(TitleRow.NEW_GAME);
+
+		pickSlot(CAMPAIGN_SLOT);
+		answerOverwrite(OverwriteRow.KEEP);
+		expect(topType()).toBe(SaveSlotState.type);
+		expect(slots.get(CAMPAIGN_SLOT)?.chapter).toBe("chapter-two");
+
+		pickSlot(CAMPAIGN_SLOT);
+		answerOverwrite(OverwriteRow.OVERWRITE);
+		expect(topType()).toBe(ChapterCardState.type);
+		await tick();
+		expect(slots.get(CAMPAIGN_SLOT)?.chapter).toBe("chapter-one");
+	});
+
+	test("Saving at a chapter's end over another run is asked about, over the run's own slot it is not", async () => {
+		stash(CampaignComponent.begin(2, "chapter-two"), "2020-01-01T00:00:00.000Z");
+		await beginRun();
+		await tick();
+		routBellum();
+		acknowledge();
+
+		pickSlot(2);
+		answerOverwrite(OverwriteRow.KEEP);
+		expect(slots.get(2)?.modifiedOn).toBe("2020-01-01T00:00:00.000Z");
+		pickSlot(2);
+		answerOverwrite(OverwriteRow.OVERWRITE);
+		await tick();
+		frame();
+
+		expect(slots.get(2)?.modifiedOn).not.toBe("2020-01-01T00:00:00.000Z");
+		expect(campaign()).toMatchObject({ slot: 2, chapter: "chapter-two" });
+		expect(topType()).toBe(ChapterCardState.type);
+	});
+
+	test("Backing out of the save at a chapter's end goes on without writing", async () => {
+		await beginRun();
+		await tick();
+		routBellum();
+		acknowledge();
+
+		const list = slotList() as SaveSlotComponent;
+		list.update({ ...list.read(), cancelled: true });
+		frame();
+		frame();
+		await tick();
+
+		expect(topType()).toBe(ChapterCardState.type);
+		expect(campaign().chapter).toBe("chapter-two");
+		expect(slots.get(CAMPAIGN_SLOT)?.chapter).toBe("chapter-one");
+	});
+
+	test("A chapter's end the store refuses leaves the list up to try again", async () => {
+		await beginRun();
+		await tick();
+		routBellum();
+		acknowledge();
+		vi.spyOn(console, "error").mockImplementation(() => undefined);
+		const save = vi.spyOn(repository, "save").mockRejectedValueOnce(new Error("full"));
+
+		pickSlot(CAMPAIGN_SLOT);
+		await tick();
+		frame();
+		expect(topType()).toBe(SaveSlotState.type);
+
+		save.mockRestore();
+		await saveChapter();
+		expect(topType()).toBe(ChapterCardState.type);
+	});
+
 	test("A unit that fell in a won chapter stays fallen: it is not deployed again", async () => {
 		await beginRun();
 
@@ -611,6 +807,7 @@ suite("Campaign Flow Test Suite", () => {
 
 		routBellum();
 		acknowledge();
+		await saveChapter();
 
 		expect(campaign()).toMatchObject({ chapter: "chapter-two", fallen: ["hasan-eyletmez"], casualties: [] });
 		expect(campaign().roster.map((veteran) => veteran.id)).not.toContain("hasan-eyletmez");
@@ -680,11 +877,13 @@ suite("Campaign Flow Test Suite", () => {
 
 		routBellum();
 		acknowledge();
+		await saveChapter();
 		enterBattle();
 		expect(ready.at(-1)?.scenario).toBe("chapter-two");
 
 		routRiver();
 		acknowledge();
+		await saveChapter();
 
 		expect(finished).toBe(1);
 		expect(cleared.at(-1)).toMatchObject({ chapter: "chapter-two", next: "" });

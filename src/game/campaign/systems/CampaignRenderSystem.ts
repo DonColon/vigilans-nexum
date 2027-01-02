@@ -12,22 +12,25 @@ import { Rectangle } from "@/core/math/geometry/Rectangle";
 import { GameCoreService } from "@/core/service/GameCoreService";
 import { parseTitleScene, TitleSceneDocument, titleSceneAsset, titleSheetAsset } from "@/game/campaign/content/TitleScene";
 import { ChapterCardComponent, ChapterCardData } from "@/game/campaign/components/ChapterCardComponent";
-import { SaveSlotComponent, SaveSlotData, SaveSlotSummary } from "@/game/campaign/components/SaveSlotComponent";
+import { SaveSlotComponent, SaveSlotData, SaveSlotSummary, SlotPurpose } from "@/game/campaign/components/SaveSlotComponent";
 import { LoadingComponent, LoadingData } from "@/game/campaign/components/LoadingComponent";
 import { StartComponent, StartData } from "@/game/campaign/components/StartComponent";
 import { TitleComponent, TitleData } from "@/game/campaign/components/TitleComponent";
 import { BATTLE_BUNDLE, TITLE_BUNDLE } from "@/game/campaign/content/Bundles";
 import { missingBundle } from "@/game/campaign/rules/Loading";
-import { CHAPTER_BEGIN_KEY, CHAPTER_LABEL_KEY, chapterCardAcceptsPress, chapterCardAlpha, ChapterCardTheme } from "@/game/campaign/view/ChapterCard";
+import { CHAPTER_BEGIN_KEY, CHAPTER_LABEL_KEY, drawChapterCard } from "@/game/campaign/view/ChapterCard";
 import {
 	formatPlaytime,
 	SaveSlotTheme,
 	SLOT_CHAPTER_KEY,
+	SLOT_ENDED_KEY,
+	SLOT_UPCOMING_KEY,
 	SLOT_EMPTY_KEY,
 	SLOT_HEADING_KEY,
 	SLOT_KEY,
 	SLOT_PLAYTIME_KEY,
 	SLOT_SAVED_KEY,
+	SLOT_SAVE_HINT_KEY,
 	SLOT_SUSPENDED_KEY,
 	slotHeadingY,
 	slotLoadingY,
@@ -48,9 +51,8 @@ import { UITheme } from "@/game/ui/view/UITheme";
  * whichever is up; none shares the screen with a map. The title is a moving
  * picture with the logo ([[drawTitlePicture]]), and stays behind the slot list
  * in the dark. The list has one plain blue panel per slot with the saved screen's
- * thumbnail beside the words about the run. The card is a dark ground with
- * centred text, faded in by its clock; it adds "press to begin" once it takes
- * a press.
+ * thumbnail beside the words about the run. The card stands on the start
+ * screen's sky, its words coming in by its clock ([[drawChapterCard]]).
  *
  * On the background layer above GridRenderSystem (10), which owns and clears
  * it: the ground is painted over the whole layer, and with no map up there is
@@ -93,7 +95,7 @@ export class CampaignRenderSystem extends RenderSystem {
 		const slots = this.queries.slots.getSingleResult();
 		const start = this.queries.starts.getSingleResult();
 
-		if (start === null && title === null && card === null) {
+		if (start === null && title === null && card === null && slots === null) {
 			return;
 		}
 
@@ -114,10 +116,9 @@ export class CampaignRenderSystem extends RenderSystem {
 	/** The start screen: the emblem filling up while the title is fetched, then the request to press. */
 	private renderStart(graphics: Graphics, viewport: Dimension, data: StartData): void {
 		const missing = missingBundle(this.world, [TITLE_BUNDLE]);
-		const sheet = this.assetStorage.hasSpritesheet(START_EMBLEM_ASSET) ? this.assetStorage.getSpritesheet(START_EMBLEM_ASSET).getImage() : null;
 		const lineY = Math.round(viewport.height * StartTheme.lineY);
 
-		drawStartPicture(graphics, sheet, viewport, { clock: data.clock, progress: missing?.progress ?? 100, elapsed: data.elapsed });
+		drawStartPicture(graphics, this.emblem(), viewport, { clock: data.clock, progress: missing?.progress ?? 100, elapsed: data.elapsed });
 
 		if (missing !== null) {
 			this.renderLoading(graphics, viewport, lineY, missing);
@@ -159,6 +160,10 @@ export class CampaignRenderSystem extends RenderSystem {
 			this.renderLoading(graphics, viewport, slotLoadingY(viewport, data.slots.length), missing);
 		}
 
+		if (data.purpose === SlotPurpose.SAVE) {
+			drawText(graphics, i18n(SLOT_SAVE_HINT_KEY), centreX, slotLoadingY(viewport, data.slots.length), { font: StartTheme.font, color: StartTheme.loading, align: TextAlign.CENTER });
+		}
+
 		const framed = uiAssetsReady(this.assetStorage);
 		const panels = slotPanels(viewport, data.slots.length);
 
@@ -172,7 +177,7 @@ export class CampaignRenderSystem extends RenderSystem {
 				drawMenuFrame(graphics, this.assetStorage, panel);
 			}
 
-			this.renderSlot(graphics, panel, slot, index === data.selectedIndex, data.purpose === "continue" && slot.empty);
+			this.renderSlot(graphics, panel, slot, index === data.selectedIndex, data.purpose === SlotPurpose.CONTINUE && (slot.empty || slot.ended));
 		}
 	}
 
@@ -195,7 +200,8 @@ export class CampaignRenderSystem extends RenderSystem {
 		}
 
 		const chapter = slot.number > 0 ? `${i18n(SLOT_CHAPTER_KEY, { number: slot.number })} - ${slot.title}` : slot.title;
-		drawText(graphics, chapter, textX, line(1), { font: UITheme.menu, color });
+		const state = [slot.ended ? i18n(SLOT_ENDED_KEY) : "", slot.upcoming ? i18n(SLOT_UPCOMING_KEY) : ""].filter((text) => text.length > 0);
+		drawText(graphics, [chapter, ...state].join(" - "), textX, line(1), { font: UITheme.menu, color });
 
 		const when = slot.savedOn.length > 0 ? `   ${i18n(SLOT_SAVED_KEY, { date: slot.savedOn })}` : "";
 		drawText(graphics, i18n(SLOT_PLAYTIME_KEY, { time: formatPlaytime(slot.playtime) }) + when, textX, line(2), { font: UITheme.subheading, color });
@@ -294,29 +300,15 @@ export class CampaignRenderSystem extends RenderSystem {
 		return picture;
 	}
 
+	/** The chapter card, on the start screen's sky. */
 	private renderCard(graphics: Graphics, viewport: Dimension, data: ChapterCardData): void {
-		graphics.fillColor(ChapterCardTheme.background).fillRectangle(new Rectangle(0, 0, viewport.width, viewport.height));
+		const text = { label: i18n(CHAPTER_LABEL_KEY, { number: data.number }), title: data.title, begin: i18n(data.upcoming ? SLOT_UPCOMING_KEY : CHAPTER_BEGIN_KEY) };
 
-		const alpha = chapterCardAlpha(data.elapsed);
-		const centreX = Math.round(viewport.width / 2);
-		const titleY = Math.round(viewport.height * ChapterCardTheme.titleY);
+		drawChapterCard(graphics, this.emblem(), viewport, text, data.elapsed);
+	}
 
-		graphics.alpha(alpha);
-		drawText(graphics, i18n(CHAPTER_LABEL_KEY, { number: data.number }), centreX, titleY - ChapterCardTheme.labelGap, {
-			font: ChapterCardTheme.labelFont,
-			color: ChapterCardTheme.label,
-			align: TextAlign.CENTER
-		});
-		drawText(graphics, data.title, centreX, titleY, { font: ChapterCardTheme.titleFont, color: ChapterCardTheme.title, align: TextAlign.CENTER });
-
-		if (chapterCardAcceptsPress(data.elapsed)) {
-			drawText(graphics, i18n(CHAPTER_BEGIN_KEY), centreX, titleY + ChapterCardTheme.beginGap, {
-				font: ChapterCardTheme.beginFont,
-				color: ChapterCardTheme.begin,
-				align: TextAlign.CENTER
-			});
-		}
-
-		graphics.alpha(1);
+	/** The emblem's sheet, or null while it is not there. */
+	private emblem(): CanvasImageSource | null {
+		return this.assetStorage.hasSpritesheet(START_EMBLEM_ASSET) ? this.assetStorage.getSpritesheet(START_EMBLEM_ASSET).getImage() : null;
 	}
 }

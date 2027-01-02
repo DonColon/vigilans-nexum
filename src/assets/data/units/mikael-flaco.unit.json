@@ -4,6 +4,7 @@
 	"wiki": "story/characters/playable/Mikael-Flaco.md",
 	"id": "mikael-flaco",
 	"name": "Mikael Flaco",
+	"firstName": "Mikael",
 	"faction": "player",
 	"sprite": "mikael",
 	"class": "citizen",

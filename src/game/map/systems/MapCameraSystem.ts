@@ -1,5 +1,6 @@
 import { Query } from "@/core/ecs/Query";
 import { UpdateSystem } from "@/core/ecs/UpdateSystem";
+import { World } from "@/core/ecs/World";
 import { TransformComponent } from "@/core/ecs/components/TransformComponent";
 import { EventBus } from "@/core/events/EventBus";
 import { UnsubscribeFunction } from "@/core/events/GameEvents";
@@ -8,7 +9,8 @@ import { GameCoreService } from "@/core/service/GameCoreService";
 import { CursorComponent } from "@/game/map/components/CursorComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
-import { cameraGlide, cameraOffset, cameraOpening } from "@/game/map/rules/MapCamera";
+import { StageComponent } from "@/game/map/components/StageComponent";
+import { CAMERA_GLIDE_MS, CAMERA_PAN_MS, cameraCentred, cameraGlide, cameraOffset, cameraOpening, cameraShake } from "@/game/map/rules/MapCamera";
 
 /**
  * The battle map's camera. Everything on the map hangs below the map's
@@ -21,7 +23,8 @@ import { cameraGlide, cameraOffset, cameraOpening } from "@/game/map/rules/MapCa
  * A battle opens with the view already centred on the field it is fought on, or
  * on the commander when that field is larger than the screen, once the units
  * feature has confined the grid and dropped the cursor; from then on the view
- * glides.
+ * glides. While the map is a stage ([[StageComponent]]) it is led to the tile
+ * shown there instead, and follows the cursor again from wherever that left it.
  */
 export class MapCameraSystem extends UpdateSystem {
 	@GameCoreService(Display)
@@ -30,8 +33,14 @@ export class MapCameraSystem extends UpdateSystem {
 	@GameCoreService(EventBus)
 	private events!: EventBus;
 
+	@GameCoreService(World)
+	private world!: World;
+
 	/** Where the view is going, as opposed to where it has got to. */
 	private target: { map: string; x: number; y: number } | null = null;
+
+	/** Pixels the trembling ground holds the view off its place by, this frame. */
+	private jolt = 0;
 
 	/** The battle has just been set up: the next frame centres rather than glides. */
 	private opening = false;
@@ -71,14 +80,25 @@ export class MapCameraSystem extends UpdateSystem {
 		}
 
 		const grid = map.getComponent(GridComponent).read();
-		const tile = cursor.getComponent(GridPositionComponent).read();
+		const stage = this.world.entityWith(StageComponent)?.getComponent(StageComponent);
+		const tile = stage?.read() ?? cursor.getComponent(GridPositionComponent).read();
 		const size = GridComponent.dimension(grid);
 		const viewport = this.display.getViewportDimension();
 		const transform = map.getComponent(TransformComponent);
-		const local = transform.read();
+		const shaken = transform.read();
+		const local = { ...shaken, x: shaken.x - this.jolt };
+		this.jolt = 0;
 
 		const across = { cursor: tile.column * grid.cellSize, cellSize: grid.cellSize, mapSize: size.width, viewSize: viewport.width };
 		const down = { cursor: tile.row * grid.cellSize, cellSize: grid.cellSize, mapSize: size.height, viewSize: viewport.height };
+
+		if (stage?.read().cut === true) {
+			this.opening = false;
+			this.target = { map: map.getID(), x: cameraCentred(across), y: cameraCentred(down) };
+			transform.update({ ...local, x: this.target.x, y: this.target.y });
+			stage.update({ ...stage.read(), cut: false });
+			return;
+		}
 
 		if (this.opening) {
 			this.opening = false;
@@ -95,13 +115,22 @@ export class MapCameraSystem extends UpdateSystem {
 
 		const from = this.target?.map === map.getID() ? this.target : { x: local.x, y: local.y };
 
-		this.target = { map: map.getID(), x: cameraOffset({ ...across, offset: from.x }), y: cameraOffset({ ...down, offset: from.y }) };
+		this.target =
+			stage === undefined
+				? { map: map.getID(), x: cameraOffset({ ...across, offset: from.x }), y: cameraOffset({ ...down, offset: from.y }) }
+				: { map: map.getID(), x: cameraCentred(across), y: cameraCentred(down) };
 
-		const x = cameraGlide(local.x, this.target.x, elapsed);
-		const y = cameraGlide(local.y, this.target.y, elapsed);
+		const glide = stage === undefined ? CAMERA_GLIDE_MS : CAMERA_PAN_MS;
+		const x = cameraGlide(local.x, this.target.x, elapsed, glide);
+		const y = cameraGlide(local.y, this.target.y, elapsed, glide);
 
-		if (x !== local.x || y !== local.y) {
-			transform.update({ ...local, x, y });
+		if (stage !== undefined && stage.read().shake > 0) {
+			stage.update({ ...stage.read(), shake: Math.max(0, stage.read().shake - elapsed) });
+			this.jolt = cameraShake(stage.read().shake);
+		}
+
+		if (x + this.jolt !== shaken.x || y !== shaken.y) {
+			transform.update({ ...local, x: x + this.jolt, y });
 		}
 	}
 }

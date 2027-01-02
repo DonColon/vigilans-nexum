@@ -2,6 +2,8 @@ import { GameEvent } from "@/core/events/GameEvent";
 import type { StatBoost } from "@/game/units/content/UnitCatalog";
 import type { UnitFaction } from "@/game/units/components/UnitComponent";
 import type { Outcome } from "@/game/objective/components/ObjectiveComponent";
+import type { SceneKind } from "@/game/cutscene/content/Cutscenes";
+import type { MusicId } from "@/game/sound/content/Music";
 import type { SoundId } from "@/game/sound/content/Sounds";
 
 /** The player pressed confirm on a battle map tile. */
@@ -63,6 +65,9 @@ export interface MapReadyEvent extends GameEvent {
 	rows: number;
 	scenario: string;
 }
+
+/** The map on screen shows another place while a scene is played there, or the battle's own again. The battle itself goes on unchanged. */
+export type MapChangedEvent = GameEvent;
 
 /** A battle map tore down - the cursor and grid entities are gone. */
 export type MapClosedEvent = GameEvent;
@@ -564,20 +569,42 @@ export interface CampaignSlotReadEvent extends GameEvent {
 	found: boolean;
 }
 
-/** A slot was chosen off the save slot list - to take its run up, or to begin a new one in. */
+/** A slot was chosen off the save slot list - to take its run up, to begin a new one in, or to save to at the end of a chapter. */
 export interface CampaignSlotChosenEvent extends GameEvent {
-	purpose: "continue" | "new";
+	purpose: "continue" | "new" | "save";
 	slot: number;
 }
 
 /** The save slot list was backed out of; the title menu comes back. */
 export type CampaignSlotsClosedEvent = GameEvent;
 
-/** A chapter's card went up - a new run's first, a continued run's, or the one after a won battle. */
+/** A chapter began - a new run's first, a continued run's, or the one after a won battle. Its card goes up, or its battle when it has none. */
 export interface CampaignChapterStartedEvent extends GameEvent {
 	chapter: string;
 	/** The chapter's place in the campaign, one-based. */
 	number: number;
+	/** Its battle is taken up where it was suspended, its first turn already opened. */
+	resumed: boolean;
+	/** It follows the battle before it without a card, so the music goes on. */
+	continues: boolean;
+}
+
+/** The end of a battle is told by a scene, which is to go up now. */
+export interface CutsceneRequestedEvent extends GameEvent {
+	scene: SceneKind;
+}
+
+/** A scene was played to its end, or skipped. It is still up; what follows it takes it down. */
+export interface CutsceneFinishedEvent extends GameEvent {
+	scenario: string;
+	scene: SceneKind;
+}
+
+/** A song is to be played from now on, or the one playing to fade out when it is "". */
+export interface MusicRequestedEvent extends GameEvent {
+	song: MusicId | "";
+	/** Seconds into the song it begins at, its beginning when left out. */
+	from?: number;
 }
 
 /** A chapter was won and the run moved on. `next` is the chapter it moved to, or "" when it was the last. The roster and convoy are already recorded. */
@@ -660,6 +687,7 @@ declare module "@/core/events/GameEvents" {
 		"map:cancelled": TileCancelledEvent;
 		"map:ready": MapReadyEvent;
 		"map:closed": MapClosedEvent;
+		"map:changed": MapChangedEvent;
 		"map:threatToggled": MapThreatToggledEvent;
 		"map:infoRequested": MapInfoRequestedEvent;
 		"ui:menuConfirmed": MenuConfirmedEvent;
@@ -749,6 +777,9 @@ declare module "@/core/events/GameEvents" {
 		"campaign:chapterCleared": CampaignChapterClearedEvent;
 		"campaign:finished": CampaignFinishedEvent;
 		"campaign:saved": CampaignSavedEvent;
+		"cutscene:requested": CutsceneRequestedEvent;
+		"cutscene:finished": CutsceneFinishedEvent;
+		"music:requested": MusicRequestedEvent;
 		"prepare:opened": PrepareOpenedEvent;
 		"prepare:confirmed": PrepareConfirmedEvent;
 		"prepare:cancelled": PrepareCancelledEvent;

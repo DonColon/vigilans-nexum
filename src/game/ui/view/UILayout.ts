@@ -11,10 +11,15 @@ export const SCREEN_MARGIN = 36;
 export const DEFAULT_MENU_WIDTH = 320;
 
 /** Widest a dialog box is allowed to get, however wide the screen is. */
-const DIALOG_MAX_WIDTH = 920;
+const DIALOG_MAX_WIDTH = 800;
 
 /** Body lines a dialog page is laid out for. Pages are authored to fit this; the box height does not change between pages. */
-export const DIALOG_BODY_LINES = 4;
+export const DIALOG_BODY_LINES = 3;
+
+/** Who speaks on a dialog page: head, shoulders and chest in a picture as tall as the box, at its left end inside the border. */
+export const DIALOG_PORTRAIT = { width: 130, height: 146, inset: 2 } as const;
+/** From the picture to the words. */
+export const DIALOG_PORTRAIT_GAP = 24;
 
 /**
  * Which edge of the screen a textbox is pinned to. Radiant Dawn puts the one who
@@ -36,7 +41,7 @@ export type DialogSide = (typeof DialogSide)[keyof typeof DialogSide];
  */
 export function dialogBox(viewport: Dimension, side: DialogSide = DialogSide.BOTTOM): Rectangle {
 	const width = Math.min(DIALOG_MAX_WIDTH, viewport.width - 2 * SCREEN_MARGIN);
-	const height = UITheme.padding * 2 + UITheme.lineHeight + DIALOG_BODY_LINES * UITheme.lineHeight;
+	const height = UITheme.padding * 2 + DIALOG_BODY_LINES * UITheme.lineHeight;
 
 	const x = Math.round((viewport.width - width) / 2);
 	const y = side === DialogSide.TOP ? SCREEN_MARGIN : Math.round(viewport.height - height - SCREEN_MARGIN);

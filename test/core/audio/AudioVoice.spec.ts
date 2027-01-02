@@ -58,6 +58,14 @@ suite("Audio Voice Test Suite", () => {
 			expect(source.loopEnd).toBe(20);
 		});
 
+		test("A voice can begin somewhere else than at the beginning", () => {
+			voice({ startAt: 1.5 }).play();
+			expect(context.lastSource().started).toEqual({ when: 0, offset: 1.5 });
+
+			voice({ startAt: -3 }).play();
+			expect(context.lastSource().started).toEqual({ when: 0, offset: 0 });
+		});
+
 		test("Pan is clamped to the stereo field", () => {
 			const playing = voice({ pan: 7 }).play();
 

@@ -94,6 +94,7 @@ suite("UI Dialog Test Suite", () => {
 			id: "dialog",
 			speaker: "",
 			speakers: [],
+			portraits: [],
 			sides: [],
 			pages,
 			pageIndex: 0,

@@ -8,13 +8,13 @@ How a run is kept: the save written between battles, the suspended battle writte
 
 ## Overview
 
-There are two kinds of save, as in Fire Emblem. The **chapter save** is written by itself before each battle and holds the run at that point. The **suspended battle** is written by the player during a battle: it holds the battle exactly as it stands, returns to the title screen, and is **used up when it is resumed**.
+There are two kinds of save, as in Fire Emblem. The **chapter save** holds the run between two battles: within a chapter it is written by itself, at the end of a chapter the player writes it. The **suspended battle** is written by the player during a battle: it holds the battle exactly as it stands, returns to the title screen, and is **used up when it is resumed**.
 
 The purpose in one sentence: **the player can stop at any time without losing a battle, and cannot use stopping to take a decision back.**
 
 |              | Chapter save | Suspended battle |
 | ------------ | ------------ | ---------------- |
-| Written | By itself, before each battle | By the player, with *Suspend* |
+| Written | By itself between the battles of a chapter, by the player at its end | By the player, with *Suspend* |
 | Holds | The run at the start of the battle | The battle as it stands |
 | Continues | At the start of that battle | At the same moment of the same turn |
 | Can be loaded | As often as wanted | Once |
@@ -27,7 +27,7 @@ The purpose in one sentence: **the player can stop at any time without losing a 
 | --------- | ---- |
 | Phase | *Suspend* is offered on the Player Phase, while no unit is being moved, and in the preparations before a battle |
 | Enemy Phase, a fight in progress | Not possible. The player waits until the map is theirs again |
-| Running game | A run belongs to one save slot, chosen when it begins. Everything is written to that slot |
+| Running game | A run belongs to one save slot, chosen when it begins. Everything is written to that slot, until the player saves to another at the end of a chapter |
 
 ---
 
@@ -46,11 +46,17 @@ The purpose in one sentence: **the player can stop at any time without losing a 
 
 ### 1 – The chapter save
 
-The run is written when a new game begins and whenever a won battle leads to the next one. It holds the chapter, the army with its levels and packs, the units that have fallen for good, the convoy, the playtime and the state of the dice.
+The run is written by itself when a new game begins and whenever a won battle leads to the next one of the same chapter. It holds the chapter, the army with its levels and packs, the units that have fallen for good, the convoy, the playtime and the state of the dice.
 
 In a chapter with several battles, **each battle has its own chapter save**. Whoever wins the first fight of Ch 01 and quits in the second starts again at the second.
 
 A lost battle starts over from the same save.
+
+**At the end of every chapter the save screen comes up** (decided by Dardan, 2027-01-02), after the last scene and before the next chapter's card. It shows all slots and stands on the run's own.
+
+- Choosing a slot writes the run there. From then on the run belongs to that slot; the old one keeps what it held.
+- Backing out goes on without saving. The slot then still holds the last battle of the chapter, until the next chapter save is written.
+- After saving, the card of the next chapter follows (decided by Dardan, 2027-01-02). As long as that chapter cannot be played yet, its card says that the story is to be continued and leads to the main menu, and so does *Continue*. Once the game has the chapter, the same save goes on there.
 
 ### 2 – Suspending a battle
 
@@ -79,7 +85,7 @@ Both saves hold the state of the dice. A resumed battle rolls what it would have
 
 ### 5 – Slots
 
-Each slot holds one run: its chapter save and at most one suspended battle. A new game may be begun in an occupied slot and replaces the run in it, suspended battle included.
+Each slot holds one run: its chapter save and at most one suspended battle. A new game may be begun in an occupied slot and replaces the run in it, suspended battle included. **The game asks before it writes over another run** (decided by Dardan, 2027-01-02), for a new game and at the end of a chapter, because that run is gone for good. Saving to the run's own slot asks nothing.
 
 ---
 
@@ -154,17 +160,18 @@ The number of slots tunes only how many runs can be kept side by side. That a su
 - **Map menu:** *Suspend* (German: *Speichern*), above *End Turn*.
 - **Preparations menu:** the last row.
 - **The question:** "Save and return to the main menu?" with *Save and Quit* and *Keep Playing*.
-- **Slot list:** a slot with a suspended battle says so and names its turn. Every slot shows chapter, playtime, date and a picture of the map.
+- **Save screen at the end of a chapter:** the slot list under the heading *Save Game*, with a line that says what confirming and backing out do.
+- **Before another run is written over:** "Overwrite slot 2?" with *Overwrite* and *Cancel*, standing on *Cancel*.
+- **Slot list:** a slot with a suspended battle says so and names its turn. Every slot shows chapter, playtime, date and a picture of the map, for a won battle as it stood at the victory.
 
 ---
 
 ## Open Decisions
 
 1. **Does the game say that a suspended battle can be loaded once?** Conservative, as written: no, as the question names only the return to the main menu. The alternative adds a line to it, which would serve *No Hidden Information* better.
-2. **Beginning a new game in an occupied slot.** Conservative, as written: it replaces the run at once. The alternative asks first, since the run is gone for good.
-3. **Battle saves on easier modes.** Conservative, as written: the same rules in every mode. Radiant Dawn allows saves in battle that can be loaded again on its lower difficulties. This belongs to the Difficulty Modes page, once it is written.
-4. **The number of save slots** (*Balancing*).
-5. **The saved dice** (*Core Rules → 4*). Conservative, as written: loading rerolls nothing. The alternative draws new dice on resuming, which would make suspending before a risky attack worthwhile.
+2. **Battle saves on easier modes.** Conservative, as written: the same rules in every mode. Radiant Dawn allows saves in battle that can be loaded again on its lower difficulties. This belongs to the Difficulty Modes page, once it is written.
+3. **The number of save slots** (*Balancing*).
+4. **The saved dice** (*Core Rules → 4*). Conservative, as written: loading rerolls nothing. The alternative draws new dice on resuming, which would make suspending before a risky attack worthwhile.
 
 **Decided by Dardan and therefore not listed:** saving in a battle works as in Fire Emblem – it returns to the main menu, and the save is discarded when it is resumed (2026-12-31).
 
@@ -172,5 +179,5 @@ The number of slots tunes only how many runs can be kept side by side. That a su
 
 **Version:** 1.0
 **Created:** 2026-12-31
-**Last updated:** 2026-12-31
+**Last updated:** 2027-01-02
 **Cross-references:** [Combat Fundamentals](Combat-Fundamentals.md) · [Chain Attack](Chain-Attack.md) · [Balancing Guide](../Balancing-Guide.md) · [Design Pillars](../Design-Pillars.md)

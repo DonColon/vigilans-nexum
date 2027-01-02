@@ -45,6 +45,7 @@ from lib import (
     strings,
     sub_boom,
     swept_noise,
+    textured_noise,
     thump,
     times,
     white_noise,
@@ -144,6 +145,27 @@ def combat_critical_cue():
 def unit_defeated():
     d = 1.3
     return finish(swept_noise(d, 400 + 3600 * np.exp(-times(d) / 0.5), 1.2) * bump(d, 0.22, 0.13, 0.45), -9, 0.3, 1.3)
+
+
+@sound("unit/fall", "Knees, then the whole body drops to the ground", seeds=[2719460835, 941287306])
+def unit_fall():
+    f = lib.rng.uniform(0.94, 1.06)
+    cloth = textured_noise(0.3, 900, 4200, 45, 0.9) * bump(0.3, 0.1, 0.06, 0.09)
+    dust = noise_burst(0.35, 700, 3600, 0.02, 0.08)
+    return finish(
+        mix(
+            (earth_step(f, 145, 70, 0.04, 0.5, 0.03), 0.02, 0.55),  # the knees
+            (cloth, 0.03, 0.22),
+            (thump(0.4, 190 * f, 72 * f, 0.07), 0.2, 1.0),  # the body
+            (noise_burst(0.2, 220, 1500, 0.002, 0.045), 0.2, 2.4),
+            (dust, 0.22, 0.3),
+            (earth_step(1.15 * f, 130, 75, 0.03, 0.4, 0.025), 0.33, 0.35),  # an arm
+        ),
+        -4,
+        0.06,
+        0.3,
+        low=0.5,
+    )
 
 
 @sound("hit/no-damage", "Ting, then a clank", seeds=[2164370875])

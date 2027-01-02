@@ -1,17 +1,27 @@
 import { Component } from "@/core/ecs/Component";
 import { JsonSchema } from "@/core/ecs/JsonSchema";
+import type { UnitFaction } from "@/game/units/components/UnitComponent";
+
+/** Whose face stands beside a page: what decides how a figure looks. Without a `sprite` there is none. */
+export interface DialogPortrait extends JsonSchema {
+	sprite: string;
+	className: string;
+	faction: UnitFaction;
+}
 
 export interface DialogData extends JsonSchema {
 	/** Stable name of this dialog, echoed by the `ui:dialogClosed` event. */
 	id: string;
-	/** Name shown above the body, or "" for narration with no speaker. */
+	/** Name shown over the words, or "" for narration with no speaker. */
 	speaker: string;
 	/**
 	 * Per-page speaker, parallel to `pages` - what a two-hander needs, where the
-	 * name above the box changes as the conversation goes back and forth. An
+	 * name changes as the conversation goes back and forth. An
 	 * entry falls back to `speaker`, so a single-voice box leaves this alone.
 	 */
 	speakers: string[];
+	/** Per-page face of the speaker, parallel to `pages`; the text of a voice without one takes the whole box. */
+	portraits: DialogPortrait[];
 	/**
 	 * Per-page edge of the screen to pin the box to, parallel to `pages` - see
 	 * [[DialogSide]]. Radiant Dawn's two-hander layout: whoever opens the
@@ -34,6 +44,9 @@ export interface DialogData extends JsonSchema {
 	/** Set by the advance input on the last page; the dialog system pops the state on the next tick. */
 	closed: boolean;
 }
+
+/** A page with no face beside it: narration, or a voice without a figure. */
+export const NO_PORTRAIT: DialogPortrait = { sprite: "", className: "", faction: "neutral" };
 
 /**
  * A textbox: some pages of text that reveal themselves a word at a time and

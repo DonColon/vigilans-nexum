@@ -43,8 +43,10 @@
 	"units": [
 		{
 			"unit": "dardan-niveli",
+			"sprite": "dardan-child",
 			"column": 13,
 			"row": 15,
+			"facing": "right",
 			"pack": [
 				{
 					"item": "bronze-sword",
@@ -73,6 +75,7 @@
 		},
 		{
 			"unit": "hasan-duel",
+			"sprite": "hasan-child",
 			"column": 17,
 			"row": 15,
 			"pack": [
@@ -89,24 +92,29 @@
 			"unit": "leona-kaori",
 			"column": 12,
 			"row": 13,
+			"facing": "right",
 			"spectator": true
 		},
 		{
 			"unit": "maksimo-auditore",
+			"sprite": "maksimo-child",
 			"column": 12,
 			"row": 17,
+			"facing": "right",
 			"spectator": true
 		},
 		{
 			"unit": "lina-yukari",
 			"column": 18,
 			"row": 13,
+			"facing": "left",
 			"spectator": true
 		},
 		{
 			"unit": "ivan-grussinskin",
 			"column": 18,
 			"row": 17,
+			"facing": "left",
 			"spectator": true
 		}
 	]

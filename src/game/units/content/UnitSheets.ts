@@ -28,6 +28,8 @@ export interface UnitDocument {
 	wiki?: string;
 	id: string;
 	name: string;
+	/** What a textbox calls it, for somebody with a first name. */
+	firstName?: string;
 	faction: UnitFaction;
 	class: string;
 	level: number;
@@ -145,6 +147,10 @@ export function buildUnit(document: UnitDocument): UnitData {
 		throw new GameError(`Unit "${document.id}" has a sprite that is not a name`);
 	}
 
+	if (document.firstName !== undefined && (typeof document.firstName !== "string" || document.firstName.length === 0)) {
+		throw new GameError(`Unit "${document.id}" has an empty first name`);
+	}
+
 	const unitClass = getUnitClass(document.class);
 	const weapon = getWeapon(document.weapon);
 
@@ -175,8 +181,10 @@ export function buildUnit(document: UnitDocument): UnitData {
 	return {
 		id: document.id,
 		name: document.name,
+		firstName: document.firstName ?? "",
 		faction: document.faction,
 		sprite: document.sprite ?? "",
+		facing: "",
 		className: unitClass.id,
 		classLabel: unitClass.name,
 		classTier: unitClass.tier,
@@ -219,17 +227,23 @@ function packEntry(entry: PackEntry, unit: UnitData, readied: string): Inventory
 
 /**
  * The sheet as this placement puts it on the map: under the placement's id and
- * name, with its pack, and on no side at all when it is a spectator.
+ * name, with its pack - and on no side at all when it is a spectator, who has nothing in hand or pack.
  */
 export function placedUnit(unit: UnitData, placement: DeploymentPlacement): UnitData {
 	const placed: UnitData = {
 		...unit,
 		id: placementId(placement),
 		name: placement.name === undefined ? unit.name : localized(placement.name),
+		firstName: placement.name === undefined ? unit.firstName : "", // that one belongs to the other name
 		faction: placement.spectator === true ? UnitFaction.NEUTRAL : unit.faction,
 		sprite: placement.sprite ?? unit.sprite,
+		facing: placement.facing ?? unit.facing,
 		hpFloor: placement.hpFloor ?? unit.hpFloor
 	};
+
+	if (placement.spectator === true) {
+		return { ...placed, inventory: [], weapon: null };
+	}
 
 	if (placement.pack === undefined) {
 		return withAdded(placed, placement);

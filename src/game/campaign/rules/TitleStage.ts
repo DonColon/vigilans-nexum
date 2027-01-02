@@ -16,5 +16,8 @@ export function titleStage(campaign: CampaignDocument, saves: Iterable<Savegame>
 		return 1;
 	}
 
-	return chapterNumber(campaign, last.chapter) >= GROWN_UP_CHAPTER ? 2 : 1;
+	// A run saved at the end of a chapter with none after it is past that chapter.
+	const reached = chapterNumber(campaign, last.chapter) + (last.completed === true ? 1 : 0);
+
+	return reached >= GROWN_UP_CHAPTER ? 2 : 1;
 }

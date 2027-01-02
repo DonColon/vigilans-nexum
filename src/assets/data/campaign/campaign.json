@@ -2,12 +2,22 @@
 	"format": "vigilans-campaign",
 	"version": 1,
 	"wiki": "story/README.md",
+	"upcoming": {
+		"title": {
+			"de": "...ist ein neuer Anfang",
+			"en": "...Is A New Beginning"
+		}
+	},
 	"chapters": [
 		{
 			"id": "bellum-duel",
 			"title": {
 				"de": "Jedes Ende... - Dardan gegen Hasan",
 				"en": "Every End... - Dardan Against Hasan"
+			},
+			"card": {
+				"de": "Jedes Ende...",
+				"en": "Every End..."
 			},
 			"map": "market-square",
 			"prologue": true

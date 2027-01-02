@@ -174,6 +174,24 @@ PLAYABLE = {  # playable figures, looks after wiki/story/characters/playable
     ),
 }
 
+# The same people as children, in chapter 1: without the beards they have as adults.
+CHILDREN = {f"{name}_child": PLAYABLE[name] | dict(beard=0) for name in ("dardan", "hasan", "maksimo", "marven", "mikael")}
+
+# The rich children of chapter 1, each a head on clothes of its own: finer cloth and careful hair.
+RICH_CHILDREN = {
+    "rich_boy_blond": make_look(
+        hair="curls", hair_color="hblond", skin="skin_tone", top="white", jacket="purple", pants="blackarm", boots="blackarm", collar="silver"
+    ),
+    "rich_girl": make_look(hair="bun", hair_color="hblack", skin="skin_tone", top="t_electro", under="white", skirt=1, collar="white"),
+    "rich_boy": make_look(hair="side", hair_color="hdbrown", skin="skin_tone", top="white", jacket="t_hydro", pants="blackarm", boots="blackarm"),
+    "rich_boy_dark": make_look(
+        hair="parting", hair_color="hblack", skin="skin_tone", top="white", jacket="bloodred", pants="blackarm", boots="blackarm"
+    ),
+}
+
+# Who starts as a citizen and then wears what the character sheet describes, not what everybody wears.
+CITIZENS = ("dardan", "hasan", "leona", "lina", "ivan", "maksimo", "marven", "mikael", "elena")
+
 STORY = {  # story figures whose looks are documented
     "riku": make_look(hair_color="hgray", top="navy", robe=1, trim="silver", weapon="sword"),
     "soran": make_look(hair_color="hdbrown", skin="skinl", top="blackarm", robe=1, trim="ochre"),
@@ -239,6 +257,7 @@ OTHERS = {
     "rebel": make_look(hair_color="hdbrown", skin="skinb", top="leather", jacket="olive", pants="hdbrown", cape="autumn", weapon="sword"),
     "citizen_man": make_look(hair_color="hbrown", top="thatch", pants="leather"),
     "citizen_woman": make_look(hair="braid", hair_color="hdbrown", top="terra", under="cream", skirt=1),
+    "market_woman": make_look(hair="bun", hair_color="hgray", top="olive", apron="cream", skirt=1),
     "merchant": make_look(head="hat", hair_color="hgray", top="green", jacket="leather", pants="leather", beard="full"),
     "monk": make_look(top="thatch", robe=1, hair_color="hdbrown"),
     "beast": dict(make_look(), kind="beast"),

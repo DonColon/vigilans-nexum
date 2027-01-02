@@ -54,6 +54,13 @@ export const StartTheme = {
 	/** Milliseconds the slowest spark takes to rise, and how far it gets as a share of the screen. */
 	sparkTime: 9000,
 	sparkWay: 0.6,
+	/** Milliseconds from one shooting star to the next, how long the first is waited for, and how long one is seen. */
+	shootingEvery: 4600,
+	shootingFirst: 1500,
+	shootingTime: 750,
+	/** How far it flies and how long its tail is, in pixels of the picture. */
+	shootingWay: 190,
+	shootingTail: 42,
 	font: UITheme.name,
 	prompt: UITheme.panelEdge,
 	loading: UITheme.menuItem,
@@ -112,6 +119,15 @@ function scattered(index: number, salt: number): number {
 	return value - Math.floor(value);
 }
 
+/** The shooting star in the sky at `clock` milliseconds: which one it is and how far along, 0 to 1. Null while there is none. */
+export function shootingStar(clock: number): { index: number; way: number } | null {
+	const since = clock - StartTheme.shootingFirst;
+	const index = Math.floor(since / StartTheme.shootingEvery);
+	const way = (since - index * StartTheme.shootingEvery) / StartTheme.shootingTime;
+
+	return since < 0 || way >= 1 ? null : { index, way };
+}
+
 /** Draws the sky, the emblem and the sparks. Without the emblem's sheet there is only the sky. */
 export function drawStartPicture(graphics: Graphics, sheet: CanvasImageSource | null, viewport: Dimension, picture: StartPicture): void {
 	const scale = viewport.width / PICTURE_WIDTH;
@@ -145,6 +161,31 @@ function drawSky(graphics: Graphics, viewport: Dimension, scale: number, clock: 
 
 		graphics.alpha(0.12 + 0.6 * scattered(index, 4) * twinkle);
 		graphics.fillRectangle(new Rectangle(x, y, scale, scale));
+	}
+
+	drawShootingStar(graphics, viewport, scale, clock);
+}
+
+/** A star that falls through the upper sky now and then, its tail going out behind it. */
+function drawShootingStar(graphics: Graphics, viewport: Dimension, scale: number, clock: number): void {
+	const star = shootingStar(clock);
+
+	if (star === null) {
+		return;
+	}
+
+	// Left and right of the middle in turn, falling away from the emblem.
+	const side = star.index % 2 === 0 ? 1 : -1;
+	const startX = viewport.width / scale / 2 + side * (70 + 90 * scattered(star.index, 10));
+	const startY = 12 + 50 * scattered(star.index, 11);
+	const head = star.way * StartTheme.shootingWay;
+	const strength = Math.sin(star.way * Math.PI);
+
+	for (let step = 0; step < Math.min(StartTheme.shootingTail, head); step++) {
+		const at = head - step;
+
+		graphics.alpha(strength * (1 - step / StartTheme.shootingTail));
+		graphics.fillRectangle(new Rectangle(Math.round(startX + side * at) * scale, Math.round(startY + at * 0.45) * scale, scale, scale));
 	}
 }
 

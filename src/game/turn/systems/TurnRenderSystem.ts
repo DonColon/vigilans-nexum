@@ -9,6 +9,7 @@ import { CursorComponent } from "@/game/map/components/CursorComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
 import { hudOnRight, hudPlateX, TILE_INFO_BOTTOM } from "@/game/map/view/TileInfoHud";
+import { isStaged } from "@/game/map/rules/ActiveMap";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
 import { TurnComponent } from "@/game/turn/components/TurnComponent";
 import { TurnHud, turnDigits } from "@/game/turn/view/TurnHud";
@@ -39,7 +40,7 @@ export class TurnRenderSystem extends MapRenderSystem {
 		const view = this.mapView(this.queries.grids.getSingleResult());
 		const cursor = this.queries.cursors.getSingleResult()?.getComponent(GridPositionComponent).read() ?? null;
 
-		if (turn === null || view === null || !this.assetStorage.hasSpritesheet(TurnHud.sheet)) {
+		if (turn === null || view === null || isStaged(this.world) || !this.assetStorage.hasSpritesheet(TurnHud.sheet)) {
 			return;
 		}
 

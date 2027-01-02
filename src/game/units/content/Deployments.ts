@@ -2,6 +2,7 @@ import { GameError } from "@/core/GameError";
 import { LocalizedText } from "@/core/i18n/LocalizedText";
 import { GridArea } from "@/game/map/components/GridComponent";
 import { scenarioAsset } from "@/game/map/content/Scenario";
+import { Facing } from "@/game/units/content/Facing";
 
 /** Asset id of the deployment sheet a scenario puts on the map. */
 export function deploymentAsset(scenario: string): string {
@@ -19,7 +20,7 @@ export function deploymentAsset(scenario: string): string {
  * and a placement that leaves it out gets that feature's default.
  * `chargeFromTurn` is the turn a holding unit breaks its position and charges.
  * `spectator` puts the unit on the map as a bystander: it holds its tile and
- * takes no part. `name`, `sprite` and `pack` replace what the sheet says for this battle.
+ * takes no part, with empty hands. `facing` is where the unit looks while it stands. `name`, `sprite` and `pack` replace what the sheet says for this battle.
  * A unit the run already carries keeps its own pack instead; `adds` is what it finds for this battle on top of either.
  * `shield` makes the unit the battle's Special enemy, with a bar of that many
  * points (see src/game/chain). `hpFloor` is the HP it cannot be brought below.
@@ -33,6 +34,7 @@ export interface DeploymentPlacement {
 	behaviour?: string;
 	chargeFromTurn?: number;
 	spectator?: boolean;
+	facing?: Facing;
 	name?: LocalizedText;
 	sprite?: string;
 	pack?: PackEntry[];
@@ -149,6 +151,10 @@ export function parseDeployment(document: unknown): DeploymentDocument {
 
 		if (placement.spectator !== undefined && typeof placement.spectator !== "boolean") {
 			throw new GameError(`Deployment of "${placement.unit}" has a spectator flag that is not a boolean`);
+		}
+
+		if (placement.facing !== undefined && !Object.values(Facing).includes(placement.facing as Facing)) {
+			throw new GameError(`Deployment of "${placement.unit}" looks "${placement.facing}", which is no way to look`);
 		}
 
 		if (placement.shield !== undefined && (!Number.isInteger(placement.shield) || (placement.shield as number) < 1)) {

@@ -10,7 +10,7 @@ import { conversationDialog } from "@/game/talk/view/TalkDialog";
 import { TalkState } from "@/game/talk/states/TalkState";
 import { availableTalks } from "@/game/talk/rules/Talks";
 import { DialogState } from "@/game/ui/states/DialogState";
-import { UnitComponent } from "@/game/units/components/UnitComponent";
+import { UnitComponent, UnitData } from "@/game/units/components/UnitComponent";
 import { unitsInWorld, unitById, tileOf } from "@/game/units/rules/UnitLookup";
 import { scenarioAsset } from "@/game/map/content/Scenario";
 
@@ -147,7 +147,7 @@ export class TalkFlowSystem extends ReactiveSystem {
 
 		this.playing = { conversationId: conversation.id, unitId, partnerId };
 
-		this.stateManager.getState(DialogState).request(conversationDialog(conversation, this.i18n.getLocale(), this.i18n.getFallbackLocale(), (unitId) => this.nameOf(unitId)));
+		this.stateManager.getState(DialogState).request(conversationDialog(conversation, this.i18n.getLocale(), this.i18n.getFallbackLocale(), (unitId) => this.unitOf(unitId)));
 		this.stateManager.push(DialogState);
 	}
 
@@ -172,10 +172,10 @@ export class TalkFlowSystem extends ReactiveSystem {
 		this.events.dispatch("talk:finished", { unitId: playing.unitId, partnerId: playing.partnerId, conversationId: playing.conversationId });
 	}
 
-	/** The name on a unit's sheet, for the label above the textbox. */
-	private nameOf(unitId: string): string | null {
+	/** A unit's sheet, for the name and the face in the textbox. */
+	private unitOf(unitId: string): UnitData | null {
 		const unit = unitById(unitsInWorld(this.world), unitId);
 
-		return unit === null ? null : unit.getComponent(UnitComponent).read().name;
+		return unit === null ? null : unit.getComponent(UnitComponent).read();
 	}
 }

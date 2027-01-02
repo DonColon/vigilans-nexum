@@ -60,6 +60,8 @@ Some prompts already carry a material or a texture ("wood", "steel", "wet"); tho
 
 ## 3. Turn and phase — **now**
 
+The music is turned down to 30 % while `phase/player` or `phase/enemy` is heard, and comes back when the call has faded.
+
 | File | Prompt | Duration | Loop |
 |---|---|---|---|
 | `phase/player` | Epic, warlike call to arms as the banner "Player Phase" sweeps across the screen: low brass in a marching rhythm over war drums, climbing in a minor key to one held, bare chord with choir and a sword-draw shing. Grim and determined, never merry | 2.8 s | – |
@@ -159,6 +161,7 @@ One swing sound per weapon type; the hit and miss sounds in section 7 are layere
 | `hp/drain` | Quick harp run downwards, in step with the health bar as it drains | 0.45 s | – |
 | `hp/gain` | Rapid rising soft ticks as a health bar refills, seamless loop | 0.5 s | loop |
 | `unit/defeated` | A unit falling in battle, a heavy collapse and a slow fading descending tone, sorrowful, no scream | 1.5 s | – |
+| `unit/fall` | Someone dropping to the ground, the knees first and then the body, a dull thud with cloth and a little dust, no voice; for scenes, where nobody vanishes as in battle | 0.7 s | – |
 | `unit/death-sting` | Short mournful musical sting, a low string chord fading, for a permanent death | 2.5 s | – |
 | `unit/retreat` | Quick fading whoosh as a defeated unit retreats from the battlefield in casual mode | 0.8 s | – |
 
@@ -406,6 +409,8 @@ Generate at 10–15 s with loop enabled; the mixer fades between them.
 | `weather/church-bell` | Distant church bell tolling three times | 4.0 s | – |
 | `weather/war-horn` | Distant war horn sounding once, long and low | 3.0 s | – |
 | `weather/crow` | Single crow cawing twice, close | 1.5 s | – |
+| `scene/rumble` | Distant deep rumble as the ground begins to tremble, swelling slowly, no impact | 3.0 s | – |
+| `scene/explosion` | Explosion somewhere in a medieval town, a dull heavy boom with falling rubble | 2.5 s | – |
 
 ---
 

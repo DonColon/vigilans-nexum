@@ -1,0 +1,4117 @@
+{
+	"format": "vigilans-cutscenes",
+	"version": 1,
+	"wiki": "design/mechanics/Cutscenes.md",
+	"scenes": {
+		"opening": {
+			"camera": [15, 9],
+			"cast": [
+				{
+					"id": "dardan",
+					"unit": "dardan-niveli",
+					"sprite": "dardan-child",
+					"at": [4, 13],
+					"facing": "right"
+				},
+				{
+					"id": "leona",
+					"unit": "leona-kaori",
+					"at": [3, 13],
+					"facing": "right"
+				},
+				{
+					"id": "hasan",
+					"unit": "hasan-eyletmez",
+					"sprite": "hasan-child",
+					"at": [5, 14],
+					"facing": "right"
+				},
+				{
+					"id": "lina",
+					"unit": "lina-yukari",
+					"at": [3, 14],
+					"facing": "right"
+				},
+				{
+					"id": "maksimo",
+					"unit": "maksimo-auditore",
+					"sprite": "maksimo-child",
+					"at": [2, 13],
+					"facing": "right"
+				},
+				{
+					"id": "ivan",
+					"unit": "ivan-grussinskin",
+					"at": [1, 14],
+					"facing": "right"
+				},
+				{
+					"id": "woman",
+					"name": {
+						"de": "Frau",
+						"en": "Woman"
+					},
+					"side": "neutral",
+					"sprite": "enemies-npcs/citizen-woman",
+					"at": [23, 4],
+					"facing": "left",
+					"hidden": true
+				},
+				{
+					"id": "trader",
+					"name": {
+						"de": "Händler",
+						"en": "Trader"
+					},
+					"side": "neutral",
+					"sprite": "enemies-npcs/merchant",
+					"at": [26, 7],
+					"facing": "left",
+					"hidden": true
+				},
+				{
+					"id": "soldier",
+					"unit": "red-soldier",
+					"name": {
+						"de": "Roter Soldat",
+						"en": "Red Soldier"
+					},
+					"side": "enemy",
+					"at": [0, 14],
+					"facing": "up",
+					"hidden": true
+				}
+			],
+			"steps": [
+				{
+					"type": "map",
+					"map": "bellum-burning-streets",
+					"at": [13, 12]
+				},
+				{
+					"type": "fade",
+					"to": "black",
+					"duration": 0
+				},
+				{
+					"type": "music",
+					"song": "burning-bellum"
+				},
+				{
+					"type": "wait",
+					"duration": 300
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "fade",
+							"to": "clear",
+							"duration": 900
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[16, 13]],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[15, 13]],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[16, 14]],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[15, 14]],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[14, 13]],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[13, 14]],
+							"pace": 150
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/explosion"
+						},
+						{
+							"type": "shake",
+							"duration": 600
+						},
+						{
+							"type": "hop",
+							"actors": ["dardan", "hasan", "leona"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 300
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Eingestürzte Häuser, brennende Karren, schreiende Menschen: Immer wieder ist der Weg versperrt.",
+						"en": "Fallen houses, burning carts, screaming people: again and again the way is blocked."
+					}
+				},
+				{
+					"type": "show",
+					"actors": ["woman", "trader"],
+					"shown": true
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [19, 8]
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [
+								[14, 14],
+								[14, 6],
+								[17, 6]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [
+								[14, 5],
+								[19, 5]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [
+								[14, 14],
+								[14, 6],
+								[20, 6]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [
+								[14, 13],
+								[14, 5],
+								[21, 5]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [
+								[14, 14],
+								[14, 6],
+								[23, 6]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [
+								[14, 13],
+								[14, 5],
+								[23, 5]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "woman",
+							"to": [[6, 4]],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "trader",
+							"to": [
+								[24, 7],
+								[24, 6],
+								[8, 6]
+							],
+							"pace": 170
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/rumble"
+						},
+						{
+							"type": "shake",
+							"duration": 700
+						},
+						{
+							"type": "lie",
+							"actors": ["ivan"],
+							"lying": true
+						},
+						{
+							"type": "sound",
+							"sound": "unit/fall"
+						}
+					]
+				},
+				{
+					"type": "show",
+					"actors": ["woman", "trader"],
+					"shown": false
+				},
+				{
+					"type": "wait",
+					"duration": 250
+				},
+				{
+					"type": "face",
+					"actors": ["hasan", "dardan", "lina", "leona", "maksimo"],
+					"facing": "left"
+				},
+				{
+					"type": "walk",
+					"actor": "hasan",
+					"to": [
+						[22, 6],
+						[22, 7],
+						[19, 7],
+						[19, 6],
+						[18, 6]
+					],
+					"pace": 120
+				},
+				{
+					"type": "wait",
+					"duration": 200
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "lie",
+							"actors": ["ivan"],
+							"lying": false
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[22, 5]],
+							"pace": 160
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 250
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Hasan zieht Ivan am Arm weiter. Maksimo laufen Tränen über die Wangen, und Leona klammert sich an Dardan.",
+						"en": "Hasan pulls Ivan on by the arm. Tears run down Maksimo's cheeks, and Leona clings to Dardan."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [28, 8]
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[33, 5]],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[32, 5]],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[31, 5]],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[32, 6]],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[31, 6]],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[30, 6]],
+							"pace": 140
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/explosion"
+						},
+						{
+							"type": "shake",
+							"duration": 500
+						},
+						{
+							"type": "hop",
+							"actors": ["dardan", "leona"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 200
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [33, 12]
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [
+								[31, 6],
+								[31, 14],
+								[36, 14]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [
+								[31, 14],
+								[37, 14]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [
+								[31, 6],
+								[31, 14],
+								[38, 14]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [
+								[31, 13],
+								[37, 13]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [
+								[31, 5],
+								[31, 13],
+								[38, 13]
+							],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [
+								[31, 5],
+								[31, 13],
+								[39, 13]
+							],
+							"pace": 140
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 300
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Am Ende der Straße liegt ihr Waisenhaus.",
+						"en": "At the end of the street stands their orphanage."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "fade",
+							"to": "black",
+							"duration": 700
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[45, 13]],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[44, 13]],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[43, 13]],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[44, 14]],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[43, 14]],
+							"pace": 140
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[42, 14]],
+							"pace": 140
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "map",
+							"map": "",
+							"at": [15, 9]
+						},
+						{
+							"type": "place",
+							"actor": "leona",
+							"at": [15, 14],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "dardan",
+							"at": [16, 14],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "hasan",
+							"at": [14, 14],
+							"facing": "right"
+						},
+						{
+							"type": "place",
+							"actor": "maksimo",
+							"at": [12, 14],
+							"facing": "right"
+						},
+						{
+							"type": "place",
+							"actor": "lina",
+							"at": [17, 15],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "ivan",
+							"at": [13, 16],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "soldier",
+							"at": [16, 16],
+							"facing": "up"
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 300
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "fade",
+							"to": "clear",
+							"duration": 700
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [
+								[15, 9],
+								[16, 9]
+							],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [
+								[15, 14],
+								[15, 11],
+								[17, 11],
+								[17, 9]
+							],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [
+								[15, 14],
+								[15, 9],
+								[14, 9]
+							],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [
+								[15, 14],
+								[15, 9],
+								[14, 9],
+								[14, 8],
+								[13, 8]
+							],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [
+								[17, 14],
+								[15, 14],
+								[15, 11],
+								[17, 11],
+								[17, 10]
+							],
+							"pace": 150
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [
+								[13, 14],
+								[15, 14],
+								[15, 8],
+								[14, 8]
+							],
+							"pace": 150
+						}
+					]
+				},
+				{
+					"type": "face",
+					"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"],
+					"facing": "up"
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [15, 7]
+						},
+						{
+							"type": "wait",
+							"duration": 900
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/explosion"
+						},
+						{
+							"type": "shake",
+							"duration": 900
+						},
+						{
+							"type": "hop",
+							"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "hop",
+					"actors": ["leona"]
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "NEIN!",
+						"en": "NO!"
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "leona",
+					"to": [
+						[15, 9],
+						[15, 8]
+					],
+					"pace": 110
+				},
+				{
+					"type": "walk",
+					"actor": "dardan",
+					"to": [
+						[16, 9],
+						[15, 9]
+					],
+					"pace": 110
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["dardan", "leona"],
+							"facing": "up"
+						},
+						{
+							"type": "hop",
+							"actors": ["leona"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "say",
+					"speaker": "maksimo",
+					"text": {
+						"de": "Da ist niemand mehr…",
+						"en": "There's nobody left…"
+					}
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Alles, was ihnen Halt gegeben hat, verzehrt sich im Feuer. Dardan weiß: Hierher können sie nicht mehr zurück.",
+						"en": "The fire devours everything that ever held them. Dardan knows: they can never come back here."
+					}
+				},
+				{
+					"type": "camera",
+					"at": [15, 9]
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "hop",
+							"actors": ["dardan"]
+						},
+						{
+							"type": "face",
+							"actors": ["dardan"],
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Die anderen… Vielleicht sind sie in den Bunkern!",
+						"en": "The others… Maybe they made it to the bunkers!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["hasan", "maksimo", "ivan"],
+							"facing": "right"
+						},
+						{
+							"type": "face",
+							"actors": ["lina"],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Wir müssen auch dorthin!",
+						"en": "We have to get there too!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[15, 11]],
+							"pace": 190
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [
+								[15, 9],
+								[15, 10]
+							],
+							"pace": 230
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [
+								[17, 9],
+								[16, 9]
+							],
+							"pace": 230
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 160
+						},
+						{
+							"type": "wait",
+							"duration": 750
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 200
+						},
+						{
+							"type": "wait",
+							"duration": 750
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 240
+						},
+						{
+							"type": "face",
+							"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"],
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "show",
+					"actors": ["soldier"],
+					"shown": true
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[16, 15]],
+							"pace": 520
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[16, 14]],
+							"pace": 520
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[15, 14]],
+							"pace": 520
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[15, 13]],
+							"pace": 520
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "walk",
+					"actor": "lina",
+					"to": [[16, 8]],
+					"pace": 180,
+					"facing": "down"
+				},
+				{
+					"type": "walk",
+					"actor": "leona",
+					"to": [
+						[15, 9],
+						[16, 9]
+					],
+					"pace": 180,
+					"facing": "down"
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[15, 8]],
+							"pace": 250,
+							"facing": "down"
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[14, 8]],
+							"pace": 250,
+							"facing": "down"
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [
+								[15, 9],
+								[14, 9]
+							],
+							"pace": 200,
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "walk",
+					"actor": "dardan",
+					"to": [[15, 10]],
+					"pace": 300,
+					"facing": "down"
+				},
+				{
+					"type": "face",
+					"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"],
+					"facing": "down"
+				},
+				{
+					"type": "wait",
+					"duration": 300
+				},
+				{
+					"type": "hop",
+					"actors": ["leona"]
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "H-Helfen Sie uns!",
+						"en": "H-Help us!"
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 1100
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Der Soldat sagt nichts.",
+						"en": "The soldier says nothing."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "arm",
+							"actor": "soldier",
+							"weapon": "lance"
+						},
+						{
+							"type": "sound",
+							"sound": "weapon/sword"
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 600
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[15, 12]],
+							"pace": 520
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						}
+					]
+				},
+				{
+					"type": "walk",
+					"actor": "dardan",
+					"to": [[15, 9]],
+					"pace": 300,
+					"facing": "down"
+				},
+				{
+					"type": "hop",
+					"actors": ["ivan"]
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Er greift uns an!",
+						"en": "He's attacking us!"
+					}
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Sie haben keine Wahl.",
+						"en": "They have no choice."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "arm",
+							"actor": "dardan",
+							"weapon": "knife"
+						},
+						{
+							"type": "sound",
+							"sound": "weapon/sword"
+						},
+						{
+							"type": "hop",
+							"actors": ["dardan"]
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Verteidigen wir uns!",
+						"en": "Let's defend ourselves!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "arm",
+							"actor": "hasan",
+							"weapon": "axe"
+						},
+						{
+							"type": "arm",
+							"actor": "leona",
+							"weapon": "staff"
+						},
+						{
+							"type": "arm",
+							"actor": "maksimo",
+							"weapon": "bow"
+						},
+						{
+							"type": "arm",
+							"actor": "ivan",
+							"weapon": "lance"
+						},
+						{
+							"type": "arm",
+							"actor": "lina",
+							"weapon": "battle-staff"
+						},
+						{
+							"type": "hop",
+							"actors": ["dardan", "hasan", "leona", "maksimo", "lina", "ivan"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "fade",
+					"to": "black",
+					"duration": 500
+				}
+			]
+		},
+		"takeover": {
+			"camera": [15, 9],
+			"cast": [
+				{
+					"id": "dardan",
+					"unit": "dardan-niveli",
+					"sprite": "dardan-child",
+					"weapon": "knife",
+					"at": [14, 11],
+					"facing": "right"
+				},
+				{
+					"id": "hasan",
+					"unit": "hasan-eyletmez",
+					"sprite": "hasan-child",
+					"weapon": "axe",
+					"at": [15, 10],
+					"facing": "down"
+				},
+				{
+					"id": "leona",
+					"unit": "leona-kaori",
+					"weapon": "staff",
+					"at": [16, 9],
+					"facing": "down"
+				},
+				{
+					"id": "maksimo",
+					"unit": "maksimo-auditore",
+					"sprite": "maksimo-child",
+					"weapon": "bow",
+					"at": [14, 8],
+					"facing": "down"
+				},
+				{
+					"id": "lina",
+					"unit": "lina-yukari",
+					"weapon": "battle-staff",
+					"at": [16, 8],
+					"facing": "down"
+				},
+				{
+					"id": "ivan",
+					"unit": "ivan-grussinskin",
+					"weapon": "lance",
+					"at": [16, 11],
+					"facing": "left"
+				},
+				{
+					"id": "soldier",
+					"unit": "red-soldier",
+					"name": {
+						"de": "Roter Soldat",
+						"en": "Red Soldier"
+					},
+					"side": "enemy",
+					"weapon": "lance",
+					"at": [15, 11],
+					"facing": "up"
+				},
+				{
+					"id": "knight",
+					"name": {
+						"de": "Silberner Ritter",
+						"en": "Silver Knight"
+					},
+					"side": "neutral",
+					"sprite": "story/silver-knight",
+					"at": [16, 16],
+					"facing": "up",
+					"hidden": true
+				},
+				{
+					"id": "elena",
+					"name": {
+						"de": "Elena",
+						"en": "Elena"
+					},
+					"side": "neutral",
+					"sprite": "elena",
+					"at": [16, 16],
+					"facing": "up",
+					"hidden": true
+				},
+				{
+					"id": "marven",
+					"unit": "marven-camini",
+					"sprite": "marven-child",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "mikael",
+					"unit": "mikael-flaco",
+					"sprite": "mikael-child",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "orphan-1",
+					"name": {
+						"de": "Waisenkind",
+						"en": "Orphan"
+					},
+					"side": "neutral",
+					"sprite": "generic-woman-short",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "orphan-2",
+					"name": {
+						"de": "Waisenkind",
+						"en": "Orphan"
+					},
+					"side": "neutral",
+					"sprite": "generic-man-blond",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "orphan-3",
+					"name": {
+						"de": "Waisenkind",
+						"en": "Orphan"
+					},
+					"side": "neutral",
+					"sprite": "generic-man",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "orphan-4",
+					"name": {
+						"de": "Waisenkind",
+						"en": "Orphan"
+					},
+					"side": "neutral",
+					"sprite": "generic-woman",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "trader",
+					"name": {
+						"de": "Händler",
+						"en": "Trader"
+					},
+					"side": "neutral",
+					"sprite": "enemies-npcs/merchant",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "woman-1",
+					"name": {
+						"de": "Frau",
+						"en": "Woman"
+					},
+					"side": "neutral",
+					"sprite": "enemies-npcs/citizen-woman",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "woman-2",
+					"name": {
+						"de": "Ältere Frau",
+						"en": "Older Woman"
+					},
+					"side": "neutral",
+					"sprite": "enemies-npcs/market-woman",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "man-1",
+					"name": {
+						"de": "Mann",
+						"en": "Man"
+					},
+					"side": "neutral",
+					"sprite": "enemies-npcs/citizen-man",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "man-2",
+					"name": {
+						"de": "Mann",
+						"en": "Man"
+					},
+					"side": "neutral",
+					"sprite": "generic-bearded",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "man-3",
+					"name": {
+						"de": "Verwundeter",
+						"en": "Wounded Man"
+					},
+					"side": "neutral",
+					"sprite": "generic-man",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "man-4",
+					"name": {
+						"de": "Mann",
+						"en": "Man"
+					},
+					"side": "neutral",
+					"sprite": "generic-man-blond",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "woman-3",
+					"name": {
+						"de": "Frau",
+						"en": "Woman"
+					},
+					"side": "neutral",
+					"sprite": "generic-woman",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "woman-4",
+					"name": {
+						"de": "Frau",
+						"en": "Woman"
+					},
+					"side": "neutral",
+					"sprite": "generic-woman-short",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				},
+				{
+					"id": "monk",
+					"name": {
+						"de": "Mönch",
+						"en": "Monk"
+					},
+					"side": "neutral",
+					"sprite": "enemies-npcs/monk",
+					"at": [8, 14],
+					"facing": "down",
+					"hidden": true
+				}
+			],
+			"steps": [
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 300
+						},
+						{
+							"type": "hop",
+							"actors": ["soldier"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 300
+				},
+				{
+					"type": "music",
+					"song": ""
+				},
+				{
+					"type": "face",
+					"actors": ["soldier"],
+					"facing": "right"
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "weapon/sword"
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[18, 11]],
+							"pace": 55,
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "hit/normal"
+						},
+						{
+							"type": "sound",
+							"sound": "unit/fall"
+						},
+						{
+							"type": "shake",
+							"duration": 250
+						},
+						{
+							"type": "lie",
+							"actors": ["ivan"],
+							"lying": true
+						},
+						{
+							"type": "arm",
+							"actor": "ivan",
+							"weapon": ""
+						}
+					]
+				},
+				{
+					"type": "hop",
+					"actors": ["leona", "lina", "maksimo"]
+				},
+				{
+					"type": "wait",
+					"duration": 300
+				},
+				{
+					"type": "face",
+					"actors": ["soldier"],
+					"facing": "up"
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "weapon/sword"
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[15, 8]],
+							"pace": 55,
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "hit/critical"
+						},
+						{
+							"type": "sound",
+							"sound": "unit/fall"
+						},
+						{
+							"type": "shake",
+							"duration": 400
+						},
+						{
+							"type": "lie",
+							"actors": ["hasan"],
+							"lying": true
+						},
+						{
+							"type": "arm",
+							"actor": "hasan",
+							"weapon": ""
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "say",
+					"speaker": "lina",
+					"text": {
+						"de": "Hasan! Ivan!",
+						"en": "Hasan! Ivan!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[15, 10]],
+							"pace": 480
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						}
+					]
+				},
+				{
+					"type": "face",
+					"actors": ["leona"],
+					"facing": "down"
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[15, 9]],
+							"pace": 480
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						},
+						{
+							"type": "face",
+							"actors": ["leona"],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "face",
+					"actors": ["soldier"],
+					"facing": "right"
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[17, 9]],
+							"pace": 420,
+							"facing": "left"
+						},
+						{
+							"type": "arm",
+							"actor": "leona",
+							"weapon": ""
+						}
+					]
+				},
+				{
+					"type": "tremble",
+					"actors": ["leona"],
+					"duration": 1400
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[16, 9]],
+							"pace": 480
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Bitte… bitte nicht…",
+						"en": "Please… please don't…"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "NEIN!",
+						"en": "NO!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[15, 11]],
+							"pace": 130
+						},
+						{
+							"type": "wait",
+							"duration": 260
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "maksimo",
+					"text": {
+						"de": "Dardan, nicht! Komm zurück!",
+						"en": "Dardan, don't! Come back!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "weapon/sword"
+						},
+						{
+							"type": "hop",
+							"actors": ["soldier"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Eine Stimme, irgendwo tief in ihm: „Willst du wirklich aufgeben?“",
+						"en": "A voice, somewhere deep inside him: \"Do you really want to give up?\""
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Nein!",
+						"en": "No!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "nexus/exchange"
+						},
+						{
+							"type": "exchange",
+							"actors": ["dardan", "leona"]
+						}
+					]
+				},
+				{
+					"type": "arm",
+					"actor": "dardan",
+					"weapon": ""
+				},
+				{
+					"type": "wait",
+					"duration": 250
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "hit/critical"
+						},
+						{
+							"type": "shake",
+							"duration": 450
+						},
+						{
+							"type": "hop",
+							"actors": ["dardan"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Wo eben noch Leona stand, steht Dardan.",
+						"en": "Dardan stands where Leona stood a moment ago."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "…Dardan?",
+						"en": "…Dardan?"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Leona… dir ist nichts passiert… ein Glück…",
+						"en": "Leona… you're not hurt… thank goodness…"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "lie",
+							"actors": ["dardan"],
+							"lying": true
+						},
+						{
+							"type": "sound",
+							"sound": "unit/fall"
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "hop",
+							"actors": ["leona", "lina", "maksimo"]
+						},
+						{
+							"type": "tremble",
+							"actors": ["leona"],
+							"duration": 1500
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Nein… nein, nein, nein… DARDAN!",
+						"en": "No… no, no, no… DARDAN!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "weapon/sword"
+						},
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[15, 9]],
+							"pace": 420
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["soldier"],
+							"facing": "down"
+						},
+						{
+							"type": "wait",
+							"duration": 350
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[15, 10]],
+							"pace": 480
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[17, 11]],
+							"pace": 300,
+							"facing": "left"
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[15, 11]],
+							"pace": 480
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "soldier",
+							"to": [[16, 11]],
+							"pace": 480
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 140
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Lauf, Leona! Steh nicht da, lauf doch, LAUF!",
+						"en": "Run, Leona! Don't just stand there, run, RUN!"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Ich… ich kann nicht…",
+						"en": "I… I can't…"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "weapon/sword"
+						},
+						{
+							"type": "hop",
+							"actors": ["soldier"]
+						},
+						{
+							"type": "tremble",
+							"actors": ["leona"],
+							"duration": 1600
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 350
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "music",
+							"song": "burning-bellum",
+							"from": 69.47
+						},
+						{
+							"type": "show",
+							"actors": ["knight"],
+							"shown": true
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "knight",
+							"to": [[16, 14]],
+							"pace": 110
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "knight",
+							"to": [
+								[15, 14],
+								[15, 13]
+							],
+							"pace": 110
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "knight",
+							"to": [[15, 12]],
+							"pace": 110
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "knight",
+							"to": [[15, 11]],
+							"pace": 90,
+							"facing": "right"
+						},
+						{
+							"type": "face",
+							"actors": ["soldier"],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "weapon/sword"
+						},
+						{
+							"type": "hop",
+							"actors": ["knight"]
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "combat/shield-break"
+						},
+						{
+							"type": "shake",
+							"duration": 250
+						},
+						{
+							"type": "arm",
+							"actor": "soldier",
+							"weapon": ""
+						},
+						{
+							"type": "hop",
+							"actors": ["soldier"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "weapon/sword"
+						},
+						{
+							"type": "hop",
+							"actors": ["knight"]
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "hit/critical"
+						},
+						{
+							"type": "sound",
+							"sound": "unit/fall"
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						},
+						{
+							"type": "shake",
+							"duration": 500
+						},
+						{
+							"type": "lie",
+							"actors": ["soldier"],
+							"lying": true
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 1500
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "lie",
+							"actors": ["hasan"],
+							"lying": false
+						},
+						{
+							"type": "lie",
+							"actors": ["ivan"],
+							"lying": false
+						},
+						{
+							"type": "face",
+							"actors": ["hasan"],
+							"facing": "down"
+						},
+						{
+							"type": "face",
+							"actors": ["ivan"],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[15, 9]],
+							"pace": 330
+						},
+						{
+							"type": "face",
+							"actors": ["maksimo", "lina"],
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "tremble",
+					"actors": ["hasan"],
+					"duration": 1200
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Bleib weg von ihnen. Ich hab keine Angst vor dir.",
+						"en": "Stay away from them. I'm not afraid of you."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Freund… oder Feind?",
+						"en": "Friend… or foe?"
+					}
+				},
+				{
+					"type": "face",
+					"actors": ["knight"],
+					"facing": "up"
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Langsam senkt der Ritter sein Schwert.",
+						"en": "Slowly the knight lowers his sword."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "knight",
+					"text": {
+						"de": "Habt keine Angst. Ich beschütze euch. Elena schickt mich.",
+						"en": "Do not be afraid. I will protect you. Elena sent me."
+					}
+				},
+				{
+					"type": "music",
+					"song": ""
+				},
+				{
+					"type": "say",
+					"speaker": "knight",
+					"text": {
+						"de": "Kümmert euch erst einmal um euren mutigen Freund.",
+						"en": "See to your brave friend first."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "knight",
+							"to": [[14, 11]],
+							"pace": 420,
+							"facing": "right"
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "music",
+							"song": "after-the-storm"
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[17, 10]],
+							"pace": 200
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Dardan… mach die Augen auf. Bitte, mach die Augen auf…",
+						"en": "Dardan… open your eyes. Please, open your eyes…"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "…nicht weinen, Leona…",
+						"en": "…don't cry, Leona…"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "elena",
+					"text": {
+						"de": "DARDAN! KINDER!",
+						"en": "DARDAN! CHILDREN!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "show",
+							"actors": ["elena"],
+							"shown": true
+						},
+						{
+							"type": "face",
+							"actors": ["lina", "maksimo", "hasan", "ivan"],
+							"facing": "down"
+						},
+						{
+							"type": "walk",
+							"actor": "elena",
+							"to": [[16, 14]],
+							"pace": 120
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "elena",
+							"to": [
+								[15, 14],
+								[15, 9],
+								[16, 9]
+							],
+							"pace": 120
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[15, 8]],
+							"pace": 240,
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["elena"],
+							"facing": "right"
+						},
+						{
+							"type": "face",
+							"actors": ["lina"],
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "say",
+					"speaker": "elena",
+					"text": {
+						"de": "Nein… nein, nicht du…",
+						"en": "No… no, not you…"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Elena… du bist da…",
+						"en": "Elena… you're here…"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "elena",
+					"text": {
+						"de": "Ganz ruhig. Ich bin da. Alles wird gut. Alles wird gut…",
+						"en": "Easy now. I'm here. Everything will be all right. Everything will be all right…"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "arm",
+							"actor": "maksimo",
+							"weapon": ""
+						},
+						{
+							"type": "arm",
+							"actor": "lina",
+							"weapon": ""
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[17, 11]],
+							"pace": 260
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [
+								[14, 9],
+								[15, 9]
+							],
+							"pace": 220
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["ivan"],
+							"facing": "up"
+						},
+						{
+							"type": "face",
+							"actors": ["maksimo"],
+							"facing": "right"
+						}
+					]
+				},
+				{
+					"type": "tremble",
+					"actors": ["leona"],
+					"duration": 1200
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Er stand auf einmal vor mir. Das war für mich, Elena. Das war doch für mich…",
+						"en": "He was in front of me all at once. That was meant for me, Elena. It was meant for me…"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Ich war zu langsam.",
+						"en": "I was too slow."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "elena",
+					"text": {
+						"de": "Ihr lebt. Hört ihr? Ihr lebt alle.",
+						"en": "You are alive. Do you hear me? All of you are alive."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Sind… alle da?",
+						"en": "Is… everybody here?"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "elena",
+					"text": {
+						"de": "Alle. Und du bleibst jetzt bei mir.",
+						"en": "Everybody. And now you stay with me."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/rumble"
+						},
+						{
+							"type": "shake",
+							"duration": 900
+						},
+						{
+							"type": "hop",
+							"actors": ["leona", "maksimo", "ivan", "lina"]
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "say",
+					"speaker": "elena",
+					"text": {
+						"de": "Wir… wir müssen hier weg!",
+						"en": "We… we have to get away from here!"
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["knight"]
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Der Ritter nickt und bedeutet ihnen, ihm zu folgen.",
+						"en": "The knight nods and motions them to follow him."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "lie",
+							"actors": ["dardan"],
+							"lying": false
+						},
+						{
+							"type": "face",
+							"actors": ["dardan"],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "knight",
+							"to": [
+								[15, 11],
+								[15, 14],
+								[12, 14]
+							],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "elena",
+							"to": [
+								[15, 9],
+								[15, 13]
+							],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [
+								[17, 10],
+								[17, 11],
+								[15, 11],
+								[15, 12]
+							],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[15, 10]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[15, 11]],
+							"pace": 300
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "fade",
+							"to": "black",
+							"duration": 900
+						},
+						{
+							"type": "walk",
+							"actor": "elena",
+							"to": [[15, 14]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[15, 13]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[15, 12]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[15, 11]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[15, 10]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [
+								[16, 9],
+								[15, 9]
+							],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[17, 11]],
+							"pace": 300
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "map",
+							"map": "bellum-burning-streets",
+							"at": [35, 12]
+						},
+						{
+							"type": "show",
+							"actors": ["soldier"],
+							"shown": false
+						},
+						{
+							"type": "place",
+							"actor": "knight",
+							"at": [40, 13],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "elena",
+							"at": [42, 13],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "dardan",
+							"at": [42, 14],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "hasan",
+							"at": [43, 14],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "leona",
+							"at": [43, 13],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "maksimo",
+							"at": [44, 13],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "ivan",
+							"at": [44, 14],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "lina",
+							"at": [45, 13],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "fade",
+							"to": "clear",
+							"duration": 900
+						},
+						{
+							"type": "walk",
+							"actor": "knight",
+							"to": [[35, 13]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "elena",
+							"to": [[37, 13]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[37, 14]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[38, 14]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[38, 13]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[39, 13]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[39, 14]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[40, 13]],
+							"pace": 360
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/explosion"
+						},
+						{
+							"type": "shake",
+							"duration": 700
+						},
+						{
+							"type": "hop",
+							"actors": ["leona", "maksimo", "lina", "ivan"]
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["knight"],
+							"facing": "up"
+						},
+						{
+							"type": "hop",
+							"actors": ["knight"]
+						},
+						{
+							"type": "sound",
+							"sound": "hit/no-damage"
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "tremble",
+							"actors": ["dardan"],
+							"duration": 900
+						},
+						{
+							"type": "face",
+							"actors": ["elena"],
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Elena… meine Beine…",
+						"en": "Elena… my legs…"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "elena",
+					"text": {
+						"de": "Stütz dich auf mich. Noch ein kleines Stück, Dardan. Nur noch ein kleines Stück.",
+						"en": "Lean on me. Just a little further, Dardan. Only a little further."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Seht nicht hin. Seht einfach… einfach nur nach vorn.",
+						"en": "Don't look. Just… just look ahead."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "fade",
+							"to": "black",
+							"duration": 2200
+						},
+						{
+							"type": "walk",
+							"actor": "knight",
+							"to": [[29, 13]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "elena",
+							"to": [[31, 13]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[31, 14]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[32, 14]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[32, 13]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[33, 13]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[33, 14]],
+							"pace": 360
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[34, 13]],
+							"pace": 360
+						}
+					]
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Unter der Stadt, versteckt zwischen verfallenen Mauern, liegen die alten Bunker.",
+						"en": "Beneath the town, hidden between crumbling walls, lie the old bunkers."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "map",
+							"map": "bellum-bunker",
+							"at": [14, 9]
+						},
+						{
+							"type": "show",
+							"actors": [
+								"orphan-1",
+								"orphan-2",
+								"orphan-3",
+								"orphan-4",
+								"trader",
+								"woman-1",
+								"woman-2",
+								"man-1",
+								"man-2",
+								"man-3",
+								"man-4",
+								"woman-3",
+								"woman-4",
+								"monk",
+								"marven",
+								"mikael"
+							],
+							"shown": true
+						},
+						{
+							"type": "show",
+							"actors": ["dardan", "hasan", "leona", "maksimo", "ivan", "lina", "knight", "elena"],
+							"shown": false
+						},
+						{
+							"type": "place",
+							"actor": "marven",
+							"at": [9, 11],
+							"facing": "right"
+						},
+						{
+							"type": "place",
+							"actor": "mikael",
+							"at": [19, 8],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "orphan-1",
+							"at": [12, 12],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "orphan-2",
+							"at": [16, 12],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "orphan-3",
+							"at": [13, 12],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "orphan-4",
+							"at": [17, 11],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "trader",
+							"at": [11, 8],
+							"facing": "right"
+						},
+						{
+							"type": "place",
+							"actor": "woman-1",
+							"at": [18, 9],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "woman-2",
+							"at": [17, 8],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "man-1",
+							"at": [20, 9],
+							"facing": "left"
+						},
+						{
+							"type": "place",
+							"actor": "man-2",
+							"at": [9, 8],
+							"facing": "down"
+						},
+						{
+							"type": "place",
+							"actor": "man-3",
+							"at": [9, 9],
+							"facing": "up"
+						},
+						{
+							"type": "lie",
+							"actors": ["man-3"],
+							"lying": true
+						},
+						{
+							"type": "place",
+							"actor": "monk",
+							"at": [8, 9],
+							"facing": "right"
+						},
+						{
+							"type": "place",
+							"actor": "man-4",
+							"at": [19, 11],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "woman-3",
+							"at": [10, 10],
+							"facing": "right"
+						},
+						{
+							"type": "place",
+							"actor": "woman-4",
+							"at": [18, 12],
+							"facing": "up"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "fade",
+							"to": "clear",
+							"duration": 1100
+						},
+						{
+							"type": "sound",
+							"sound": "scene/rumble"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "hop",
+							"actors": ["orphan-4", "woman-3"]
+						},
+						{
+							"type": "tremble",
+							"actors": ["orphan-1", "orphan-3"],
+							"duration": 900
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "show",
+							"actors": ["knight", "elena", "dardan"],
+							"shown": true
+						},
+						{
+							"type": "place",
+							"actor": "knight",
+							"at": [14, 6],
+							"facing": "down"
+						},
+						{
+							"type": "place",
+							"actor": "elena",
+							"at": [15, 6],
+							"facing": "down"
+						},
+						{
+							"type": "place",
+							"actor": "dardan",
+							"at": [13, 6],
+							"facing": "down"
+						},
+						{
+							"type": "sound",
+							"sound": "step/armor"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["trader", "woman-3", "man-2"],
+							"facing": "up"
+						},
+						{
+							"type": "face",
+							"actors": ["woman-1", "woman-2"],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "knight",
+							"to": [
+								[14, 7],
+								[12, 7],
+								[12, 6]
+							],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "elena",
+							"to": [
+								[15, 7],
+								[14, 7],
+								[14, 8]
+							],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[13, 8]],
+							"pace": 300
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "show",
+							"actors": ["hasan", "leona", "maksimo"],
+							"shown": true
+						},
+						{
+							"type": "place",
+							"actor": "hasan",
+							"at": [14, 6],
+							"facing": "down"
+						},
+						{
+							"type": "place",
+							"actor": "leona",
+							"at": [13, 6],
+							"facing": "down"
+						},
+						{
+							"type": "place",
+							"actor": "maksimo",
+							"at": [15, 6],
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "trader",
+					"text": {
+						"de": "Das sind doch… das sind die Kinder vom Markt.",
+						"en": "Aren't those… those are the children from the market."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "woman-2",
+					"text": {
+						"de": "Macht Platz! Legt ihn ans Feuer, der Junge zittert ja.",
+						"en": "Make room! Lay him by the fire, the boy is shaking."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "elena",
+							"to": [[14, 10]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[13, 10]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[14, 9]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[13, 9]],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[15, 9]],
+							"pace": 300
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "show",
+							"actors": ["ivan", "lina"],
+							"shown": true
+						},
+						{
+							"type": "place",
+							"actor": "ivan",
+							"at": [14, 6],
+							"facing": "down"
+						},
+						{
+							"type": "place",
+							"actor": "lina",
+							"at": [13, 6],
+							"facing": "down"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "lie",
+							"actors": ["dardan"],
+							"lying": true
+						},
+						{
+							"type": "face",
+							"actors": ["elena"],
+							"facing": "left"
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [
+								[14, 8],
+								[15, 8]
+							],
+							"pace": 300
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[13, 8]],
+							"pace": 300
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "walk",
+							"actor": "marven",
+							"to": [[12, 11]],
+							"pace": 170
+						},
+						{
+							"type": "walk",
+							"actor": "mikael",
+							"to": [
+								[19, 10],
+								[15, 10]
+							],
+							"pace": 170
+						},
+						{
+							"type": "walk",
+							"actor": "orphan-4",
+							"to": [[16, 11]],
+							"pace": 170
+						},
+						{
+							"type": "walk",
+							"actor": "woman-2",
+							"to": [
+								[17, 9],
+								[16, 9]
+							],
+							"pace": 170
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["marven"],
+							"facing": "up"
+						},
+						{
+							"type": "face",
+							"actors": ["mikael"],
+							"facing": "left"
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "orphan-1",
+					"text": {
+						"de": "Ist er… ist Dardan tot?",
+						"en": "Is he… is Dardan dead?"
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "say",
+					"speaker": "mikael",
+					"text": {
+						"de": "Er atmet.",
+						"en": "He is breathing."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "elena",
+					"text": {
+						"de": "Er lebt. Dardan lebt.",
+						"en": "He is alive. Dardan is alive."
+					}
+				},
+				{
+					"type": "hop",
+					"actors": ["orphan-1", "orphan-2", "orphan-3", "orphan-4", "leona", "maksimo", "woman-3"]
+				},
+				{
+					"type": "wait",
+					"duration": 400
+				},
+				{
+					"type": "walk",
+					"actor": "marven",
+					"to": [[12, 10]],
+					"pace": 420,
+					"facing": "right"
+				},
+				{
+					"type": "wait",
+					"duration": 600
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Marven… Mikael… ihr seid hier…",
+						"en": "Marven… Mikael… you're here…"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "marven",
+					"text": {
+						"de": "Wir gehen nicht weg.",
+						"en": "We are not going anywhere."
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Und für einen Moment, trotz allem, fühlt sich Dardan sicher.",
+						"en": "And for a moment, in spite of everything, Dardan feels safe."
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "fade",
+					"to": "black",
+					"duration": 1600
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "sound",
+							"sound": "scene/rumble"
+						},
+						{
+							"type": "wait",
+							"duration": 1800
+						}
+					]
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Die Nacht scheint ewig zu dauern. Erst mit dem ersten Licht des Morgens wird es still.",
+						"en": "The night seems to last forever. Only with the first light of morning does it grow quiet."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "map",
+							"map": "bellum-ruins",
+							"at": [15, 21]
+						},
+						{
+							"type": "show",
+							"actors": ["orphan-1", "orphan-2", "orphan-3", "orphan-4", "trader", "woman-1", "woman-2", "man-1", "man-2", "man-3", "man-4", "woman-3", "woman-4", "monk", "knight"],
+							"shown": false
+						},
+						{
+							"type": "show",
+							"actors": ["trader", "woman-1", "woman-2"],
+							"shown": true
+						},
+						{
+							"type": "lie",
+							"actors": ["dardan"],
+							"lying": false
+						},
+						{
+							"type": "place",
+							"actor": "dardan",
+							"at": [15, 26],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "hasan",
+							"at": [14, 26],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "leona",
+							"at": [16, 26],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "maksimo",
+							"at": [14, 27],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "ivan",
+							"at": [16, 27],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "lina",
+							"at": [15, 27],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "marven",
+							"at": [13, 28],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "mikael",
+							"at": [17, 28],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "elena",
+							"at": [15, 29],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "trader",
+							"at": [14, 30],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "woman-1",
+							"at": [16, 30],
+							"facing": "up"
+						},
+						{
+							"type": "place",
+							"actor": "woman-2",
+							"at": [13, 30],
+							"facing": "up"
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "fade",
+							"to": "clear",
+							"duration": 2200
+						},
+						{
+							"type": "walk",
+							"actor": "dardan",
+							"to": [[15, 21]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "hasan",
+							"to": [[14, 22]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "leona",
+							"to": [[16, 22]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "maksimo",
+							"to": [[14, 23]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "ivan",
+							"to": [[16, 23]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "lina",
+							"to": [[15, 23]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "marven",
+							"to": [[13, 24]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "mikael",
+							"to": [[17, 24]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "elena",
+							"to": [[15, 26]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "trader",
+							"to": [[14, 27]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "woman-1",
+							"to": [[16, 27]],
+							"pace": 430
+						},
+						{
+							"type": "walk",
+							"actor": "woman-2",
+							"to": [[13, 27]],
+							"pace": 430
+						}
+					]
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [15, 8]
+						},
+						{
+							"type": "wait",
+							"duration": 2600
+						}
+					]
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Bellum ist nur noch ein Schatten seiner selbst.",
+						"en": "Bellum is only a shadow of itself."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [15, 20]
+						},
+						{
+							"type": "wait",
+							"duration": 1500
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Wo… wo ist unser Haus?",
+						"en": "Where… where is our house?"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "lina",
+					"text": {
+						"de": "Dort, wo der Rauch ist.",
+						"en": "There, where the smoke is."
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "walk",
+					"actor": "dardan",
+					"to": [[15, 19]],
+					"pace": 520
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "…",
+						"en": "…"
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 700
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "… …",
+						"en": "… …"
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "hasan",
+					"to": [[14, 21]],
+					"pace": 400
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Dardan?",
+						"en": "Dardan?"
+					}
+				},
+				{
+					"type": "tremble",
+					"actors": ["dardan"],
+					"duration": 900
+				},
+				{
+					"type": "wait",
+					"duration": 900
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Gestern… gestern haben wir hier noch gespielt.",
+						"en": "Yesterday… yesterday we were still playing here."
+					}
+				},
+				{
+					"type": "tremble",
+					"actors": ["dardan"],
+					"duration": 2600
+				},
+				{
+					"type": "wait",
+					"duration": 1100
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "… … …",
+						"en": "… … …"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "shake",
+							"duration": 650
+						},
+						{
+							"type": "tremble",
+							"actors": ["dardan"],
+							"duration": 1800
+						},
+						{
+							"type": "sound",
+							"sound": "scene/rumble"
+						},
+						{
+							"type": "hop",
+							"actors": ["dardan"]
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "WARUM?!",
+						"en": "WHY?!"
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "hop",
+							"actors": ["leona", "lina", "ivan", "maksimo"]
+						},
+						{
+							"type": "tremble",
+							"actors": ["dardan"],
+							"duration": 4000
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Wir haben doch niemandem etwas getan! Niemandem! Wir hatten nur… wir hatten doch nur das hier…",
+						"en": "We never did anything to anyone! Not to anyone! All we had was… this was all we had…"
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 900
+				},
+				{
+					"type": "walk",
+					"actor": "leona",
+					"to": [
+						[16, 21],
+						[16, 20]
+					],
+					"pace": 420
+				},
+				{
+					"type": "wait",
+					"duration": 900
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "…Wir sind noch da.",
+						"en": "…We are still here."
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 1100
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["dardan"],
+							"facing": "down"
+						},
+						{
+							"type": "wait",
+							"duration": 800
+						}
+					]
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Wir… …wir bauen alles wieder auf.",
+						"en": "We… …we'll rebuild everything."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Alles?",
+						"en": "Everything?"
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Alles. Jedes Haus. Jeden Stand. Und wenn es ewig dauert.",
+						"en": "Everything. Every house. Every stall. Even if it takes forever."
+					}
+				},
+				{
+					"type": "say",
+					"speaker": "dardan",
+					"text": {
+						"de": "Ich verspreche es. Wir werden nicht aufgeben. Niemals.",
+						"en": "I promise. We will not give up. Never."
+					}
+				},
+				{
+					"type": "wait",
+					"duration": 600
+				},
+				{
+					"type": "walk",
+					"actor": "hasan",
+					"to": [[14, 19]],
+					"pace": 260
+				},
+				{
+					"type": "say",
+					"speaker": "hasan",
+					"text": {
+						"de": "Dann fangen wir an.",
+						"en": "Then let's begin."
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "maksimo",
+					"to": [
+						[14, 20],
+						[13, 20],
+						[13, 19]
+					],
+					"pace": 190
+				},
+				{
+					"type": "say",
+					"speaker": "maksimo",
+					"text": {
+						"de": "Ich bin dabei. Irgendwer muss ja aufpassen, dass ihr keinen Unsinn baut.",
+						"en": "I'm in. Somebody has to make sure you don't build any nonsense."
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "ivan",
+					"to": [
+						[17, 23],
+						[17, 19]
+					],
+					"pace": 190
+				},
+				{
+					"type": "say",
+					"speaker": "ivan",
+					"text": {
+						"de": "Ich auch. Und ich hab gar nicht geweint. Das war nur der Rauch.",
+						"en": "Me too. And I wasn't crying. That was just the smoke."
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "leona",
+					"to": [[16, 19]],
+					"pace": 260
+				},
+				{
+					"type": "say",
+					"speaker": "leona",
+					"text": {
+						"de": "Aber diesmal passe ich auch auf dich auf, Dardan.",
+						"en": "But this time I'll look after you too, Dardan."
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "lina",
+					"to": [
+						[15, 21],
+						[18, 21],
+						[18, 19]
+					],
+					"pace": 170
+				},
+				{
+					"type": "say",
+					"speaker": "lina",
+					"text": {
+						"de": "Zuerst ein Dach. Dann alles andere.",
+						"en": "A roof first. Then everything else."
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "marven",
+					"to": [
+						[13, 23],
+						[14, 23],
+						[14, 20],
+						[12, 20],
+						[12, 19]
+					],
+					"pace": 170
+				},
+				{
+					"type": "say",
+					"speaker": "marven",
+					"text": {
+						"de": "Ich hole Holz.",
+						"en": "I'll get wood."
+					}
+				},
+				{
+					"type": "walk",
+					"actor": "mikael",
+					"to": [
+						[17, 20],
+						[19, 20],
+						[19, 19]
+					],
+					"pace": 170
+				},
+				{
+					"type": "wait",
+					"duration": 500
+				},
+				{
+					"type": "say",
+					"speaker": "mikael",
+					"text": {
+						"de": "Es wird hell.",
+						"en": "It's getting light."
+					}
+				},
+				{
+					"type": "face",
+					"actors": ["dardan", "hasan", "leona", "maksimo", "ivan", "lina", "marven", "mikael"],
+					"facing": "down"
+				},
+				{
+					"type": "wait",
+					"duration": 1300
+				},
+				{
+					"type": "narrate",
+					"text": {
+						"de": "Inmitten der Ruinen ihrer Heimat schwören sie sich, stärker zu werden. Stärker als alles, was sie je gesehen haben.",
+						"en": "Amid the ruins of their home they swear to grow stronger. Stronger than anything they have ever seen."
+					}
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "face",
+							"actors": ["dardan", "hasan", "leona", "maksimo", "ivan", "lina", "marven", "mikael"],
+							"facing": "up"
+						},
+						{
+							"type": "wait",
+							"duration": 900
+						}
+					]
+				},
+				{
+					"type": "together",
+					"steps": [
+						{
+							"type": "camera",
+							"at": [15, 13]
+						},
+						{
+							"type": "fade",
+							"to": "black",
+							"duration": 3600
+						}
+					]
+				},
+				{
+					"type": "music",
+					"song": ""
+				},
+				{
+					"type": "wait",
+					"duration": 1500
+				}
+			]
+		}
+	}
+}

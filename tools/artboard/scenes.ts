@@ -2,6 +2,9 @@
 export const SCENES = [
 	"market-square",
 	"bellum-orphanage-war",
+	"bellum-burning-streets",
+	"bellum-bunker",
+	"bellum-ruins",
 	"bellum-marketplace",
 	"adolla-landscape",
 	"athea-colosseum",

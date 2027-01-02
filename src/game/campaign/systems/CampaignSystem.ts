@@ -8,7 +8,7 @@ import { StartCommand } from "@/game/campaign/commands/StartCommands";
 import { SaveSlotCommand } from "@/game/campaign/commands/SaveSlotCommands";
 import { CampaignComponent } from "@/game/campaign/components/CampaignComponent";
 import { ChapterCardComponent } from "@/game/campaign/components/ChapterCardComponent";
-import { SaveSlotComponent } from "@/game/campaign/components/SaveSlotComponent";
+import { SaveSlotComponent, SlotPurpose } from "@/game/campaign/components/SaveSlotComponent";
 import { StartComponent } from "@/game/campaign/components/StartComponent";
 import { TitleComponent } from "@/game/campaign/components/TitleComponent";
 import { TITLE_BUNDLE } from "@/game/campaign/content/Bundles";
@@ -29,11 +29,13 @@ import { MapState } from "@/game/map/states/MapState";
  *    and runs itself.
  *  - The save slot list's commands; a chosen slot is reported as
  *    `campaign:slotChosen` for the flow to act on, a cancel as
- *    `campaign:slotsClosed` and the list comes down.
+ *    `campaign:slotsClosed` and the list comes down - the one at the end of a
+ *    chapter stays until the flow leads on.
  *  - The chapter card's clock and its acknowledge command; acknowledged, the
  *    chapter's battle is entered - the map state is told which scenario and
  *    tile map to build and switched to, which tears the card down and sets
- *    the battle up (`map:ready`).
+ *    the battle up (`map:ready`). Behind the card of a chapter that is only
+ *    announced stands the title.
  *  - The playtime of the run under way, whatever screen is up: every frame
  *    with a [[CampaignComponent]] in the world counts.
  *
@@ -136,8 +138,13 @@ export class CampaignSystem extends UpdateSystem {
 		const data = component.read();
 
 		if (data.cancelled) {
+			component.update({ ...data, cancelled: false });
 			this.events.dispatch("campaign:slotsClosed", {});
-			this.stateManager.pop();
+
+			// At the end of a chapter nothing lies under the list: the flow leads on from it.
+			if (data.purpose !== SlotPurpose.SAVE) {
+				this.stateManager.pop();
+			}
 			return;
 		}
 
@@ -173,6 +180,12 @@ export class CampaignSystem extends UpdateSystem {
 
 		const component = entity.getComponent(ChapterCardComponent);
 		const data = component.read();
+
+		if (data.acknowledged && data.upcoming) {
+			this.events.dispatch("campaign:finished", {});
+			this.stateManager.switch(TitleState);
+			return;
+		}
 
 		if (data.acknowledged) {
 			// Resolved by type, so a spec can stand in a stub for the real map; only

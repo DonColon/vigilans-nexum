@@ -4,7 +4,7 @@ import { identityTransform, TransformComponent } from "@/core/ecs/components/Tra
 import { GameState } from "@/core/GameState";
 import { Display } from "@/core/graphics/Display";
 import { GameCoreService } from "@/core/service/GameCoreService";
-import { DialogComponent } from "@/game/ui/components/DialogComponent";
+import { DialogComponent, DialogPortrait, NO_PORTRAIT } from "@/game/ui/components/DialogComponent";
 import { dialogCommands } from "@/game/ui/commands/DialogCommands";
 import { dialogBox, DialogSide } from "@/game/ui/view/UILayout";
 
@@ -20,6 +20,8 @@ export interface DialogRequest {
 	 * an entry left out falls back to `speaker`.
 	 */
 	speakers?: string[];
+	/** Per-page face of the speaker, parallel to `pages`. Left out, a page has none. */
+	portraits?: DialogPortrait[];
 	/**
 	 * Per-page edge to pin the box to, parallel to `pages`. Left out, every page
 	 * sits along the bottom as a single-voice box always has.
@@ -32,6 +34,7 @@ const FALLBACK: Required<DialogRequest> = {
 	speaker: "",
 	pages: ["..."],
 	speakers: [],
+	portraits: [],
 	sides: []
 };
 
@@ -83,6 +86,7 @@ export class DialogState extends GameState {
 			speaker,
 			pages,
 			speakers: pages.map((_, index) => request.speakers?.[index] ?? speaker),
+			portraits: pages.map((_, index) => request.portraits?.[index] ?? NO_PORTRAIT),
 			sides,
 			pageIndex: 0,
 			pageElapsed: 0,

@@ -31,6 +31,7 @@ Every shape below is checked against a loader that throws a `GameError` with a p
 | Class / weapon / item | `catalog/{classes,weapons,items}.json` | `src/game/units/content/UnitCatalog.ts` | `catalog-classes`, `catalog-weapons`, `catalog-items` |
 | Deployment (placements + objective + capacity / slots) | `deployments/<scenario>.deployment.json` | `src/game/units/content/Deployments.ts`, `src/game/objective/content/Objectives.ts`, `src/game/ai/content/Behaviours.ts`, `src/game/prepare/rules/Preparation.ts` | `deployment-<scenario>` |
 | Conversations | `conversations/<scenario>.conversations.json` | `src/game/talk/content/Conversations.ts` | `conversations-<scenario>` |
+| Cutscenes (optional) | `cutscenes/<scenario>.cutscenes.json` | `src/game/cutscene/content/Cutscenes.ts` | `cutscenes-<scenario>` |
 | Houses | `houses/<scenario>.houses.json` | `src/game/visit/content/Houses.ts` | `houses-<scenario>` |
 | Doors + chests | `locks/<scenario>.locks.json` | `src/game/locks/content/Locks.ts` | `locks-<scenario>` |
 | Tile map | `maps/<name>.tilemap.json` | `src/game/map/content/TileMapFormat.ts` | `map-<name>` |

@@ -16,6 +16,7 @@ import { ChargeKind, CombatAnimationComponent, CombatAnimationData } from "@/gam
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
 import { drawLit, mapLight, MapLightView } from "@/game/lighting/view/MapLight";
+import { isStaged } from "@/game/map/rules/ActiveMap";
 import { MapRenderSystem } from "@/game/map/systems/MapRenderSystem";
 import { drawText } from "@/game/ui/view/UIPanel";
 import { UITheme } from "@/game/ui/view/UITheme";
@@ -23,7 +24,7 @@ import { UnitComponent, UnitData } from "@/game/units/components/UnitComponent";
 import { PopKind } from "@/game/units/components/UnitPopComponent";
 import { UnitPopComponent } from "@/game/units/components/UnitPopComponent";
 import { Facing } from "@/game/units/content/Facing";
-import { fightingPose, standingPose, UnitPose, walkingPose } from "@/game/units/view/UnitPose";
+import { facingPose, fightingPose, standingPose, UnitPose, walkingPose } from "@/game/units/view/UnitPose";
 import { drawPose, UnitSprite, unitSprite } from "@/game/units/view/UnitSprite";
 import { UnitTheme } from "@/game/units/view/UnitTheme";
 import { drawUnitToken } from "@/game/units/view/UnitToken";
@@ -97,7 +98,7 @@ export class UnitRenderSystem extends MapRenderSystem {
 
 		const view = this.mapView(this.queries.grids.getSingleResult());
 
-		if (view === null) {
+		if (view === null || isStaged(this.world)) {
 			return;
 		}
 
@@ -206,9 +207,9 @@ export class UnitRenderSystem extends MapRenderSystem {
 			return { pose: walkingPose(path, duration > 0 ? elapsed / duration : 1), spent: false };
 		}
 
-		const spent = entity.getComponent(UnitComponent).read().hasMoved;
+		const { hasMoved: spent, facing } = entity.getComponent(UnitComponent).read();
 
-		return { pose: standingPose(this.time, spent), spent };
+		return { pose: facing && !spent ? facingPose(facing, this.time) : standingPose(this.time, spent), spent };
 	}
 
 	private renderFigure(graphics: Graphics, light: MapLightView | null, entity: Entity, sprite: UnitSprite, anim: CombatAnimationData, x: number, y: number, cellSize: number): void {

@@ -13,7 +13,7 @@ from lib import COLORS, around, fill, outline, pixel, save_png, shadow
 from mancer import MANCER
 from masters import BODIES, CLASS_LIST, OWN_HEADS, PATHS, UNIQUES
 from mounts import SEAT_DIAGONAL, SEAT_STRAIGHT, hover, mount_diagonal, mount_straight
-from roster import PLAYABLE
+from roster import CHILDREN, PLAYABLE, RICH_CHILDREN
 from shapes import lay, tube
 from traits import BEHIND, PARTICLES, WORN, wear
 from weapons import hand_weapon, saddle_lance, saddle_weapon
@@ -46,7 +46,7 @@ TOMES = dict(
     pyro="fire", aero="aero", electro="electro", hydro="water", cryo="lightblue", geo="geo", dendro="leaf", lux="lux", umbra="purple"
 )
 
-HEADS = PLAYABLE | OWN_HEADS | {
+HEADS = PLAYABLE | CHILDREN | OWN_HEADS | {
     "generic_man": make_look(hair_color="hdbrown", skin="skin_tone"),
     "generic_man_blond": make_look(hair_color="hblond", hair="forward", skin="skin_tone"),
     "generic_woman": make_look(hair_color="hbrown", hair="braid", skin="skin_tone"),
@@ -55,7 +55,7 @@ HEADS = PLAYABLE | OWN_HEADS | {
     "helm": make_look(head="helm", arm="iron", top="team", skin="skin_tone"),
     "great_helm": make_look(head="great_helm", arm="iron", trim="team", skin="skin_tone"),
     "hood": make_look(head="hood", cape="team", skin="skin_tone"),
-}
+} | RICH_CHILDREN
 # The name a weapon has in the game -> what draws it.
 WEAPONS = {
     **{
@@ -304,7 +304,7 @@ def export(folder):
         save(sheet, f"mounts/{name}.png")
     for name, look in HEADS.items():
         head_id = name.replace("_", "-")
-        layers["heads"][head_id] = dict(skin=look["skin"] if name in PLAYABLE else None)
+        layers["heads"][head_id] = dict(skin=look["skin"] if name in PLAYABLE | CHILDREN else None)
         save(head_sheet(look), f"heads/{head_id}.png")
     for name, kind in WEAPONS.items():
         save(weapon_sheet(kind), f"weapons/{name}.png")

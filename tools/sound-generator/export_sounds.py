@@ -11,7 +11,7 @@ import numpy as np
 import soundfile
 from scipy.io import wavfile
 
-import combat, interface, magic, nexus, reactions  # noqa: E401, F401  (importing registers the sounds)
+import combat, interface, magic, nexus, reactions, scenes  # noqa: E401, F401  (importing registers the sounds)
 from lib import SAMPLE_RATE, SOUNDS, render
 
 HERE = os.path.dirname(os.path.abspath(__file__))

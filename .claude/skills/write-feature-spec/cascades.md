@@ -77,7 +77,16 @@ The store answers on a promise: `await` a `setTimeout(0)` between the pass that 
 | `prepare` menu row `units` / pick-list row | pick menu pushed / unit deployed or benched (`prepare:deployed` / `prepare:benched`), menu updated in place | those land | - |
 | map confirm on `PrepareState` + run `PrepareSystem` | `prepare:confirmed` `{ column, row }` | formation: pick up or put down (`prepare:moved`) | those land | - |
 | `prepare` menu row `items` | the `prepare-army` list pushed (top half; the pack panel beside it is drawn off the highlighted row) | confirming a unit swaps its `prepare-items` pack list into the same MenuState; an entry opens `prepare-item-action` (equip / unequip / give / store); `give` opens `prepare-partner` → `prepare:traded` | those land |
-| banner `acknowledged` + run `ObjectiveSystem` | states popped to the map, `objective:acknowledged` `{ outcome }` | victory + run: roster / convoy recorded, `campaign:chapterCleared`, `switch(ChapterCardState)` → `map:closed`; last chapter: `campaign:finished`, `switch(TitleState)`. Otherwise `ObjectiveFlowSystem` → `switch(MapState)` → `map:closed`, `map:ready` | those land |
+| banner `acknowledged` + run `ObjectiveSystem` | states popped to the map, `objective:acknowledged` `{ outcome }` | victory + run: roster / convoy recorded, `campaign:chapterCleared`, `switch(ChapterCardState)` → `map:closed` (an entry that `continues` the chapter: `switch(MapState)` → `map:closed`, `map:ready`); last chapter: `campaign:finished`, `switch(TitleState)`. Otherwise `ObjectiveFlowSystem` → `switch(MapState)` → `map:closed`, `map:ready` | those land |
+
+## Cutscenes
+
+| Dispatch | Pass 1 | Pass 2 | Pass 3 |
+|---|---|---|---|
+| `campaign:chapterStarted` (not `resumed`) + `switch(MapState)` | `map:ready` (-4): `CutsceneState` pushed with the opening | `turn:changed` - **held** by `CutsceneFlowSystem` (9) until the scene is over | - |
+| a scene over (last step, or skip held) | `cutscene:finished`, the held event dispatched again | it lands, the scene is popped, the banner goes up | - |
+| `objective:acknowledged` with a `closing` | **held** (2), the scene pushed | after the scene: as above, then the campaign goes on | - |
+| `objective:decided` (defeat) with a `defeat` scene | `CutsceneCueSystem` (update 5) pushes the scene, no banner | after the scene: `objective:acknowledged`, the battle starts over without its opening | `map:closed`, `map:ready` |
 
 ## How many passes is `settle()`?
 

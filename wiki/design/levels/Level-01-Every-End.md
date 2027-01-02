@@ -245,7 +245,7 @@ Die Spielfläche ist der Hof F5–O11 und der Torweg J12. Alles andere ist Rand.
 
 ### Niederlagebedingungen
 
-- **Kampf 1:** Dardan fällt (Standard). Wie eine Niederlage in einem Spielkampf unter Freunden behandelt wird, ist **offen** – Vorschlag in den *Designer-Notizen*.
+- **Kampf 1:** Dardan fällt (Standard). Hasan gewinnt dann das Duell und bietet eine Revanche an, statt dass das Spiel endet ([Niederlage in Kampf 1](#niederlage-in-kampf-1)).
 - **Kampf 2:** Dardan oder Hasan fällt (die beiden Lord-Einheiten, nach dem Template). *Vorschlag*, von Dardan nicht ausdrücklich festgelegt.
 - **Kampf 3:** Dardan fällt, **oder** weniger als drei Kinder sind noch kampffähig – dann ist kein Kettenangriff mehr möglich. *Vorschlag.* Hasan ist hier bewusst keine Niederlagebedingung: Der Text wirft ihn gegen eine Wand.
 
@@ -347,6 +347,10 @@ Der rostige Dolch ist ein Messer und der Besenstiel ein Kampfstab – zwei Typen
 | Citizen – das Mädchen mit den Steinen | 1 | 18 | 10 | 5 | 3 | 5 | 5 | 4 | 4 | 2 | Steine (Bronze Bow) | 1 | L5 | Aggressiv auf Distanz – wirft aus 2–3 Feldern und weicht Nahkämpfern aus, wenn sie kann |
 | Citizen – der blonde Anführer | 2 | 20 | 10 | 6 | 3 | 5 | 6 | 5 | 5 | 2 | Brett (Bronze Axe) | 1 | L4 (vor dem Rathaustor) | Bewacht seine Position bis Runde 2 und greift nur an, wen er von dort erreicht; ab Runde 3 aggressiv |
 
+**Namen auf dem Bildschirm** (2027-01-02): *Blonder Junge* für den Anführer, *Reiches Mädchen* für das Mädchen mit den Steinen, *Reiches Kind* für die vier anderen. Dardan wollte Namen, die Kinder beschreiben und nicht ihre Rolle; der genaue Wortlaut ist ein Vorschlag.
+
+**Aussehen** (Entscheidung Dardans, 2027-01-02): feinere Kleidung als die Waisen und sorgfältig frisiert, wie das Kapitel sie beschreibt. Der Anführer hat kurze blonde Locken. Farben und Schnitt im Einzelnen sind ein Vorschlag.
+
 **Gesamte Feindanzahl:** 1 (Kampf 1) · 6 (Kampf 2) · 1 (Kampf 3)
 
 **Warum diese Waffenmischung:** Jeder Nahkämpfer der Waisen hat ein gutes Ziel, und wer Schwert, Axt oder Lanze führt, auch ein schlechtes ([Weapon Triangles → Introduction](../mechanics/Weapon-Triangles.md#introduction)). Dardans Holzschwert schlägt das Brett des Anführers und verliert gegen die Stöcke; Hasans Pfanne schlägt die Stöcke und verliert gegen die Holzlatten, sein Holzschwert schlägt das Brett und verliert gegen die Stöcke – er hat als Einziger die Wahl und zeigt, dass sich der Wechsel der Waffe lohnt; Ivans Stock schlägt die Holzlatten und verliert gegen das Brett. Linas Besenstiel schlägt die Stöcke und hat hier kein schlechtes Ziel. Maksimos Steine stehen außerhalb des Rads, Leona greift nicht an. Das Mädchen mit den Steinen verliert gegen jeden Nahkämpfer, der sie erreicht. Dass das Ziel des Kampfes ein Brett trägt, heißt: Dardan hat die richtige Waffe gegen den Anführer, Hasan auch, sobald er von der Pfanne zum Holzschwert wechselt.
@@ -363,11 +367,11 @@ Der rostige Dolch ist ein Messer und der Besenstiel ein Kampfstab – zwei Typen
 
 | Klasse | Level | HP | MP | Str | Mag | Dex | Spd | Lck | Def | Res | Waffe | Anzahl | Position | KI |
 | ------ | ----- | -- | -- | --- | --- | --- | --- | --- | --- | --- | ----- | ------ | -------- | -- |
-| Armored Knight – der rote Soldat | 13 | 27 | 18 | 11 | 6 | 10 | 6 | 8 | 9 | 6 | Iron Lance | 1 | J11 (vor dem Hoftor) | siehe *KI-Muster* |
+| Armored Knight – der rote Soldat | 13 | 27 | 18 | 11 | 6 | 10 | 6 | 8 | 9 | 6 | Iron Lance | 1 | J11 (vor dem Hoftor) | Hält das Tor, siehe *KI-Muster* |
 
 **Ableitung:** die [erwarteten Werte](../Progression-System.md#expected-stats-at-key-milestones-balanced-unit-350-growth-budget) zwischen Lv 1 und Lv 15 linear auf Lv 13 gelegt und gerundet, plus der [Base-Klassenbonus](../Balancing-Guide.md#class-tier-stat-modifiers) auf HP, MP, Str, Def und Res; der Advanced-Bonus wird wegen der Level-Ausnahme nicht angewandt. **Spd 6 ist gesetzt, nicht abgeleitet** (Entscheidung Dardans, 2026-11-07): Es ist der höchste Wert, mit dem er kein Kind doppelt trifft, auch nicht Leona, die der schwere Stock auf Tempo 3 drückt. Der Boss-Faktor 1,5 der [Balancing-Checkliste](../Balancing-Guide.md#-balancing-checklist) ist **bewusst nicht angewandt**: Mit ihm schlüge er ein Kind mit einem einzigen Hieb nieder, und der Kampf wäre vorbei, bevor drei Kinder sich formieren können. Sein Boss-Sein liegt im Schild und in der HP-Untergrenze.
 
-Was die Zahlen ergeben, gegen ein Kind mit der Durchschnittszeile (Def 4, HP 18): Er trifft mit 18 Angriff für 14 Schaden und schlägt nur einmal zu. **Zwei Treffer legen ein Kind nieder.** Ein unverletztes Kind übersteht also seinen Angriff, aber wer ihn im Nahkampf angreift, kassiert den Konter und ist in der nächsten Gegnerphase sein Ziel – das bleibt die Uhr des Kampfes. Wer mit Steinen aus zwei Feldern wirft, wird nicht gekontert. Gegen seine Verteidigung 9 richten die Kinder höchstens wenige Punkte Schaden an, und der Schwertvorteil seiner Lanze nimmt Hasan zusätzlich einen – „nichts, was ein einzelnes Kind tut, zählt“.
+Was die Zahlen ergeben, gegen ein Kind mit der Durchschnittszeile (Def 4, HP 18): Er trifft mit 18 Angriff für 14 Schaden und schlägt nur einmal zu. **Zwei Treffer legen ein Kind nieder.** Ein unverletztes Kind übersteht also seinen Angriff, aber wer ihn im Nahkampf angreift, kassiert den Konter und ist in der nächsten Gegnerphase sein Ziel, wenn es neben ihm stehen bleibt. Wer mit Steinen aus zwei Feldern wirft, wird nicht gekontert. Gegen seine Verteidigung 9 richten die Kinder höchstens wenige Punkte Schaden an, und der Schwertvorteil seiner Lanze nimmt Hasan zusätzlich einen – „nichts, was ein einzelnes Kind tut, zählt“.
 
 **Ausrüstung:**
 - Iron Lance ([Weapons](../catalog/Weapons.md#lances))
@@ -378,9 +382,9 @@ Was die Zahlen ergeben, gegen ein Kind mit der Durchschnittszeile (Def 4, HP 18)
 - *Ironhide* (Klassenfähigkeit Armored Knight, [Abilities](../catalog/Abilities.md)).
 - **Bewegung 4** – *Vorschlag.* Der Bewegungstyp Armored hat noch keinen Wert, die Movement-Regeln stehen im Backlog.
 
-**Startposition:** J11, direkt vor dem einzigen Tor des Hofs, mit dem Rücken zum Tor. Er tritt am Tor aus dem Rauch in den Hof, während die Kinder vor dem brennenden Haus stehen, und steht damit zwischen ihnen und dem einzigen Weg hinaus – darum können sie nicht fliehen (Entscheidung Dardans). Er tritt nicht mehr aus der Tür des Waisenhauses; nur sein Startfeld hat sich geändert, nicht sein Verhalten.
+**Startposition:** J11, direkt vor dem einzigen Tor des Hofs, mit dem Rücken zum Tor. Er tritt am Tor aus dem Rauch in den Hof, als die Kinder vom brennenden Haus zu den Bunkern aufbrechen wollen, und steht damit zwischen ihnen und dem einzigen Weg hinaus – darum können sie nicht fliehen (Entscheidung Dardans). Er tritt nicht mehr aus der Tür des Waisenhauses; nur sein Startfeld hat sich geändert, und er verlässt es nicht.
 
-**KI-Muster:** Aggressiv. Jede Gegnerphase geht er auf das Kind zu, das er erreichen kann, und greift das mit den niedrigsten aktuellen HP an; bei Gleichstand das nächstgelegene. *Distract* hat Vorrang: Hat Ivan ihn abgelenkt, greift er Ivan an, wenn er ihn erreicht. Er greift ein Ziel pro Phase an – die Uhr des Kampfes ist damit lesbar: In jeder Gegnerphase geht er auf das schwächste Kind, und wer schon verwundet ist, fällt.
+**KI-Muster:** Hält das Tor (Entscheidung Dardans, 2027-01-02). Er verlässt sein Startfeld nie. Steht in der Gegnerphase ein Kind direkt neben ihm, greift er es an, höchstens eines pro Phase; wer ihn im Nahkampf angreift, bekommt den Konter. *Distract* hat Vorrang: Hat Ivan ihn abgelenkt, greift er Ivan an, wenn Ivan neben ihm steht. Warum: Er versperrt den einzigen Weg hinaus, und die Kinder entscheiden, wann sie an ihn herangehen. Drei seiner Nachbarfelder sind frei, das vierte ist das Tor hinter ihm – genau genug für drei Nahkämpfer, dazu kann Maksimo aus zwei Feldern werfen.
 
 **Dialoge:** Keine. *„Der Soldat sagte nichts.“* Sein Schweigen ist seine Figur; ein Satz im Kampf würde ihn kleiner machen. Kein Vor-Kampf-, kein Niederlage-Dialog – er wird nicht besiegt, er wird in der Zwischensequenz niedergestreckt.
 
@@ -395,13 +399,17 @@ Was die Zahlen ergeben, gegen ein Kind mit der Durchschnittszeile (Def 4, HP 18)
 ### Bedingte Ereignisse
 
 - **Wenn Hasans HP in Kampf 1 auf 0 fallen:** Der Kampf endet. Ivan protestiert, Maksimo jubelt, Hasan gibt sich geschlagen – die Szene aus dem Kapitel.
-- **Wenn der Anführer in Kampf 2 fällt:** Die übrigen Kinder werfen ihre Waffen weg und fliehen durch die beiden Gassen im Norden (G1–G3 und Q1–Q3), links und rechts am Rathaus vorbei. Die Rufe der Erwachsenen kommen aus den Seitengassen (A9–C9, U9–X9). Kampf gewonnen; Übergang zur Szene mit den Erwachsenen.
+- **Wenn der Anführer in Kampf 2 fällt:** Die übrigen Kinder werfen ihre Waffen weg und fliehen durch die beiden Gassen im Norden (G1–G3 und Q1–Q3), links und rechts am Rathaus vorbei. Die Rufe der Erwachsenen kommen aus den Seitengassen (A9–C9, U9–X9). Kampf gewonnen; Übergang zur Szene mit den Erwachsenen. In der Szene kommen der Händler und die beiden Frauen durch die westliche Gasse, und der Schwur folgt in der südlichen Gasse.
 - **Wenn der Schild des Soldaten in Kampf 3 auf seinem letzten Punkt steht:** Der Kettenangriff wird angeboten, sobald drei Kinder in Formation stehen ([Chain Attack → Core Rules → 3](../mechanics/Chain-Attack.md#3--positioning)). Der Kasten hat das Ziel bereits genannt; die Vorschau zeigt die drei Schläge und dass der erste den Schild bricht.
 - **Wenn der Kettenangriff ausgeführt ist:** Der erste Schlag bricht den Schild, der zweite und dritte treffen. Der Soldat überlebt (*Unbezwingbar*). **Die Karte übergibt sofort an die Zwischensequenz** – keine weitere Phase, kein Gegnerzug.
 
+### Gespräche auf der Karte
+
+- **Kampf 1 – Dardan und Hasan** (Entscheidung Dardans, 2027-01-02): Steht Dardan neben Hasan, kann er mit ihm *Reden*. Sie sprechen kurz darüber, warum sie Helden werden wollen. Einmal pro Kampf, freiwillig, ohne die Aktion der Runde zu verbrauchen ([Affinity → Map talks](../mechanics/Affinity.md#5--map-talks)), und ohne Affinity-Punkte, denn die gibt es erst ab [Ch 06](../mechanics/Affinity.md#introduction). Die Zeilen stehen im Kapitel.
+
 ### Die Zwischensequenz nach dem Kettenangriff
 
-Sie ist gescriptet und inszeniert die Szene unabhängig vom Kartenstand: Der Soldat, schildlos und wütend, schlägt Ivan zu Boden, wirft Hasan gegen die Wand und geht auf Leona los. Dardan rennt los. Ein Licht – und Dardan steht dort, wo Leona stand. Die Lanze trifft ihn in die Seite. Der silberne Ritter erscheint und streckt den Soldaten nieder.
+Sie ist gescriptet und inszeniert die Szene unabhängig vom Kartenstand: Der Soldat, schildlos und wütend, schlägt Ivan zu Boden, wirft Hasan gegen die Wand und geht auf Leona los. Dardan rennt los. Ein Licht um die beiden – und Dardan steht dort, wo Leona stand. Die Lanze trifft ihn in die Seite. Der Soldat zieht sie heraus und geht wieder auf Leona zu. Da kommt der silberne Ritter von der Straße durch das Tor gerannt und streckt ihn nieder.
 
 **Der Platztausch ist kein Spielelement.** Er wird vom Spieler nicht ausgelöst und bleibt ein Rätsel: **kein Tutorial, kein Name, keine Erklärung, kein UI-Hinweis** – kein Fähigkeitsname auf dem Bildschirm, kein Symbol, kein Eintrag in irgendeinem Menü (Entscheidung Dardans). Der Spieler sieht es einmal und weiß nicht, was er gesehen hat.
 
@@ -459,7 +467,7 @@ Feindwerte skalieren nach der [Modus-Tabelle](../Balancing-Guide.md#-difficulty-
 - Feindeigenschaften: nach der Modus-Tabelle
 - Verstärkungen: keine
 - Zusätzlich: Der Anführer in Kampf 2 ist ab Runde 1 aggressiv. Das Mädchen mit den Steinen wählt das Waisenkind mit den niedrigsten HP in Reichweite.
-- Boss-Extras: keine – die Uhr in Kampf 3 bleibt ein Kind pro Gegnerphase; die höheren Werte machen nur sicher, dass jeder Hieb sitzt.
+- Boss-Extras: keine – in Kampf 3 greift er weiter höchstens ein Kind pro Gegnerphase an; die höheren Werte machen nur sicher, dass jeder Hieb sitzt.
 
 ### Wahnsinn (Maddening)
 
@@ -484,11 +492,11 @@ Feindwerte skalieren nach der [Modus-Tabelle](../Balancing-Guide.md#-difficulty-
 - In Kampf 2 Dardan auf ein Kind mit Stock oder Hasan mit der Pfanne auf eines mit Holzlatte schicken: Nachteil, und beide sind Niederlagebedingung.
 - In Kampf 3 versuchen, den Soldaten zu töten. Die HP-Untergrenze ist sichtbar, damit dieser Fehler nicht mehr als einen Zug kostet.
 - In Kampf 3 die Kinder einzeln heranführen, sodass das niedergeschlagene Kind eines aus der späteren Formation ist.
-- In Kampf 3 in eine Hofecke oder an den Brunnen ausweichen. Er folgt dorthin – und in den Ecken hat er zu wenige freie Nachbarfelder für drei Nahkämpfer: in F11 und O11 zwei, in F5 und O5 neben den Trümmern nur eines. Neben dem Brunnen oder an der Mauer bleiben drei – genau genug, solange keines davon besetzt ist. Wer den Kettenangriff will, stellt ihn auf offenem Pflaster.
+- In Kampf 3 verwundete Kinder neben dem Soldaten stehen lassen. Er geht niemandem nach; wer ein Feld zurücktritt, ist sicher.
 
-### Offen – Niederlage in Kampf 1 (Vorschlag)
+### Niederlage in Kampf 1
 
-Dardan hat für die Niederlage in Kampf 1 nur „Dardan fällt“ festgelegt. **Vorschlag:** kein Game-Over-Bildschirm. Ein Spielkampf unter Freunden endet nicht mit dem Tod. Fallen Dardans HP auf 0, gewinnt Hasan das Duell: eine kurze Zeile („Heute bin ich König der Helden!“ – oder was Lorekeeper ihm gibt), ein Angebot zur Revanche, und Kampf 1 beginnt von vorn. Das Kapitel geht erst weiter, wenn Dardan gewinnt, weil der Text es so erzählt. **Offen für Dardan**; die Zeile wäre Lorekeepers.
+**Kein Game-Over-Bildschirm** (Entscheidung Dardans, 2027-01-01). Ein Spielkampf unter Freunden endet nicht mit dem Tod. Fallen Dardans HP auf 0, gewinnt Hasan das Duell: eine kurze Zeile, ein Angebot zur Revanche, und Kampf 1 beginnt von vorn. Das Kapitel geht erst weiter, wenn Dardan gewinnt, weil der Text es so erzählt. Hasans Zeile: „Heute bin ich König der Helden!“
 
 ### Was die Schildbalken-Größe leisten muss
 
@@ -496,13 +504,15 @@ Der Kampf ist nur fair, wenn sechs Kinder den Schild des Soldaten **in zwei Spie
 
 **Mit dem mitgenommenen Inventar** wirft nur noch Maksimo gefahrlos Steine, dafür heilt Leona, und Hasan und Lina sind gegen seine Lanze im Vorteil. Simuliert am 2026-12-30 mit den Regeln des Spiels, je 40 Kämpfe auf Level 1, ohne Dardans übrige Steine und ohne Prolog-Künste: Greift nur Maksimo an, während unverletzte Kinder den Hieb abfangen, fällt bei 9 Punkten in 39 Kämpfen niemand, im Schnitt nach 5,8 Runden. Mit 7 Punkten sind es 37 Kämpfe und 4,3 Runden, mit 5 Punkten 40 und 3,1. Der Balken sinkt deshalb von 9 auf 7 (Entscheidung Dardans, 2026-12-30): Das kommt den geplanten drei bis vier Runden nahe, und Leonas Heilung bleibt wichtig. Die Prüfung vom 2026-11-07 oben galt für 9 Punkte und die alte Ausrüstung.
 
+**Seit er das Tor hält** (2027-01-02), sind beide Prüfungen überholt: Sie galten für einen Soldaten, der den Kindern nachgeht. Gefahr droht jetzt nur noch direkt neben ihm, und Maksimos Steine zermürben den Schild ohne Risiko. Ob 7 Punkte dafür noch richtig sind, ist **offen**.
+
 ### Pillars
 
 | Pillar | Antwort |
 | ------ | ------- |
 | **Bonds** | Ja. *Cover Each Other* belohnt Kinder, die zusammenstehen; in Kampf 3 kann nur ein Angriff dreier Kinder überhaupt etwas ausrichten; *Distract* lässt eines die anderen schützen. Die Stelle, an der der Nexus die Antwort ist, gibt es – aber sie gehört der Geschichte, nicht dem Spieler |
-| **Depth** | Ja. Kampf 1: Kiste, Steine oder Nahkampf. Kampf 2: Park, Enge oder offener Platz, und welches Kind auf welches Ziel. Kampf 3: wen Ivan opfert, wer in die Formation geht, und wo man ihn stellt – Mauer, Ecken und Brunnen nehmen ihm Nachbarfelder und damit Plätze für die Formation |
-| **Weight** | Teilweise. Der Prolog trägt nichts weiter, also verliert der Spieler nichts für immer. Innerhalb von Kampf 3 kostet jede verzögerte Runde ein Kind – und das Waisenhaus brennt ohnehin |
+| **Depth** | Ja. Kampf 1: Kiste, Steine oder Nahkampf. Kampf 2: Park, Enge oder offener Platz, und welches Kind auf welches Ziel. Kampf 3: wen Ivan opfert, wer in die Formation geht, und wer wann auf eines der drei Felder neben ihm tritt |
+| **Weight** | Teilweise. Der Prolog trägt nichts weiter, also verliert der Spieler nichts für immer. Innerhalb von Kampf 3 kostet jeder Schritt an den Soldaten heran Blut – und das Waisenhaus brennt ohnehin |
 | **Integration** | Ja. Jede Mechanik ist eine Zeile aus dem Text: der Busch, die Salbe, der Stein, die Enge zwischen den Ständen, der Schlag an die Beine, der Sand, die Befehle, das Ablenken. Beide Karten liegen sichtbar in der Stadt: Häuserfronten, Gassen, das Rathaus am Markt; im Hof ein Tor, vor dem der Soldat steht, und Gassen, die verschüttet sind – die Kinder können nicht fliehen, und die Karte zeigt warum. Der Platztausch bleibt ungezeigt als Mechanik und gezeigt als Geschichte |
 | **Fairness** | Ja, unter einer Bedingung: Die Geländewerte müssen gesetzt werden. Alles andere – Siegziel, Uhr, HP-Untergrenze, Schild – ist sichtbar, bevor der Spieler handelt |
 

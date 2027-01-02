@@ -93,16 +93,7 @@ export class MapState extends GameState {
 
 		this.map = this.world.createEntity();
 		this.map.addComponent(GridComponent, grid);
-		this.map.addComponent(TileMapComponent, {
-			tileset: tilemap.tileset,
-			tileWidth: tilemap.tileWidth,
-			tileHeight: tilemap.tileHeight,
-			columns: tilemap.columns,
-			rows: tilemap.rows,
-			background: tilemap.background ?? "",
-			layers: tilemap.layers.map((layer) => ({ name: layer.name, tiles: [...layer.tiles], flips: [...layer.flips] })),
-			lighting: tilemap.lighting
-		});
+		this.map.addComponent(TileMapComponent, TileMapComponent.fromDocument(tilemap));
 		this.map.addComponent(TransformComponent, {
 			...identityTransform,
 			x: Math.round((viewport.width - dimension.width) / 2),

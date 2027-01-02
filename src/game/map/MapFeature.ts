@@ -2,6 +2,7 @@ import { GameFeature, GameFeatureConfig } from "@/core/GameFeature";
 import { CursorComponent } from "@/game/map/components/CursorComponent";
 import { GridComponent } from "@/game/map/components/GridComponent";
 import { GridPositionComponent } from "@/game/map/components/GridPositionComponent";
+import { StageComponent } from "@/game/map/components/StageComponent";
 import { TileMapComponent } from "@/game/map/components/TileMapComponent";
 import { cancelCommands } from "@/game/map/commands/CancelCommand";
 import { confirmCommands } from "@/game/map/commands/ConfirmCommand";
@@ -23,7 +24,7 @@ import { TileMapRenderSystem } from "@/game/map/systems/TileMapRenderSystem";
 export class MapFeature extends GameFeature {
 	constructor(config: GameFeatureConfig = {}) {
 		super({
-			components: [GridComponent, TileMapComponent, CursorComponent, GridPositionComponent],
+			components: [GridComponent, TileMapComponent, CursorComponent, GridPositionComponent, StageComponent],
 			states: [MapState],
 			// Registered here, allowed by the MapState: the feature owns the
 			// instances, the state decides when the player may trigger them.
